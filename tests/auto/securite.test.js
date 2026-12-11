@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { configDev, appel, connecter } = require('../supabase-dev.js');
-const { coutsDesArticles } = require('../../docs/js/calculs.js');
+const { coutsDesArticles, benefice } = require('../../docs/js/calculs.js');
 
 const cfg = configDev(); // lève une erreur si .env vise une autre instance que le dev
 const skip = cfg.raison ? `ignoré : ${cfg.raison}` : false;
@@ -506,8 +506,9 @@ test('US-2.5 / DC-28 : le coût de articles_etat égale celui de coutsDesArticle
   await comparerCouts(a4);
 });
 
-test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en stock avec leur coût juste', { skip }, async () => {
-  const v1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'jeux', 'donnees-v1.json'), 'utf8'));
+// Charge un jeu figé (donnees-vN.json) dans la base de dev, noms suffixés pour ne rien heurter ; rend les ids créés.
+async function chargerJeu(fichier, prefixe) {
+  const v1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'jeux', fichier), 'utf8'));
   const poster = async (table, corps) => {
     const r = await appel(cfg, `/rest/v1/${table}`, { qui: 'secret', methode: 'POST', corps, entetes: { Prefer: 'return=representation' } });
     assert.ok(r.status < 300, `${table} : ${r.status} ${JSON.stringify(r.data)}`);
@@ -516,12 +517,12 @@ test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en s
   const profil = Object.fromEntries(v1.profils.map((p) => [p.id, p.prenom === 'Lys' ? lys.id : lea.id]));
   const cat = {}; const sc = {}; const mq = {}; const ach = {}; const art = {};
   for (const c of v1.categories) {
-    [{ id: cat[c.id] }] = await poster('categories', { nom: `V1 ${S} ${c.nom}`, masque: c.masque, ordre: 5000 + c.ordre });
+    [{ id: cat[c.id] }] = await poster('categories', { nom: `${prefixe} ${c.nom}`, masque: c.masque, ordre: 5000 + c.ordre });
     crees.noms.push(cat[c.id]);
   }
-  for (const s of v1.sous_categories) [{ id: sc[s.id] }] = await poster('sous_categories', { categorie_id: cat[s.categorie_id], nom: `V1 ${S} ${s.nom}`, masque: s.masque, ordre: s.ordre });
+  for (const s of v1.sous_categories) [{ id: sc[s.id] }] = await poster('sous_categories', { categorie_id: cat[s.categorie_id], nom: `${prefixe} ${s.nom}`, masque: s.masque, ordre: s.ordre });
   for (const m of v1.marques) {
-    [{ id: mq[m.id] }] = await poster('marques', { nom: `V1 ${S} ${m.nom}`, masque: m.masque });
+    [{ id: mq[m.id] }] = await poster('marques', { nom: `${prefixe} ${m.nom}`, masque: m.masque });
     crees.marques.push(mq[m.id]);
   }
   await poster('marques_categories', v1.marques_categories.map((x) => ({ marque_id: mq[x.marque_id], categorie_id: cat[x.categorie_id], ordre: x.ordre })));
@@ -531,7 +532,15 @@ test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en s
   await poster('envois', v1.envois.map((e) => ({ ...e, id: ach[e.id], achat_id: ach[e.achat_id], cree_par: profil[e.cree_par] })));
   await poster('articles', v1.articles.map((x) => ({ ...x, id: art[x.id], achat_id: ach[x.achat_id], envoi_id: ach[x.envoi_id],
     categorie_id: cat[x.categorie_id], sous_categorie_id: x.sous_categorie_id && sc[x.sous_categorie_id], marque_id: x.marque_id && mq[x.marque_id], cree_par: profil[x.cree_par] })));
-  const [a1, a2] = v1.achats.map((a) => ach[a.id]);
+  if (v1.sorties) {
+    await poster('sorties', v1.sorties.map((x) => ({ ...x, id: id(), article_id: art[x.article_id],
+      encaisse_par: x.encaisse_par && profil[x.encaisse_par], cree_par: profil[x.cree_par] })));
+  }
+  return { jeu: v1, achats: v1.achats.map((a) => ach[a.id]) };
+}
+
+test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en stock avec leur coût juste', { skip }, async () => {
+  const { jeu: v1, achats: [a1, a2] } = await chargerJeu('donnees-v1.json', `V1 ${S}`);
   const vue = (await lire(lea.jeton, `articles_etat?select=*&achat_id=in.(${a1},${a2})&order=rang`)).data;
   assert.strictEqual(vue.length, v1.articles.length);
   assert.ok(vue.every((x) => x.en_stock === true && x.achat_id === a1));
@@ -540,6 +549,21 @@ test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en s
     [`V1 ${S} Puzzles`, `V1 ${S} Cadre`, `V1 ${S} Djeco`, null, '2026-11-28'],
     [`V1 ${S} Livres`, null, `V1 ${S} L'École des loisirs`, 'tome 2', '2026-11-28'],
   ]);
+});
+
+test('DC-32 : la forme v2 (une vente, un don) se relit à l\'identique : stock, coûts, sorties et bénéfice', { skip }, async () => {
+  const { jeu: v2, achats: [a1, a2] } = await chargerJeu('donnees-v2.json', `V2 ${S}`);
+  const vue = (await lire(lea.jeton, `articles_etat?select=*&achat_id=in.(${a1},${a2})&order=rang`)).data;
+  assert.strictEqual(vue.length, v2.articles.length);
+  assert.deepStrictEqual(vue.map((x) => x.cout_centimes), v2.attendu.couts_achat_1);
+  assert.deepStrictEqual(vue.map((x) => x.en_stock), v2.attendu.en_stock_achat_1);
+  const sorties = (await lire(lea.jeton, `sorties?select=*&article_id=in.(${vue.map((x) => x.id).join(',')})`)).data;
+  const vente = sorties.find((x) => x.motif === 'vendu');
+  const don = sorties.find((x) => x.motif === 'donne');
+  assert.deepStrictEqual([vente.date_sortie, vente.prix_centimes, vente.frais_centimes, vente.encaisse_par], ['2026-12-05', 1250, 200, lea.id]);
+  assert.deepStrictEqual([don.date_sortie, don.prix_centimes, don.frais_centimes, don.encaisse_par], ['2026-12-06', null, null, null]);
+  const cout = vue.find((x) => x.id === vente.article_id).cout_centimes;
+  assert.strictEqual(benefice(vente.prix_centimes, vente.frais_centimes, cout), v2.attendu.benefice_vente_centimes);
 });
 
 test.after(async () => {

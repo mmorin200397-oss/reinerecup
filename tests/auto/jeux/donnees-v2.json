@@ -1,0 +1,54 @@
+{
+  "forme": "v2 (tranche 2) : jeu inventé, figé, garde des migrations à venir (DC-32) : achats, articles, une vente et une sortie sans vente. Ne pas modifier.",
+  "profils": [
+    { "id": "00000000-0000-4000-8000-000000000001", "prenom": "Lys" },
+    { "id": "00000000-0000-4000-8000-000000000002", "prenom": "Léa" }
+  ],
+  "categories": [
+    { "id": 1, "nom": "Puzzles", "masque": false, "ordre": 2 },
+    { "id": 2, "nom": "Livres", "masque": false, "ordre": 1 }
+  ],
+  "sous_categories": [
+    { "id": 1, "categorie_id": 1, "nom": "Cadre", "masque": false, "ordre": 2 }
+  ],
+  "marques": [
+    { "id": 1, "nom": "Djeco", "masque": false },
+    { "id": 2, "nom": "L'École des loisirs", "masque": false }
+  ],
+  "marques_categories": [
+    { "marque_id": 1, "categorie_id": 1, "ordre": 1 },
+    { "marque_id": 2, "categorie_id": 2, "ordre": 1 }
+  ],
+  "achats": [
+    { "id": "10000000-0000-4000-8000-000000000001", "date_achat": "2026-11-28", "lieu": "Vide-grenier de Saint-Jean", "prix_centimes": 1250,
+      "paye_par": "00000000-0000-4000-8000-000000000001", "detail": "carton de jouets", "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-11-28T09:15:00+00:00" },
+    { "id": "10000000-0000-4000-8000-000000000002", "date_achat": "2026-12-01", "lieu": null, "prix_centimes": 500,
+      "paye_par": "00000000-0000-4000-8000-000000000002", "detail": null, "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-12-01T14:00:00+00:00" }
+  ],
+  "envois": [
+    { "id": "10000000-0000-4000-8000-000000000001", "achat_id": "10000000-0000-4000-8000-000000000001", "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-11-28T09:15:00+00:00" },
+    { "id": "10000000-0000-4000-8000-000000000002", "achat_id": "10000000-0000-4000-8000-000000000002", "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-12-01T14:00:00+00:00" }
+  ],
+  "articles": [
+    { "id": "20000000-0000-4000-8000-000000000001", "achat_id": "10000000-0000-4000-8000-000000000001", "envoi_id": "10000000-0000-4000-8000-000000000001",
+      "categorie_id": 1, "sous_categorie_id": 1, "marque_id": 1, "detail": null, "rang": 1, "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-11-28T09:15:00+00:00" },
+    { "id": "20000000-0000-4000-8000-000000000002", "achat_id": "10000000-0000-4000-8000-000000000001", "envoi_id": "10000000-0000-4000-8000-000000000001",
+      "categorie_id": 2, "sous_categorie_id": null, "marque_id": 2, "detail": "tome 2", "rang": 2, "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-11-28T09:15:00+00:00" },
+    { "id": "20000000-0000-4000-8000-000000000003", "achat_id": "10000000-0000-4000-8000-000000000001", "envoi_id": "10000000-0000-4000-8000-000000000001",
+      "categorie_id": 2, "sous_categorie_id": null, "marque_id": null, "detail": "imagier", "rang": 3, "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-11-28T09:15:00+00:00" }
+  ],
+  "sorties": [
+    { "id": "30000000-0000-4000-8000-000000000001", "article_id": "20000000-0000-4000-8000-000000000001", "motif": "vendu", "date_sortie": "2026-12-05",
+      "prix_centimes": 1250, "frais_centimes": 200, "encaisse_par": "00000000-0000-4000-8000-000000000002",
+      "cree_par": "00000000-0000-4000-8000-000000000002", "cree_le": "2026-12-05T18:30:00+00:00" },
+    { "id": "30000000-0000-4000-8000-000000000002", "article_id": "20000000-0000-4000-8000-000000000002", "motif": "donne", "date_sortie": "2026-12-06",
+      "prix_centimes": null, "frais_centimes": null, "encaisse_par": null,
+      "cree_par": "00000000-0000-4000-8000-000000000001", "cree_le": "2026-12-06T10:00:00+00:00" }
+  ],
+  "attendu": {
+    "couts_achat_1": [417, 417, 416],
+    "en_stock_achat_1": [false, false, true],
+    "benefice_vente_centimes": 633,
+    "achat_2": "à trier"
+  }
+}
