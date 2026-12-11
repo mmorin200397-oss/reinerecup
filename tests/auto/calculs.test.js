@@ -82,3 +82,137 @@ test('EG-3 : un identifiant d\'envoi est un UUID v4, même sans crypto.randomUUI
   assert.match(id, forme);
   assert.notStrictEqual(id, C.nouvelId(sansRandomUUID));
 });
+
+// ---------- Tranche 2 : stock et ventes (DC-35) ----------
+
+test('US-4.1 : jours en stock, en jours de calendrier (heure d\'été et 29 février sans effet)', () => {
+  assert.strictEqual(C.joursEnStock('2026-12-11', '2026-12-11'), 0);
+  assert.strictEqual(C.joursEnStock('2026-12-10', '2026-12-11'), 1);
+  assert.strictEqual(C.joursEnStock('2026-03-28', '2026-03-30'), 2);
+  assert.strictEqual(C.joursEnStock('2028-02-28', '2028-03-01'), 2);
+  assert.strictEqual(C.joursEnStock('2025-12-11', '2026-12-11'), 365);
+  assert.strictEqual(C.joursEnStock('2026-12-12', '2026-12-11'), 0, 'date d\'achat future : 0');
+  assert.strictEqual(C.texteJours(0), '0 jour');
+  assert.strictEqual(C.texteJours(1), '1 jour');
+  assert.strictEqual(C.texteJours(12), '12 jours');
+});
+
+test('US-3.3 : bénéfice = prix − frais − coût, peut être négatif ; montants négatifs affichés', () => {
+  assert.strictEqual(C.benefice(1250, 200, 125), 925);
+  assert.strictEqual(C.benefice(100, 0, 125), -25);
+  assert.strictEqual(C.benefice(0, 0, 0), 0);
+  assert.strictEqual(C.formatMontant(-925), '-9,25 €');
+  assert.strictEqual(C.formatMontant(-5), '-0,05 €');
+  assert.strictEqual(C.formatMontant(-123456), '-1 234,56 €');
+  assert.strictEqual(C.formatMontant(0), '0,00 €');
+  assert.strictEqual(C.formatMontant(123456), '1 234,56 €');
+});
+
+test('US-3.2 : frais : vide = 0, même lecture que le prix, messages propres aux frais', () => {
+  assert.deepStrictEqual(C.lireFrais(''), { centimes: 0 });
+  assert.deepStrictEqual(C.lireFrais('   '), { centimes: 0 });
+  assert.deepStrictEqual(C.lireFrais(null), { centimes: 0 });
+  assert.deepStrictEqual(C.lireFrais('2,50'), { centimes: 250 });
+  assert.deepStrictEqual(C.lireFrais('1 000'), { centimes: 100000 });
+  assert.match(C.lireFrais('-1').erreur, /frais/i);
+  assert.match(C.lireFrais('2,505').erreur, /deux chiffres/);
+  assert.match(C.lireFrais('100000,01').erreur, /frais.*100 000/i);
+  assert.match(C.lireFrais('abc').erreur, /frais/i);
+  // Le prix garde ses messages de la tranche 1.
+  assert.strictEqual(C.lireMontant('').erreur, 'Indique un prix');
+});
+
+const STOCK = [
+  { id: 'a1', achat_id: 'L1', date_achat: '2026-11-01', rang: 1, cree_le: '2026-11-01T10:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sP', sous_categorie_nom: 'Puzzles', marque_id: 'mR', marque_nom: 'Ravensburger', detail: 'Puzzle 1000 pièces', cout_centimes: 300 },
+  { id: 'a2', achat_id: 'L1', date_achat: '2026-11-01', rang: 2, cree_le: '2026-11-01T10:00:00Z', categorie_id: 'cE', categorie_nom: 'Éveil', sous_categorie_id: null, sous_categorie_nom: null, marque_id: null, marque_nom: null, detail: 'Hochet bleu', cout_centimes: 250 },
+  { id: 'a3', achat_id: 'L2', date_achat: '2026-10-15', rang: 1, cree_le: '2026-10-15T09:00:00Z', categorie_id: 'cD', categorie_nom: 'Déguisements', sous_categorie_id: 'sF', sous_categorie_nom: 'Fée', marque_id: null, marque_nom: null, detail: 'Robe de fée (rose) taille 6 ans', cout_centimes: 500 },
+  { id: 'a4', achat_id: 'L3', date_achat: '2026-12-01', rang: 1, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sB', sous_categorie_nom: 'Boîtes', marque_id: 'mH', marque_nom: 'Hasbro', detail: 'Monopoly', cout_centimes: 125 },
+  { id: 'a5', achat_id: 'L3', date_achat: '2026-12-01', rang: 2, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: null, sous_categorie_nom: null, marque_id: 'mA', marque_nom: 'Asmodee', detail: 'Dobble', cout_centimes: 125 },
+  { id: 'a6', achat_id: 'L3', date_achat: '2026-12-01', rang: 3, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sB', sous_categorie_nom: 'Boîtes', marque_id: 'mA', marque_nom: 'Asmodee', detail: 'Dixit', cout_centimes: 125 },
+];
+const ids = (l) => l.map((a) => a.id);
+
+test('US-4.2 : filtres par catégorie, sous-catégorie et marque, seuls ou combinés', () => {
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, {})), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { categorie: 'cJ' })), ['a1', 'a4', 'a5', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { categorie: 'cJ', sousCategorie: 'sB' })), ['a4', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { marque: 'mA' })), ['a5', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { categorie: 'cJ', sousCategorie: 'sB', marque: 'mA' })), ['a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { categorie: 'cE', marque: 'mA' })), []);
+});
+
+test('US-4.2 : texte libre sans majuscules ni accents, chaque mot doit se trouver, caractères spéciaux pris tels quels', () => {
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'EVEIL' })), ['a2']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'deguisements' })), ['a3']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'fée rose' })), ['a3']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'fée vert' })), []);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'asmodee' })), ['a5', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'boites' })), ['a4', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: '(rose)' })), ['a3']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: '*' })), []);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: '   ' })), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { categorie: 'cJ', texte: 'dixit' })), ['a6']);
+});
+
+test('US-4.2 : tri « plus ancien d\'abord » = date d\'achat, puis ordre dans le lot', () => {
+  assert.deepStrictEqual(ids(C.trierStock(STOCK, 'ancien')), ['a3', 'a1', 'a2', 'a4', 'a5', 'a6']);
+  const meme = [
+    { ...STOCK[3], id: 'z', rang: 1, cree_le: '2026-12-01T09:00:01Z' },
+    { ...STOCK[3], id: 'y', rang: 1, cree_le: '2026-12-01T09:00:00Z' },
+    { ...STOCK[3], id: 'x', rang: 0, cree_le: '2026-12-01T09:00:09Z' },
+  ];
+  assert.deepStrictEqual(ids(C.trierStock(meme, 'ancien')), ['x', 'y', 'z']);
+  assert.deepStrictEqual(ids(STOCK), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'], 'la liste d\'origine n\'est pas modifiée');
+});
+
+test('US-4.2 : tri « par catégorie » = catégorie, sous-catégorie, marque (vides en fin de niveau), puis plus ancien', () => {
+  // Déguisements < Éveil < Jeux ; dans Jeux : Boîtes (Asmodee < Hasbro), Puzzles, puis sans sous-catégorie.
+  assert.deepStrictEqual(ids(C.trierStock(STOCK, 'categorie')), ['a3', 'a2', 'a6', 'a4', 'a1', 'a5']);
+  const marques = [
+    { ...STOCK[3], id: 'm1', marque_id: null, marque_nom: null },
+    { ...STOCK[3], id: 'm2', marque_nom: 'Zebra' },
+    { ...STOCK[3], id: 'm3', marque_nom: 'abc' },
+  ];
+  assert.deepStrictEqual(ids(C.trierStock(marques, 'categorie')), ['m3', 'm2', 'm1']);
+});
+
+test('US-4.3 : nombre et valeur du stock (somme exacte des coûts), stock vide', () => {
+  assert.deepStrictEqual(C.resumeStock(STOCK), { nombre: 6, valeurCentimes: 1425 });
+  assert.deepStrictEqual(C.resumeStock([]), { nombre: 0, valeurCentimes: 0 });
+});
+
+test('US-4.2 : choix des filtres = valeurs présentes dans le stock, avec leur nombre, sous-catégories de la catégorie choisie', () => {
+  const ch = C.choixFiltres(STOCK, '');
+  assert.deepStrictEqual(ch.categories, [
+    { id: 'cD', nom: 'Déguisements', nombre: 1 }, { id: 'cE', nom: 'Éveil', nombre: 1 }, { id: 'cJ', nom: 'Jeux', nombre: 4 },
+  ]);
+  assert.deepStrictEqual(ch.sousCategories, [], 'sous-catégorie choisie après la catégorie');
+  assert.deepStrictEqual(ch.marques, [
+    { id: 'mA', nom: 'Asmodee', nombre: 2 }, { id: 'mH', nom: 'Hasbro', nombre: 1 }, { id: 'mR', nom: 'Ravensburger', nombre: 1 },
+  ]);
+  assert.deepStrictEqual(C.choixFiltres(STOCK, 'cJ').sousCategories, [
+    { id: 'sB', nom: 'Boîtes', nombre: 2 }, { id: 'sP', nom: 'Puzzles', nombre: 1 },
+  ]);
+});
+
+test('choix 21 : un filtre dont la valeur a disparu revient à « tous » ; changer de catégorie vide la sous-catégorie', () => {
+  const f = { categorie: 'cJ', sousCategorie: 'sB', marque: 'mH', texte: 'x', tri: 'categorie' };
+  assert.deepStrictEqual(C.ajusterFiltres(f, STOCK), f);
+  const sansHasbro = STOCK.filter((a) => a.id !== 'a4');
+  assert.deepStrictEqual(C.ajusterFiltres(f, sansHasbro), { ...f, marque: '' });
+  assert.deepStrictEqual(C.ajusterFiltres({ ...f, categorie: 'cE', sousCategorie: 'sB' }, STOCK), { ...f, categorie: 'cE', sousCategorie: '' });
+  assert.deepStrictEqual(C.ajusterFiltres({ ...f, categorie: 'zz' }, STOCK), { ...f, categorie: '', sousCategorie: '' });
+  assert.strictEqual(C.filtreActif({ categorie: '', sousCategorie: '', marque: '', texte: '  ' }), false);
+  assert.strictEqual(C.filtreActif({ texte: 'a' }), true);
+});
+
+test('US-3.3 / US-4.4 : texte du bandeau après une vente ou une sortie', () => {
+  assert.strictEqual(C.texteBandeau({ motif: 'vendu', prix_centimes: 1250, frais_centimes: 200, cout_centimes: 125 }),
+    'Vendu 12,50 € − 2,00 € de frais − 1,25 € de coût = 9,25 € de bénéfice');
+  assert.strictEqual(C.texteBandeau({ motif: 'vendu', prix_centimes: 100, frais_centimes: 0, cout_centimes: 125 }),
+    'Vendu 1,00 € − 0,00 € de frais − 1,25 € de coût = -0,25 € de bénéfice');
+  assert.strictEqual(C.texteBandeau({ motif: 'donne', cout_centimes: 125 }), 'Sorti du stock (donné), coût 1,25 €');
+  assert.strictEqual(C.libelleMotif('vendu'), 'vendu');
+  assert.strictEqual(C.libelleMotif('perdu'), 'perdu');
+  assert.strictEqual(C.libelleMotif('garde'), 'gardé');
+});

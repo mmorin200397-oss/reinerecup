@@ -28,24 +28,45 @@
     return res;
   }
 
-  // Lit un prix tapé (« 12,50 » ou « 12.50 ») sur la chaîne, sans calcul à virgule.
-  function lireMontant(texte) {
-    let t = String(texte == null ? '' : texte).trim();
-    if (t === '') return { erreur: 'Indique un prix' };
-    if (t.startsWith('-')) return { erreur: 'Le prix ne peut pas être négatif' };
+  const MESSAGES_PRIX = {
+    vide: 'Indique un prix', negatif: 'Le prix ne peut pas être négatif',
+    illisible: 'Prix illisible : tape par exemple 12,50', plafond: 'Le prix ne peut pas dépasser 100 000 €',
+  };
+  const MESSAGES_FRAIS = {
+    negatif: 'Les frais ne peuvent pas être négatifs',
+    illisible: 'Frais illisibles : tape par exemple 2,50', plafond: 'Les frais ne peuvent pas dépasser 100 000 €',
+  };
+
+  // Tronc commun : lit un montant tapé (« 12,50 » ou « 12.50 ») sur la chaîne, sans calcul à virgule.
+  function lireCentimes(t, msg) {
+    if (t.startsWith('-')) return { erreur: msg.negatif };
     // Espace des milliers (ordinaire, insécable, fine insécable) : seulement par groupes de 3 chiffres.
-    if (/^\d{1,3}([   ]\d{3})+([.,]\d*)?$/.test(t)) t = t.replace(/[   ]/g, '');
+    if (/^\d{1,3}([ \u00a0\u202f]\d{3})+([.,]\d*)?$/.test(t)) t = t.replace(/[ \u00a0\u202f]/g, '');
     const m = /^(\d*)(?:[.,](\d+))?$/.exec(t);
-    if (!m || (m[1] === '' && m[2] === undefined)) return { erreur: 'Prix illisible : tape par exemple 12,50' };
+    if (!m || (m[1] === '' && m[2] === undefined)) return { erreur: msg.illisible };
     if (m[2] !== undefined && m[2].length > 2) return { erreur: 'Pas plus de deux chiffres après la virgule' };
     const euros = m[1] === '' ? 0 : Number(m[1]);
     const cts = m[2] === undefined ? 0 : Number(m[2].padEnd(2, '0'));
     const centimes = euros * 100 + cts;
-    if (!Number.isSafeInteger(centimes) || centimes > PLAFOND_CENTIMES) return { erreur: 'Le prix ne peut pas dépasser 100 000 €' };
+    if (!Number.isSafeInteger(centimes) || centimes > PLAFOND_CENTIMES) return { erreur: msg.plafond };
     return { centimes };
   }
 
+  function lireMontant(texte) {
+    const t = String(texte == null ? '' : texte).trim();
+    if (t === '') return { erreur: MESSAGES_PRIX.vide };
+    return lireCentimes(t, MESSAGES_PRIX);
+  }
+
+  // Frais d'une vente (DC-35) : vide = 0 €.
+  function lireFrais(texte) {
+    const t = String(texte == null ? '' : texte).trim();
+    if (t === '') return { centimes: 0 };
+    return lireCentimes(t, MESSAGES_FRAIS);
+  }
+
   function formatMontant(centimes) {
+    if (centimes < 0) return '-' + formatMontant(-centimes);
     const euros = Math.floor(centimes / 100);
     const cts = String(centimes % 100).padStart(2, '0');
     const milliers = String(euros).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -89,7 +110,112 @@
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
   }
 
-  const Calculs = { repartirCout, coutsDesArticles, lireMontant, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES };
+  // ---------- Tranche 2 : stock et ventes (DC-35) ----------
+
+  // Jours de calendrier entre deux dates AAAA-MM-JJ, comptés en UTC (sans effet d'heure d'été).
+  function joursEnStock(dateAchat, aujourdhui) {
+    const jour = (iso) => { const [a, m, j] = String(iso).split('-').map(Number); return Date.UTC(a, m - 1, j); };
+    return Math.max(0, Math.round((jour(aujourdhui) - jour(dateAchat)) / 86400000));
+  }
+
+  function texteJours(n) { return `${n} ${n > 1 ? 'jours' : 'jour'}`; }
+
+  function benefice(prix, frais, cout) { return prix - frais - cout; }
+
+  function filtreActif(f) {
+    return Boolean(f && (f.categorie || f.sousCategorie || f.marque || String(f.texte || '').trim()));
+  }
+
+  // Filtres faits dans la page ; le texte est cherché par inclusion, jamais en expression régulière.
+  function filtrerStock(articles, f) {
+    f = f || {};
+    const mots = cleNom(f.texte).split(' ').filter(Boolean);
+    return articles.filter((a) => {
+      if (f.categorie && a.categorie_id !== f.categorie) return false;
+      if (f.sousCategorie && a.sous_categorie_id !== f.sousCategorie) return false;
+      if (f.marque && a.marque_id !== f.marque) return false;
+      if (mots.length === 0) return true;
+      const texte = cleNom([a.detail, a.categorie_nom, a.sous_categorie_nom, a.marque_nom].filter(Boolean).join(' '));
+      return mots.every((m) => texte.includes(m));
+    });
+  }
+
+  function comparerAncien(a, b) {
+    if (a.date_achat !== b.date_achat) return a.date_achat < b.date_achat ? -1 : 1;
+    if (a.achat_id !== b.achat_id) return a.achat_id < b.achat_id ? -1 : 1;
+    return comparer(a, b);
+  }
+
+  // Noms en ordre alphabétique français ; un nom vide va à la fin de son niveau.
+  function comparerNoms(x, y) {
+    if (!x && !y) return 0;
+    if (!x) return 1;
+    if (!y) return -1;
+    return x.localeCompare(y, 'fr', { sensitivity: 'base' });
+  }
+
+  function trierStock(articles, tri) {
+    const copie = [...articles];
+    if (tri === 'categorie') {
+      return copie.sort((a, b) => comparerNoms(a.categorie_nom, b.categorie_nom)
+        || comparerNoms(a.sous_categorie_nom, b.sous_categorie_nom)
+        || comparerNoms(a.marque_nom, b.marque_nom)
+        || comparerAncien(a, b));
+    }
+    return copie.sort(comparerAncien);
+  }
+
+  function resumeStock(articles) {
+    return { nombre: articles.length, valeurCentimes: articles.reduce((s, a) => s + a.cout_centimes, 0) };
+  }
+
+  function compter(articles, cleId, cleNomListe) {
+    const vus = new Map();
+    for (const a of articles) {
+      const id = a[cleId];
+      if (!id) continue;
+      const v = vus.get(id) || { id, nom: a[cleNomListe], nombre: 0 };
+      v.nombre += 1;
+      vus.set(id, v);
+    }
+    return [...vus.values()].sort((x, y) => comparerNoms(x.nom, y.nom));
+  }
+
+  // Valeurs présentes dans le stock ; les sous-catégories seulement pour la catégorie choisie.
+  function choixFiltres(articles, categorieId) {
+    return {
+      categories: compter(articles, 'categorie_id', 'categorie_nom'),
+      sousCategories: categorieId
+        ? compter(articles.filter((a) => a.categorie_id === categorieId), 'sous_categorie_id', 'sous_categorie_nom')
+        : [],
+      marques: compter(articles, 'marque_id', 'marque_nom'),
+    };
+  }
+
+  // Remet à « tous » un filtre dont la valeur n'est plus dans le stock (choix 21).
+  function ajusterFiltres(f, articles) {
+    const r = { ...f };
+    if (r.categorie && !articles.some((a) => a.categorie_id === r.categorie)) r.categorie = '';
+    if (r.sousCategorie && !articles.some((a) => a.categorie_id === r.categorie && a.sous_categorie_id === r.sousCategorie)) r.sousCategorie = '';
+    if (r.marque && !articles.some((a) => a.marque_id === r.marque)) r.marque = '';
+    return r;
+  }
+
+  const MOTIFS = { vendu: 'vendu', donne: 'donné', perdu: 'perdu', garde: 'gardé' };
+  function libelleMotif(motif) { return MOTIFS[motif] || String(motif); }
+
+  // Bandeau affiché après l'enregistrement, d'après la réponse de la base (DC-29 étape 7).
+  function texteBandeau(s) {
+    if (s.motif === 'vendu') {
+      const b = benefice(s.prix_centimes, s.frais_centimes, s.cout_centimes);
+      return `Vendu ${formatMontant(s.prix_centimes)} − ${formatMontant(s.frais_centimes)} de frais − `
+        + `${formatMontant(s.cout_centimes)} de coût = ${formatMontant(b)} de bénéfice`;
+    }
+    return `Sorti du stock (${libelleMotif(s.motif)}), coût ${formatMontant(s.cout_centimes)}`;
+  }
+
+  const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
+    joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);
