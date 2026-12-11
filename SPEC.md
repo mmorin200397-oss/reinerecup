@@ -180,6 +180,12 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 37. **Corriger un article dont la catégorie, la sous-catégorie ou la marque est masquée** : si le nom n'a pas été changé, l'élément reste masqué (on ne l'a pas retapé) ; un autre nom masqué tapé dans la correction est réaffiché, comme à la saisie (choix 14) (tranche 4, à valider).
 38. **Écran « Listes », sous-catégories** : le choix de la catégorie montre aussi les catégories masquées, suivies de « (masquée) », pour pouvoir gérer leurs sous-catégories (tranche 4, à valider).
 39. **Renommer vers le nom d'un élément masqué** : refusé, avec le message « Ce nom existe déjà parmi les masqués : réaffiche-le plutôt » (tranche 4, à valider).
+40. **Calcul de la dette (US-8)** : seules les ventes comptent comme encaissement (prix − frais, pour celle qui a encaissé) ; une sortie sans vente (donné, perdu, gardé) ne bouge pas l'argent. Toute correction d'un achat ou d'une vente, même plus ancienne que le dernier règlement, change la dette : c'est voulu, la dette se recalcule toujours depuis le début (tranche 5, à valider).
+41. **Demi-centime** : la dette est arrondie au centime inférieur ; on est « quittes » quand l'écart des soldes est de moins de 2 centimes (tranche 5, à valider).
+42. **« On a fait les comptes »** : demande une confirmation qui redit la phrase (« Léa a donné 12,50 € à Lys ? ») ; le règlement porte toujours le montant exact de la dette affichée, sans paiement partiel ; sa date est celle du jour (heure de Paris). Si la dette a changé entre l'affichage et l'appui (l'autre téléphone a saisi quelque chose), le règlement est refusé avec « Les comptes ont changé, regarde le nouveau montant » et le nouveau montant s'affiche (tranche 5, à valider).
+43. **Historique des règlements** : sous la phrase, du plus récent au plus ancien : date, montant, « de Léa à Lys » ; 50 lignes, puis « Voir plus » (tranche 5, à valider).
+44. **Supprimer un règlement** fait par erreur : possible depuis l'historique, après confirmation ; la dette revient d'elle-même. Pas de modification d'un règlement (on supprime et on refait) (tranche 5, à valider).
+45. **Onglet « Comptes »**, quatrième bouton des onglets, après « Listes » (tranche 5, à valider).
 26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---

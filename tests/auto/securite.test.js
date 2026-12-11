@@ -12,13 +12,14 @@ const cfg = configDev(); // lève une erreur si .env vise une autre instance que
 const skip = cfg.raison ? `ignoré : ${cfg.raison}` : false;
 const S = Date.now().toString(36); // suffixe unique par exécution
 const id = () => crypto.randomUUID();
-const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties', 'ids_supprimes'];
-const VUES = ['achats_resume', 'lieux', 'articles_etat'];
+const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties', 'ids_supprimes', 'reglements'];
+const VUES = ['achats_resume', 'lieux', 'articles_etat', 'comptes_totaux'];
 const MODIFIABLE = { profils: 'prenom', categories: 'nom', sous_categories: 'nom', marques: 'nom', marques_categories: 'marque_id',
-  achats: 'lieu', envois: 'cree_le', articles: 'detail', sorties: 'motif', ids_supprimes: 'supprime_le' };
+  achats: 'lieu', envois: 'cree_le', articles: 'detail', sorties: 'motif', ids_supprimes: 'supprime_le', reglements: 'montant_centimes' };
 const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'enregistrer_sortie', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes',
-  'modifier_achat', 'modifier_article', 'modifier_sortie', 'annuler_sortie', 'supprimer_article', 'supprimer_achat', '_valeurs_sortie', '_lire_id'];
-const crees = { achats: [], noms: [], marques: [] }; // pour le nettoyage
+  'modifier_achat', 'modifier_article', 'modifier_sortie', 'annuler_sortie', 'supprimer_article', 'supprimer_achat', '_valeurs_sortie', '_lire_id',
+  'enregistrer_reglement', 'supprimer_reglement', '_dette', '_reponse_reglement'];
+const crees = { achats: [], noms: [], marques: [], reglements: [] }; // pour le nettoyage
 // Appels avec leurs vrais paramètres : un corps vide donnerait « fonction introuvable » (404) quels que soient les droits.
 const ARGS = () => ({
   enregistrer_achat: { p: { id: id(), date_achat: '2026-12-11', prix_centimes: 100, paye_par: lys.id, articles: [] } },
@@ -39,6 +40,10 @@ const ARGS = () => ({
   supprimer_achat: { p_id: id(), p_articles: 0, p_sorties: 0 },
   _valeurs_sortie: { p: {}, p_date_achat: '2026-12-11' },
   _lire_id: { p_texte: id() },
+  enregistrer_reglement: { p: { id: id(), de: lys.id, a: lea.id, montant_centimes: 100 } },
+  supprimer_reglement: { p_id: id() },
+  _dette: { x: {}, y: {} },
+  _reponse_reglement: { p_id: id() },
 });
 const refuse = (r) => r.status === 401 || r.status === 403;
 
@@ -56,6 +61,11 @@ test.before(async () => {
   const jetable = achat({ lieu: `Jetable ${S}` }); // remplit ids_supprimes
   await rpc(lys.jeton, 'enregistrer_achat', { p: jetable });
   await rpc(lys.jeton, 'supprimer_achat', { p_id: jetable.id, p_articles: 0, p_sorties: 0 });
+  // Un règlement posé par la clé d'administration (sans passer par la garde de dette), retiré à la fin.
+  const g = { id: id(), date_reglement: '2026-12-11', montant_centimes: 1, de: lys.id, a: lea.id };
+  const rg = await appel(cfg, '/rest/v1/reglements', { qui: 'secret', methode: 'POST', corps: g });
+  if (rg.status >= 300) throw new Error(`fixture règlement : ${rg.status} ${JSON.stringify(rg.data)}`);
+  crees.reglements.push(g.id);
   for (const t of [...TABLES, ...VUES]) {
     const n = (await lire('secret', `${t}?select=*&limit=1`)).data.length;
     if (n < 1) throw new Error(`fixture : ${t} est vide, le test « zéro ligne » ne prouverait rien`);
@@ -586,7 +596,9 @@ test('DC-32 : la forme v2 (une vente, un don) se relit à l\'identique : stock, 
 });
 
 test.after(async () => {
-  if (skip || !crees.achats.length) return;
+  if (skip) return;
+  for (const g of crees.reglements) await appel(cfg, `/rest/v1/reglements?id=eq.${g}`, { qui: 'secret', methode: 'DELETE' });
+  if (!crees.achats.length) return;
   const liste = crees.achats.join(',');
   // Sorties d'abord : leur clé étrangère refuse la suppression des articles (DC-27).
   const arts = (await lire('secret', `articles?select=id&achat_id=in.(${liste})`)).data.map((x) => x.id);

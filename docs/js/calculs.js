@@ -304,10 +304,28 @@
     try { stockage.removeItem(cleBrouillon(idCompte)); } catch { /* rien à faire */ }
   }
 
+  // ---------- Tranche 5 (US-8, DC-64) ----------
+  // Solde = payé − encaissé net + versé − reçu. Dette = moitié de l'écart des deux soldes, au centime inférieur (choix 41),
+  // due par celle dont le solde est le plus bas. null = quittes. Même formule en SQL dans enregistrer_reglement.
+  function dette(totaux) {
+    if (!totaux || totaux.length < 2) return null;
+    const solde = (t) => t.paye_centimes - t.encaisse_centimes + t.verse_centimes - t.recu_centimes;
+    const [x, y] = totaux;
+    const ecart = solde(x) - solde(y);
+    const centimes = Math.floor(Math.abs(ecart) / 2);
+    if (centimes === 0) return null;
+    return ecart > 0 ? { de: y.profil, a: x.profil, centimes } : { de: x.profil, a: y.profil, centimes };
+  }
+  // « Léa doit 12,50 € à Lys » ou « Vous êtes quittes » (US-8.2).
+  function phraseDette(d, profils) {
+    if (!d) return 'Vous êtes quittes';
+    return `${prenomDe(profils, d.de)} doit ${formatMontant(d.centimes)} à ${prenomDe(profils, d.a)}`;
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
-    lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie };
+    lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

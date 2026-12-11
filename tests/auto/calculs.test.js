@@ -310,3 +310,42 @@ test('US-9.2 / RD-9 : un brouillon relu n\'est repris que s\'il a la bonne forme
     assert.strictEqual(C.brouillonValide(b), false, JSON.stringify(b));
   }
 });
+
+// Tranche 5 : dette entre Lys et Léa (US-8, choix 7, 40, 41).
+const ligne = (profil, paye, encaisse = 0, verse = 0, recu = 0) =>
+  ({ profil, paye_centimes: paye, encaisse_centimes: encaisse, verse_centimes: verse, recu_centimes: recu });
+
+test('US-8.1 / US-8.2 : Lys a payé 100 €, rien d\'autre : Léa doit 50 € à Lys', () => {
+  assert.deepStrictEqual(C.dette([ligne('lys', 10000), ligne('lea', 0)]), { de: 'lea', a: 'lys', centimes: 5000 });
+});
+
+test('US-8.1 / choix 7 : encaissé net (prix − frais) d\'une vente, à la charge de celle qui encaisse', () => {
+  // Lys a payé 30 € ; Léa a encaissé 50 € net : soldes 30 et −50, écart 80, Léa doit 40 € à Lys.
+  assert.deepStrictEqual(C.dette([ligne('lys', 3000), ligne('lea', 0, 5000)]), { de: 'lea', a: 'lys', centimes: 4000 });
+  // L'inverse : Lys encaisse plus qu'elle n'a payé, c'est Lys qui doit.
+  assert.deepStrictEqual(C.dette([ligne('lys', 0, 2000), ligne('lea', 1000)]), { de: 'lys', a: 'lea', centimes: 1500 });
+});
+
+test('US-8.3 : un règlement remet la dette à 0 ; versé et reçu comptent dans le solde', () => {
+  assert.strictEqual(C.dette([ligne('lys', 10000, 0, 0, 5000), ligne('lea', 0, 0, 5000, 0)]), null);
+  // Un nouvel achat de Léa après le règlement : Lys doit la moitié.
+  assert.deepStrictEqual(C.dette([ligne('lys', 10000, 0, 0, 5000), ligne('lea', 2000, 0, 5000, 0)]), { de: 'lys', a: 'lea', centimes: 1000 });
+});
+
+test('choix 41 : dette arrondie au centime inférieur ; quittes sous 2 centimes d\'écart', () => {
+  assert.deepStrictEqual(C.dette([ligne('lys', 1001), ligne('lea', 0)]), { de: 'lea', a: 'lys', centimes: 500 });
+  assert.strictEqual(C.dette([ligne('lys', 1), ligne('lea', 0)]), null);
+  assert.strictEqual(C.dette([ligne('lys', 0), ligne('lea', 0)]), null);
+  assert.strictEqual(C.dette([ligne('lys', 700), ligne('lea', 700)]), null);
+});
+
+test('US-8 : moins de deux personnes connues, pas de dette', () => {
+  assert.strictEqual(C.dette([]), null);
+  assert.strictEqual(C.dette([ligne('lys', 5000)]), null);
+});
+
+test('US-8.2 : la phrase de l\'écran « Comptes entre nous »', () => {
+  const prenoms = [{ id: 'lys', prenom: 'Lys' }, { id: 'lea', prenom: 'Léa' }];
+  assert.strictEqual(C.phraseDette({ de: 'lea', a: 'lys', centimes: 1250 }, prenoms).replace(/\s/g, ' '), 'Léa doit 12,50 € à Lys');
+  assert.strictEqual(C.phraseDette(null, prenoms), 'Vous êtes quittes');
+});
