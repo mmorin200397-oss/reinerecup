@@ -16,18 +16,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="accueil">
-    <img src="icones/icone-192.png" alt="" class="logo" width="96" height="96">
-    <h1>Les Reines de la Récup</h1>
-    <p>Bonjour Lys et Léa !</p>
-    <p class="discret" id="mode">L'appli est prête à être installée.</p>
+  <header class="barre" id="barre" hidden>
+    <span class="titre">Reines Récup</span>
+    <span id="prenom" class="prenom"></span>
+    <button type="button" id="btn-rafraichir" class="secondaire">Rafraîchir</button>
+    <button type="button" id="btn-deconnexion" class="secondaire">Se déconnecter</button>
+  </header>
+  <main id="ecran">
+    <p class="discret">Chargement…</p>
   </main>
-  <script>
-    // Indique si l'appli tourne installée (plein écran) ou dans le navigateur.
-    var installee = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    document.getElementById('mode').textContent = installee
-      ? 'Appli installée sur l’écran d’accueil.'
-      : 'Ouverte dans le navigateur : installe-la sur l’écran d’accueil.';
-  </script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/calculs.js"></script>
+  <script src="js/appli.js"></script>
 </body>
 </html>

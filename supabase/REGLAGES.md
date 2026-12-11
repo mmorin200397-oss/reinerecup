@@ -1,0 +1,15 @@
+# Réglages Supabase hors SQL (DC-21)
+
+À refaire à la main sur chaque projet Supabase (dev fait le 2026-12-11 ; réel à la tranche 10), puis vérifier.
+
+| Réglage | Où (tableau de bord Supabase) | Valeur | Preuve |
+|---|---|---|---|
+| Inscription libre | Authentication, Sign In / Providers, « Allow new users to sign up » | coupée | `securite.test.js` : inscription refusée (`signup_disabled`) |
+| Connexions anonymes | Authentication, Sign In / Providers, « Allow anonymous sign-ins » | coupées | essai manuel : aucun bouton anonyme dans l'appli, réglage lu à l'écran |
+| Durée des sessions | Authentication, Sessions | réglages par défaut (pas de durée maximale, pas de délai d'inactivité) | US-1.4 sur les vrais téléphones (30 jours) |
+| Limite de connexions | Authentication, Rate Limits | par défaut ; l'appli affiche « Trop d'essais, attends quelques minutes » | `parcours.test.js` (réponse 429 simulée) |
+| Clé publique | Project Settings, API Keys, Publishable key | recopiée dans `docs/js/config.js` avec l'adresse du projet | la page se connecte |
+| Clé secrète | Project Settings, API Keys, Secret keys | dans `.env` seulement (jamais dans Git ni dans `docs/`) | `node outils/comptes.js` fonctionne |
+
+Ordre pour un nouveau projet : couper inscription et anonymes, exécuter `001_schema.sql` puis `002_listes_depart.sql` dans l'éditeur SQL (vérifier l'empreinte du texte collé), créer les comptes.
+Note : les projets récents ne donnent aucun droit par défaut sur les nouvelles tables ; `001_schema.sql` les donne explicitement (DC-25).

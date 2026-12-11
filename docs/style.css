@@ -27,3 +27,43 @@ body {
 h1 { color: var(--accent); font-size: 1.75rem; margin: 16px 0 8px; }
 p { font-size: 1.125rem; margin: 4px 0; }
 .discret { font-size: 1rem; opacity: 0.7; }
+
+/* Tranche 1 : écrans (DC-19). Cibles d'au moins 44 px, textes d'au moins 16 px. */
+[hidden] { display: none !important; }
+#ecran { padding: 12px 16px 32px; max-width: 640px; margin: 0 auto; }
+#ecran .accueil { min-height: 80vh; padding: 12px 0; }
+h2 { color: var(--accent); font-size: 1.375rem; margin: 16px 0 8px; }
+h3 { font-size: 1.125rem; margin: 16px 0 8px; }
+button, input, select, textarea { font: inherit; font-size: 1rem; min-height: 44px; min-width: 44px; }
+button {
+  border: 0; border-radius: 12px; padding: 10px 16px;
+  background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+}
+button.secondaire { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+button.principal { width: 100%; margin: 8px 0; }
+button:disabled { opacity: 0.5; }
+input, select, textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid #c9b3bd; border-radius: 10px; background: #fff; color: var(--texte);
+}
+.formulaire { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; text-align: left; }
+.formulaire label { display: flex; flex-direction: column; gap: 4px; font-size: 1rem; font-weight: 600; }
+.ligne { border: 1px solid #e3cfd8; border-radius: 12px; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
+.ligne legend { font-weight: 600; padding: 0 4px; }
+.erreur { color: #b00020; font-weight: 600; min-height: 1em; }
+.erreur:empty { display: none; }
+.barre {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 16px; background: #fff; border-bottom: 1px solid #ecd9e1;
+}
+.barre .titre { font-weight: 700; color: var(--accent); }
+.barre .prenom { flex: 1; font-size: 1rem; }
+.liste { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.achat {
+  width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left;
+  background: #fff; color: var(--texte); border: 1px solid #ecd9e1; font-weight: 400;
+}
+.achat .haut, .achat .bas { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
+.achat .prix { font-weight: 700; }
+.a-trier { color: #8a5a00; font-weight: 700; }
+.article { display: flex; justify-content: space-between; gap: 8px; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 1rem; }
+.article .cout { font-weight: 700; white-space: nowrap; }
