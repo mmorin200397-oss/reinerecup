@@ -159,6 +159,16 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 15. **Liste des achats** : les 50 plus récents, puis « Voir plus » (tranche 1, à valider).
 16. **Prix tapé** : un prix de 0 € est accepté (objet donné) ; l'espace qui sépare les milliers est acceptée (« 1 000 » = 1 000,00 €), mais pas une espace ailleurs (« 12 50 » refusé, trop ambigu) (décidé le 11/12/2026).
 17. **Détail d'un achat** : affiché dans l'écran de l'achat, pas dans la liste (décidé le 11/12/2026).
+18. **Écran d'ouverture** : l'appli s'ouvre sur le stock ; deux onglets en haut, « Stock » et « Achats ». EG-2 se mesure donc de l'ouverture de l'appli à l'affichage de la liste du stock (tranche 2, à valider).
+19. **Jours en stock** : jours de calendrier entre la date d'achat du lot et la date du jour du téléphone ; le jour de l'achat compte 0 (tranche 2, à valider).
+20. **En haut du stock** : nombre et valeur de tout le stock ; quand un filtre est actif, une seconde ligne donne le nombre et la valeur des articles affichés (tranche 2, à valider).
+21. **Filtres du stock** : on ne choisit que parmi les catégories, sous-catégories et marques présentes dans le stock ; la sous-catégorie se choisit après la catégorie ; le texte libre est cherché dans le détail, la catégorie, la sous-catégorie et la marque, sans tenir compte des majuscules ni des accents, et chaque mot tapé doit s'y trouver. Filtres et tri restent tant que l'appli est ouverte ; ils ne sont pas enregistrés sur le téléphone (tranche 2, à valider).
+22. **Tris du stock** : « plus ancien d'abord » = date d'achat, puis ordre des articles dans le lot ; « par catégorie » = ordre alphabétique de la catégorie, puis de la sous-catégorie, puis de la marque, puis plus ancien d'abord. Liste par pages de 50 avec « Voir plus » (tranche 2, à valider).
+23. **Vente** : un seul champ « Frais » (plateforme et envoi additionnés), laissé vide = 0 € ; prix de vente obligatoire, 0 € accepté ; des frais plus grands que le prix sont acceptés (bénéfice négatif) ; prix et frais plafonnés à 100 000 € ; la date ne peut être ni avant la date d'achat du lot ni après aujourd'hui ; la base tolère un jour de plus (« demain »), car la date du téléphone en France peut avoir un jour d'avance sur celle du serveur (tranche 2, à valider).
+27. **Date d'achat** : elle ne peut pas être après aujourd'hui (même tolérance d'un jour côté base) ; sinon le lot ne pourrait jamais être vendu, puisqu'une vente ne peut pas précéder l'achat (tranche 2, à valider).
+24. **Bénéfice affiché** après l'enregistrement, dans un bandeau en haut du stock : « Vendu 12,50 € − 2,00 € de frais − 1,25 € de coût = 9,25 € de bénéfice ». Il n'est pas figé : si un article est ajouté plus tard au même lot, le coût, donc le bénéfice, est recalculé (US-2.6) (tranche 2, à valider).
+25. **Sortie sans vente** : même écran que la vente ; on choisit Vendu (par défaut), Donné, Perdu ou Gardé ; pour une sortie, seule la date est demandée (aujourd'hui par défaut) ; pas de confirmation, l'annulation viendra avec la tranche 3 (tranche 2, à valider).
+26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---
 
