@@ -99,3 +99,15 @@ input, select, textarea {
 button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
 .confirmation { background: #fff4f4; border: 2px solid #b00020; border-radius: 12px; padding: 12px; margin: 8px 0; }
 .confirmation p { font-weight: 600; }
+
+/* Tranche 4 : écran « Listes » (DC-56). */
+.choix-liste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.choix-liste button { padding: 10px 4px; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.choix-liste button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.champ-liste { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin: 8px 0; }
+.ajout { display: flex; gap: 8px; align-items: flex-end; margin: 8px 0; }
+.ajout label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.element { background: #fff; border: 1px solid #ecd9e1; border-radius: 12px; padding: 8px 12px; }
+.element .nom { font-weight: 600; overflow-wrap: anywhere; }
+.element .actions { margin: 6px 0 0; }
+.element .formulaire { max-width: none; }

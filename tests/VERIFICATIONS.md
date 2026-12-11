@@ -26,3 +26,15 @@
 - Traitement : DC-51 et DC-53 à DC-60 complétées (commit `6611d3c`). Trois arbitrages posés à l'utilisateur par QCM le 2026-12-11, réponses recommandées retenues : choix 37 (l'élément masqué reste masqué à la correction), 38 (catégories masquées proposées « (masquée) » dans « Listes »), 39 (message dédié pour un nom masqué).
 - Écartées : aucune ; RD-6 acceptée telle quelle en V1 (écrit dans DC-58).
 - 2e lecture : faite par le développeur dans le fil principal, **non indépendante** (sous-agent refusé deux fois : la seule place du poste était prise par une autre session ; option recommandée retenue sur consigne de l'utilisateur). RD-1 à RD-6 vérifiées contre `005_corrections.sql:192-215`, `004_achats_sans_interblocage.sql` et `appli.js:298-330` : toutes fermées. Deux précisions ajoutées à DC-55 (sous-catégorie gardée seulement dans la même catégorie ; lien marque-catégorie toujours posé). L'indépendance est reportée sur la relecture du code et le testeur.
+
+### Relecture du code (écran « Listes »)
+- Qui : le développeur, fil principal ; quand : 2026-12-11 ; base : `b32e3f3` + écran non commité.
+- Trouvé et corrigé, test d'abord : (1) après un refus de renommage, tous les boutons se réactivaient, et changer de liste laissait l'écran bloqué sans « Annuler » ; (2) un rechargement qui finissait pendant la frappe d'un nouveau nom effaçait le texte tapé (cause des échecs intermittents de deux tests d'ajout sous Chromium).
+- Suite complète ensuite : 174 tests, 174 au vert (Chromium, WebKit). Essai visuel par captures 390 × 844 (Chromium, WebKit) : écran conforme, aucune erreur dans la console.
+- Revue de sécurité de `007_listes.sql` (lecture du développeur, non indépendante, 2026-12-11) : les trois fonctions vérifient `est_membre()` d'abord, `search_path` vide, aides retirées à public, anon et authenticated, fonctions données à authenticated seulement ; noms nettoyés et bornés à 200 caractères en base ; `modifier_article` garde les gardes de la version 005 (membre, article verrouillé, P0002 si supprimé, catégorie obligatoire). Aucun défaut trouvé. Le skill `security-review` sera passé sur le diff complet de la tranche après son commit.
+
+### Contre-vérification indépendante (testeur)
+- Qui : agent `testeur`, boîte noire, Chromium et WebKit 390 × 844, instance de dev (port 3222) ; quand : 2026-12-11 ; base : `b32e3f3` + écran non commité (avec les deux corrections de la relecture).
+- Verdicts : 19 critères OK (choix 33 à 39, US-7.4, US-7.5, texte piégé, « Rafraîchir » pendant une frappe ou un renommage, double appui sur « Ajouter », EG-6 44 px et 16 px, console sans erreur JS). Aucun KO.
+- Observations : OBS-1 les trois boutons de liste sont grisés pendant un renommage, sans explication à l'écran ; OBS-2 après un refus de renommage, « Annuler » est la seule sortie ; OBS-3 des noms de test traînent masqués dans la base de dev (sans effet).
+- Non joué : réseau coupé, nom de plus de 200 caractères côté base (couvert par `listes.test.js`), lecteur d'écran, vrais téléphones (prévus le 2026-12-12). Une partie des scénarios (Léa, choix 37, double appui) seulement en Chromium.

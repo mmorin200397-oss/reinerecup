@@ -940,3 +940,191 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+// ---------- Tranche 4 : écran « Listes » (DC-55, DC-56, choix 33 à 39) ----------
+// Noms créés par ces tests : tous suffixés de S, supprimés à la fin (jamais ceux de l'annexe A, RD-5).
+test.after(async () => {
+  if (skip) return;
+  const marques = ((await appel(cfg, `/rest/v1/marques?select=id&nom=like.*${S}*`, { qui: 'secret' })).data || []).map((x) => x.id);
+  const cats = ((await appel(cfg, `/rest/v1/categories?select=id&nom=like.*${S}*`, { qui: 'secret' })).data || []).map((x) => x.id);
+  for (const m of marques) await appel(cfg, `/rest/v1/marques_categories?marque_id=eq.${m}`, { qui: 'secret', methode: 'DELETE' });
+  for (const c of cats) {
+    for (const t of ['marques_categories', 'sous_categories']) await appel(cfg, `/rest/v1/${t}?categorie_id=eq.${c}`, { qui: 'secret', methode: 'DELETE' });
+  }
+  await appel(cfg, `/rest/v1/sous_categories?nom=like.*${S}*`, { qui: 'secret', methode: 'DELETE' }); // dans une catégorie de départ
+  for (const c of cats) await appel(cfg, `/rest/v1/categories?id=eq.${c}`, { qui: 'secret', methode: 'DELETE' });
+  for (const m of marques) await appel(cfg, `/rest/v1/marques?id=eq.${m}`, { qui: 'secret', methode: 'DELETE' });
+});
+async function ajouterParApi(liste, nom, categorie = null) {
+  const r = await appel(cfg, '/rest/v1/rpc/ajouter_element', { qui: (await lysApi()).jeton, methode: 'POST', corps: { p_liste: liste, p_nom: nom, p_categorie: categorie } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  return r.data;
+}
+async function ouvrirListes(nav, liste) {
+  const o = await ouvrir(nav, lysCompte());
+  await o.page.getByRole('button', { name: 'Listes', exact: true }).click();
+  await o.page.getByRole('heading', { name: 'Listes' }).waitFor();
+  if (liste) await o.page.getByRole('button', { name: liste, exact: true }).click();
+  return o;
+}
+const element = (p, nom) => p.locator('li.element', { hasText: nom });
+const suggestion = (p, nom) => p.locator(`datalist option[value="${nom.replace(/"/g, '\\"')}"]`);
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-7.4 / choix 33 / 36 : ajouter une marque depuis « Listes », proposée à la saisie ; « Déjà dans la liste »`, { skip }, async () => {
+    const nom = `Marque ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirListes(nav, 'Marques');
+    try {
+      await p.getByLabel('Nouveau nom').fill(nom);
+      await p.getByRole('button', { name: 'Ajouter', exact: true }).click();
+      await element(p, nom).waitFor();
+      assert.strictEqual(await p.getByLabel('Nouveau nom').inputValue(), '', 'champ vidé après l\'ajout');
+      await p.getByLabel('Nouveau nom').fill(nom.toUpperCase());
+      await p.getByRole('button', { name: 'Ajouter', exact: true }).click();
+      await p.locator('#msg', { hasText: 'Déjà dans la liste' }).waitFor();
+      assert.strictEqual(await element(p, nom).count(), 1);
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      assert.strictEqual(await suggestion(p, nom).count() > 0, true, 'marque absente des suggestions de saisie');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-7.4 : renommer une catégorie, le nouveau nom s'affiche sur les articles ; choix 34 : nom pris refusé`, { skip }, async () => {
+    const nom = `Cat ${nav} ${S}`;
+    const nouveau = `Catégorie renommée ${nav} ${S}`;
+    const lieu = `Renomme ${nav} ${S}`;
+    await ajouterParApi('categorie', nom);
+    await enregistrerParApi({ lieu, prix_centimes: 500, articles: [{ categorie: nom, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
+    try {
+      await element(p, nom).getByRole('button', { name: 'Renommer' }).click();
+      assert.strictEqual(await p.getByLabel('Renommer en').inputValue(), nom, 'champ prérempli');
+      await p.getByLabel('Renommer en').fill('Livres');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('#msg', { hasText: 'Ce nom existe déjà dans la liste' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), 'Ce nom existe déjà dans la liste');
+      await p.getByLabel('Renommer en').fill(nouveau);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await element(p, nouveau).waitFor();
+      assert.strictEqual(await element(p, nom).count(), 0);
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: nouveau }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-7.4 / choix 39 : masquer une marque, plus proposée, toujours sur l'article ; renommer vers elle refusé ; réafficher`, { skip }, async () => {
+    const nom = `Masquée ${nav} ${S}`;
+    const autre = `Autre ${nav} ${S}`;
+    const lieu = `Masque ${nav} ${S}`;
+    await ajouterParApi('marque', nom);
+    await ajouterParApi('marque', autre);
+    await enregistrerParApi({ lieu, prix_centimes: 500, articles: [{ categorie: 'Livres', marque: nom, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirListes(nav, 'Marques');
+    try {
+      await element(p, nom).getByRole('button', { name: 'Masquer' }).click();
+      await element(p, nom).getByRole('button', { name: 'Réafficher' }).waitFor();
+      assert.ok(await p.locator('#masques li.element', { hasText: nom }).count() === 1, 'rangée sous « Masqués »');
+      await element(p, autre).getByRole('button', { name: 'Renommer' }).click();
+      await p.getByLabel('Renommer en').fill(nom);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('#msg', { hasText: 'parmi les masqués' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), 'Ce nom existe déjà parmi les masqués : réaffiche-le plutôt');
+      // Après un refus, le renommage reste ouvert : le reste de l'écran reste bloqué (sinon, changer de liste perdrait « Annuler »).
+      assert.ok(await p.getByRole('button', { name: 'Catégories', exact: true }).isDisabled(), 'choix de liste réactivé');
+      assert.ok(await element(p, nom).getByRole('button', { name: 'Réafficher' }).isDisabled(), 'autre ligne réactivée');
+      assert.ok(await p.getByLabel('Renommer en').isEnabled(), 'champ du renommage bloqué');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: nom }).waitFor();
+      await p.getByRole('button', { name: 'Retour' }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await suggestion(p, autre).first().waitFor({ state: 'attached' }); // la preuve d'absence suppose la liste remplie
+      assert.strictEqual(await suggestion(p, nom).count(), 0, 'marque masquée encore proposée');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Listes', exact: true }).click();
+      await p.getByRole('button', { name: 'Marques', exact: true }).click();
+      await element(p, nom).getByRole('button', { name: 'Réafficher' }).click();
+      await element(p, nom).getByRole('button', { name: 'Masquer' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] choix 35 / 38 : masquer une catégorie retire ses sous-catégories de la saisie ; elles restent gérables sous « (masquée) »`, { skip }, async () => {
+    const nom = `Cachée ${nav} ${S}`;
+    const sous = `Sous ${nav} ${S}`;
+    const c = await ajouterParApi('categorie', nom);
+    await ajouterParApi('sous_categorie', sous, c.id);
+    const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
+    try {
+      await element(p, nom).getByRole('button', { name: 'Masquer' }).click();
+      await element(p, nom).getByRole('button', { name: 'Réafficher' }).waitFor();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.locator('fieldset.ligne [name=categorie]').first().fill(nom);
+      assert.strictEqual(await suggestion(p, sous).count(), 0, 'sous-catégorie d\'une catégorie masquée encore proposée');
+      assert.strictEqual(await suggestion(p, nom).count(), 0, 'catégorie masquée encore proposée');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Listes', exact: true }).click();
+      await p.getByRole('button', { name: 'Sous-catégories', exact: true }).click();
+      await p.locator('#l-cat').selectOption({ label: `${nom} (masquée)` }); // le nom accessible d'un select inclut l'option choisie
+      await element(p, sous).getByRole('button', { name: 'Masquer' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] DC-19 / RD-2 : rechargement pendant un renommage, texte gardé ; onglet bloqué ; « Listes » rechargé reste sur « Listes »`, { skip }, async () => {
+    const nom = `Recharge ${nav} ${S}`;
+    await ajouterParApi('marque', nom);
+    const { ctx, page: p } = await ouvrirListes(nav, 'Marques');
+    try {
+      await element(p, nom).getByRole('button', { name: 'Renommer' }).click();
+      await p.getByLabel('Renommer en').fill(`En cours ${S}`);
+      await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.waitForTimeout(1500);
+      assert.strictEqual(await p.getByLabel('Renommer en').inputValue(), `En cours ${S}`);
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await p.waitForTimeout(1500);
+      await p.getByRole('heading', { name: 'Listes' }).waitFor();
+      await element(p, nom).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] DC-19 : un rechargement lent de « Listes » n'efface pas un nouveau nom commencé`, { skip }, async () => {
+    const nom = `Lente ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirListes(nav, 'Marques');
+    try {
+      await p.route('**/rest/v1/marques**', async (r) => { await new Promise((ok) => setTimeout(ok, 2000)); await r.continue(); });
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await p.getByLabel('Nouveau nom').fill(nom);
+      await p.waitForTimeout(3000); // le rechargement se termine pendant la saisie
+      assert.strictEqual(await p.getByLabel('Nouveau nom').inputValue(), nom, 'texte tapé effacé');
+      await p.unroute('**/rest/v1/marques**');
+      await p.getByRole('button', { name: 'Ajouter', exact: true }).click();
+      await element(p, nom).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] DC-56 / EG-5 / EG-6 : nom piégé affiché tel quel ; cibles d'au moins 44 px et textes d'au moins 16 px sur « Listes »`, { skip }, async () => {
+    const nom = `<img src=x onerror="window.piege=1"> ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirListes(nav, 'Marques');
+    try {
+      await p.getByLabel('Nouveau nom').fill(nom);
+      await p.getByRole('button', { name: 'Ajouter', exact: true }).click();
+      await element(p, nom).waitFor();
+      assert.strictEqual(await element(p, nom).locator('img').count(), 0, 'balise interprétée');
+      assert.strictEqual(await p.evaluate(() => window.piege), undefined);
+      assert.deepStrictEqual(await mesurer(p), [], 'écran « Listes »');
+      await element(p, nom).getByRole('button', { name: 'Renommer' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'renommage ouvert');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Sous-catégories', exact: true }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'sous-catégories');
+    } finally { await ctx.close(); }
+  });
+}

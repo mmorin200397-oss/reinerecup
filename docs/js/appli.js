@@ -1,4 +1,4 @@
-// Écrans des tranches 1 à 3 (DC-19, DC-34, DC-42) : connexion, onglets, stock, vente ou sortie, achats, détail, fiche, saisie, corrections.
+// Écrans des tranches 1 à 4 (DC-19, DC-34, DC-42, DC-56) : connexion, onglets, stock, vente ou sortie, achats, détail, fiche, saisie, corrections, listes.
 // Tout texte venu de la base ou de la saisie passe par echapper() avant d'être affiché.
 (function () {
   'use strict';
@@ -16,11 +16,13 @@
     profils: [],
     listes: { categories: [], sous: [], marques: [], liens: [], lieux: [] },
     achats: [], nbAffiches: PAGE, finDeListe: false,
-    vue: 'aucune', // connexion | interdit | message | stock | achats | detail | fiche | saisie (achat, vente ou correction)
+    vue: 'aucune', // connexion | interdit | message | stock | achats | detail | fiche | listes | saisie (achat, vente, correction ou renommage)
     achatOuvert: null,
     articleOuvert: null, // id de l'article dont la fiche est ouverte
     onglet: 'stock', // l'appli s'ouvre sur le stock (choix 18)
     // Filtres, tri et bandeau vivent ici, jamais relus dans le DOM : ils survivent aux rechargements (DC-33).
+    // Écran « Listes » : liste choisie, catégorie des sous-catégories, élément en cours de renommage (DC-56).
+    gestion: { liste: 'categorie', categorie: null, renomme: null, nouveau: '', elements: { categorie: [], sous_categorie: [], marque: [] } },
     stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
@@ -300,15 +302,17 @@
     if (!etat.moi || etat.vue === 'saisie' || document.getElementById('confirmation')) return;
     const g = gen;
     const stock = etat.onglet === 'stock';
+    const listes = etat.onglet === 'listes'; // l'onglet « Listes » a ses propres lectures (DC-57, RD-2)
     let articles;
     try {
-      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : chargerAchats()]);
+      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : listes ? chargerGestion() : chargerAchats()]);
     } catch (err) {
       if (g === gen) afficherMessage(messageErreur(err));
       return;
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
     if (stock) { etat.stock.articles = articles; return afficherStock(); }
+    if (listes) return afficherListes();
     if (etat.vue === 'fiche' && etat.articleOuvert) return ouvrirArticle(etat.articleOuvert);
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
@@ -325,8 +329,121 @@
     etat.stock.bandeau = ''; // le bandeau se vide au changement d'onglet
     etat.stock.derniereSortie = null;
     majOnglets();
-    if (nom === 'stock') afficherStock(); else afficherAchats(); // données en mémoire tout de suite, puis rechargées
+    // Données en mémoire tout de suite, puis rechargées.
+    if (nom === 'stock') afficherStock(); else if (nom === 'listes') afficherListes(); else afficherAchats();
     recharger();
+  }
+
+  // ---------- Listes (US-7.4, US-7.5, DC-56) : ajouter, renommer, masquer ; masqués compris ----------
+  const LISTES = [['categorie', 'Catégories'], ['sous_categorie', 'Sous-catégories'], ['marque', 'Marques']];
+  async function chargerGestion() {
+    const rs = await Promise.all([
+      db.from('categories').select('id, nom, masque'),
+      db.from('sous_categories').select('id, categorie_id, nom, masque'),
+      db.from('marques').select('id, nom, masque'),
+    ]);
+    const err = rs.find((r) => r.error);
+    if (err) throw avecStatut(err).error;
+    const trier = (l) => l.sort((a, b) => C.cleNom(a.nom).localeCompare(C.cleNom(b.nom), 'fr'));
+    etat.gestion.elements = { categorie: trier(rs[0].data), sous_categorie: trier(rs[1].data), marque: trier(rs[2].data) };
+  }
+  // Refus de la base pour un nom (choix 13, 34, 39) : son texte est déjà celui de l'écran.
+  function messageListe(err) {
+    if (err && ['23505', '23514', '22023'].includes(err.code) && err.message) return err.message;
+    return messageErreur(err, true);
+  }
+  function afficherListes(alerte) {
+    changerVue(etat.gestion.renomme ? 'saisie' : 'listes'); // un renommage ouvert est une saisie : ni rechargement ni changement d'onglet (DC-19)
+    etat.achatOuvert = null;
+    etat.articleOuvert = null;
+    dessinerListes(alerte);
+  }
+  // Redessine sans changer d'écran : un chargement en cours n'est pas perdu (choix d'une liste, d'une catégorie).
+  function dessinerListes(alerte) {
+    const g = etat.gestion;
+    const cats = g.elements.categorie;
+    if (!cats.some((c) => c.id === g.categorie)) g.categorie = (cats.find((c) => !c.masque) || cats[0] || {}).id || null;
+    const tous = g.liste === 'sous_categorie' ? g.elements.sous_categorie.filter((s) => s.categorie_id === g.categorie) : g.elements[g.liste];
+    const occupe = g.renomme ? ' disabled' : '';
+    const ligne = (x) => {
+      if (x.id === g.renomme) {
+        return `<li class="element"><form id="f-renommer" class="formulaire" novalidate>
+          <label>Renommer en<input name="nom" maxlength="200" autocomplete="off" value="${e(x.nom)}"></label>
+          <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
+        </form></li>`;
+      }
+      const boutons = x.masque
+        ? `<button type="button" class="secondaire" data-act="afficher" data-id="${e(x.id)}"${occupe}>Réafficher</button>`
+        : `<button type="button" class="secondaire" data-act="renommer" data-id="${e(x.id)}"${occupe}>Renommer</button>
+           <button type="button" class="secondaire" data-act="masquer" data-id="${e(x.id)}"${occupe}>Masquer</button>`;
+      return `<li class="element"><span class="nom">${e(x.nom)}</span><div class="actions">${boutons}</div></li>`;
+    };
+    const visibles = tous.filter((x) => !x.masque);
+    const masques = tous.filter((x) => x.masque);
+    const tapait = document.activeElement && document.activeElement.closest('#f-ajout'); // un rechargement ne coupe pas la frappe (DC-19)
+    ecran.innerHTML = `
+      <h2>Listes</h2>
+      <div class="choix-liste">${LISTES.map(([k, t]) =>
+        `<button type="button" data-liste="${k}" aria-pressed="${k === g.liste}"${occupe}>${t}</button>`).join('')}</div>
+      ${g.liste === 'sous_categorie' ? `<label class="champ-liste">Catégorie<select id="l-cat"${occupe}>${cats.map((c) =>
+        `<option value="${e(c.id)}"${c.id === g.categorie ? ' selected' : ''}>${e(c.nom)}${c.masque ? ' (masquée)' : ''}</option>`).join('')}</select></label>` : ''}
+      <form id="f-ajout" class="ajout" novalidate>
+        <label>Nouveau nom<input name="nom" maxlength="200" autocomplete="off" value="${e(g.nouveau)}"${occupe}></label>
+        <button type="submit"${occupe}>Ajouter</button>
+      </form>
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      ${visibles.length ? `<ul class="liste" id="visibles">${visibles.map(ligne).join('')}</ul>` : '<p class="discret">Aucun nom.</p>'}
+      ${masques.length ? `<h3>Masqués</h3><ul class="liste" id="masques">${masques.map(ligne).join('')}</ul>` : ''}`;
+    const msg = document.getElementById('msg');
+    // Action sur la base, puis listes relues (saisie comprise, DC-56). Échec : rien n'a changé, le texte tapé reste.
+    async function agir(fonction, args, apres) {
+      // Seuls les contrôles actifs sont bloqués puis rendus : ceux bloqués par un renommage ouvert le restent.
+      const actifs = [...ecran.querySelectorAll('button, input, select')].filter((x) => !x.disabled);
+      actifs.forEach((x) => { x.disabled = true; });
+      const { data, error } = await rpc(fonction, args);
+      if (error) {
+        actifs.forEach((x) => { x.disabled = false; });
+        msg.textContent = messageListe(error);
+        return;
+      }
+      g.renomme = null;
+      if (fonction === 'ajouter_element') g.nouveau = '';
+      const n = changerVue('listes');
+      try { await Promise.all([chargerListes(), chargerGestion()]); } catch (err) {
+        if (n === gen) afficherListes(`Enregistré, mais la liste n'a pas pu être relue : ${messageErreur(err)}`);
+        return;
+      }
+      if (n === gen) afficherListes(apres ? apres(data) : '');
+    }
+    ecran.querySelectorAll('[data-liste]').forEach((b) => b.addEventListener('click', () => {
+      g.liste = b.dataset.liste;
+      dessinerListes();
+    }));
+    const sel = document.getElementById('l-cat');
+    if (sel) sel.addEventListener('change', () => { g.categorie = Number(sel.value); dessinerListes(); });
+    const fa = document.getElementById('f-ajout');
+    fa.nom.addEventListener('input', () => { g.nouveau = fa.nom.value; });
+    if (tapait) { fa.nom.focus(); fa.nom.setSelectionRange(g.nouveau.length, g.nouveau.length); } // curseur en fin de texte
+    fa.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (!fa.nom.value.trim()) { msg.textContent = 'Indique un nom'; return; }
+      agir('ajouter_element', { p_liste: g.liste, p_nom: fa.nom.value, p_categorie: g.liste === 'sous_categorie' ? g.categorie : null },
+        (d) => (d && d.deja ? 'Déjà dans la liste' : ''));
+    });
+    ecran.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
+      const idEl = Number(b.dataset.id);
+      if (b.dataset.act === 'renommer') { g.renomme = idEl; afficherListes(); document.querySelector('#f-renommer input').focus(); return; }
+      agir('masquer_element', { p_liste: g.liste, p_id: idEl, p_masque: b.dataset.act === 'masquer' });
+    }));
+    const fr = document.getElementById('f-renommer');
+    if (fr) {
+      fr.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        if (!fr.nom.value.trim()) { msg.textContent = 'Indique un nom'; return; }
+        agir('renommer_element', { p_liste: g.liste, p_id: g.renomme, p_nom: fr.nom.value });
+      });
+      document.getElementById('btn-annuler').addEventListener('click', () => { g.renomme = null; etat.vue = 'listes'; dessinerListes(); });
+    }
   }
 
   // ---------- Stock (DC-33, DC-34) ----------
