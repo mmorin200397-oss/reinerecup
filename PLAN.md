@@ -4,7 +4,7 @@ Règle : chaque tranche donne une appli **qui marche**, se teste (tests auto + v
 
 | n° | Contenu | US | Pourquoi à cette place | État |
 |---|---|---|---|---|
-| 0 | Page « Bonjour » installable (nom, icône, plein écran) en ligne sur GitHub Pages (dev), installée sur le vrai iPhone et le vrai Xiaomi ; tests auto posés | US-1 (installation) | Prouve la chaîne de mise en ligne et l'installation iPhone avant d'écrire du métier | ⏳ à faire |
+| 0 | Page « Bonjour » installable (nom, icône, plein écran) en ligne sur GitHub Pages (dev), installée sur le vrai iPhone et le vrai Xiaomi ; tests auto posés | US-1 (installation) | Prouve la chaîne de mise en ligne et l'installation iPhone avant d'écrire du métier | 🔶 code fait et testé sur PC ; reste : mise en ligne et essai sur les deux vrais téléphones |
 | 1 | Connexion (deux comptes de test), tables et règles d'accès (RLS), listes de départ, saisie d'un achat avec ses articles, visible sur l'autre téléphone après Rafraîchir | US-1, US-2, US-6, US-7 (choix dans les listes) | Le choix technique le plus risqué (données partagées, sécurité) et la forme des données. **À risque** : conception relue avant le code | ⏳ à faire |
 | 2 | Stock (liste, filtres, jours en stock) et vente d'un article ; sortie sans vente | US-3, US-4 | Le cœur du quotidien, une fois les articles en base | ⏳ à faire |
 | 3 | Modifier, supprimer, annuler une vente ; brouillon et « Réessayer » ; base en sommeil | US-5, US-9 | Indispensable avant un usage réel, et touche toutes les saisies déjà faites | ⏳ à faire |

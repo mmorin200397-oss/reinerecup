@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Les Reines de la Récup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Achats, stock, ventes et comptes de Lys et Léa.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#c2185b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Reines Récup">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="accueil">
+    <img src="icones/icone-192.png" alt="" class="logo" width="96" height="96">
+    <h1>Les Reines de la Récup</h1>
+    <p>Bonjour Lys et Léa !</p>
+    <p class="discret" id="mode">L'appli est prête à être installée.</p>
+  </main>
+  <script>
+    // Indique si l'appli tourne installée (plein écran) ou dans le navigateur.
+    var installee = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    document.getElementById('mode').textContent = installee
+      ? 'Appli installée sur l’écran d’accueil.'
+      : 'Ouverte dans le navigateur : installe-la sur l’écran d’accueil.';
+  </script>
+</body>
+</html>

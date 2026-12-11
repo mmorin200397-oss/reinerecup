@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reines-recup-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tests/serveur.js", "3222"],
+      "port": 3222
+    }
+  ]
+}
