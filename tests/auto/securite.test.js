@@ -12,10 +12,12 @@ const cfg = configDev(); // lève une erreur si .env vise une autre instance que
 const skip = cfg.raison ? `ignoré : ${cfg.raison}` : false;
 const S = Date.now().toString(36); // suffixe unique par exécution
 const id = () => crypto.randomUUID();
-const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties'];
+const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties', 'ids_supprimes'];
 const VUES = ['achats_resume', 'lieux', 'articles_etat'];
+const MODIFIABLE = { profils: 'prenom', categories: 'nom', sous_categories: 'nom', marques: 'nom', marques_categories: 'marque_id',
+  achats: 'lieu', envois: 'cree_le', articles: 'detail', sorties: 'motif', ids_supprimes: 'supprime_le' };
 const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'enregistrer_sortie', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes',
-  'modifier_achat', 'modifier_article', 'modifier_sortie', 'annuler_sortie', 'supprimer_article', 'supprimer_achat', '_valeurs_sortie'];
+  'modifier_achat', 'modifier_article', 'modifier_sortie', 'annuler_sortie', 'supprimer_article', 'supprimer_achat', '_valeurs_sortie', '_lire_id'];
 const crees = { achats: [], noms: [], marques: [] }; // pour le nettoyage
 // Appels avec leurs vrais paramètres : un corps vide donnerait « fonction introuvable » (404) quels que soient les droits.
 const ARGS = () => ({
@@ -36,6 +38,7 @@ const ARGS = () => ({
   supprimer_article: { p_id: id(), p_sorties: 0 },
   supprimer_achat: { p_id: id(), p_articles: 0, p_sorties: 0 },
   _valeurs_sortie: { p: {}, p_date_achat: '2026-12-11' },
+  _lire_id: { p_texte: id() },
 });
 const refuse = (r) => r.status === 401 || r.status === 403;
 
@@ -50,6 +53,9 @@ test.before(async () => {
   const [art] = await articlesDe(a.id);
   const v = await rpc(lys.jeton, 'enregistrer_sortie', { p: { id: id(), article_id: art.id, motif: 'donne', date_sortie: a.date_achat } });
   if (v.status !== 200) throw new Error(`fixture sortie : ${v.status} ${JSON.stringify(v.data)}`);
+  const jetable = achat({ lieu: `Jetable ${S}` }); // remplit ids_supprimes
+  await rpc(lys.jeton, 'enregistrer_achat', { p: jetable });
+  await rpc(lys.jeton, 'supprimer_achat', { p_id: jetable.id, p_articles: 0, p_sorties: 0 });
   for (const t of [...TABLES, ...VUES]) {
     const n = (await lire('secret', `${t}?select=*&limit=1`)).data.length;
     if (n < 1) throw new Error(`fixture : ${t} est vide, le test « zéro ligne » ne prouverait rien`);
@@ -118,8 +124,13 @@ test('EG-8 : même un membre ne peut écrire directement dans aucune table (prof
     const r = await appel(cfg, `/rest/v1/${t}`, { qui: lys.jeton, methode: 'POST', corps: {} });
     assert.ok(r.status === 401 || r.status === 403, `écriture directe dans ${t} : ${r.status}`);
     const col = t === 'marques_categories' ? 'marque_id' : 'id'; // colonne qui existe, sinon 400 sans rien prouver
-    const d = await appel(cfg, `/rest/v1/${t}?${col}=not.is.null`, { qui: lys.jeton, methode: 'DELETE' });
-    assert.ok(refuse(d), `suppression dans ${t} : ${d.status}`);
+    for (const [qui, jeton] of [['membre', lys.jeton], ['anonyme', 'anonyme']]) {
+      const d = await appel(cfg, `/rest/v1/${t}?${col}=not.is.null`, { qui: jeton, methode: 'DELETE' });
+      assert.ok(refuse(d), `${qui} supprime dans ${t} : ${d.status}`);
+      // Colonne ordinaire qui existe (un id auto-généré donnerait 400 avant même les droits).
+      const m = await appel(cfg, `/rest/v1/${t}?${col}=not.is.null`, { qui: jeton, methode: 'PATCH', corps: { [MODIFIABLE[t]]: null } });
+      assert.ok(refuse(m), `${qui} modifie ${t} : ${m.status}`);
+    }
   }
   const p = await appel(cfg, `/rest/v1/profils?id=eq.${lys.id}`, { qui: lys.jeton, methode: 'PATCH', corps: { prenom: 'Léa' } });
   assert.ok(p.status === 401 || p.status === 403, `modif de profil : ${p.status}`);
@@ -735,5 +746,44 @@ test('EG-8 : Intrus ne corrige ni ne supprime rien', { skip }, async () => {
     assert.ok(r.status >= 400 && r.status < 500 && r.status !== 404, `${f} : ${r.status}`);
   }
   assert.strictEqual((await sortiesDe(arts[0].id))[0].motif, 'vendu');
+  assert.strictEqual((await lire('secret', `achats?select=prix_centimes&id=eq.${a.id}`)).data[0].prix_centimes, 1000);
+  assert.strictEqual((await etatsDe(a.id))[0].categorie_nom, 'Livres', 'catégorie inchangée');
+  for (const [f, corps] of [['_lire_id', { p_texte: id() }], ['_valeurs_sortie', { p: {}, p_date_achat: '2026-12-11' }]]) {
+    assert.ok(refuse(await rpc(intrus.jeton, f, corps)), `intrus appelle ${f}`);
+    assert.ok(refuse(await rpc(lys.jeton, f, corps)), `membre appelle ${f}`);
+  }
+});
+
+// Revue de sécurité tranche 3 : un renvoi tardif (brouillon, « Réessayer ») ne recrée pas ce qui a été supprimé.
+test('RD-1 : achat supprimé sur l\'autre téléphone, puis renvoyé avec le même identifiant : refusé, rien recréé', { skip }, async () => {
+  const a = achat({ articles: [{ categorie: 'Livres', quantite: 2 }] });
+  assert.strictEqual((await rpc(lea.jeton, 'enregistrer_achat', { p: a })).status, 200);
+  assert.strictEqual((await rpc(lys.jeton, 'supprimer_achat', { p_id: a.id, p_articles: 2, p_sorties: 0 })).status, 200);
+  const r = await rpc(lea.jeton, 'enregistrer_achat', { p: a });
+  assert.strictEqual(r.data.code, 'P0002', `${r.status} ${JSON.stringify(r.data)}`); // PostgREST rend P0002 en 500, comme pour modifier_*
+  assert.strictEqual(r.data.message, 'Cette saisie a été supprimée sur l\'autre téléphone');
+  assert.strictEqual((await lire('secret', `achats?select=id&id=eq.${a.id}`)).data.length, 0);
+  assert.strictEqual(await nbArticles(a.id), 0);
+});
+
+test('RD-1 : vente annulée, puis renvoyée avec le même identifiant : refusée ; une nouvelle vente passe', { skip }, async () => {
+  const { arts } = await lotDeLea(1);
+  const v = vente(arts[0].id);
+  assert.strictEqual((await sortir(lys.jeton, v)).status, 200);
+  assert.strictEqual((await rpc(lea.jeton, 'annuler_sortie', { p_id: v.id })).status, 200);
+  const r = await sortir(lys.jeton, v);
+  assert.strictEqual(r.data.code, 'P0002', `${r.status} ${JSON.stringify(r.data)}`);
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 0, 'l\'article reste en stock');
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200, 'nouvelle vente, nouvel identifiant');
+});
+
+test('US-5.1 : corriger un achat sans date ou sans prix donne un message clair, rien ne change', { skip }, async () => {
+  const { a } = await lotDeLea(1);
+  for (const [manque, message] of [['date_achat', 'Indique la date d\'achat'], ['prix_centimes', 'Indique le prix payé']]) {
+    const p = { id: a.id, date_achat: a.date_achat, prix_centimes: 700, paye_par: lys.id };
+    delete p[manque];
+    const r = await rpc(lys.jeton, 'modifier_achat', { p });
+    assert.strictEqual(r.data.message, message, `${manque} : ${r.status} ${JSON.stringify(r.data)}`);
+  }
   assert.strictEqual((await lire('secret', `achats?select=prix_centimes&id=eq.${a.id}`)).data[0].prix_centimes, 1000);
 });

@@ -939,7 +939,8 @@
       bouton.disabled = false;
       annuler.disabled = false;
       // Achat supprimé sur l'autre téléphone pendant l'ajout : la base refuse la clé (23503, RD-1).
-      if (err && achat && err.code === '23503') { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
+      // Achat neuf renvoyé alors qu'il a été supprimé ailleurs : la base refuse l'identifiant retenu (P0002, DC-46).
+      if (err && (achat ? err.code === '23503' : err.code === 'P0002')) { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
       // Échec : la saisie reste, « Réessayer » renvoie le même id, donc jamais de doublon (DC-43).
       if (err) { msg.textContent = messageErreur(err, true); bouton.textContent = 'Réessayer'; return; }
       C.effacerBrouillon(stockage, compte);

@@ -792,6 +792,30 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] RD-1 : réponse perdue, achat supprimé sur l'autre téléphone, puis « Réessayer » : rien recréé, brouillon oublié`, { skip }, async () => {
+    const lieu = `Supprimé ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('3');
+      await p.route('**/rest/v1/rpc/enregistrer_achat', async (r) => { await r.fetch(); return r.abort('failed'); });
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Réessayer' }).waitFor();
+      await p.unroute('**/rest/v1/rpc/enregistrer_achat');
+      const [a] = await achatsDuLieu(lieu);
+      const lys = await lysApi();
+      const r = await appel(cfg, '/rest/v1/rpc/supprimer_achat', { qui: lys.jeton, methode: 'POST', corps: { p_id: a.id, p_articles: 0, p_sorties: 0 } });
+      assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+      await p.getByRole('button', { name: 'Réessayer' }).click();
+      await p.getByText('Cette saisie a été supprimée sur l\'autre téléphone').waitFor();
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 0, 'achat non recréé');
+      await p.reload();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.getByText('Brouillon retrouvé').count(), 0, 'brouillon oublié');
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] US-9.2 : pendant l'envoi d'un achat, Annuler est bloqué (sinon la réponse effacerait une nouvelle saisie)`, { skip }, async () => {
     const lieu = `Envoi lent ${nav} ${S}`;
     const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
