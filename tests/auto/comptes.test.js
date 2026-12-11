@@ -59,13 +59,20 @@ test.before(async () => {
 
 test('US-8.1 / DC-64 : comptes_totaux a une ligne par profil ; ses sommes sont celles des achats, ventes et règlements', { skip }, async () => {
   for (let essai = 0; essai < 8; essai += 1) {
-    const t = await totaux();
-    const [achats, ventes, regl] = await Promise.all([
-      lire('secret', 'achats?select=paye_par,prix_centimes'),
-      lire('secret', 'sorties?select=encaisse_par,prix_centimes,frais_centimes&motif=eq.vendu'),
-      lire('secret', 'reglements?select=de,a,montant_centimes'),
-    ]);
-    if (JSON.stringify(await totaux()) !== JSON.stringify(t)) continue; // un autre test a écrit pendant la lecture (règlements compris)
+    // Tout est lu deux fois : une écriture d'un autre test entre deux lectures peut laisser les totaux
+    // inchangés (un achat supprimé, un autre créé) ; seule une photo identique deux fois de suite compte.
+    const photo = async () => {
+      const t0 = await totaux();
+      const [a, v, r] = await Promise.all([
+        lire('secret', 'achats?select=id,paye_par,prix_centimes&order=id'),
+        lire('secret', 'sorties?select=id,encaisse_par,prix_centimes,frais_centimes&motif=eq.vendu&order=id'),
+        lire('secret', 'reglements?select=id,de,a,montant_centimes&order=id'),
+      ]);
+      return [t0, a.data, v.data, r.data];
+    };
+    const p1 = await photo();
+    if (JSON.stringify(await photo()) !== JSON.stringify(p1)) continue;
+    const [t, achats, ventes, regl] = [p1[0], { data: p1[1] }, { data: p1[2] }, { data: p1[3] }];
     const profils = (await lire('secret', 'profils?select=id')).data.map((p) => p.id).sort();
     assert.deepStrictEqual(t.map((x) => x.profil), profils);
     for (const x of t) {

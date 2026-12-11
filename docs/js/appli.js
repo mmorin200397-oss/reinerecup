@@ -987,20 +987,24 @@
       // Bandeau d'après la réponse de la base, pas d'après le formulaire (DC-29 étape 7, DC-30).
       etat.stock.bandeau = C.texteBandeau(data);
       etat.stock.derniereSortie = data;
-      const g = changerVue('stock');
       // Tout de suite, avec le stock en mémoire moins l'article : l'écran de vente part sans attendre le réseau.
       etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id);
       afficherStock();
+      const g = gen; // pris après afficherStock, qui change gen (R-1)
       let articles;
       try {
         [, articles] = await Promise.all([chargerListes(), chargerStock()]);
       } catch (x) {
         if (g !== gen) return;
-        return afficherStock('Enregistré, mais le stock n\'a pas pu être rechargé : touche Rafraîchir');
+        const texte = 'Enregistré, mais le stock n\'a pas pu être rechargé : touche Rafraîchir';
+        if (!document.getElementById('confirmation')) return afficherStock(texte);
+        document.getElementById('stock-msg').textContent = texte;
+        return;
       }
       if (g !== gen) return;
       etat.stock.articles = articles;
-      afficherStock();
+      // Une confirmation ouverte entre-temps (« Annuler cette vente ») ne doit pas être effacée par le redessin.
+      if (!document.getElementById('confirmation')) afficherStock();
     });
   }
 
@@ -1386,7 +1390,9 @@
       annuler.disabled = false;
       // Achat supprimé sur l'autre téléphone pendant l'ajout : la base refuse la clé (23503, RD-1).
       // Achat neuf renvoyé alors qu'il a été supprimé ailleurs : la base refuse l'identifiant retenu (P0002, DC-46).
-      if (err && (achat ? err.code === '23503' : err.code === 'P0002')) { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
+      // Achat déjà supprimé quand l'ajout arrive : « Achat inconnu » (22023, R-2).
+      const achatDisparu = achat && err && (err.code === '23503' || (err.code === '22023' && /Achat inconnu/.test(err.message || '')));
+      if (err && (achat ? achatDisparu : err.code === 'P0002')) { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
       // Échec : la saisie reste, « Réessayer » renvoie le même id, donc jamais de doublon (DC-43).
       if (err) { msg.textContent = messageErreur(err, true); bouton.textContent = 'Réessayer'; return; }
       C.effacerBrouillon(stockage, compte);

@@ -85,11 +85,14 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   }
 
+  // Lettres que unaccent() réécrit en base et que NFD ne décompose pas (relecture R-5).
+  const LIGATURES = { œ: 'oe', Œ: 'OE', æ: 'ae', Æ: 'AE', ß: 'ss', ø: 'o', Ø: 'O', ł: 'l', Ł: 'L' };
   // Même règle que cle_nom() en base (DC-13) : sert aux suggestions de la page.
   function cleNom(nom) {
     return String(nom == null ? '' : nom)
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[’‘ʼ]/g, "'")
+      .replace(/[œŒæÆßøØłŁ]/g, (c) => LIGATURES[c])
       .toLowerCase().replace(/\s+/g, ' ').trim();
   }
 

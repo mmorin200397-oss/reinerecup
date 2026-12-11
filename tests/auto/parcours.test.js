@@ -840,6 +840,62 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] Relecture R-2 : ajouter des articles à un achat supprimé sur l'autre téléphone, message et retour à la liste`, { skip }, async () => {
+    const lieu = `Lot R2 ${nav} ${S}`;
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 500, articles: [] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Ajouter des articles' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      const [a] = await achatsDuLieu(lieu);
+      const lys = await lysApi();
+      const r = await appel(cfg, '/rest/v1/rpc/supprimer_achat', { qui: lys.jeton, methode: 'POST', corps: { p_id: a.id, p_articles: 0, p_sorties: 0 } });
+      assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('Cette saisie a été supprimée sur l\'autre téléphone').waitFor();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] Relecture R-1 : vente enregistrée mais stock pas relu, le message le dit`, { skip }, async () => {
+    const m = `r1${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-3), prix_centimes: 1000, articles: [{ categorie: 'Livres', detail: `Livre ${m}`, quantite: 2 }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('6');
+      await p.route('**/rest/v1/articles_etat**', (r) => r.abort('failed'));
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByText('Enregistré, mais le stock n\'a pas pu être rechargé : touche Rafraîchir').waitFor();
+      await p.unroute('**/rest/v1/articles_etat**');
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 1);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] Relecture R-1 : le stock relu après une vente ne ferme pas la confirmation « Annuler cette vente » déjà ouverte`, { skip }, async () => {
+    const m = `r1b${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-1), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('8');
+      await p.route('**/rest/v1/articles_etat**', async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByRole('button', { name: 'Annuler cette vente' }).click();
+      await dialogue(p).waitFor();
+      await p.waitForLoadState('networkidle'); // le stock se relit par pages : attendre la dernière
+      await p.unroute('**/rest/v1/articles_etat**');
+      assert.strictEqual(await dialogue(p).count(), 1, 'la confirmation doit rester ouverte');
+      await dialogue(p).getByRole('button', { name: 'Oui, remettre en stock' }).click();
+      await p.locator('.stock-article', { hasText: m }).waitFor();
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] US-9.2 : pendant l'envoi d'un achat, Annuler est bloqué (sinon la réponse effacerait une nouvelle saisie)`, { skip }, async () => {
     const lieu = `Envoi lent ${nav} ${S}`;
     const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());

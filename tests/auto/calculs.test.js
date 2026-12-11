@@ -64,6 +64,8 @@ test('US-7.5 : la clé d\'un nom ignore majuscules, accents, espaces en trop et 
   assert.strictEqual(C.cleNom('  L’École   des Loisirs '), "l'ecole des loisirs");
   assert.strictEqual(C.cleNom('Éveil'), C.cleNom('eveil'));
   assert.strictEqual(C.cleNom('Lego '), C.cleNom('lego'));
+  // Relecture R-5 : mêmes lettres liées que unaccent() en base.
+  assert.strictEqual(C.cleNom('Cœur ŒUF Æsop Straße Ørsted Łódź'), 'coeur oeuf aesop strasse orsted lodz');
   assert.strictEqual(C.cleNom('   '), '');
 });
 

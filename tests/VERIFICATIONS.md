@@ -83,3 +83,23 @@
   - m2 : lecture par pages enchaînées sur l'identifiant (plus par décalage) ; une sauvegarde aux clés en double ou à un lien cassé est refusée avant d'être écrite (`coherence`). La suite complète l'a montré aussitôt (un achat saisi par un autre test pendant la lecture) : la base est alors relue, 3 fois au plus.
   - m3, m4 : écran Export, les boutons ne restent jamais bloqués sur « Préparation… » ; une erreur survenue pendant qu'on regarde « Mois » s'affiche au retour sur « Exporter » (parcours Chromium et WebKit).
   - À voir sur les vrais téléphones (2026-12-12) : téléchargement depuis l'appli installée sur iPhone ; demande d'autorisation de Chrome au deuxième fichier.
+
+## Recette V1 (tranche 9) : relectures de toute la version
+
+### Relecture du code de toute la version
+- Qui : agent indépendant (Sonnet, lecture seule, rien exécuté) ; quand : 2026-12-11 ; commit relu : `3ffc8bd`.
+- Périmètre : `docs/` (hors `vendor/`), `supabase/001` à `006` et `dev/`, `outils/` de sauvegarde, restauration, migration et mesure. Hors périmètre, déjà relus et inchangés : `007_listes.sql` (tranche 4), `008_comptes.sql` et `outils/comptes.js` (tranche 5). Les tranches à risque 1 et 2 n'avaient pas de relecture du code notée : celle-ci la tient.
+- Résultat : 0 bloquant, 0 majeur, 5 mineurs.
+  - R-1 : après une vente, la relecture du stock est toujours jetée (`gen` incrémenté par `afficherStock`) ; le message « stock pas rechargé » ne s'affiche jamais.
+  - R-2 : ajouter des articles à un achat supprimé ailleurs donne « Achat inconnu » (22023) et « Réessayer » en boucle, au lieu de « supprimé sur l'autre téléphone ».
+  - R-3 (à confirmer) : ordre des verrous inversé entre `modifier_sortie` et `supprimer_achat`, interblocage possible si les deux tombent à la même seconde.
+  - R-4 : une vente refusée parce qu'annulée ailleurs (P0002) retire à tort l'article du stock affiché jusqu'au rechargement.
+  - R-5 (à confirmer) : « œ », « æ », « ß » normalisés en SQL (`unaccent`) mais pas en JS : deux entrées au lieu d'une dans les statistiques et l'autocomplétion.
+- Traitement (2026-12-11, tests d'abord, vus rouges puis verts sur Chromium et WebKit) :
+  - R-1 corrigé : `gen` relu après `afficherStock`. La correction a révélé un second défaut que R-1 cachait : le stock relu redessinait l'écran et fermait la confirmation « Annuler cette vente » déjà ouverte (le test US-5.4 WebKit a échoué une fois). Corrigé aussi : avec une confirmation ouverte, le stock relu est gardé en mémoire sans redessin. Tests : « Relecture R-1 » (2 cas, le second retarde la relecture de 1,5 s par page).
+  - R-2 corrigé : « Achat inconnu » (22023) à l'ajout d'articles est traité comme une saisie supprimée ailleurs (message, retour à la liste, brouillon effacé). Test « Relecture R-2 ».
+  - R-5 corrigé : « œ », « æ », « ß » ramenés à « oe », « ae », « ss » dans `calculs.js`, comme `unaccent` en SQL. Test dans `calculs.test.js`.
+  - R-3 écarté, non prouvé : si l'interblocage arrivait, PostgreSQL le détecte et refuse une seule des deux demandes (40P01) ; l'appli affiche l'erreur et « Réessayer » renvoie le même identifiant ; aucune donnée perdue. Deux utilisatrices, même seconde, même lot : rarissime.
+  - R-4 écarté : cas d'un « Réessayer » de vente dont la première tentative a été annulée sur l'autre téléphone ; l'article disparaît seulement de l'affichage jusqu'au prochain rechargement (Rafraîchir ou changement d'onglet), la base est juste.
+- Écart 63 904 / 62 904 sur la copie du test des tests : le test US-8.1 / DC-64 comparait deux lectures des totaux seulement ; une écriture d'un autre test (ou de la suite lancée en même temps sur la même base de dev) pouvait tomber entre les lectures sans changer les totaux. Il compare maintenant une photo complète (totaux, achats, ventes, règlements) prise deux fois.
+- Suite complète après ces corrections : 287 tests, 287 au vert.
