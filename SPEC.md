@@ -1,0 +1,170 @@
+# Les Reines de la Récup : spécification V1
+
+## Contexte
+- Lys et Léa font de l'achat-revente d'occasion pour enfants : jouets, livres, puzzles, jeux. Elles achètent en lots (vide-greniers, brocantes) et revendent article par article.
+- Elles veulent suivre leurs comptes, savoir qui doit combien à l'autre et savoir ce qui se vend le mieux pour vendre plus.
+- Deux utilisatrices, deux téléphones : un **Xiaomi Redmi Note 13 Pro** (Android, Chrome) et un **iPhone** (Safari). Mêmes données pour les deux.
+- Les données vivent en ligne (Supabase, région Europe). Les pages de l'appli sont hébergées sur GitHub Pages. Aucune donnée ni aucun secret dans le code.
+- Les comptes réels (Supabase, GitHub) appartiennent à l'une d'elles. Le développement se fait sur un compte de dev séparé, avec des données inventées.
+
+## Hors périmètre V1
+- Photos des articles (pas prévu, même en V2 : seulement si Lys et Léa le demandent).
+- Mode hors ligne complet (seul un brouillon protège une saisie en cours, voir US-9).
+- Notifications, temps réel (on recharge, on ne pousse pas).
+- Version ordinateur (l'appli marche dans un navigateur de PC, mais n'est pas recettée en format PC).
+- Déclaration fiscale.
+
+---
+
+## US-1 : Installer l'appli et se connecter
+**En tant que** Lys ou Léa, **je veux** installer l'appli sur l'écran d'accueil de mon téléphone et m'y connecter, **afin de** l'ouvrir comme une vraie appli.
+
+- [ ] Sur le Xiaomi (Chrome) et sur l'iPhone (Safari, « Partager » puis « Sur l'écran d'accueil »), l'appli s'installe avec son nom « Les Reines de la Récup » et son icône, et s'ouvre en plein écran sans barre d'adresse.
+- [ ] Une page « Comment installer » explique en une page les deux façons (Android, iPhone), avec captures.
+- [ ] La connexion se fait par mail + mot de passe. Un mauvais mot de passe affiche « Mail ou mot de passe incorrect ».
+- [ ] Après connexion, l'appli reste connectée à chaque réouverture (au moins 30 jours sans se reconnecter), jusqu'à « Se déconnecter ».
+- [ ] Il est impossible de créer un compte depuis l'appli : seuls les deux comptes créés par l'administratrice existent.
+- [ ] Chaque compte est rattaché à un prénom (Lys ou Léa), affiché en haut de l'écran.
+
+## US-2 : Saisir un achat (un lot) et ses articles
+**En tant que** Lys ou Léa, **je veux** saisir un achat et les articles qu'il contient, **afin de** connaître mon stock et le coût de chaque article.
+
+- [ ] Un achat a : date (aujourd'hui par défaut), lieu (liste des lieux déjà saisis + texte libre), prix payé en euros, payé par (Lys ou Léa, la personne connectée par défaut), détail facultatif.
+- [ ] Champs obligatoires : date, prix payé, payé par. Le lieu et le détail sont facultatifs.
+- [ ] Le prix accepte la virgule ou le point (« 12,50 » et « 12.50 » donnent 12,50 €), ouvre le clavier numérique, refuse un nombre négatif ou plus de deux décimales.
+- [ ] On ajoute à l'achat un ou plusieurs articles : catégorie (obligatoire), sous-catégorie, marque, détail (facultatifs), et une **quantité** (1 par défaut) qui crée autant d'articles identiques.
+- [ ] Le coût d'un article = prix du lot ÷ nombre d'articles du lot, arrondi au centime ; les centimes restants vont aux premiers articles pour que la somme des coûts égale le prix du lot.
+- [ ] Ajouter ou retirer un article d'un lot recalcule le coût de tous les articles du lot.
+- [ ] Un achat sans aucun article est permis (lot pas encore trié) ; il est signalé « à trier » dans la liste des achats.
+- [ ] Chaque achat et chaque article garde qui l'a saisi et quand.
+
+## US-3 : Saisir une vente
+**En tant que** Lys ou Léa, **je veux** saisir la vente d'un article du stock, **afin de** suivre ce que je gagne.
+
+- [ ] On choisit l'article dans le stock en filtrant par catégorie, sous-catégorie, marque ou mot du détail.
+- [ ] Une vente a : date (aujourd'hui par défaut), prix de vente, frais facultatifs (plateforme, envoi ; 0 par défaut), encaissé par (Lys ou Léa, la personne connectée par défaut).
+- [ ] Bénéfice de l'article = prix de vente − frais − coût de l'article, affiché après l'enregistrement.
+- [ ] Un article vendu sort du stock ; il ne peut pas être vendu deux fois.
+
+## US-4 : Voir le stock (inventaire)
+**En tant que** Lys ou Léa, **je veux** voir ce qui a été acheté et pas encore vendu, **afin de** savoir quoi mettre en vente.
+
+- [ ] La liste du stock montre chaque article : catégorie, sous-catégorie, marque, détail, coût, date d'achat, nombre de jours en stock.
+- [ ] Filtres : catégorie, sous-catégorie, marque, texte libre. Tri : plus ancien d'abord (par défaut) ou par catégorie.
+- [ ] En haut : nombre d'articles en stock et valeur totale (somme des coûts).
+- [ ] Un article peut être **sorti du stock sans vente** (motif : donné, perdu, gardé) ; son coût compte alors comme une perte du mois de sortie.
+
+## US-5 : Corriger une erreur
+**En tant que** Lys ou Léa, **je veux** modifier ou supprimer un achat, un article ou une vente, **afin de** corriger une faute de saisie.
+
+- [ ] Chacune peut modifier et supprimer toutes les saisies, les siennes comme celles de l'autre.
+- [ ] Toute suppression demande une confirmation qui dit ce qui sera supprimé.
+- [ ] Supprimer un achat supprime ses articles et leurs ventes ; la confirmation donne le nombre d'articles et de ventes concernés.
+- [ ] Annuler une vente remet l'article en stock.
+- [ ] Une modification garde qui l'a faite et quand. Si les deux modifient la même fiche, la dernière sauvegarde gagne.
+
+## US-6 : Partager les mêmes données
+**En tant que** Lys ou Léa, **je veux** voir ce que l'autre a saisi, **afin de** travailler sur les mêmes comptes.
+
+- [ ] Une saisie faite sur un téléphone apparaît sur l'autre à l'ouverture de l'appli, au retour dans l'appli (après être passée sur une autre) et par le bouton « Rafraîchir ».
+- [ ] Un visiteur non connecté, ou un troisième compte, ne lit et n'écrit aucune donnée (zéro ligne).
+
+## US-7 : Listes de catégories, sous-catégories et marques
+**En tant que** Lys ou Léa, **je veux** choisir catégorie, sous-catégorie et marque dans des listes que je peux compléter, **afin de** saisir vite et avoir des statistiques propres.
+
+- [ ] Au départ, les listes contiennent les catégories, sous-catégories et marques de l'annexe A.
+- [ ] À la saisie, on choisit dans la liste en tapant les premières lettres ; si le nom n'existe pas, on peut l'écrire et il est ajouté à la liste.
+- [ ] La liste des marques proposées dépend de la catégorie choisie (les marques de l'annexe pour cette catégorie d'abord, puis toutes les autres).
+- [ ] Un écran « Listes » permet d'ajouter, renommer et masquer un élément. Renommer met à jour tous les articles qui l'utilisent ; masquer le retire des choix sans toucher les articles existants.
+- [ ] Deux noms qui ne diffèrent que par les majuscules ou les accents ne peuvent pas coexister dans une même liste.
+
+## US-8 : Compter qui doit combien (partage 50/50)
+**En tant que** Lys ou Léa, **je veux** savoir qui doit de l'argent à l'autre, **afin de** partager moitié-moitié sans calcul.
+
+- [ ] Solde d'une personne = ce qu'elle a payé (achats) − ce qu'elle a encaissé net (ventes − frais) + ce qu'elle a versé à l'autre en règlement − ce qu'elle a reçu de l'autre.
+- [ ] L'écran « Comptes entre nous » affiche une seule phrase : « Léa doit X € à Lys » (ou l'inverse), avec X = différence des deux soldes ÷ 2, ou « Vous êtes quittes » si X = 0.
+- [ ] Le bouton « On a fait les comptes » enregistre un règlement (date, montant, de qui à qui) qui remet la dette à 0 ; l'historique des règlements reste visible.
+
+## US-9 : Ne jamais perdre une saisie
+**En tant que** Lys ou Léa en vide-greniers, **je veux** qu'une saisie ne se perde pas si le réseau coupe, **afin de** ne pas tout retaper.
+
+- [ ] Si l'enregistrement échoue (pas de réseau, serveur en pause), un message clair le dit et la saisie reste à l'écran avec un bouton « Réessayer ».
+- [ ] Si l'appli est fermée avant que l'enregistrement réussisse, la saisie est retrouvée comme brouillon à la réouverture sur ce téléphone.
+- [ ] Une saisie n'est jamais enregistrée deux fois, même après plusieurs « Réessayer ».
+- [ ] Si la base en ligne est en pause (inactivité), l'appli affiche « La base est en sommeil : demande à [administratrice] de la réveiller » au lieu d'une erreur technique.
+
+## US-10 : Page mensuelle
+**En tant que** Lys ou Léa, **je veux** voir par mois ce qu'on a dépensé, gagné et le bénéfice, **afin de** suivre nos comptes.
+
+- [ ] Pour chaque mois : dépensé (somme des achats du mois), encaissé net (ventes du mois − frais), bénéfice du mois = encaissé net − dépensé.
+- [ ] Un sélecteur d'année ; les mois sans mouvement affichent 0 €.
+- [ ] Le total de l'année est affiché sous les mois.
+
+## US-11 : Graphiques
+**En tant que** Lys ou Léa, **je veux** des graphiques simples, **afin de** voir d'un coup d'œil ce qui marche.
+
+- [ ] « Ce qu'on vend le plus » : barres par catégorie, en nombre d'articles vendus, sur une période choisie (mois, année, tout) ; chaque barre affiche sa valeur.
+- [ ] « Bénéfice sur l'année » : courbe du bénéfice cumulé mois par mois pour l'année choisie, avec la valeur de chaque mois au toucher.
+- [ ] Les valeurs des graphiques sont égales à celles de la page mensuelle (même calcul).
+
+## US-12 : Statistiques pour vendre plus
+**En tant que** Lys ou Léa, **je veux** savoir ce qui rapporte le plus, **afin de** mieux acheter et mieux vendre.
+
+Toutes les statistiques portent sur une période choisie (mois, année, tout) et peuvent être filtrées par catégorie.
+- [ ] **Catégories, sous-catégories et marques rentables** : classées par bénéfice total, avec nombre vendu et marge moyenne (bénéfice moyen par article vendu, en €).
+- [ ] **Délai de vente** : nombre moyen de jours entre date d'achat et date de vente, par catégorie.
+- [ ] **Stock qui dort** : articles en stock depuis plus de N jours (N = 90 par défaut, réglable).
+- [ ] **Meilleurs lieux d'achat** : lieux classés par bénéfice total des articles vendus qui en viennent, avec nombre d'articles achetés et vendus.
+- [ ] **Prix de vente moyen** par catégorie.
+- [ ] **Saisonnalité** : nombre de ventes et bénéfice par mois de l'année (janvier à décembre, toutes années confondues).
+- [ ] Une statistique sans assez de données (moins de 3 ventes) affiche « Pas encore assez de ventes ».
+
+## US-13 : Exporter et sauvegarder
+**En tant que** Lys, Léa ou leur administratrice, **je veux** exporter et sauvegarder toutes les données, **afin qu'**elles ne soient jamais perdues ni prisonnières de l'appli.
+
+- [ ] Un bouton « Exporter » produit des fichiers CSV (achats, articles, ventes, règlements, listes) lisibles par Excel en français (séparateur point-virgule, accents corrects, montants avec virgule).
+- [ ] Un script lancé sur un PC fait une sauvegarde datée de toutes les données ; une restauration depuis cette sauvegarde est prouvée sur l'instance de dev (mêmes chiffres avant et après).
+
+---
+
+## Exigences générales
+Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne change jamais.
+- [ ] **EG-1 Volume** : l'appli reste utilisable avec 5 000 articles, 3 000 ventes et 500 achats (environ 3 ans d'activité) : les critères des US tiennent toujours.
+- [ ] **EG-2 Temps de réponse** : avec ce volume, en 4G, l'écran du stock s'affiche en moins de 3 s après l'ouverture de l'appli (pire de 5 mesures) ; un enregistrement répond en moins de 2 s.
+- [ ] **EG-3 Fiabilité** : voir US-9 ; aucune saisie confirmée n'est perdue, aucune n'est en double.
+- [ ] **EG-4 Appareils** : Chrome sur Redmi Note 13 Pro et Safari sur l'iPhone, dans leur version du jour de la recette ; tests automatiques sur les moteurs Chromium et WebKit.
+- [ ] **EG-5 Ergonomie au pouce** : zones touchables d'au moins 44 × 44 px ; une vente se saisit en 5 touchers au plus après le choix de l'article.
+- **EG-6 Accessibilité** : pas d'exigence au-delà d'EG-5 et de textes lisibles (taille minimale 16 px).
+- [ ] **EG-7 Échanges** : export CSV (US-13). Pas d'import en V1.
+- [ ] **EG-8 Sécurité** : règles d'accès par ligne sur toutes les tables ; seuls les deux comptes lisent et écrivent ; la clé d'administration n'est jamais dans le code ni dans Git.
+- [ ] **EG-9 Coût** : 0 € par mois (offres gratuites de Supabase et GitHub Pages).
+
+---
+
+## Choix par défaut (à contester !)
+1. **Appli web installable (PWA)** : un seul code pour Android et iPhone, sans store ni compte Apple, installée depuis le navigateur.
+2. **Supabase** (offre gratuite, région Europe) pour les données et les comptes ; **GitHub Pages** pour les pages (code public, sans secret ni donnée).
+3. **Bibliothèque Supabase** copiée une fois dans le projet, version figée ; graphiques dessinés sans bibliothèque ; tests avec l'outil intégré à Node.
+4. **Deux instances** : dev (compte de l'utilisateur, données inventées) et réelle (compte de l'administratrice, Lys ou Léa).
+5. **Montants stockés en centimes**, dates sans heure, affichage JJ/MM/AAAA.
+6. **Article sorti sans vente** (donné, perdu, gardé) : son coût est une perte du mois de sortie.
+7. **Frais** d'une vente à la charge de celle qui encaisse (déduits de son encaissement dans le calcul 50/50).
+8. **Brouillon** gardé sur le téléphone tant qu'une saisie n'est pas enregistrée ; pas d'autre stockage local.
+9. **Chacune peut tout modifier** ; la dernière sauvegarde gagne.
+10. **Stock qui dort** : seuil de 90 jours par défaut.
+11. **Mot de passe** : connexion par mail + mot de passe (pas de lien magique, qui s'ouvrirait dans Safari au lieu de l'appli sur iPhone).
+
+---
+
+## Annexe A : listes de départ
+Les sous-catégories décrivent le type d'objet ; les marques (ou éditeurs) sont une liste à part. Les marques citées par Lys et Léa sont en gras.
+
+| Catégorie | Sous-catégories | Marques / éditeurs |
+|---|---|---|
+| Livres | Éveil, Albums / histoires, Contes, Premières lectures, Romans jeunesse, BD, Mangas, Documentaires, Livres-jeux / activités, Livres sonores, Scolaire | **L'École des loisirs**, **Disney**, Gallimard Jeunesse, Hachette Jeunesse, Nathan, Bayard Jeunesse, Milan, Flammarion Jeunesse / Père Castor, Usborne, Larousse, Fleurus, Casterman, Auzou, Gründ, Rageot, Pocket Jeunesse, Dupuis, Dargaud, Glénat |
+| Puzzles | Encastrement / bois, Cadre, Moins de 100 pièces, 100 à 500 pièces, Plus de 500 pièces, Puzzle géant / de sol, Puzzle 3D | **Djeco**, **Janod**, **Nathan**, **Ravensburger**, Clementoni, Educa, Schmidt, Trefl, Haba, Melissa & Doug, Hape, Vilac, Orchard Toys |
+| Jeux éducatifs | Lecture, Calcul, Langues, Sciences, Logique, Montessori, Électroniques | **Djeco**, **Nathan**, **Piccolia**, **Oxybul**, VTech, Clementoni, Lisciani, Ravensburger, Haba, Educa, Janod, SmartGames |
+| Jeux de cartes et de société | Bataille, 7 familles, Mistigri, Mémo, Uno et cartes, Jeu de société | **Djeco**, **Nathan**, **Oxybul**, **Piccolia**, Asmodee, Haba, Gigamic, Ravensburger, Hasbro, Mattel, Blue Orange, Bioviva, Dujardin, France Cartes |
+| Jeux de construction | Briques, Bois, Magnétiques, Circuits / billes, Mécanique | Lego, Lego Duplo, Playmobil, Mega Bloks, Kapla, Meccano, Clics, Geomag, Magformers, K'Nex, Brio, Plus-Plus |
+| Gros jouets | Poussette de poupée, Trotteur, Porteur, Tricycle / draisienne, Cuisine / marchande, Établi, Maison / garage, Toboggan / plein air | Smoby, Little Tikes, VTech, Chicco, Fisher-Price, Janod, Vilac, Écoiffier, Hape, Berchet, Kinderkraft |
+| Éveil bébé | Peluches / doudous, Livres en tissu, Hochets, Tapis d'éveil, Jouets de bain, Cubes / empilables, Jouets musicaux | Fisher-Price, VTech Baby, Vulli (Sophie la girafe), Lilliputiens, Jellycat, Doudou et Compagnie, Kaloo, Moulin Roty, Chicco, Infantino, Tiny Love, Djeco, Haba |

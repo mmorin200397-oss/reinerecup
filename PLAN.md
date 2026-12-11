@@ -1,0 +1,19 @@
+# Les Reines de la Récup : plan de construction de la V1, par tranches
+
+Règle : chaque tranche donne une appli **qui marche**, se teste (tests auto + vrais téléphones quand l'écran change), puis se sauvegarde avec Git avant la suivante.
+
+| n° | Contenu | US | Pourquoi à cette place | État |
+|---|---|---|---|---|
+| 0 | Page « Bonjour » installable (nom, icône, plein écran) en ligne sur GitHub Pages (dev), installée sur le vrai iPhone et le vrai Xiaomi ; tests auto posés | US-1 (installation) | Prouve la chaîne de mise en ligne et l'installation iPhone avant d'écrire du métier | ⏳ à faire |
+| 1 | Connexion (deux comptes de test), tables et règles d'accès (RLS), listes de départ, saisie d'un achat avec ses articles, visible sur l'autre téléphone après Rafraîchir | US-1, US-2, US-6, US-7 (choix dans les listes) | Le choix technique le plus risqué (données partagées, sécurité) et la forme des données. **À risque** : conception relue avant le code | ⏳ à faire |
+| 2 | Stock (liste, filtres, jours en stock) et vente d'un article ; sortie sans vente | US-3, US-4 | Le cœur du quotidien, une fois les articles en base | ⏳ à faire |
+| 3 | Modifier, supprimer, annuler une vente ; brouillon et « Réessayer » ; base en sommeil | US-5, US-9 | Indispensable avant un usage réel, et touche toutes les saisies déjà faites | ⏳ à faire |
+| 4 | Écran « Listes » : ajouter, renommer, masquer ; texte libre ajouté aux listes | US-7 | Les listes existent depuis la tranche 1 ; ici on les rend modifiables | ⏳ à faire |
+| 5 | Comptes entre nous (50/50) et règlements | US-8 | Ne dépend que des achats et ventes | ⏳ à faire |
+| 6 | Page mensuelle et graphiques | US-10, US-11 | Synthèses : besoin de toutes les saisies | ⏳ à faire |
+| 7 | Statistiques pour vendre plus | US-12 | Mêmes calculs que la tranche 6, plus fins | ⏳ à faire |
+| 8 | Export CSV, script de sauvegarde datée, restauration prouvée ; page « Comment installer » | US-13, US-1 (mode d'emploi) | Avant la mise en service, pour que rien ne soit prisonnier | ⏳ à faire |
+| 9 | Recette V1 par un testeur indépendant (skill `recette`), dont contrôle sur les deux vrais téléphones | toutes | Preuve que 100 % des critères de la spec sont tenus | ⏳ à faire |
+| 10 | Mise en service (skill `mise-en-service`) : comptes réels de l'administratrice, comptes de Lys et Léa, installation sur leurs téléphones | toutes | La recette prouve la version, pas la bascule sur le réel | ⏳ à faire |
+
+Les choix techniques (décisions `DC-n`) sont dans `CONCEPTION.md`.

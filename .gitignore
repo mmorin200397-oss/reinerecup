@@ -1,0 +1,7 @@
+.env
+.env.*
+_local/
+sauvegardes/
+tests/resultats/
+node_modules/
+.codegraph/
