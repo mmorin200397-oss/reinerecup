@@ -65,7 +65,7 @@ test('US-8.1 / DC-64 : comptes_totaux a une ligne par profil ; ses sommes sont c
       lire('secret', 'sorties?select=encaisse_par,prix_centimes,frais_centimes&motif=eq.vendu'),
       lire('secret', 'reglements?select=de,a,montant_centimes'),
     ]);
-    if (mouvements(await totaux()) !== mouvements(t)) continue; // un autre test a écrit pendant la lecture
+    if (JSON.stringify(await totaux()) !== JSON.stringify(t)) continue; // un autre test a écrit pendant la lecture (règlements compris)
     const profils = (await lire('secret', 'profils?select=id')).data.map((p) => p.id).sort();
     assert.deepStrictEqual(t.map((x) => x.profil), profils);
     for (const x of t) {

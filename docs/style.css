@@ -73,8 +73,8 @@ input, select, textarea {
 .article .cout { font-weight: 700; white-space: nowrap; }
 
 /* Tranche 2 : onglets, stock, vente (DC-34). */
-.onglets { display: flex; gap: 8px; padding: 8px 16px; background: var(--fond); max-width: 640px; margin: 0 auto; }
-.onglets button { flex: 1; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.onglets { display: flex; gap: 6px; padding: 8px 16px; background: var(--fond); max-width: 640px; margin: 0 auto; }
+.onglets button { flex: 1; min-width: 0; padding-inline: 4px; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .onglets button[aria-current="page"] { background: var(--accent); color: #fff; }
 .resume { font-weight: 700; }
 .filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 12px 0; }
@@ -111,3 +111,7 @@ button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
 .element .nom { font-weight: 600; overflow-wrap: anywhere; }
 .element .actions { margin: 6px 0 0; }
 .element .formulaire { max-width: none; }
+/* Comptes (DC-66) : la phrase en gros, puis les règlements. */
+.phrase { font-size: 1.5rem; font-weight: 700; margin: 12px 0; overflow-wrap: anywhere; }
+.reglement .ligne { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.reglement .montant { font-weight: 600; }

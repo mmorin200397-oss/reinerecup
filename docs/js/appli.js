@@ -23,6 +23,7 @@
     // Filtres, tri et bandeau vivent ici, jamais relus dans le DOM : ils survivent aux rechargements (DC-33).
     // Écran « Listes » : liste choisie, catégorie des sous-catégories, élément en cours de renommage (DC-56).
     gestion: { liste: 'categorie', categorie: null, renomme: null, nouveau: '', elements: { categorie: [], sous_categorie: [], marque: [] } },
+    comptes: { totaux: [], reglements: [], nbAffiches: PAGE, finDeListe: true }, // écran « Comptes » (DC-66)
     stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
@@ -303,16 +304,19 @@
     const g = gen;
     const stock = etat.onglet === 'stock';
     const listes = etat.onglet === 'listes'; // l'onglet « Listes » a ses propres lectures (DC-57, RD-2)
+    const comptes = etat.onglet === 'comptes'; // l'onglet « Comptes » aussi (DC-67)
     let articles;
     try {
-      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : listes ? chargerGestion() : chargerAchats()]);
+      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : listes ? chargerGestion() : comptes ? chargerComptes() : chargerAchats()]);
     } catch (err) {
       if (g === gen) afficherMessage(messageErreur(err));
       return;
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
+    if (document.getElementById('confirmation')) return; // ouverte pendant le chargement : elle ne disparaît pas sous le doigt
     if (stock) { etat.stock.articles = articles; return afficherStock(); }
     if (listes) return afficherListes();
+    if (comptes) return afficherComptes();
     if (etat.vue === 'fiche' && etat.articleOuvert) return ouvrirArticle(etat.articleOuvert);
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
@@ -330,8 +334,83 @@
     etat.stock.derniereSortie = null;
     majOnglets();
     // Données en mémoire tout de suite, puis rechargées.
-    if (nom === 'stock') afficherStock(); else if (nom === 'listes') afficherListes(); else afficherAchats();
+    if (nom === 'stock') afficherStock(); else if (nom === 'listes') afficherListes(); else if (nom === 'comptes') afficherComptes(); else afficherAchats();
     recharger();
+  }
+
+  // ---------- Comptes (US-8, choix 42 à 45, DC-64 à DC-66) : qui doit combien, règlements ----------
+  const CHANGE = 'Les comptes ont changé, regarde le nouveau montant';
+  async function chargerComptes() {
+    const c = etat.comptes;
+    const [t, g] = await Promise.all([
+      db.from('comptes_totaux').select('profil, paye_centimes, encaisse_centimes, verse_centimes, recu_centimes').order('profil'),
+      db.from('reglements').select('id, date_reglement, montant_centimes, de, a')
+        .order('date_reglement', { ascending: false }).order('cree_le', { ascending: false })
+        .range(0, c.nbAffiches), // un de plus pour savoir s'il en reste
+    ]);
+    const err = [t, g].find((r) => r.error);
+    if (err) throw avecStatut(err).error;
+    // Moins de deux personnes lues : lecture incomplète, jamais « Vous êtes quittes » (RD-8).
+    if (t.data.length < 2) throw new Error('comptes incomplets');
+    c.totaux = t.data;
+    c.finDeListe = g.data.length <= c.nbAffiches;
+    c.reglements = g.data.slice(0, c.nbAffiches);
+  }
+  // Action sur la base puis comptes relus. Le refus « Les comptes ont changé » s'affiche seul, sans préfixe (RD-3).
+  async function agirComptes(fonction, args) {
+    const { error } = await rpc(fonction, args);
+    const change = error && error.code === 'P0001' && error.message === CHANGE;
+    if (error && !change) return messageErreur(error, true);
+    const n = changerVue('comptes');
+    try { await chargerComptes(); } catch (err) {
+      if (n === gen) afficherComptes(`${change ? CHANGE : 'Enregistré'}, mais les comptes n'ont pas pu être relus : ${messageErreur(err)}`);
+      return null;
+    }
+    if (n === gen) afficherComptes(change ? CHANGE : '');
+    return null;
+  }
+  function afficherComptes(alerte) {
+    changerVue('comptes');
+    etat.achatOuvert = null;
+    etat.articleOuvert = null;
+    const c = etat.comptes;
+    const prenom = (id) => (etat.profils.find((p) => p.id === id) || {}).prenom || '?';
+    // Rien de lu encore (premier affichage) : pas de phrase, le chargement suit.
+    const d = c.totaux.length >= 2 ? C.dette(c.totaux) : null;
+    const phrase = c.totaux.length >= 2 ? C.phraseDette(d, etat.profils) : '';
+    const lignes = c.reglements.map((g) => `
+      <li class="element reglement" data-id="${e(g.id)}">
+        <div class="ligne"><span class="date">${e(C.formatDate(g.date_reglement))}</span><span class="montant">${e(C.formatMontant(g.montant_centimes))}</span><span>${e(`de ${prenom(g.de)} à ${prenom(g.a)}`)}</span></div>
+        <div class="actions"><button type="button" class="secondaire" data-suppr="${e(g.id)}">Supprimer</button></div>
+      </li>`).join('');
+    ecran.innerHTML = `
+      <h2>Comptes entre nous</h2>
+      <p class="phrase" id="phrase-dette">${e(phrase)}</p>
+      ${d ? '<button type="button" id="btn-regler" class="principal">On a fait les comptes</button>' : ''}
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      <h3>Règlements</h3>
+      ${c.reglements.length ? `<ul class="liste" id="reglements">${lignes}</ul>` : '<p class="discret">Aucun règlement pour l\'instant.</p>'}
+      ${c.finDeListe ? '' : '<button type="button" id="btn-plus" class="secondaire">Voir plus</button>'}`;
+    const regler = document.getElementById('btn-regler');
+    if (regler) regler.addEventListener('click', () => {
+      // L'id est tiré à l'ouverture de la confirmation : un renvoi après une coupure réseau ne double pas (DC-16, RD-7).
+      const p = { id: C.nouvelId(), de: d.de, a: d.a, montant_centimes: d.centimes };
+      confirmer(`${prenom(d.de)} a donné ${C.formatMontant(d.centimes)} à ${prenom(d.a)} ?`, 'Oui',
+        () => agirComptes('enregistrer_reglement', { p }));
+    });
+    ecran.querySelectorAll('[data-suppr]').forEach((b) => b.addEventListener('click', () => {
+      const g = c.reglements.find((x) => x.id === b.dataset.suppr);
+      if (!g) return;
+      confirmer(`Supprimer ce règlement de ${C.formatMontant(g.montant_centimes)} ?`, 'Supprimer',
+        () => agirComptes('supprimer_reglement', { p_id: g.id }));
+    }));
+    const plus = document.getElementById('btn-plus');
+    if (plus) plus.addEventListener('click', async () => {
+      const n = gen;
+      c.nbAffiches += PAGE;
+      try { await chargerComptes(); } catch (err) { if (n === gen) afficherMessage(messageErreur(err)); return; }
+      if (n === gen) afficherComptes();
+    });
   }
 
   // ---------- Listes (US-7.4, US-7.5, DC-56) : ajouter, renommer, masquer ; masqués compris ----------

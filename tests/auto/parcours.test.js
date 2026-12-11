@@ -1128,3 +1128,167 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+// ---------- Tranche 5 : écran « Comptes » (US-8, US-6.1, choix 42 à 45, DC-66, DC-70) ----------
+// Les autres fichiers de tests écrivent des achats en même temps : la dette du dev bouge. La phrase attendue est
+// relue par l'API juste avant la comparaison, et un essai qui tombe sur un changement est rejoué.
+const Calc = require('../../docs/js/calculs.js');
+const CHANGE = 'Les comptes ont changé, regarde le nouveau montant';
+const reglementsCrees = [];
+test.after(async () => {
+  if (skip) return;
+  for (const g of reglementsCrees) await appel(cfg, `/rest/v1/reglements?id=eq.${g}`, { qui: 'secret', methode: 'DELETE' });
+  await appel(cfg, `/rest/v1/reglements?date_reglement=eq.2001-01-01`, { qui: 'secret', methode: 'DELETE' }); // lot du test « Voir plus »
+});
+async function etatComptes() {
+  const moi = await lysApi();
+  const [t, pr] = await Promise.all([
+    appel(cfg, '/rest/v1/comptes_totaux?select=*&order=profil', { qui: moi.jeton }),
+    appel(cfg, '/rest/v1/profils?select=id,prenom', { qui: moi.jeton }),
+  ]);
+  const d = Calc.dette(t.data);
+  return { d, phrase: Calc.phraseDette(d, pr.data), profils: pr.data };
+}
+const prenom = (profils, id) => profils.find((x) => x.id === id).prenom;
+async function ouvrirComptes(nav) {
+  const o = await ouvrir(nav, lysCompte());
+  await o.page.getByRole('button', { name: 'Comptes', exact: true }).click();
+  await o.page.locator('#phrase-dette').filter({ hasText: /\S/ }).waitFor();
+  return o;
+}
+// La phrase de la page égale celle calculée par l'API ; sinon « Rafraîchir » et nouvel essai (autres tests).
+async function phraseAJour(p) {
+  for (let essai = 0; essai < 8; essai += 1) {
+    const { phrase } = await etatComptes();
+    if (net(await p.locator('#phrase-dette').innerText()) === net(phrase)) return phrase;
+    await p.getByRole('button', { name: 'Rafraîchir' }).click();
+    await p.waitForTimeout(400);
+  }
+  assert.fail(`phrase jamais égale à celle de l'API : « ${await p.locator('#phrase-dette').innerText()} » / « ${(await etatComptes()).phrase} »`);
+}
+async function detteNonNulle() {
+  if (!(await etatComptes()).d) await enregistrerParApi({ lieu: `Comptes ${S}`, prix_centimes: 2000 });
+}
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-8.1 / 8.2 / 8.3 / choix 42 à 44 : phrase, « On a fait les comptes », « Vous êtes quittes », historique, suppression`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirComptes(nav);
+    try {
+      await p.getByRole('heading', { name: 'Comptes entre nous', exact: true }).waitFor({ timeout: 3000 }); // US-8.2 : titre de l'écran
+      for (let essai = 0; essai < 8; essai += 1) {
+        await detteNonNulle();
+        await p.getByRole('button', { name: 'Rafraîchir' }).click();
+        await phraseAJour(p);
+        const { d, profils } = await etatComptes();
+        if (!d) continue;
+        const somme = Calc.formatMontant(d.centimes);
+        await p.getByRole('button', { name: 'On a fait les comptes' }).click();
+        assert.strictEqual(net(await p.locator('#conf-texte').innerText()), net(`${prenom(profils, d.de)} a donné ${somme} à ${prenom(profils, d.a)} ?`));
+        await p.locator('#conf-oui').click();
+        await p.locator('#confirmation').waitFor({ state: 'detached' });
+        const msg = net(await p.locator('#msg').innerText());
+        if (msg === CHANGE) continue; // un autre test a changé la dette entre-temps
+        assert.strictEqual(msg, '');
+        const ligne = p.locator('li.reglement').first();
+        assert.deepStrictEqual(await textes(ligne.locator('span')), [fr(jourLocal()), net(somme), `de ${prenom(profils, d.de)} à ${prenom(profils, d.a)}`]);
+        const ids = [{ id: await ligne.getAttribute('data-id') }]; // le règlement affiché en premier est le nôtre (le plus récent)
+        reglementsCrees.push(ids[0].id);
+        await phraseAJour(p); // « Vous êtes quittes » sauf si un autre test a écrit
+        // Suppression : texte exact ; « Non » ne supprime rien ; « Oui » retire la ligne.
+        await ligne.getByRole('button', { name: 'Supprimer' }).click();
+        assert.strictEqual(net(await p.locator('#conf-texte').innerText()), net(`Supprimer ce règlement de ${somme} ?`));
+        await p.locator('#conf-non').click();
+        assert.strictEqual((await appel(cfg, `/rest/v1/reglements?id=eq.${ids[0].id}`, { qui: 'secret' })).data.length, 1);
+        await ligne.getByRole('button', { name: 'Supprimer' }).click();
+        await p.locator('#conf-oui').click();
+        await p.locator('#confirmation').waitFor({ state: 'detached' });
+        await p.waitForFunction((id) => !document.querySelector(`[data-id="${id}"]`), ids[0].id);
+        assert.strictEqual((await appel(cfg, `/rest/v1/reglements?id=eq.${ids[0].id}`, { qui: 'secret' })).data.length, 0);
+        await phraseAJour(p); // la dette revient
+        return;
+      }
+      assert.fail('dette jamais stable en 8 essais');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] choix 42 / RD-3 : la dette change pendant la confirmation ; refus au texte exact, phrase relue`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirComptes(nav);
+    try {
+      await detteNonNulle();
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await phraseAJour(p);
+      await p.getByRole('button', { name: 'On a fait les comptes' }).click();
+      const lea = await connecter(cfg, cfg.comptes.lea);
+      await enregistrerParApi({ lieu: `Comptes ${S}`, prix_centimes: 1234, paye_par: lea.id }, lea);
+      await p.locator('#conf-oui').click();
+      await p.locator('#msg', { hasText: CHANGE }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), CHANGE, 'texte exact, sans préfixe');
+      await phraseAJour(p);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-6.1 : un achat saisi sur l'autre téléphone change la phrase après « Rafraîchir »`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirComptes(nav);
+    try {
+      await phraseAJour(p);
+      await enregistrerParApi({ lieu: `Comptes ${S}`, prix_centimes: 777 });
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await phraseAJour(p);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] RD-8 : totaux illisibles (moins de deux lignes) ; message d'erreur, jamais « Vous êtes quittes »`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.route('**/rest/v1/comptes_totaux**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+      await p.getByRole('button', { name: 'Comptes', exact: true }).click();
+      await p.locator('.erreur', { hasText: 'Chargement impossible' }).waitFor();
+      assert.strictEqual(await p.getByText('Vous êtes quittes').count(), 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] choix 43 / EG-5 / EG-6 : tri par date décroissante, « Voir plus » après 50 ; cibles de 44 px, textes de 16 px`, { skip }, async () => {
+    const [lys, lea] = [await lysApi(), await connecter(cfg, cfg.comptes.lea)];
+    // 52 règlements anciens, moitié dans chaque sens : la dette ne bouge pas. Un seul envoi, donc d'un coup.
+    const lot = Array.from({ length: 52 }, (_, i) => ({ id: require('node:crypto').randomUUID(), date_reglement: '2001-01-01', montant_centimes: 1,
+      de: i % 2 ? lys.id : lea.id, a: i % 2 ? lea.id : lys.id }));
+    if (nav === 'chromium') {
+      const r = await appel(cfg, '/rest/v1/reglements', { qui: 'secret', methode: 'POST', corps: lot });
+      assert.ok(r.status < 300, JSON.stringify(r.data));
+    } else {
+      const n = (await appel(cfg, '/rest/v1/reglements?select=id&date_reglement=eq.2001-01-01', { qui: 'secret' })).data.length;
+      if (n < 52) assert.ok((await appel(cfg, '/rest/v1/reglements', { qui: 'secret', methode: 'POST', corps: lot })).status < 300);
+    }
+    const { ctx, page: p } = await ouvrirComptes(nav);
+    try {
+      await p.locator('li.reglement').first().waitFor();
+      assert.strictEqual(await p.locator('li.reglement').count(), 50);
+      await p.getByRole('button', { name: 'Voir plus' }).click();
+      await p.waitForFunction(() => document.querySelectorAll('li.reglement').length > 50);
+      const dates = (await textes(p.locator('li.reglement span.date'))).map((t) => t.split('/').reverse().join('-'));
+      assert.deepStrictEqual(dates, [...dates].sort().reverse(), 'dates décroissantes');
+      assert.deepStrictEqual(await mesurer(p), [], 'écran « Comptes »');
+      await detteNonNulle();
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await phraseAJour(p);
+      await p.getByRole('button', { name: 'On a fait les comptes' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'confirmation');
+      await p.locator('#conf-non').click();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] EG-5 : les quatre onglets tiennent sur un écran étroit (360 px), sans débordement`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirComptes(nav);
+    try {
+      await p.setViewportSize({ width: 360, height: 740 });
+      const r = await p.evaluate(() => ({
+        page: document.documentElement.scrollWidth, large: innerWidth,
+        hors: [...document.querySelectorAll('#onglets button')]
+          .filter((b) => b.getBoundingClientRect().right > innerWidth || b.scrollWidth > b.clientWidth).map((b) => b.textContent),
+      }));
+      assert.deepStrictEqual(r.hors, [], 'onglets coupés ou hors écran');
+      assert.ok(r.page <= r.large, `page plus large que l'écran : ${r.page} > ${r.large}`);
+      assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
+    } finally { await ctx.close(); }
+  });
+}
