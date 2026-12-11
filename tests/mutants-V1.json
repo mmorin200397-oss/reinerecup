@@ -1,0 +1,284 @@
+{
+ "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/",
+ "mutants": [
+  {
+   "id": "M1",
+   "exigence": "US-2.5",
+   "fichier": "docs/js/calculs.js",
+   "avant": "return Array.from({ length: n }, (_, k) => base + (k < reste ? 1 : 0));",
+   "apres": "return Array.from({ length: n }, (_, k) => base);",
+   "pourquoi": "centimes du reste perdus : la somme des coûts n'égale plus le prix du lot",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M2",
+   "exigence": "US-2.5",
+   "fichier": "docs/js/calculs.js",
+   "avant": "if (n <= 0) return [];",
+   "apres": "if (n <= 1) return [];",
+   "pourquoi": "un lot d'un seul article n'a plus de coût",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M3",
+   "exigence": "US-2.6",
+   "fichier": "docs/js/calculs.js",
+   "avant": "tries.forEach((a, k) => { res[a.id] = couts[k]; });",
+   "apres": "tries.forEach((a, k) => { res[a.id] = couts[0]; });",
+   "pourquoi": "tous les articles reçoivent le coût du premier",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M4",
+   "exigence": "US-2.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "m[2].length > 2) return",
+   "apres": "m[2].length > 3) return",
+   "pourquoi": "trois décimales acceptées",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M5",
+   "exigence": "US-2.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "centimes > PLAFOND_CENTIMES) return",
+   "apres": "centimes > PLAFOND_CENTIMES + 1) return",
+   "pourquoi": "plafond 100 000 € dépassé d'un centime accepté",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M6",
+   "exigence": "US-2.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "const m = /^(\\d*)(?:[.,](\\d+))?$/.exec(t);",
+   "apres": "const m = /^(\\d*)(?:[.](\\d+))?$/.exec(t);",
+   "pourquoi": "la virgule n'est plus acceptée",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M7",
+   "exigence": "US-3.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "return lireCentimes(t, MESSAGES_FRAIS);",
+   "apres": "return lireCentimes(t.replace('-', ''), MESSAGES_FRAIS);",
+   "pourquoi": "frais négatifs acceptés",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M8",
+   "exigence": "US-3.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "function benefice(prix, frais, cout) { return prix - frais - cout; }",
+   "apres": "function benefice(prix, frais, cout) { return prix - cout; }",
+   "pourquoi": "frais oubliés dans le bénéfice",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M9",
+   "exigence": "US-4.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "valeurCentimes: articles.reduce((s, a) => s + a.cout_centimes, 0)",
+   "apres": "valeurCentimes: articles.reduce((s, a) => Math.max(s, a.cout_centimes), 0)",
+   "pourquoi": "valeur du stock fausse",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M10",
+   "exigence": "US-5.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "if (nbSorties === 0) t += ' (aucune vente)';",
+   "apres": "if (nbSorties <= 1) t += ' (aucune vente)';",
+   "pourquoi": "confirmation qui tait une vente",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M11",
+   "exigence": "US-5.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "if (!sortie) return 'Supprimer cet article ?",
+   "apres": "if (true) return 'Supprimer cet article ?",
+   "pourquoi": "confirmation qui ne dit pas que la vente part aussi",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M12",
+   "exigence": "US-9.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "return b && typeof b === 'object' ? b : null;",
+   "apres": "return null;",
+   "pourquoi": "brouillon jamais retrouvé",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M13",
+   "exigence": "US-9.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "try { stockage.setItem(cleBrouillon(idCompte), JSON.stringify(b)); return true; }",
+   "apres": "try { return true; }",
+   "pourquoi": "brouillon jamais écrit",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M14",
+   "exigence": "US-8.1",
+   "fichier": "docs/js/calculs.js",
+   "avant": "t.paye_centimes - t.encaisse_centimes + t.verse_centimes - t.recu_centimes",
+   "apres": "t.paye_centimes - t.encaisse_centimes + t.verse_centimes + t.recu_centimes",
+   "pourquoi": "règlement reçu compté dans le mauvais sens",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M15",
+   "exigence": "CD-41",
+   "fichier": "docs/js/calculs.js",
+   "avant": "Math.floor(Math.abs(ecart) / 2)",
+   "apres": "Math.round(Math.abs(ecart) / 2)",
+   "pourquoi": "demi-centime arrondi au-dessus",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M16",
+   "exigence": "US-8.2",
+   "fichier": "docs/js/calculs.js",
+   "avant": "return ecart > 0 ? { de: y.profil",
+   "apres": "return ecart < 0 ? { de: y.profil",
+   "pourquoi": "la dette change de sens",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M17",
+   "exigence": "CD-7",
+   "fichier": "docs/js/calculs.js",
+   "avant": "m.encaisse += s.prix_centimes - (s.frais_centimes || 0);",
+   "apres": "m.encaisse += s.prix_centimes;",
+   "pourquoi": "frais oubliés dans l'encaissé du mois",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M18",
+   "exigence": "CD-28",
+   "fichier": "docs/js/calculs.js",
+   "avant": "else m.sansVente += (couts && couts[s.article_id]) || 0;",
+   "apres": "else { m.sansVente += (couts && couts[s.article_id]) || 0; m.encaisse -= (couts && couts[s.article_id]) || 0; }",
+   "pourquoi": "perte retirée une seconde fois du bénéfice",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M19",
+   "exigence": "US-10.3",
+   "fichier": "docs/js/calculs.js",
+   "avant": "for (const k of Object.keys(total)) total[k] += m[k];",
+   "apres": "for (const k of Object.keys(total)) total[k] = m[k];",
+   "pourquoi": "total de l'année = décembre seul",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M20",
+   "exigence": "CD-47",
+   "fichier": "docs/js/calculs.js",
+   "avant": "if (anneeDe(s.date_sortie) !== annee) return;",
+   "apres": "if (anneeDe(s.date_sortie) < annee) return;",
+   "pourquoi": "ventes de l'année suivante comptées",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M21",
+   "exigence": "CD-60",
+   "fichier": "docs/js/calculs.js",
+   "avant": "return '\\uFEFF' + [titres",
+   "apres": "return [titres",
+   "pourquoi": "CSV sans BOM : accents abîmés dans Excel",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M22",
+   "exigence": "CD-60",
+   "fichier": "docs/js/calculs.js",
+   "avant": "/^[=+\\-@\\t\\r]/.test(s)",
+   "apres": "/^[=+@\\t\\r]/.test(s)",
+   "pourquoi": "texte commençant par - non protégé",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M23",
+   "exigence": "CD-60",
+   "fichier": "docs/js/calculs.js",
+   "avant": "join(';') + '\\r\\n'",
+   "apres": "join(';') + '\\n'",
+   "pourquoi": "fins de ligne LF au lieu de CRLF",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M24",
+   "exigence": "EG-8",
+   "fichier": "docs/js/calculs.js",
+   "avant": ".replace(/</g, '&lt;')",
+   "apres": "",
+   "pourquoi": "< non échappé : injection de HTML",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/calculs.test.js"
+  },
+  {
+   "id": "M25",
+   "exigence": "US-9.3",
+   "fichier": "docs/js/appli.js",
+   "avant": "const idEnvoi = brouillon ? brouillon.id : C.nouvelId(); // tiré",
+   "apres": "const idEnvoi = C.nouvelId(); // tiré",
+   "pourquoi": "achat repris d'un brouillon renvoyé avec un nouvel identifiant : doublon",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/parcours.test.js"
+  },
+  {
+   "id": "M26",
+   "exigence": "US-9.3",
+   "fichier": "docs/js/appli.js",
+   "avant": "const idEnvoi = sortie ? sortie.id : brouillon ? brouillon.id : C.nouvelId();",
+   "apres": "const idEnvoi = sortie ? sortie.id : C.nouvelId();",
+   "pourquoi": "vente reprise d'un brouillon renvoyée avec un nouvel identifiant",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/parcours.test.js"
+  },
+  {
+   "id": "M27",
+   "exigence": "US-9.1",
+   "fichier": "docs/js/appli.js",
+   "avant": "if (err) { msg.textContent = messageErreur(err, true); bouton.textContent = 'Réessayer'; return; }",
+   "apres": "if (err) { return; }",
+   "pourquoi": "échec d'enregistrement silencieux, pas de Réessayer",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/parcours.test.js"
+  },
+  {
+   "id": "M28",
+   "exigence": "US-9.2",
+   "fichier": "docs/js/appli.js",
+   "avant": "C.ecrireBrouillon(stockage, compte, achat ? {",
+   "apres": "false && C.ecrireBrouillon(stockage, compte, achat ? {",
+   "pourquoi": "achat en cours jamais gardé en brouillon",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/parcours.test.js"
+  },
+  {
+   "id": "M29",
+   "exigence": "US-13.2",
+   "fichier": "outils/sauvegarde-lib.js",
+   "avant": "if (!Array.isArray(s.tables[t.nom])) throw",
+   "apres": "if (false) throw",
+   "pourquoi": "sauvegarde sans une table acceptée",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/sauvegarde.test.js"
+  },
+  {
+   "id": "M30",
+   "exigence": "US-13.2",
+   "fichier": "outils/sauvegarde-lib.js",
+   "avant": "if (vues.has(k)) throw",
+   "apres": "if (false) throw",
+   "pourquoi": "sauvegarde à clé en double acceptée",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/sauvegarde.test.js"
+  },
+  {
+   "id": "M31",
+   "exigence": "US-13.2",
+   "fichier": "outils/sauvegarde-lib.js",
+   "avant": "if (!s || s.instance !== 'dev') throw",
+   "apres": "if (!s) throw",
+   "pourquoi": "sauvegarde du réel restaurée sur le dev",
+   "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/sauvegarde.test.js"
+  }
+ ]
+}
