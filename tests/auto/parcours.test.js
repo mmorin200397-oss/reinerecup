@@ -483,6 +483,36 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] Relecture : envoi lent, Annuler inactif ; rechargement lent, Annuler quitte la vente tout de suite`, { skip }, async () => {
+    const m = `lent${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-3), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }, { categorie: 'Livres', detail: `Autre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      // Envoi lent : Annuler est inactif tant que la réponse n'est pas revenue.
+      await p.route('**/rest/v1/rpc/enregistrer_sortie', async (r) => { await new Promise((ok) => setTimeout(ok, 2000)); await r.continue(); });
+      await p.locator('.stock-article', { hasText: `Livre ${m}` }).click();
+      await p.getByLabel('Prix de vente').fill('3');
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      assert.ok(await p.getByRole('button', { name: 'Annuler' }).isDisabled(), 'Annuler actif pendant l\'envoi');
+      await p.getByRole('status').filter({ hasText: 'Vendu' }).waitFor();
+      // Rechargement lent : Annuler revient au stock sans attendre la réponse.
+      await p.route('**/rest/v1/articles_etat**', async (r) => { await new Promise((ok) => setTimeout(ok, 3000)); await r.continue(); });
+      await p.locator('.stock-article', { hasText: `Autre ${m}` }).click();
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('#stock-resume').waitFor({ timeout: 1000 });
+      assert.strictEqual(await p.getByLabel('Prix de vente').count(), 0, 'formulaire de vente encore affiché');
+      // Rechargement lent après une vente : le stock et le bandeau s'affichent tout de suite, sans l'article vendu (ANO-1 du re-test).
+      await p.unroute('**/rest/v1/rpc/enregistrer_sortie');
+      await p.locator('.stock-article', { hasText: `Autre ${m}` }).click();
+      await p.getByLabel('Prix de vente').fill('4');
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByRole('status').filter({ hasText: 'Vendu 4,00 €' }).waitFor({ timeout: 2500 }); // bien avant la fin du rechargement ralenti (2 pages de 3 s)
+      assert.strictEqual(await p.getByLabel('Prix de vente').count(), 0, 'écran de vente encore affiché après la vente');
+      assert.strictEqual(await p.locator('.stock-article', { hasText: `Autre ${m}` }).count(), 0, 'article vendu encore dans le stock');
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] EG-3 : réponse perdue à la vente, nouvel envoi, une seule vente`, { skip }, async () => {
     const m = `perdue${nav}${S}`;
     await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-3), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });

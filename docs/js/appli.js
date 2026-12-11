@@ -176,7 +176,7 @@
       tous.push(...data);
       dernier = data[data.length - 1].id;
     }
-    etat.stock.articles = tous;
+    return tous;
   }
 
   // Recharge les listes et les données de l'onglet, puis réaffiche l'écran courant. Jamais pendant une saisie (DC-19).
@@ -184,14 +184,15 @@
     if (!etat.moi || etat.vue === 'saisie') return;
     const g = gen;
     const stock = etat.onglet === 'stock';
+    let articles;
     try {
-      await Promise.all([chargerListes(), stock ? chargerStock() : chargerAchats()]);
+      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : chargerAchats()]);
     } catch (err) {
       if (g === gen) afficherMessage(messageErreur(err));
       return;
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
-    if (stock) return afficherStock();
+    if (stock) { etat.stock.articles = articles; return afficherStock(); }
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
   }
@@ -338,7 +339,7 @@
     }));
     const retourStock = () => {
       if (!etat.moi) return afficherConnexion('Reconnecte-toi');
-      changerVue('stock');
+      afficherStock(); // tout de suite, avec le stock en mémoire : la vente quitte l'écran sans attendre le réseau
       recharger();
     };
     document.getElementById('btn-annuler').addEventListener('click', retourStock);
@@ -358,13 +359,17 @@
         if (frais.erreur) { msg.textContent = frais.erreur; return; }
         Object.assign(p, { prix_centimes: prix.centimes, frais_centimes: frais.centimes, encaisse_par: f.encaisse_par.value });
       }
+      const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true;
+      annuler.disabled = true; // la réponse redessine l'écran : rien ne doit l'avoir quitté avant
       let data, err;
       try { ({ data, error: err } = await db.rpc('enregistrer_sortie', { p })); } catch (x) { err = x; }
       bouton.disabled = false;
+      annuler.disabled = false;
       if (err) {
         if (err.code === '23505') {
           msg.textContent = 'Cet article n\'est plus en stock : il a été vendu ou sorti sur l\'autre téléphone';
+          etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id); // il n'est plus en stock
           document.getElementById('btn-retour-stock').hidden = false;
         } else msg.textContent = messageErreur(err, true);
         return;
@@ -372,14 +377,19 @@
       // Bandeau d'après la réponse de la base, pas d'après le formulaire (DC-29 étape 7, DC-30).
       etat.stock.bandeau = C.texteBandeau(data);
       const g = changerVue('stock');
+      // Tout de suite, avec le stock en mémoire moins l'article : l'écran de vente part sans attendre le réseau.
+      etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id);
+      afficherStock();
+      let articles;
       try {
-        await Promise.all([chargerListes(), chargerStock()]);
+        [, articles] = await Promise.all([chargerListes(), chargerStock()]);
       } catch (x) {
         if (g !== gen) return;
-        etat.stock.articles = etat.stock.articles.filter((x2) => x2.id !== a.id);
         return afficherStock('Enregistré, mais le stock n\'a pas pu être rechargé : touche Rafraîchir');
       }
-      if (g === gen) afficherStock();
+      if (g !== gen) return;
+      etat.stock.articles = articles;
+      afficherStock();
     });
   }
 
