@@ -932,9 +932,12 @@
         appelBase = () => rpc('enregistrer_achat', { p });
       }
       const bouton = f.querySelector('[type=submit]');
+      const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true;
+      annuler.disabled = true; // la réponse change d'écran et efface le brouillon : rien ne doit l'avoir quitté avant
       const { error: err } = await appelBase();
       bouton.disabled = false;
+      annuler.disabled = false;
       // Achat supprimé sur l'autre téléphone pendant l'ajout : la base refuse la clé (23503, RD-1).
       if (err && achat && err.code === '23503') { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
       // Échec : la saisie reste, « Réessayer » renvoie le même id, donc jamais de doublon (DC-43).

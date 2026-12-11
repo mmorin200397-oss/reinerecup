@@ -792,6 +792,23 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] US-9.2 : pendant l'envoi d'un achat, Annuler est bloqué (sinon la réponse effacerait une nouvelle saisie)`, { skip }, async () => {
+    const lieu = `Envoi lent ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('1');
+      let lacher;
+      const retenue = new Promise((r) => { lacher = r; });
+      await p.route('**/rest/v1/rpc/enregistrer_achat', async (r) => { await retenue; await r.continue(); });
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      assert.strictEqual(await p.getByRole('button', { name: 'Annuler' }).isDisabled(), true);
+      lacher();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] US-9.2 : vente commencée, appli rechargée ; brouillon retrouvé ; Annuler l'efface`, { skip }, async () => {
     const m = `brvente${nav}${S}`;
     await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
