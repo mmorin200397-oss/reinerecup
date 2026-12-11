@@ -12,4 +12,5 @@
 | Clé secrète | Project Settings, API Keys, Secret keys | dans `.env` seulement (jamais dans Git ni dans `docs/`) | `node outils/comptes.js` fonctionne |
 
 Ordre pour un nouveau projet : couper inscription et anonymes, exécuter `001_schema.sql` puis `002_listes_depart.sql` dans l'éditeur SQL (vérifier l'empreinte du texte collé), créer les comptes.
+**Projet de dev seulement** : `supabase/dev/000_executer_sql_DEV_SEULEMENT.sql` (collé une fois, le 2026-12-11) permet à `node outils/migrer-dev.js <fichier.sql>` d'appliquer les migrations avec la clé secrète. **Ne jamais l'exécuter sur le projet réel** : sur le réel, les fichiers `supabase/0NN_*.sql` se collent dans l'éditeur SQL, dans l'ordre.
 Note : les projets récents ne donnent aucun droit par défaut sur les nouvelles tables ; `001_schema.sql` les donne explicitement (DC-25).

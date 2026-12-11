@@ -71,6 +71,15 @@ test('US-6.2 / EG-8 : un visiteur sans compte lit zéro ligne et n\'appelle aucu
   }
 });
 
+test('EG-8 : la fonction de dev qui exécute du SQL n\'est appelable qu\'avec la clé secrète', { skip }, async () => {
+  for (const [qui, jeton] of [['anonyme', 'anonyme'], ['Lys', lys.jeton], ['intrus', intrus.jeton]]) {
+    const r = await rpc(jeton, 'dev_executer_sql', { requete: 'select 1' });
+    assert.ok(refuse(r), `${qui} appelle dev_executer_sql : ${r.status} ${JSON.stringify(r.data).slice(0, 120)}`);
+  }
+  const r = await rpc('secret', 'dev_executer_sql', { requete: 'select 1' });
+  assert.ok(r.status === 200 || r.status === 204, `clé secrète : ${r.status} ${JSON.stringify(r.data)}`);
+});
+
 test('US-6.2 / EG-8 : un troisième compte (sans profil) lit zéro ligne et ne peut rien enregistrer', { skip }, async () => {
   for (const t of [...TABLES, ...VUES]) zeroLigne(await lire(intrus.jeton, `${t}?select=*&limit=1`), `intrus lit ${t}`);
   const a = achat({ paye_par: lys.id });
