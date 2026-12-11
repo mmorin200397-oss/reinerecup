@@ -515,7 +515,7 @@
       .map(([v, t]) => `<option value="${e(v)}"${v === b.periode ? ' selected' : ''}>${e(t)}</option>`).join('');
     const lignesBarres = barres.map((x) => `<li class="barre">
         <span class="nom">${e(x.categorie)}</span>
-        <span class="trait"><span class="plein" style="width:${((100 * x.n) / plusGrande).toFixed(1)}%"></span><span class="valeur">${e(String(x.n))}</span></span>
+        <span class="trait"><span class="plein" data-largeur="${((100 * x.n) / plusGrande).toFixed(1)}"></span><span class="valeur">${e(String(x.n))}</span></span>
       </li>`).join('');
     const choisi = cumul.find((c) => c.mois === b.point);
     ecran.innerHTML = `${hautBilan(alerte, annees)}
@@ -531,6 +531,8 @@
       ${cumul.length ? `${dessinerCourbe(cumul, b.point)}
         <p class="valeur-courbe" id="courbe-valeur">${choisi ? e(`${NOMS_MOIS[choisi.mois - 1]} : ${C.formatMontant(choisi.cumul)}`) : ''}</p>`
         : '<p class="discret">Cette année n\'a pas commencé.</p>'}`;
+    // S-1 : largeur posée par le JS, pas de style en ligne (refusé par la règle CSP).
+    ecran.querySelectorAll('#barres .plein').forEach((x) => { x.style.width = `${x.dataset.largeur}%`; });
     brancherHautBilan();
     document.getElementById('bilan-periode').addEventListener('change', (ev) => { b.periode = ev.target.value; afficherBilan(); });
     // Toucher la courbe : le mois le plus proche du doigt (toute la courbe est la cible, EG-5).

@@ -43,6 +43,7 @@ test.after(async () => {
 // Une connexion par l'écran par compte et par navigateur, puis session réutilisée :
 // Supabase limite le nombre de connexions par minute (réponse 429).
 const sessions = {};
+const refusCSP = [];
 async function ouvrir(nav, compte) {
   const cle = compte && `${nav} ${compte.mail}`;
   const ctx = await navigateurs[nav].newContext(cle && sessions[cle] ? { ...MOBILE, storageState: sessions[cle] } : MOBILE);
@@ -50,6 +51,8 @@ async function ouvrir(nav, compte) {
   // Diagnostic : toute réponse en erreur et toute erreur de page sont journalisées.
   page.on('response', (r) => { if (r.status() >= 400) console.error(`[${nav}] ${r.status()} ${r.url().split('?')[0]}`); });
   page.on('pageerror', (x) => console.error(`[${nav}] erreur de page : ${x.message}`));
+  // S-1 : tout refus de la règle CSP pendant un parcours est relevé ; le dernier test exige zéro refus.
+  page.on('console', (m) => { if (/Content Security Policy|Content-Security-Policy/i.test(m.text())) refusCSP.push(`[${nav}] ${m.text()}`); });
   await page.goto(BASE);
   if (compte) {
     if (!sessions[cle]) {
@@ -1741,3 +1744,28 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+// S-1 (relecture de sécurité V1) : seconde barrière si un échappement manquait un jour.
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] S-1 : la page déclare sa règle CSP ; les barres du Bilan gardent leur largeur sans style en ligne`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      const regle = await p.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+      for (const morceau of ["default-src 'self'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'none'", 'https://*.supabase.co']) {
+        assert.ok(regle.includes(morceau), `règle CSP sans « ${morceau} »`);
+      }
+      assert.ok(!regle.includes('unsafe'), 'aucune exception « unsafe »');
+      const avant = refusCSP.length;
+      const injecte = await p.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.__injecte = 1'; document.body.append(s); return window.__injecte === 1; });
+      assert.strictEqual(injecte, false, 'un script en ligne injecté ne doit pas tourner');
+      await p.waitForTimeout(200);
+      refusCSP.splice(avant); // refus provoqué exprès
+      const plein = p.locator('#barres .plein').first();
+      if (await plein.count()) assert.ok(await plein.evaluate((b) => b.getBoundingClientRect().width > 0), 'barre sans largeur');
+    } finally { await ctx.close(); }
+  });
+}
+
+test('S-1 : aucun refus de la règle CSP pendant tous les parcours', { skip }, () => {
+  assert.deepStrictEqual(refusCSP, []);
+});
