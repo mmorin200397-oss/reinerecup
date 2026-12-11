@@ -1,0 +1,474 @@
+{
+  "projet": "Reines de la récup",
+  "commit": "ca07f8f",
+  "date": "2026-12-11",
+  "commande": "cp ../../../.env .env 2>/dev/null; node --test tests/auto/",
+  "delai_s": 664,
+  "taux": {
+    "mutants_tues": 31,
+    "mutants_valides": 31,
+    "exigences_detectees": 20,
+    "exigences_mesurees": 20
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "exigence": "US-2.5",
+      "fichier": "docs/js/calculs.js",
+      "avant": "return Array.from({ length: n }, (_, k) => base + (k < reste ? 1 : 0));",
+      "apres": "return Array.from({ length: n }, (_, k) => base);",
+      "pourquoi": "centimes du reste perdus : la somme des coûts n'égale plus le prix du lot",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-2.5 : le coût du lot est réparti, la somme fait le prix, les centimes restants vont aux premiers",
+        "US-2.5 / US-2.6 : chaque article reçoit le coût de sa place, triée par rang puis date puis id (rangs à trous)"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M2",
+      "exigence": "US-2.5",
+      "fichier": "docs/js/calculs.js",
+      "avant": "if (n <= 0) return [];",
+      "apres": "if (n <= 1) return [];",
+      "pourquoi": "un lot d'un seul article n'a plus de coût",
+      "commit": "ca07f8f",
+      "vu_par": [
+        "US-2.5 : le coût du lot est réparti, la somme fait le prix, les centimes restants vont aux premiers"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M3",
+      "exigence": "US-2.6",
+      "fichier": "docs/js/calculs.js",
+      "avant": "tries.forEach((a, k) => { res[a.id] = couts[k]; });",
+      "apres": "tries.forEach((a, k) => { res[a.id] = couts[0]; });",
+      "pourquoi": "tous les articles reçoivent le coût du premier",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-2.5 / US-2.6 : chaque article reçoit le coût de sa place, triée par rang puis date puis id (rangs à trous)"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M4",
+      "exigence": "US-2.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "m[2].length > 2) return",
+      "apres": "m[2].length > 3) return",
+      "pourquoi": "trois décimales acceptées",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-2.3 : le prix accepte la virgule ou le point, refuse négatif, trop de décimales, texte et plafond",
+        "US-3.2 : frais : vide = 0, même lecture que le prix, messages propres aux frais"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M5",
+      "exigence": "US-2.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "centimes > PLAFOND_CENTIMES) return",
+      "apres": "centimes > PLAFOND_CENTIMES + 1) return",
+      "pourquoi": "plafond 100 000 € dépassé d'un centime accepté",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-2.3 : le prix accepte la virgule ou le point, refuse négatif, trop de décimales, texte et plafond",
+        "US-3.2 : frais : vide = 0, même lecture que le prix, messages propres aux frais"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M6",
+      "exigence": "US-2.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "const m = /^(\\d*)(?:[.,](\\d+))?$/.exec(t);",
+      "apres": "const m = /^(\\d*)(?:[.](\\d+))?$/.exec(t);",
+      "pourquoi": "la virgule n'est plus acceptée",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-2.3 : le prix accepte la virgule ou le point, refuse négatif, trop de décimales, texte et plafond",
+        "US-3.2 : frais : vide = 0, même lecture que le prix, messages propres aux frais",
+        "US-5 : un montant enregistré se remet dans un champ et se relit à l'identique"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M7",
+      "exigence": "US-3.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "return lireCentimes(t, MESSAGES_FRAIS);",
+      "apres": "return lireCentimes(t.replace('-', ''), MESSAGES_FRAIS);",
+      "pourquoi": "frais négatifs acceptés",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-3.2 : frais : vide = 0, même lecture que le prix, messages propres aux frais"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M8",
+      "exigence": "US-3.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "function benefice(prix, frais, cout) { return prix - frais - cout; }",
+      "apres": "function benefice(prix, frais, cout) { return prix - cout; }",
+      "pourquoi": "frais oubliés dans le bénéfice",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-3.3 : bénéfice = prix − frais − coût, peut être négatif ; montants négatifs affichés",
+        "US-3.3 / US-4.4 : texte du bandeau après une vente ou une sortie",
+        "US-12 / choix 52 : une ligne par vente (pas les sorties sans vente), bénéfice = prix − frais − coût"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M9",
+      "exigence": "US-4.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "valeurCentimes: articles.reduce((s, a) => s + a.cout_centimes, 0)",
+      "apres": "valeurCentimes: articles.reduce((s, a) => Math.max(s, a.cout_centimes), 0)",
+      "pourquoi": "valeur du stock fausse",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-4.3 : nombre et valeur du stock (somme exacte des coûts), stock vide"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M10",
+      "exigence": "US-5.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "if (nbSorties === 0) t += ' (aucune vente)';",
+      "apres": "if (nbSorties <= 1) t += ' (aucune vente)';",
+      "pourquoi": "confirmation qui tait une vente",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-5.2 / US-5.3 : la confirmation dit ce qui sera supprimé, avec les nombres"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M11",
+      "exigence": "US-5.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "if (!sortie) return 'Supprimer cet article ?",
+      "apres": "if (true) return 'Supprimer cet article ?",
+      "pourquoi": "confirmation qui ne dit pas que la vente part aussi",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-5.2 / US-5.3 : la confirmation dit ce qui sera supprimé, avec les nombres"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M12",
+      "exigence": "US-9.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "return b && typeof b === 'object' ? b : null;",
+      "apres": "return null;",
+      "pourquoi": "brouillon jamais retrouvé",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-9.2 : brouillon par personne, relu tel quel, effacé ; stockage cassé ou illisible = pas de brouillon"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M13",
+      "exigence": "US-9.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "try { stockage.setItem(cleBrouillon(idCompte), JSON.stringify(b)); return true; }",
+      "apres": "try { return true; }",
+      "pourquoi": "brouillon jamais écrit",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-9.2 : brouillon par personne, relu tel quel, effacé ; stockage cassé ou illisible = pas de brouillon"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M14",
+      "exigence": "US-8.1",
+      "fichier": "docs/js/calculs.js",
+      "avant": "t.paye_centimes - t.encaisse_centimes + t.verse_centimes - t.recu_centimes",
+      "apres": "t.paye_centimes - t.encaisse_centimes + t.verse_centimes + t.recu_centimes",
+      "pourquoi": "règlement reçu compté dans le mauvais sens",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-8.3 : un règlement remet la dette à 0 ; versé et reçu comptent dans le solde"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M15",
+      "exigence": "CD-41",
+      "fichier": "docs/js/calculs.js",
+      "avant": "Math.floor(Math.abs(ecart) / 2)",
+      "apres": "Math.round(Math.abs(ecart) / 2)",
+      "pourquoi": "demi-centime arrondi au-dessus",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "choix 41 : dette arrondie au centime inférieur ; quittes sous 2 centimes d'écart"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M16",
+      "exigence": "US-8.2",
+      "fichier": "docs/js/calculs.js",
+      "avant": "return ecart > 0 ? { de: y.profil",
+      "apres": "return ecart < 0 ? { de: y.profil",
+      "pourquoi": "la dette change de sens",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-8.1 / US-8.2 : Lys a payé 100 €, rien d'autre : Léa doit 50 € à Lys",
+        "US-8.1 / choix 7 : encaissé net (prix − frais) d'une vente, à la charge de celle qui encaisse",
+        "US-8.3 : un règlement remet la dette à 0 ; versé et reçu comptent dans le solde"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M17",
+      "exigence": "CD-7",
+      "fichier": "docs/js/calculs.js",
+      "avant": "m.encaisse += s.prix_centimes - (s.frais_centimes || 0);",
+      "apres": "m.encaisse += s.prix_centimes;",
+      "pourquoi": "frais oubliés dans l'encaissé du mois",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-10.1 : par mois, dépensé, encaissé net, bénéfice = encaissé net − dépensé",
+        "US-10.3 / choix 28 : total de l'année ; le coût des sorties sans vente est à part, pas retiré du bénéfice",
+        "US-11.2 / US-11.3 / choix 49 : bénéfice cumulé = cumul des bénéfices de la page mensuelle"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M18",
+      "exigence": "CD-28",
+      "fichier": "docs/js/calculs.js",
+      "avant": "else m.sansVente += (couts && couts[s.article_id]) || 0;",
+      "apres": "else { m.sansVente += (couts && couts[s.article_id]) || 0; m.encaisse -= (couts && couts[s.article_id]) || 0; }",
+      "pourquoi": "perte retirée une seconde fois du bénéfice",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-10.1 : par mois, dépensé, encaissé net, bénéfice = encaissé net − dépensé",
+        "US-10.3 / choix 28 : total de l'année ; le coût des sorties sans vente est à part, pas retiré du bénéfice",
+        "US-11.2 / US-11.3 / choix 49 : bénéfice cumulé = cumul des bénéfices de la page mensuelle"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M19",
+      "exigence": "US-10.3",
+      "fichier": "docs/js/calculs.js",
+      "avant": "for (const k of Object.keys(total)) total[k] += m[k];",
+      "apres": "for (const k of Object.keys(total)) total[k] = m[k];",
+      "pourquoi": "total de l'année = décembre seul",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-10.3 / choix 28 : total de l'année ; le coût des sorties sans vente est à part, pas retiré du bénéfice",
+        "US-11.2 / US-11.3 / choix 49 : bénéfice cumulé = cumul des bénéfices de la page mensuelle"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M20",
+      "exigence": "CD-47",
+      "fichier": "docs/js/calculs.js",
+      "avant": "if (anneeDe(s.date_sortie) !== annee) return;",
+      "apres": "if (anneeDe(s.date_sortie) < annee) return;",
+      "pourquoi": "ventes de l'année suivante comptées",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-10.1 : par mois, dépensé, encaissé net, bénéfice = encaissé net − dépensé",
+        "US-10.2 / choix 47 : mois sans mouvement à 0 ; le 31/12 et le 01/01 tombent dans leur année",
+        "US-10.3 / choix 28 : total de l'année ; le coût des sorties sans vente est à part, pas retiré du bénéfice"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M21",
+      "exigence": "CD-60",
+      "fichier": "docs/js/calculs.js",
+      "avant": "return '\\uFEFF' + [titres",
+      "apres": "return [titres",
+      "pourquoi": "CSV sans BOM : accents abîmés dans Excel",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.1 / choix 60 : fichier avec BOM, point-virgule, fins de ligne Windows, ligne de titres",
+        "US-13.1 / choix 61 : fichier des achats",
+        "US-13.1 / choix 61 : fichier des articles, tous, avec leur état"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M22",
+      "exigence": "CD-60",
+      "fichier": "docs/js/calculs.js",
+      "avant": "/^[=+\\-@\\t\\r]/.test(s)",
+      "apres": "/^[=+@\\t\\r]/.test(s)",
+      "pourquoi": "texte commençant par - non protégé",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.1 / choix 60 : un texte saisi qui ressemble à une formule est précédé d'une apostrophe"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M23",
+      "exigence": "CD-60",
+      "fichier": "docs/js/calculs.js",
+      "avant": "join(';') + '\\r\\n'",
+      "apres": "join(';') + '\\n'",
+      "pourquoi": "fins de ligne LF au lieu de CRLF",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.1 / choix 60 : fichier avec BOM, point-virgule, fins de ligne Windows, ligne de titres",
+        "US-13.1 / choix 61 : fichier des achats",
+        "US-13.1 / choix 61 : fichier des articles, tous, avec leur état"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M24",
+      "exigence": "EG-8",
+      "fichier": "docs/js/calculs.js",
+      "avant": ".replace(/</g, '&lt;')",
+      "apres": "",
+      "pourquoi": "< non échappé : injection de HTML",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "Sécurité : echapper() neutralise le HTML, guillemets compris"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M25",
+      "exigence": "US-9.3",
+      "fichier": "docs/js/appli.js",
+      "avant": "const idEnvoi = brouillon ? brouillon.id : C.nouvelId(); // tiré",
+      "apres": "const idEnvoi = C.nouvelId(); // tiré",
+      "pourquoi": "achat repris d'un brouillon renvoyé avec un nouvel identifiant : doublon",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "[chromium] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois",
+        "[webkit] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M26",
+      "exigence": "US-9.3",
+      "fichier": "docs/js/appli.js",
+      "avant": "const idEnvoi = sortie ? sortie.id : brouillon ? brouillon.id : C.nouvelId();",
+      "apres": "const idEnvoi = sortie ? sortie.id : C.nouvelId();",
+      "pourquoi": "vente reprise d'un brouillon renvoyée avec un nouvel identifiant",
+      "commit": "ca07f8f",
+      "vu_par": [
+        "[chromium] US-9.3 (M26) : vente envoyée, réponse perdue, appli rechargée ; brouillon repris, vente enregistrée une seule fois",
+        "[webkit] US-9.3 (M26) : vente envoyée, réponse perdue, appli rechargée ; brouillon repris, vente enregistrée une seule fois"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M27",
+      "exigence": "US-9.1",
+      "fichier": "docs/js/appli.js",
+      "avant": "if (err) { msg.textContent = messageErreur(err, true); bouton.textContent = 'Réessayer'; return; }",
+      "apres": "if (err) { return; }",
+      "pourquoi": "échec d'enregistrement silencieux, pas de Réessayer",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "[chromium] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois",
+        "[chromium] RD-1 : réponse perdue, achat supprimé sur l'autre téléphone, puis « Réessayer » : rien recréé, brouillon oublié",
+        "[chromium] US-9.4 : base en pause (réponse 540) au chargement puis à l'envoi ; message de sommeil, saisie gardée"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M28",
+      "exigence": "US-9.2",
+      "fichier": "docs/js/appli.js",
+      "avant": "C.ecrireBrouillon(stockage, compte, achat ? {",
+      "apres": "false && C.ecrireBrouillon(stockage, compte, achat ? {",
+      "pourquoi": "achat en cours jamais gardé en brouillon",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "[chromium] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois",
+        "[webkit] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M29",
+      "exigence": "US-13.2",
+      "fichier": "outils/sauvegarde-lib.js",
+      "avant": "if (!Array.isArray(s.tables[t.nom])) throw",
+      "apres": "if (false) throw",
+      "pourquoi": "sauvegarde sans une table acceptée",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.2 / DC-85 : une sauvegarde abîmée est refusée avant tout SQL"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M30",
+      "exigence": "US-13.2",
+      "fichier": "outils/sauvegarde-lib.js",
+      "avant": "if (vues.has(k)) throw",
+      "apres": "if (false) throw",
+      "pourquoi": "sauvegarde à clé en double acceptée",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.2 / relecture m2 : une sauvegarde aux clés en double ou à un lien cassé est refusée"
+      ],
+      "note": "",
+      "resultat": "tué"
+    },
+    {
+      "id": "M31",
+      "exigence": "US-13.2",
+      "fichier": "outils/sauvegarde-lib.js",
+      "avant": "if (!s || s.instance !== 'dev') throw",
+      "apres": "if (!s) throw",
+      "pourquoi": "sauvegarde du réel restaurée sur le dev",
+      "commit": "6eeecb2",
+      "vu_par": [
+        "US-13.2 / DC-94 / RD-2 : une sauvegarde du réel ne s'applique jamais au dev"
+      ],
+      "note": "",
+      "resultat": "tué"
+    }
+  ]
+}
