@@ -186,6 +186,44 @@ test('EG-3 : rejouer un envoi ne crée pas de doublon, même deux appels en mêm
   assert.strictEqual(await nbArticles(a.id), 5);
 });
 
+test('EG-3 : deux achats en même temps sur les mêmes catégories et marques, dans un ordre différent, ne se bloquent pas', { skip }, async () => {
+  // Trouvé à la mesure de volume : chaque achat verrouillait toutes ses catégories et marques jusqu'à la fin ;
+  // deux achats qui les prennent dans l'ordre inverse s'attendaient l'un l'autre (erreur 40P01 « deadlock »).
+  const lignes = [['Livres', 'Nathan'], ['Puzzles', 'Djeco'], ['Jeux éducatifs', 'Nathan'], ['Jeux de construction', 'Lego'],
+    ['Gros jouets', 'Smoby'], ['Éveil bébé', 'Djeco'], ['Jeux de cartes et de société', 'Djeco']]
+    .map(([categorie, marque]) => ({ categorie, marque, quantite: 1 }));
+  const echecs = [];
+  for (let tour = 0; tour < 3; tour++) {
+    const envois = [];
+    for (let i = 0; i < 10; i++) {
+      const a = achat({ articles: i % 2 ? [...lignes].reverse() : lignes });
+      envois.push(rpc(i % 4 < 2 ? lys.jeton : lea.jeton, 'enregistrer_achat', { p: a }));
+    }
+    for (const r of await Promise.all(envois)) if (r.status !== 200) echecs.push(`${r.status} ${r.data && r.data.code}`);
+  }
+  assert.deepStrictEqual(echecs, [], 'achats refusés');
+});
+
+test('Listes : une catégorie, sous-catégorie ou marque masquée redevient visible quand un achat la réutilise', { skip }, async () => {
+  const poster = async (table, corps) => {
+    const r = await appel(cfg, `/rest/v1/${table}`, { qui: 'secret', methode: 'POST', corps, entetes: { Prefer: 'return=representation' } });
+    assert.ok(r.status < 300, `${table} : ${r.status} ${JSON.stringify(r.data)}`);
+    return r.data[0].id;
+  };
+  const c = await poster('categories', { nom: `Masquée ${S}`, masque: true });
+  crees.noms.push(c);
+  const sc = await poster('sous_categories', { categorie_id: c, nom: `Sous masquée ${S}`, masque: true });
+  const m = await poster('marques', { nom: `Marque masquée ${S}`, masque: true });
+  crees.marques.push(m);
+  const a = achat({ articles: [{ categorie: `Masquée ${S}`, sous_categorie: `Sous masquée ${S}`, marque: `Marque masquée ${S}`, quantite: 1 }] });
+  assert.strictEqual((await rpc(lys.jeton, 'enregistrer_achat', { p: a })).status, 200);
+  const [x] = (await lire('secret', `articles?select=categorie_id,sous_categorie_id,marque_id&achat_id=eq.${a.id}`)).data;
+  assert.deepStrictEqual([x.categorie_id, x.sous_categorie_id, x.marque_id], [c, sc, m], 'les lignes existantes sont réutilisées');
+  for (const [t, i] of [['categories', c], ['sous_categories', sc], ['marques', m]]) {
+    assert.strictEqual((await lire('secret', `${t}?select=masque&id=eq.${i}`)).data[0].masque, false, `${t} encore masquée`);
+  }
+});
+
 test('US-2.2 / US-2.3 / US-2.4 : la base refuse prix négatif ou démesuré, quantité 0 ou 101, catégorie vide, champs obligatoires manquants', { skip }, async () => {
   const cas = {
     'prix négatif': { prix_centimes: -1 },
