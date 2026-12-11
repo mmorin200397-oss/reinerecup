@@ -25,7 +25,9 @@
     gestion: { liste: 'categorie', categorie: null, renomme: null, nouveau: '', elements: { categorie: [], sous_categorie: [], marque: [] } },
     comptes: { totaux: [], reglements: [], nbAffiches: PAGE, finDeListe: true }, // écran « Comptes » (DC-66)
     // Écran « Bilan » (DC-75) : année, période des barres et mois touché sur la courbe gardés aux rechargements.
-    bilan: { annee: null, periode: 'annee', point: null, lu: false, achats: [], sorties: [], couts: {}, categories: {} },
+    bilan: { annee: null, periode: 'annee', point: null, lu: false, achats: [], sorties: [], couts: {}, categories: {}, articles: [],
+      // Statistiques (choix 50, 51, 54, DC-81) : vue choisie, période, catégorie et N gardés tant que l'appli est ouverte.
+      vue: 'mois', stats: { periode: 'tout', categorie: '', jours: 90, saisie: null, erreur: '' } },
     stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
@@ -300,10 +302,12 @@
   }
 
   // Recharge les listes et les données de l'onglet, puis réaffiche l'écran courant. Jamais pendant une saisie (DC-19).
+  let rechargement = 0;
   async function recharger() {
     // Ni pendant une saisie, ni pendant une confirmation (elle disparaîtrait sous le doigt).
     if (!etat.moi || etat.vue === 'saisie' || document.getElementById('confirmation')) return;
     const g = gen;
+    const r = ++rechargement;
     const stock = etat.onglet === 'stock';
     const listes = etat.onglet === 'listes'; // l'onglet « Listes » a ses propres lectures (DC-57, RD-2)
     const comptes = etat.onglet === 'comptes'; // l'onglet « Comptes » aussi (DC-67)
@@ -316,6 +320,8 @@
       return;
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
+    // Un rechargement plus récent est parti : lui seul affiche, sinon l'ancien, fini d'abord, le ferait jeter (bug tranche 7).
+    if (r !== rechargement) return;
     if (document.getElementById('confirmation')) return; // ouverte pendant le chargement : elle ne disparaît pas sous le doigt
     if (stock) { etat.stock.articles = articles; return afficherStock(); }
     if (listes) return afficherListes();
@@ -437,12 +443,13 @@
   }
   async function chargerBilan() {
     const [achats, sorties, arts] = await Promise.all([
-      toutLire('achats_resume', 'id, date_achat, prix_centimes'),
+      toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes'),
       toutLire('sorties', 'id, article_id, motif, date_sortie, prix_centimes, frais_centimes'),
-      toutLire('articles_etat', 'id, categorie_nom, cout_centimes', (q) => q.eq('en_stock', false)),
+      // Tous les articles, stock compris : le stock qui dort en a besoin (DC-79).
+      toutLire('articles_etat', 'id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock'),
     ]);
     const b = etat.bilan;
-    Object.assign(b, { lu: true, achats, sorties, couts: {}, categories: {} });
+    Object.assign(b, { lu: true, achats, sorties, articles: arts, couts: {}, categories: {} });
     arts.forEach((a) => { b.couts[a.id] = a.cout_centimes; b.categories[a.id] = a.categorie_nom; });
   }
   // Courbe du bénéfice cumulé en SVG écrit à la main (choix 3). Pas de texte dans le dessin : la valeur est écrite dessous.
@@ -458,6 +465,23 @@
       <line class="zero" x1="0" x2="${L}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}"></line>
       <polyline points="${ligne}"></polyline>${points}</svg>`;
   }
+  // Haut commun de « Bilan » : boutons « Mois » / « Statistiques » (choix 50), message, année.
+  function hautBilan(alerte, annees) {
+    const b = etat.bilan;
+    const bouton = (v, t) => `<button type="button" data-vue-bilan="${v}" aria-pressed="${b.vue === v}">${t}</button>`;
+    return `
+      <h2>Bilan</h2>
+      <div class="choix-liste choix-vue">${bouton('mois', 'Mois')}${bouton('stats', 'Statistiques')}</div>
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      ${b.lu ? '' : '<p class="discret">Chargement…</p>'}
+      <div class="champ"><label for="bilan-annee">Année</label>
+        <select id="bilan-annee">${annees.map((a) => `<option value="${a}"${a === b.annee ? ' selected' : ''}>${a}</option>`).join('')}</select></div>`;
+  }
+  function brancherHautBilan() {
+    const b = etat.bilan;
+    ecran.querySelectorAll('[data-vue-bilan]').forEach((x) => x.addEventListener('click', () => { b.vue = x.dataset.vueBilan; afficherBilan(); }));
+    document.getElementById('bilan-annee').addEventListener('change', (ev) => { b.annee = Number(ev.target.value); b.point = null; afficherBilan(); });
+  }
   function afficherBilan(alerte) {
     changerVue('bilan');
     etat.achatOuvert = null;
@@ -467,6 +491,7 @@
     const anneeCourante = maintenant.getFullYear();
     const annees = C.anneesBilan(b.achats, b.sorties, anneeCourante);
     if (!annees.includes(b.annee)) b.annee = anneeCourante;
+    if (b.vue === 'stats') return afficherStats(alerte, annees);
     const bilan = C.bilanMensuel(b.annee, b.achats, b.sorties, b.couts);
     const dernier = b.annee === anneeCourante ? maintenant.getMonth() + 1 : 12; // choix 49
     const cumul = C.beneficeCumule(bilan, b.annee > anneeCourante ? 0 : dernier);
@@ -490,12 +515,7 @@
         <span class="trait"><span class="plein" style="width:${((100 * x.n) / plusGrande).toFixed(1)}%"></span><span class="valeur">${e(String(x.n))}</span></span>
       </li>`).join('');
     const choisi = cumul.find((c) => c.mois === b.point);
-    ecran.innerHTML = `
-      <h2>Bilan</h2>
-      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
-      ${b.lu ? '' : '<p class="discret">Chargement…</p>'}
-      <div class="champ"><label for="bilan-annee">Année</label>
-        <select id="bilan-annee">${annees.map((a) => `<option value="${a}"${a === b.annee ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
+    ecran.innerHTML = `${hautBilan(alerte, annees)}
       <h3>Mois par mois</h3>
       <ul class="liste" id="bilan-mois" data-annee="${b.annee}"${b.lu ? ' data-lu="1"' : ''}>${mois}</ul>
       <div class="element" id="bilan-total"><span class="nom">Total ${b.annee}</span>${chiffres(bilan.total)}
@@ -508,7 +528,7 @@
       ${cumul.length ? `${dessinerCourbe(cumul, b.point)}
         <p class="valeur-courbe" id="courbe-valeur">${choisi ? e(`${NOMS_MOIS[choisi.mois - 1]} : ${C.formatMontant(choisi.cumul)}`) : ''}</p>`
         : '<p class="discret">Cette année n\'a pas commencé.</p>'}`;
-    document.getElementById('bilan-annee').addEventListener('change', (ev) => { b.annee = Number(ev.target.value); b.point = null; afficherBilan(); });
+    brancherHautBilan();
     document.getElementById('bilan-periode').addEventListener('change', (ev) => { b.periode = ev.target.value; afficherBilan(); });
     // Toucher la courbe : le mois le plus proche du doigt (toute la courbe est la cible, EG-5).
     const svg = document.getElementById('courbe');
@@ -516,6 +536,61 @@
       const r = svg.getBoundingClientRect();
       const k = cumul.length < 2 ? 0 : Math.round(((ev.clientX - r.left) / r.width * 320 - 12) / ((320 - 24) / (cumul.length - 1)));
       b.point = cumul[Math.max(0, Math.min(cumul.length - 1, k))].mois;
+      afficherBilan();
+    });
+  }
+
+  // ---------- Statistiques (US-12, choix 50 à 58, DC-78 à DC-81) : listes chiffrées, période et catégorie ----------
+  function afficherStats(alerte, annees) {
+    const b = etat.bilan;
+    const st = b.stats;
+    const cats = [...new Set(b.articles.map((a) => a.categorie_nom))].sort((x, y) => C.cleNom(x).localeCompare(C.cleNom(y), 'fr'));
+    if (st.categorie && !cats.includes(st.categorie) && b.lu) st.categorie = '';
+    const periode = st.periode === 'tout' ? null : st.periode === 'annee' ? { annee: b.annee } : { annee: b.annee, mois: Number(st.periode) };
+    const cat = st.categorie || null;
+    const toutes = C.ventesDetaillees(b.sorties, b.articles, b.achats);
+    const ventes = C.filtrerVentes(toutes, periode, cat);
+    const assez = ventes.length >= C.ASSEZ_DE_VENTES;
+    const lignes = (l, type, nom = (x) => x.nom) => `<ul class="liste">${l.map((x) => `<li class="element ligne-stat">
+        <span class="nom">${e(nom(x))}</span><span class="valeurs">${e(C.texteStat(type, x))}</span></li>`).join('')}</ul>`;
+    const PAS_ASSEZ = '<p class="discret pas-assez">Pas encore assez de ventes</p>';
+    const bloc = (cle, titre, corps, attr = '') => `<section class="stat" data-stat="${cle}"${attr}><h3>${e(titre)}</h3>${corps}</section>`;
+    const sale = (cle, titre, f) => bloc(cle, titre, assez ? f() : PAS_ASSEZ);
+    // Saisonnalité : toutes années, la période est ignorée ; seulement la catégorie (choix 57).
+    const saison = C.filtrerVentes(toutes, null, cat);
+    const dort = C.stockQuiDort(b.articles, st.jours, C.dateDuJour(), cat);
+    const reste = dort.n - Math.min(50, dort.n);
+    const choixPeriode = [['tout', 'Tout'], ['annee', `Année ${b.annee}`], ...NOMS_MOIS.map((n, k) => [String(k + 1), `${majuscule(n)} ${b.annee}`])]
+      .map(([v, t]) => `<option value="${e(v)}"${v === st.periode ? ' selected' : ''}>${e(t)}</option>`).join('');
+    const choixCat = [['', 'Toutes'], ...cats.map((c) => [c, c])]
+      .map(([v, t]) => `<option value="${e(v)}"${v === st.categorie ? ' selected' : ''}>${e(t)}</option>`).join('');
+    ecran.innerHTML = `${hautBilan(alerte, annees)}
+      <div class="champ"><label for="stat-periode">Période</label><select id="stat-periode">${choixPeriode}</select></div>
+      <div class="champ"><label for="stat-categorie">Catégorie</label><select id="stat-categorie">${choixCat}</select></div>
+      <div id="stats" data-periode="${e(st.periode)}" data-categorie="${e(st.categorie)}"${b.lu ? ' data-lu="1"' : ''}>
+        ${sale('rentables-categorie', 'Catégories rentables', () => lignes(C.rentables(ventes, 'categorie'), 'rentables'))}
+        ${sale('rentables-sous_categorie', 'Sous-catégories rentables', () => lignes(C.rentables(ventes, 'sous_categorie'), 'rentables'))}
+        ${sale('rentables-marque', 'Marques rentables', () => lignes(C.rentables(ventes, 'marque'), 'rentables'))}
+        ${sale('delais', 'Délai de vente', () => lignes(C.delaisDeVente(ventes), 'delais'))}
+        ${bloc('dort', 'Stock qui dort', `
+          <div class="champ"><label for="stat-jours">Stock qui dort depuis plus de (jours)</label>
+            <input id="stat-jours" inputmode="numeric" autocomplete="off" value="${e(st.saisie == null ? String(st.jours) : st.saisie)}"></div>
+          <p class="erreur" role="alert" id="msg-jours">${e(st.erreur)}</p>
+          <p class="total-dort">${e(C.texteStat('dort-total', dort))}</p>
+          ${dort.n ? lignes(dort.articles.slice(0, 50), 'dort', C.nomArticleDort) : ''}
+          ${reste ? `<p class="discret">${e(`… et ${reste} ${reste > 1 ? 'autres' : 'autre'}`)}</p>` : ''}`, ` data-jours="${st.jours}"`)}
+        ${sale('lieux', 'Meilleurs lieux d\'achat', () => lignes(C.meilleursLieux(toutes, b.articles, b.achats, periode, cat), 'lieux'))}
+        ${sale('prix', 'Prix de vente moyen', () => lignes(C.prixMoyens(ventes), 'prix'))}
+        ${bloc('saison', 'Saisonnalité (toutes années)', saison.length >= C.ASSEZ_DE_VENTES
+          ? lignes(C.saisonnalite(saison), 'saison', (x) => majuscule(NOMS_MOIS[x.mois - 1])) : PAS_ASSEZ)}
+      </div>`;
+    brancherHautBilan();
+    document.getElementById('stat-periode').addEventListener('change', (ev) => { st.periode = ev.target.value; afficherBilan(); });
+    document.getElementById('stat-categorie').addEventListener('change', (ev) => { st.categorie = ev.target.value; afficherBilan(); });
+    // N validé à la sortie du champ ; refusé : message, ancien N gardé, saisie laissée pour être corrigée (choix 54).
+    document.getElementById('stat-jours').addEventListener('change', (ev) => {
+      const r = C.lireJours(ev.target.value);
+      if (r.erreur) { st.saisie = ev.target.value; st.erreur = r.erreur; } else { st.jours = r.jours; st.saisie = null; st.erreur = ''; }
       afficherBilan();
     });
   }

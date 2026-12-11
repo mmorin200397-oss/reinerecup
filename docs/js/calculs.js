@@ -370,11 +370,111 @@
       .sort((x, y) => y.n - x.n || x.categorie.localeCompare(y.categorie, 'fr'));
   }
 
+  // ---------- Tranche 7 (US-12, choix 51 à 58, DC-80) ----------
+  const ASSEZ_DE_VENTES = 3;
+  // Moyenne de centimes (ou de jours) entiers, arrondie au plus proche, symétrique pour une perte.
+  const moyenne = (total, n) => Math.sign(total) * Math.round(Math.abs(total) / n);
+  const parNom = (x, y) => x.nom.localeCompare(y.nom, 'fr');
+  const dansPeriode = (d, periode) => !periode || (anneeDe(d) === periode.annee && (!periode.mois || moisDe(d) === periode.mois));
+
+  // Une ligne par vente : tout ce que les statistiques lisent. Le bénéfice d'une vente se calcule ici seulement.
+  function ventesDetaillees(sorties, articles, achats) {
+    const art = new Map(articles.map((a) => [a.id, a]));
+    const ach = new Map(achats.map((a) => [a.id, a]));
+    return sorties.filter((s) => s.motif === 'vendu').map((s) => {
+      const a = art.get(s.article_id) || {};
+      const prix = s.prix_centimes || 0, frais = s.frais_centimes || 0, cout = a.cout_centimes || 0;
+      return { id: s.id, article_id: s.article_id, date_vente: s.date_sortie, date_achat: a.date_achat, prix, frais, cout,
+        benefice: benefice(prix, frais, cout), categorie: a.categorie_nom || '?', sous_categorie: a.sous_categorie_nom || null,
+        marque: a.marque_nom || null, lieu: (ach.get(a.achat_id) || {}).lieu || null };
+    });
+  }
+  function filtrerVentes(ventes, periode, categorie) {
+    return ventes.filter((v) => dansPeriode(v.date_vente, periode) && (!categorie || v.categorie === categorie));
+  }
+  // Regroupe les ventes par nom ; f(groupe) donne la ligne affichée.
+  function grouper(ventes, nomDe, f) {
+    const g = new Map();
+    ventes.forEach((v) => { const k = nomDe(v); if (!g.has(k)) g.set(k, []); g.get(k).push(v); });
+    return [...g].map(([nom, l]) => ({ nom, n: l.length, ...f(l) }));
+  }
+  const SANS = { categorie: '?', sous_categorie: 'Sans sous-catégorie', marque: 'Sans marque' };
+  function rentables(ventes, champ) {
+    return grouper(ventes, (v) => v[champ] || SANS[champ], (l) => {
+      const b = l.reduce((s, v) => s + v.benefice, 0);
+      return { benefice: b, marge: moyenne(b, l.length) };
+    }).sort((x, y) => y.benefice - x.benefice || parNom(x, y));
+  }
+  function delaisDeVente(ventes) {
+    return grouper(ventes, (v) => v.categorie, (l) => ({ jours: moyenne(l.reduce((s, v) => s + joursEnStock(v.date_achat, v.date_vente), 0), l.length) }))
+      .sort((x, y) => x.jours - y.jours || parNom(x, y));
+  }
+  function prixMoyens(ventes) {
+    return grouper(ventes, (v) => v.categorie, (l) => ({ prix: moyenne(l.reduce((s, v) => s + v.prix, 0), l.length) }))
+      .sort((x, y) => y.prix - x.prix || parNom(x, y));
+  }
+  function saisonnalite(ventes) {
+    const m = Array.from({ length: 12 }, (_, k) => ({ mois: k + 1, n: 0, benefice: 0 }));
+    ventes.forEach((v) => { const x = m[moisDe(v.date_vente) - 1]; x.n += 1; x.benefice += v.benefice; });
+    return m;
+  }
+  // Lieux regroupés par clé de nom (choix 14) ; nom affiché = celui du plus ancien achat ; sans lieu : « Lieu non noté ».
+  function meilleursLieux(ventes, articles, achats, periode, categorie) {
+    const lieux = new Map();
+    const cle = (lieu) => (lieu && cleNom(lieu)) || '';
+    [...achats].sort((x, y) => (x.date_achat < y.date_achat ? -1 : x.date_achat > y.date_achat ? 1 : x.id < y.id ? -1 : 1)).forEach((a) => {
+      const k = cle(a.lieu);
+      if (!lieux.has(k)) lieux.set(k, { nom: k ? a.lieu.trim() : 'Lieu non noté', achetes: 0, vendus: 0, benefice: 0, vu: false });
+    });
+    const ach = new Map(achats.map((a) => [a.id, a]));
+    const lieuDe = (achatId) => lieux.get(cle((ach.get(achatId) || {}).lieu)) || lieux.get('');
+    articles.forEach((a) => {
+      if (categorie && a.categorie_nom !== categorie) return;
+      if (!dansPeriode(a.date_achat, periode)) return;
+      const l = lieuDe(a.achat_id); if (l) { l.achetes += 1; l.vu = true; }
+    });
+    const artAchat = new Map(articles.map((a) => [a.id, a.achat_id]));
+    filtrerVentes(ventes, periode, categorie).forEach((v) => {
+      const l = lieuDe(artAchat.get(v.article_id)); if (l) { l.vendus += 1; l.benefice += v.benefice; l.vu = true; }
+    });
+    return [...lieux.values()].filter((l) => l.vu).map(({ vu, ...l }) => l).sort((x, y) => y.benefice - x.benefice || parNom(x, y));
+  }
+  // Stock qui dort : strictement plus de N jours (choix 54) ; plus anciens d'abord.
+  function stockQuiDort(articles, jours, aujourdhui, categorie) {
+    const l = articles.filter((a) => a.en_stock && (!categorie || a.categorie_nom === categorie))
+      .map((a) => ({ ...a, jours: joursEnStock(a.date_achat, aujourdhui) })).filter((a) => a.jours > jours)
+      .sort((x, y) => y.jours - x.jours || (x.id < y.id ? -1 : 1));
+    return { n: l.length, valeur: l.reduce((s, a) => s + a.cout_centimes, 0), articles: l };
+  }
+  function lireJours(texte) {
+    const t = String(texte == null ? '' : texte).trim();
+    const n = /^\d+$/.test(t) ? Number(t) : NaN;
+    return n >= 1 && n <= 3650 ? { jours: n } : { erreur: 'Indique un nombre de jours entre 1 et 3 650' };
+  }
+
+  // Textes des lignes de statistiques (DC-81).
+  const pl = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
+  function texteStat(type, x) {
+    const fm = formatMontant;
+    switch (type) {
+      case 'rentables': return `${pl(x.n, 'vendu', 'vendus')} · bénéfice ${fm(x.benefice)} · marge ${fm(x.marge)}`;
+      case 'delais': return `${pl(x.n, 'vente', 'ventes')} · ${texteJours(x.jours)} en moyenne`;
+      case 'prix': return `${pl(x.n, 'vente', 'ventes')} · ${fm(x.prix)} en moyenne`;
+      case 'lieux': return `${pl(x.achetes, 'acheté', 'achetés')} · ${pl(x.vendus, 'vendu', 'vendus')} · bénéfice ${fm(x.benefice)}`;
+      case 'saison': return `${pl(x.n, 'vente', 'ventes')} · bénéfice ${fm(x.benefice)}`;
+      case 'dort': return texteJours(x.jours);
+      case 'dort-total': return `${pl(x.n, 'article', 'articles')} · valeur ${fm(x.valeur)}`;
+      default: return '';
+    }
+  }
+  const nomArticleDort = (a) => [a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail].filter(Boolean).join(' · ');
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
-    anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie };
+    anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie,
+    ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

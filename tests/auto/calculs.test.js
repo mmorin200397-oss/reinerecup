@@ -417,3 +417,124 @@ test('US-11.1 / choix 48 : ventes par catégorie, période tout, année, mois ; 
   assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, { annee: 2025, mois: 3 }), [{ categorie: 'Jouets', n: 1 }, { categorie: 'Robes', n: 1 }]);
   assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, { annee: 2025, mois: 4 }), []); // « gardé » n'est pas une vente
 });
+
+// ---------- Tranche 7 : statistiques (US-12, choix 51 à 58, DC-80) ----------
+const ACHATS7 = [
+  { id: 'A1', date_achat: '2025-01-10', lieu: 'Emmaüs Nord', prix_centimes: 1000 },
+  { id: 'A2', date_achat: '2025-03-05', lieu: 'emmaus  nord', prix_centimes: 600 },
+  { id: 'A3', date_achat: '2024-11-20', lieu: null, prix_centimes: 300 },
+  { id: 'A4', date_achat: '2025-06-01', lieu: 'Vide-grenier', prix_centimes: 900 },
+];
+const art7 = (id, achat, cat, sc, m, cout, enStock) => ({ id, achat_id: achat, date_achat: ACHATS7.find((a) => a.id === achat).date_achat,
+  categorie_nom: cat, sous_categorie_nom: sc, marque_nom: m, detail: `détail ${id}`, cout_centimes: cout, en_stock: enStock });
+const ARTICLES7 = [
+  art7('a1', 'A1', 'Livres', 'BD', 'Dupuis', 500, false),
+  art7('a2', 'A1', 'Livres', null, null, 500, false),
+  art7('a3', 'A2', 'Puzzles', 'Cadre', 'Djeco', 300, false),
+  art7('a4', 'A2', 'Puzzles', 'Cadre', 'Djeco', 300, true),
+  art7('a5', 'A3', 'Livres', 'BD', 'Dupuis', 300, false),
+  art7('a6', 'A4', 'Puzzles', null, 'Janod', 450, true),
+  art7('a7', 'A4', 'Puzzles', null, 'Janod', 450, false),
+];
+const SORTIES7 = [
+  { id: 's1', article_id: 'a1', motif: 'vendu', date_sortie: '2025-02-10', prix_centimes: 1500, frais_centimes: 200 },
+  { id: 's2', article_id: 'a2', motif: 'vendu', date_sortie: '2025-03-10', prix_centimes: 400, frais_centimes: null },
+  { id: 's3', article_id: 'a3', motif: 'vendu', date_sortie: '2025-03-25', prix_centimes: 700, frais_centimes: 100 },
+  { id: 's5', article_id: 'a5', motif: 'vendu', date_sortie: '2025-02-01', prix_centimes: 800, frais_centimes: 0 },
+  { id: 's7', article_id: 'a7', motif: 'perdu', date_sortie: '2025-07-01', prix_centimes: null, frais_centimes: null },
+];
+const V7 = C.ventesDetaillees(SORTIES7, ARTICLES7, ACHATS7);
+
+test('US-12 / choix 52 : une ligne par vente (pas les sorties sans vente), bénéfice = prix − frais − coût', () => {
+  assert.strictEqual(V7.length, 4);
+  const s1 = V7.find((v) => v.id === 's1');
+  assert.deepStrictEqual(s1, { id: 's1', article_id: 'a1', date_vente: '2025-02-10', date_achat: '2025-01-10', prix: 1500, frais: 200, cout: 500,
+    benefice: 800, categorie: 'Livres', sous_categorie: 'BD', marque: 'Dupuis', lieu: 'Emmaüs Nord' });
+  assert.strictEqual(V7.find((v) => v.id === 's2').benefice, -100); // vente à perte, frais absents = 0
+  assert.strictEqual(V7.find((v) => v.id === 's5').lieu, null);
+});
+
+test('US-12 / choix 51 : filtre de période (tout, année, mois) et de catégorie', () => {
+  const ids = (l) => l.map((v) => v.id).sort();
+  assert.deepStrictEqual(ids(C.filtrerVentes(V7, null, null)), ['s1', 's2', 's3', 's5']);
+  assert.deepStrictEqual(ids(C.filtrerVentes(V7, { annee: 2025, mois: 3 }, null)), ['s2', 's3']);
+  assert.deepStrictEqual(ids(C.filtrerVentes(V7, { annee: 2024 }, null)), []);
+  assert.deepStrictEqual(ids(C.filtrerVentes(V7, null, 'Puzzles')), ['s3']);
+  assert.deepStrictEqual(ids(C.filtrerVentes(V7, { annee: 2025 }, 'Livres')), ['s1', 's2', 's5']);
+});
+
+test('US-12.1 / choix 52 : rentables par catégorie, sous-catégorie, marque ; « Sans … » ; tri bénéfice puis nom', () => {
+  assert.deepStrictEqual(C.rentables(V7, 'categorie'), [
+    { nom: 'Livres', n: 3, benefice: 1200, marge: 400 }, { nom: 'Puzzles', n: 1, benefice: 300, marge: 300 }]);
+  assert.deepStrictEqual(C.rentables(V7, 'sous_categorie'), [
+    { nom: 'BD', n: 2, benefice: 1300, marge: 650 }, { nom: 'Cadre', n: 1, benefice: 300, marge: 300 },
+    { nom: 'Sans sous-catégorie', n: 1, benefice: -100, marge: -100 }]);
+  assert.deepStrictEqual(C.rentables(V7, 'marque').map((x) => x.nom), ['Dupuis', 'Djeco', 'Sans marque']);
+  // Égalité de bénéfice : par nom ; marge arrondie au centime le plus proche, symétrique pour une perte.
+  const v = (categorie, benefice) => ({ categorie, benefice });
+  assert.deepStrictEqual(C.rentables([v('Zèbre', 1), v('Zèbre', 2), v('Âne', 3)], 'categorie'),
+    [{ nom: 'Âne', n: 1, benefice: 3, marge: 3 }, { nom: 'Zèbre', n: 2, benefice: 3, marge: 2 }]);
+  assert.strictEqual(C.rentables([v('X', -1), v('X', -2)], 'categorie')[0].marge, -2);
+});
+
+test('US-12.2 / choix 53 : délai moyen de vente par catégorie, arrondi au jour, du plus rapide au plus lent', () => {
+  assert.deepStrictEqual(C.delaisDeVente(V7), [{ nom: 'Puzzles', n: 1, jours: 20 }, { nom: 'Livres', n: 3, jours: 54 }]); // (31+59+73)/3
+});
+
+test('US-12.5 / choix 56 : prix de vente moyen par catégorie, frais non déduits, du plus cher au moins cher', () => {
+  assert.deepStrictEqual(C.prixMoyens(V7), [{ nom: 'Livres', n: 3, prix: 900 }, { nom: 'Puzzles', n: 1, prix: 700 }]);
+});
+
+test('US-12.6 / choix 57 : saisonnalité, douze mois toutes années confondues', () => {
+  const s = C.saisonnalite([...V7, { ...V7[0], id: 'x', date_vente: '2023-02-14', benefice: 50 }]);
+  assert.strictEqual(s.length, 12);
+  assert.deepStrictEqual(s[1], { mois: 2, n: 3, benefice: 1350 });
+  assert.deepStrictEqual(s[2], { mois: 3, n: 2, benefice: 200 });
+  assert.deepStrictEqual(s[0], { mois: 1, n: 0, benefice: 0 });
+});
+
+test('US-12.4 / choix 55 : meilleurs lieux, regroupés sans accents ni espaces, « Lieu non noté », période et catégorie', () => {
+  assert.deepStrictEqual(C.meilleursLieux(V7, ARTICLES7, ACHATS7, null, null), [
+    { nom: 'Emmaüs Nord', achetes: 4, vendus: 3, benefice: 1000 },
+    { nom: 'Lieu non noté', achetes: 1, vendus: 1, benefice: 500 },
+    { nom: 'Vide-grenier', achetes: 2, vendus: 0, benefice: 0 }]);
+  assert.deepStrictEqual(C.meilleursLieux(V7, ARTICLES7, ACHATS7, { annee: 2025, mois: 3 }, null),
+    [{ nom: 'Emmaüs Nord', achetes: 2, vendus: 2, benefice: 200 }]);
+  assert.deepStrictEqual(C.meilleursLieux(V7, ARTICLES7, ACHATS7, { annee: 2025 }, null).find((l) => l.nom === 'Lieu non noté'),
+    { nom: 'Lieu non noté', achetes: 0, vendus: 1, benefice: 500 }); // acheté en 2024, vendu en 2025
+  assert.deepStrictEqual(C.meilleursLieux(V7, ARTICLES7, ACHATS7, null, 'Puzzles'), [
+    { nom: 'Emmaüs Nord', achetes: 2, vendus: 1, benefice: 300 }, { nom: 'Vide-grenier', achetes: 2, vendus: 0, benefice: 0 }]);
+});
+
+test('US-12.3 / choix 54 : stock qui dort, strictement plus de N jours, plus anciens d\'abord, filtre de catégorie', () => {
+  const r = C.stockQuiDort(ARTICLES7, 90, '2025-06-15', null);
+  assert.deepStrictEqual({ n: r.n, valeur: r.valeur, ids: r.articles.map((a) => a.id), jours: r.articles[0].jours }, { n: 1, valeur: 300, ids: ['a4'], jours: 102 });
+  assert.strictEqual(C.stockQuiDort(ARTICLES7, 102, '2025-06-15', null).n, 0); // 102 jours n'est pas « plus de 102 »
+  assert.deepStrictEqual(C.stockQuiDort(ARTICLES7, 10, '2025-06-15', null).articles.map((a) => a.id), ['a4', 'a6']);
+  assert.strictEqual(C.stockQuiDort(ARTICLES7, 10, '2025-06-15', 'Livres').n, 0);
+});
+
+test('choix 54 : nombre de jours du stock qui dort, de 1 à 3 650', () => {
+  assert.deepStrictEqual(C.lireJours('90'), { jours: 90 });
+  assert.deepStrictEqual(C.lireJours(' 3650 '), { jours: 3650 });
+  for (const t of ['', '0', '3651', 'abc', '12,5', '-4']) assert.deepStrictEqual(C.lireJours(t), { erreur: 'Indique un nombre de jours entre 1 et 3 650' }, t);
+});
+
+test('US-12.7 / choix 58 : seuil de 3 ventes', () => {
+  assert.strictEqual(C.ASSEZ_DE_VENTES, 3);
+});
+
+test('US-12 / DC-81 : textes des lignes de statistiques (pluriels, montants)', () => {
+  const nb = (s) => s.replace(/\s/g, ' ');
+  assert.strictEqual(nb(C.texteStat('rentables', { n: 3, benefice: 1200, marge: 400 })), '3 vendus · bénéfice 12,00 € · marge 4,00 €');
+  assert.strictEqual(nb(C.texteStat('rentables', { n: 1, benefice: -100, marge: -100 })), '1 vendu · bénéfice -1,00 € · marge -1,00 €');
+  assert.strictEqual(nb(C.texteStat('delais', { n: 1, jours: 1 })), '1 vente · 1 jour en moyenne');
+  assert.strictEqual(nb(C.texteStat('delais', { n: 3, jours: 54 })), '3 ventes · 54 jours en moyenne');
+  assert.strictEqual(nb(C.texteStat('prix', { n: 2, prix: 900 })), '2 ventes · 9,00 € en moyenne');
+  assert.strictEqual(nb(C.texteStat('lieux', { achetes: 1, vendus: 0, benefice: 0 })), '1 acheté · 0 vendu · bénéfice 0,00 €');
+  assert.strictEqual(nb(C.texteStat('lieux', { achetes: 4, vendus: 3, benefice: 1000 })), '4 achetés · 3 vendus · bénéfice 10,00 €');
+  assert.strictEqual(nb(C.texteStat('saison', { n: 0, benefice: 0 })), '0 vente · bénéfice 0,00 €');
+  assert.strictEqual(nb(C.texteStat('dort', { jours: 102 })), '102 jours');
+  assert.strictEqual(nb(C.texteStat('dort-total', { n: 2, valeur: 750 })), '2 articles · valeur 7,50 €');
+  assert.strictEqual(C.nomArticleDort({ categorie_nom: 'Livres', sous_categorie_nom: null, marque_nom: 'Dupuis', detail: 'Tintin' }), 'Livres · Dupuis · Tintin');
+});

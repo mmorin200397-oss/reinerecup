@@ -235,6 +235,30 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  // Bug trouvé à la tranche 7 : deux rechargements croisés ; l'ancien finit d'abord, le récent était jeté (liste périmée).
+  test(`[${nav}] DC-19 : un rechargement plus ancien qui finit d'abord n'efface pas le plus récent`, { skip }, async () => {
+    const lieu = `Croisé ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrir(nav, cfg.comptes.lea);
+    try {
+      await p.locator('#onglets').waitFor();
+      let n = 0, premierLu;
+      const lu = new Promise((r) => { premierLu = r; });
+      // La réponse est lue tout de suite au serveur, puis rendue en retard : 1re après 800 ms, 2e après 1 600 ms.
+      await p.route('**/rest/v1/achats_resume*', async (route) => {
+        const k = ++n;
+        const rep = await route.fetch();
+        if (k === 1) premierLu();
+        await new Promise((r) => setTimeout(r, k === 1 ? 800 : k === 2 ? 1600 : 0));
+        await route.fulfill({ response: rep });
+      });
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await lu; // la 1re lecture est faite au serveur, sans le nouvel achat
+      await enregistrerParApi({ lieu, prix_centimes: 300 });
+      await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      await p.locator('.achat', { hasText: lieu }).waitFor({ timeout: 8000 });
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] DC-19 : retour dans l'appli recharge la liste ; texte piégé affiché tel quel`, { skip }, async () => {
     const lieu = `<b>piège</b> "${nav}" ${S}`;
     const { ctx, page: p } = await ouvrirAchats(nav, cfg.comptes.lea);
@@ -1405,6 +1429,105 @@ for (const nav of ['chromium', 'webkit']) {
       // Année en cours : de janvier au mois en cours (choix 49).
       await choisirAnnee(p, new Date().getFullYear());
       assert.strictEqual(await p.locator('#courbe .point').count(), new Date().getMonth() + 1);
+      assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas plus large que l\'écran');
+      assert.strictEqual(alerte, false, 'aucun script du nom piégé exécuté');
+    } finally { await ctx.close(); }
+  });
+}
+
+// Tranche 7 : statistiques (US-12, choix 50 à 58). Année inventée 2003 ; catégorie et lieu propres à l'exécution :
+// le filtre de catégorie isole le jeu de test. Attendus recalculés depuis la base avec les fonctions pures.
+const AN7 = 2003;
+async function donneesStats() {
+  const [achats, sorties, articles] = await Promise.all([
+    toutLireSecret('/rest/v1/achats_resume?select=id,date_achat,lieu,prix_centimes'),
+    toutLireSecret('/rest/v1/sorties?select=id,article_id,motif,date_sortie,prix_centimes,frais_centimes'),
+    toutLireSecret('/rest/v1/articles_etat?select=id,achat_id,date_achat,categorie_nom,sous_categorie_nom,marque_nom,detail,cout_centimes,en_stock'),
+  ]);
+  return { achats, sorties, articles, ventes: C.ventesDetaillees(sorties, articles, achats) };
+}
+// Un lot de 4 articles en mars 2003 (coût 5,00 € chacun) ; 3 vendus en mai et juin, 1 reste en stock.
+async function preparerStats(m) {
+  const cat = `<img src=x onerror=alert(1)> ${m}`;
+  await enregistrerParApi({ lieu: `Stats ${m}`, date_achat: `${AN7}-03-10`, prix_centimes: 2000, articles: [
+    { categorie: cat, sous_categorie: `Sc ${m}`, marque: `Mq ${m}`, detail: `Stat ${m}`, quantite: 3 },
+    { categorie: cat, detail: `Stat ${m} seul` }] });
+  const lys = await lysApi();
+  // L'article « seul » (sans sous-catégorie ni marque) est toujours vendu : « Sans marque » apparaît à coup sûr.
+  const lus = (await appel(cfg, `/rest/v1/articles?select=id,detail&detail=like.*${encodeURIComponent(`Stat ${m}`)}*`, { qui: 'secret' })).data;
+  const arts = lus.sort((x, y) => (x.detail.endsWith('seul') ? -1 : y.detail.endsWith('seul') ? 1 : x.id < y.id ? -1 : 1)).map((a) => a.id);
+  assert.strictEqual(arts.length, 4);
+  const ventes = [['05-02', 1500, 200], ['05-20', 300, 0], ['06-11', 900, 100]];
+  for (let k = 0; k < 3; k += 1) {
+    const [j, prix, frais] = ventes[k];
+    const r = await appel(cfg, '/rest/v1/rpc/enregistrer_sortie', { qui: lys.jeton, methode: 'POST', corps: { p: { id: require('node:crypto').randomUUID(),
+      article_id: arts[k], motif: 'vendu', date_sortie: `${AN7}-${j}`, prix_centimes: prix, frais_centimes: frais, encaisse_par: lys.id } } });
+    assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  }
+  return cat;
+}
+const lignesStat = async (p, cle) => {
+  const vus = [];
+  for (const l of await p.locator(`[data-stat="${cle}"] .ligne-stat`).all()) vus.push([net(await l.locator('.nom').innerText()), net(await l.locator('.valeurs').innerText())]);
+  return vus;
+};
+const attenduLignes = (l, type, nom = (x) => x.nom) => l.map((x) => [net(nom(x)), net(C.texteStat(type, x))]);
+const PAS_ASSEZ = 'Pas encore assez de ventes';
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-12.1 à 12.7 / choix 50 à 58 : statistiques par période et catégorie, seuil de 3 ventes, stock qui dort réglable`, { skip }, async () => {
+    const cat = await preparerStats(`T${S}${nav[0]}`);
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      let alerte = false;
+      p.on('dialog', async (d) => { alerte = true; await d.dismiss(); });
+      await p.getByRole('button', { name: 'Statistiques', exact: true }).click();
+      assert.strictEqual(await p.getByRole('button', { name: 'Statistiques', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.strictEqual(await p.getByLabel('Période', { exact: true }).inputValue(), 'tout', 'période « Tout » à l\'ouverture (choix 51)');
+      await p.getByLabel('Année', { exact: true }).selectOption(String(AN7));
+      await p.getByLabel('Catégorie', { exact: true }).selectOption({ label: cat });
+      await p.waitForFunction((c) => document.getElementById('stats')?.dataset.categorie === c, cat);
+      const d = await donneesStats();
+      const v = C.filtrerVentes(d.ventes, null, cat);
+      assert.strictEqual(v.length, 3, 'jeu de test : 3 ventes');
+      for (const champ of ['categorie', 'sous_categorie', 'marque']) {
+        assert.deepStrictEqual(await lignesStat(p, `rentables-${champ}`), attenduLignes(C.rentables(v, champ), 'rentables'), `rentables ${champ}`);
+      }
+      assert.ok((await lignesStat(p, 'rentables-marque')).some(([n]) => n === 'Sans marque'));
+      assert.deepStrictEqual(await lignesStat(p, 'delais'), attenduLignes(C.delaisDeVente(v), 'delais'));
+      assert.deepStrictEqual(await lignesStat(p, 'prix'), attenduLignes(C.prixMoyens(v), 'prix'));
+      assert.deepStrictEqual(await lignesStat(p, 'lieux'), attenduLignes(C.meilleursLieux(d.ventes, d.articles, d.achats, null, cat), 'lieux'));
+      assert.deepStrictEqual(await lignesStat(p, 'saison'), attenduLignes(C.saisonnalite(v), 'saison', (x) => NOMS_MOIS[x.mois - 1].replace(/^./, (c) => c.toUpperCase())));
+      const dort = C.stockQuiDort(d.articles, 90, C.dateDuJour(), cat);
+      assert.strictEqual(dort.n, 1, 'jeu de test : 1 article qui dort');
+      assert.strictEqual(net(await p.locator('[data-stat="dort"] .total-dort').innerText()), net(C.texteStat('dort-total', dort)));
+      assert.deepStrictEqual(await lignesStat(p, 'dort'), attenduLignes(dort.articles, 'dort', C.nomArticleDort));
+      assert.ok(await p.locator('[data-stat="rentables-categorie"] .nom', { hasText: cat }).count() === 1, 'nom piégé affiché en texte');
+      // Avril 2003 : aucune vente, chaque statistique de vente dit « pas assez » ; le stock qui dort reste.
+      await p.getByLabel('Période', { exact: true }).selectOption('4');
+      await p.waitForFunction(() => document.getElementById('stats')?.dataset.periode === '4');
+      for (const cle of ['rentables-categorie', 'rentables-sous_categorie', 'rentables-marque', 'delais', 'lieux', 'prix']) {
+        assert.strictEqual(net(await p.locator(`[data-stat="${cle}"] .pas-assez`).innerText()), PAS_ASSEZ, cle);
+      }
+      assert.strictEqual(await p.locator('[data-stat="saison"] .ligne-stat').count(), 12, 'saisonnalité : toutes années, la période est ignorée (choix 57)');
+      assert.strictEqual(await p.locator('[data-stat="dort"] .ligne-stat').count(), 1);
+      // N réglable : refusé hors de 1 à 3 650 (ancien N gardé), accepté sinon.
+      const jours = p.getByLabel('Stock qui dort depuis plus de (jours)', { exact: true });
+      await jours.fill('0'); await jours.press('Tab');
+      assert.strictEqual(net(await p.locator('#msg-jours').innerText()), 'Indique un nombre de jours entre 1 et 3 650');
+      assert.strictEqual(await jours.inputValue(), '0', 'la saisie refusée reste visible pour être corrigée');
+      assert.strictEqual(await p.locator('[data-stat="dort"]').getAttribute('data-jours'), '90', 'ancien N gardé');
+      await jours.fill('3650'); await jours.press('Tab');
+      await p.locator('[data-stat="dort"][data-jours="3650"]').waitFor();
+      const dort2 = C.stockQuiDort(d.articles, 3650, C.dateDuJour(), cat);
+      assert.strictEqual(await p.locator('[data-stat="dort"] .ligne-stat').count(), Math.min(50, dort2.n));
+      assert.strictEqual(net(await p.locator('#msg-jours').innerText()), '');
+      // Retour à « Mois » : la page mensuelle est là ; le choix reste au rechargement de l'écran.
+      await p.getByRole('button', { name: 'Mois', exact: true }).click();
+      await p.locator('#bilan-mois').waitFor();
+      await p.getByRole('button', { name: 'Statistiques', exact: true }).click();
+      assert.strictEqual(await p.getByLabel('Catégorie', { exact: true }).inputValue(), cat, 'catégorie gardée');
       assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas plus large que l\'écran');
       assert.strictEqual(alerte, false, 'aucun script du nom piégé exécuté');

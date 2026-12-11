@@ -133,3 +133,10 @@ button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
 #courbe .point { fill: #fff; stroke: var(--accent); stroke-width: 2; }
 #courbe .point.choisi { fill: var(--accent); }
 .valeur-courbe { font-weight: 700; }
+/* Statistiques (tranche 7, DC-81) : deux boutons de vue, listes chiffrées lisibles sur 360 px. */
+.choix-vue { grid-template-columns: repeat(2, 1fr); }
+.stat { margin-top: 16px; }
+.ligne-stat { display: flex; flex-direction: column; gap: 2px; }
+.ligne-stat .nom { font-weight: 600; overflow-wrap: anywhere; }
+.ligne-stat .valeurs { color: #444; }
+.total-dort { font-weight: 600; }
