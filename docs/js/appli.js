@@ -1,4 +1,4 @@
-// Écrans des tranches 1 et 2 (DC-19, DC-34) : connexion, onglets, stock, vente ou sortie, achats, détail, saisie.
+// Écrans des tranches 1 à 3 (DC-19, DC-34, DC-42) : connexion, onglets, stock, vente ou sortie, achats, détail, fiche, saisie, corrections.
 // Tout texte venu de la base ou de la saisie passe par echapper() avant d'être affiché.
 (function () {
   'use strict';
@@ -16,11 +16,12 @@
     profils: [],
     listes: { categories: [], sous: [], marques: [], liens: [], lieux: [] },
     achats: [], nbAffiches: PAGE, finDeListe: false,
-    vue: 'aucune', // connexion | interdit | message | stock | achats | detail | saisie (achat ou vente)
+    vue: 'aucune', // connexion | interdit | message | stock | achats | detail | fiche | saisie (achat, vente ou correction)
     achatOuvert: null,
+    articleOuvert: null, // id de l'article dont la fiche est ouverte
     onglet: 'stock', // l'appli s'ouvre sur le stock (choix 18)
     // Filtres, tri et bandeau vivent ici, jamais relus dans le DOM : ils survivent aux rechargements (DC-33).
-    stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '' },
+    stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
   function montrerBarre(oui) {
@@ -60,6 +61,45 @@
     if (estSessionExpiree(err)) return 'Reconnecte-toi';
     const detail = err && err.message ? err.message : 'erreur inconnue';
     return ecriture ? `Enregistrement refusé : ${detail}` : `Chargement impossible : ${detail}`;
+  }
+  const SUPPRIMEE = 'Cette saisie a été supprimée sur l\'autre téléphone';
+  const LOT_CHANGE = 'Ce lot a changé sur l\'autre téléphone : relis avant de supprimer';
+  // Saisie supprimée par l'autre téléphone pendant qu'on la corrigeait ou la vendait (DC-42, RD-1).
+  function estSupprimee(err) {
+    return Boolean(err && (err.code === 'P0002' || /Article inconnu/.test(err.message || '')));
+  }
+  // Appel d'une fonction de la base : une panne réseau rend { error } comme les autres refus.
+  async function rpc(nom, args) {
+    try { return await db.rpc(nom, args); } catch (x) { return { data: null, error: x }; }
+  }
+
+  // ---------- Confirmation dans la page, jamais window.confirm (DC-42) ----------
+  // action() rend un message à afficher si elle échoue ; sinon elle a déjà changé d'écran.
+  function confirmer(texte, oui, action) {
+    const ancienne = document.getElementById('confirmation');
+    if (ancienne) ancienne.remove();
+    const zone = document.createElement('div');
+    zone.id = 'confirmation';
+    zone.className = 'confirmation';
+    zone.setAttribute('role', 'alertdialog');
+    zone.setAttribute('aria-labelledby', 'conf-texte');
+    zone.innerHTML = `<p id="conf-texte">${e(texte)}</p>
+      <div class="actions"><button type="button" class="danger" id="conf-oui">${e(oui)}</button>
+      <button type="button" class="secondaire" id="conf-non">Non</button></div>`;
+    ecran.prepend(zone);
+    const zoneMsg = () => document.getElementById('msg') || document.getElementById('stock-msg');
+    if (zoneMsg()) zoneMsg().textContent = '';
+    const boutons = zone.querySelectorAll('button');
+    zone.querySelector('#conf-non').addEventListener('click', () => zone.remove());
+    zone.querySelector('#conf-oui').addEventListener('click', async () => {
+      boutons.forEach((b) => { b.disabled = true; });
+      const erreur = await action();
+      if (!zone.isConnected) return;
+      boutons.forEach((b) => { b.disabled = false; });
+      if (erreur && zoneMsg()) zoneMsg().textContent = erreur;
+    });
+    window.scrollTo(0, 0);
+    zone.querySelector('#conf-non').focus();
   }
 
   // ---------- Connexion ----------
@@ -181,7 +221,8 @@
 
   // Recharge les listes et les données de l'onglet, puis réaffiche l'écran courant. Jamais pendant une saisie (DC-19).
   async function recharger() {
-    if (!etat.moi || etat.vue === 'saisie') return;
+    // Ni pendant une saisie, ni pendant une confirmation (elle disparaîtrait sous le doigt).
+    if (!etat.moi || etat.vue === 'saisie' || document.getElementById('confirmation')) return;
     const g = gen;
     const stock = etat.onglet === 'stock';
     let articles;
@@ -193,6 +234,7 @@
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
     if (stock) { etat.stock.articles = articles; return afficherStock(); }
+    if (etat.vue === 'fiche' && etat.articleOuvert) return ouvrirArticle(etat.articleOuvert);
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
   }
@@ -206,6 +248,7 @@
     }
     etat.onglet = nom;
     etat.stock.bandeau = ''; // le bandeau se vide au changement d'onglet
+    etat.stock.derniereSortie = null;
     majOnglets();
     if (nom === 'stock') afficherStock(); else afficherAchats(); // données en mémoire tout de suite, puis rechargées
     recharger();
@@ -233,6 +276,7 @@
     const choix = C.choixFiltres(s.articles, f.categorie);
     ecran.innerHTML = `
       <p class="bandeau" role="status" id="bandeau">${e(s.bandeau)}</p>
+      ${s.bandeau && s.derniereSortie ? `<button type="button" id="btn-annuler-vente" class="secondaire">${s.derniereSortie.motif === 'vendu' ? 'Annuler cette vente' : 'Remettre en stock'}</button>` : ''}
       <p class="erreur" role="alert" id="stock-msg">${e(alerte || '')}</p>
       <p class="resume" id="stock-resume">${e(`${pluriel(tout.nombre, 'article', 'articles')} en stock, valeur ${C.formatMontant(tout.valeurCentimes)}`)}</p>
       <div class="filtres">
@@ -251,6 +295,19 @@
       if (cle === 'categorie') s.filtres.sousCategorie = ''; // changer de catégorie remet « toutes »
       s.nbAffiches = PAGE;
     };
+    // Erreur de toucher juste après une vente : l'annuler tout de suite (DC-42).
+    const annulerVente = document.getElementById('btn-annuler-vente');
+    if (annulerVente) annulerVente.addEventListener('click', () => {
+      const sortie = s.derniereSortie;
+      confirmer(C.texteConfirmationAnnulation(sortie), 'Oui, remettre en stock', async () => {
+        const { error } = await rpc('annuler_sortie', { p_id: sortie.id });
+        if (error) return messageErreur(error, true);
+        s.bandeau = '';
+        s.derniereSortie = null;
+        afficherStock();
+        recharger();
+      });
+    });
     document.getElementById('f-categorie').addEventListener('change', (ev) => { changer('categorie', ev.target.value); afficherStock(); });
     document.getElementById('f-sous').addEventListener('change', (ev) => { changer('sousCategorie', ev.target.value); dessinerResultats(); });
     document.getElementById('f-marque').addEventListener('change', (ev) => { changer('marque', ev.target.value); dessinerResultats(); });
@@ -298,15 +355,18 @@
 
   // ---------- Vente ou sortie d'un article (DC-29, DC-30, DC-34, DC-36) ----------
   const MOTIFS = [['vendu', 'Vendu'], ['donne', 'Donné'], ['perdu', 'Perdu'], ['garde', 'Gardé']];
-  function afficherVente(a) {
+  // sortie : la vente ou sortie à corriger, depuis la fiche (tranche 3) ; absente, nouvelle vente depuis le stock.
+  function afficherVente(a, sortie) {
     changerVue('saisie'); // même garde que la saisie d'achat : ni rechargement ni « Rafraîchir » n'effacent la saisie
-    etat.stock.bandeau = '';
-    const idEnvoi = C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
+    if (!sortie) { etat.stock.bandeau = ''; etat.stock.derniereSortie = null; }
+    const idEnvoi = sortie ? sortie.id : C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
     const aujourdhui = C.dateDuJour();
-    let motif = 'vendu';
+    let motif = sortie ? sortie.motif : 'vendu';
+    const texteBouton = () => (sortie ? 'Enregistrer' : motif === 'vendu' ? 'Enregistrer la vente' : 'Sortir du stock');
+    const encaisse = sortie && sortie.encaisse_par ? sortie.encaisse_par : etat.moi.id;
     ecran.innerHTML = `
       <form id="f-vente" class="formulaire" novalidate>
-        <h2>Vendre ou sortir</h2>
+        <h2>${sortie ? 'Modifier la vente' : 'Vendre ou sortir'}</h2>
         <div class="rappel">
           <p><strong>${e(nomArticle(a))}</strong></p>
           ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
@@ -315,16 +375,16 @@
         <div class="motifs" role="group" aria-label="Motif">
           ${MOTIFS.map(([v, t]) => `<button type="button" data-motif="${v}" aria-pressed="${v === motif}">${t}</button>`).join('')}
         </div>
-        <label>Date<input type="date" name="date_sortie" value="${e(aujourdhui)}" min="${e(a.date_achat)}" max="${e(aujourdhui)}" required></label>
-        <div id="champs-vente" class="formulaire">
-          <label>Prix de vente<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50"></label>
-          <label>Frais<input name="frais" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label>Date<input type="date" name="date_sortie" value="${e(sortie ? sortie.date_sortie : aujourdhui)}" min="${e(a.date_achat)}" max="${e(aujourdhui)}" required></label>
+        <div id="champs-vente" class="formulaire"${motif === 'vendu' ? '' : ' hidden'}>
+          <label>Prix de vente<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50" value="${e(sortie ? C.montantSaisie(sortie.prix_centimes) : '')}"></label>
+          <label>Frais<input name="frais" inputmode="decimal" autocomplete="off" placeholder="0" value="${e(sortie ? C.montantSaisie(sortie.frais_centimes) : '')}"></label>
           <label>Encaissé par<select name="encaisse_par">${etat.profils.map((p) =>
-            `<option value="${e(p.id)}"${p.id === etat.moi.id ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
+            `<option value="${e(p.id)}"${p.id === encaisse ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
         </div>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="button" id="btn-retour-stock" class="secondaire" hidden>Retour au stock</button>
-        <button type="submit" class="principal">Enregistrer la vente</button>
+        <button type="submit" class="principal">${texteBouton()}</button>
         <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
       </form>`;
     const f = document.getElementById('f-vente');
@@ -335,10 +395,11 @@
       motif = b.dataset.motif;
       f.querySelectorAll('[data-motif]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       document.getElementById('champs-vente').hidden = motif !== 'vendu';
-      bouton.textContent = motif === 'vendu' ? 'Enregistrer la vente' : 'Sortir du stock';
+      bouton.textContent = texteBouton();
     }));
     const retourStock = () => {
       if (!etat.moi) return afficherConnexion('Reconnecte-toi');
+      if (sortie) return ouvrirArticle(a.id);
       afficherStock(); // tout de suite, avec le stock en mémoire : la vente quitte l'écran sans attendre le réseau
       recharger();
     };
@@ -363,19 +424,22 @@
       bouton.disabled = true;
       annuler.disabled = true; // la réponse redessine l'écran : rien ne doit l'avoir quitté avant
       let data, err;
-      try { ({ data, error: err } = await db.rpc('enregistrer_sortie', { p })); } catch (x) { err = x; }
+      ({ data, error: err } = await rpc(sortie ? 'modifier_sortie' : 'enregistrer_sortie', { p }));
       bouton.disabled = false;
       annuler.disabled = false;
       if (err) {
-        if (err.code === '23505') {
-          msg.textContent = 'Cet article n\'est plus en stock : il a été vendu ou sorti sur l\'autre téléphone';
+        if (sortie && estSupprimee(err)) return retourListe(SUPPRIMEE);
+        if (err.code === '23505' || estSupprimee(err)) {
+          msg.textContent = err.code === '23505' ? 'Cet article n\'est plus en stock : il a été vendu ou sorti sur l\'autre téléphone' : SUPPRIMEE;
           etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id); // il n'est plus en stock
           document.getElementById('btn-retour-stock').hidden = false;
         } else msg.textContent = messageErreur(err, true);
         return;
       }
+      if (sortie) return ouvrirArticle(a.id);
       // Bandeau d'après la réponse de la base, pas d'après le formulaire (DC-29 étape 7, DC-30).
       etat.stock.bandeau = C.texteBandeau(data);
+      etat.stock.derniereSortie = data;
       const g = changerVue('stock');
       // Tout de suite, avec le stock en mémoire moins l'article : l'écran de vente part sans attendre le réseau.
       etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id);
@@ -399,9 +463,10 @@
     return n === 1 ? '1 article' : `${n} articles`;
   }
 
-  function afficherAchats() {
+  function afficherAchats(alerte) {
     changerVue('achats');
     etat.achatOuvert = null;
+    etat.articleOuvert = null;
     const lignes = etat.achats.map((a) => `
       <li><button type="button" class="achat" data-id="${e(a.id)}">
         <span class="haut"><span>${e(C.formatDate(a.date_achat))}</span><span class="prix">${e(C.formatMontant(a.prix_centimes))}</span></span>
@@ -410,6 +475,7 @@
     ecran.innerHTML = `
       <button type="button" id="btn-nouvel" class="principal">Nouvel achat</button>
       <h2>Achats</h2>
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
       ${etat.achats.length ? `<ul class="liste">${lignes}</ul>` : '<p class="discret">Aucun achat pour l\'instant.</p>'}
       ${etat.finDeListe ? '' : '<button type="button" id="btn-plus" class="secondaire">Voir plus</button>'}`;
     document.getElementById('btn-nouvel').addEventListener('click', () => afficherSaisie(null));
@@ -423,37 +489,195 @@
     });
   }
 
-  // ---------- Détail d'un achat ----------
-  async function ouvrirDetail(id) {
+  // ---------- Détail d'un achat (DC-42) : coûts et états lus en base (articles_etat) ----------
+  async function ouvrirDetail(id, alerte) {
     const g = changerVue('detail');
     const [ra, rart] = await Promise.all([
-      db.from('achats_resume').select('id, date_achat, lieu, prix_centimes, paye_par_prenom, detail, nb_articles').eq('id', id).maybeSingle(),
-      db.from('articles').select('id, rang, cree_le, detail, categories(nom), sous_categories(nom), marques(nom)')
+      db.from('achats_resume').select('id, date_achat, lieu, prix_centimes, paye_par, paye_par_prenom, detail, nb_articles, nb_sorties, cree_par, cree_le, modifie_par, modifie_le')
+        .eq('id', id).maybeSingle(),
+      db.from('articles_etat').select('id, rang, cree_le, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock')
         .eq('achat_id', id).order('rang').order('cree_le').order('id'),
     ]);
     if (g !== gen) return;
     const err = ra.error || rart.error;
     if (err) return afficherMessage(messageErreur(err));
-    if (!ra.data) return afficherAchats();
+    if (!ra.data) return retourListe(SUPPRIMEE);
     const a = ra.data;
     etat.achatOuvert = a;
-    const couts = C.coutsDesArticles(a.prix_centimes, rart.data);
-    const articles = rart.data.map((x) => {
-      const nom = [x.categories && x.categories.nom, x.sous_categories && x.sous_categories.nom, x.marques && x.marques.nom].filter(Boolean).join(' · ');
-      return `<li class="article"><span>${e(nom)}${x.detail ? `<br><span class="discret">${e(x.detail)}</span>` : ''}</span>
-        <span class="cout">${e(C.formatMontant(couts[x.id]))}</span></li>`;
-    }).join('');
+    etat.articleOuvert = null;
+    const articles = rart.data.map((x) => `
+      <li class="article"><button type="button" data-id="${e(x.id)}">
+        <span class="nom">${e(nomArticle(x))}${x.detail ? `<span class="discret">${e(x.detail)}</span>` : ''}${x.en_stock ? '' : '<span class="discret">Sorti du stock</span>'}</span>
+        <span class="cout">${e(C.formatMontant(x.cout_centimes))}</span>
+      </button></li>`).join('');
     ecran.innerHTML = `
       <button type="button" id="btn-retour" class="secondaire">Retour</button>
       <h2>Achat du ${e(C.formatDate(a.date_achat))}</h2>
       <p>${e(a.lieu || 'Lieu non indiqué')} · ${e(C.formatMontant(a.prix_centimes))} · payé par ${e(a.paye_par_prenom)}</p>
       ${a.detail ? `<p class="discret">${e(a.detail)}</p>` : ''}
+      <p class="discret" id="qui">${e(C.texteQui(etat.profils, a))}</p>
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      <div class="actions">
+        <button type="button" id="btn-modifier" class="secondaire">Modifier l'achat</button>
+        <button type="button" id="btn-supprimer" class="danger">Supprimer l'achat</button>
+      </div>
       <h3>${rart.data.length ? texteArticles(a.nb_articles) : 'Articles : à trier'}</h3>
-      ${rart.data.length < a.nb_articles ? `<p class="erreur">Seuls ${rart.data.length} articles sur ${a.nb_articles} sont affichés : les coûts ci-dessous sont faux.</p>` : ''}
+      ${rart.data.length < a.nb_articles ? `<p class="erreur">Seuls ${rart.data.length} articles sur ${a.nb_articles} sont affichés.</p>` : ''}
       <ul class="liste">${articles}</ul>
       <button type="button" id="btn-ajouter" class="principal">Ajouter des articles</button>`;
-    document.getElementById('btn-retour').addEventListener('click', afficherAchats);
+    document.getElementById('btn-retour').addEventListener('click', () => { afficherAchats(); recharger(); });
     document.getElementById('btn-ajouter').addEventListener('click', () => afficherSaisie(a));
+    document.getElementById('btn-modifier').addEventListener('click', () => afficherModifAchat(a));
+    document.getElementById('btn-supprimer').addEventListener('click', () => confirmer(
+      C.texteConfirmationAchat(a.date_achat, a.nb_articles, a.nb_sorties), 'Oui, supprimer', async () => {
+        // Nombres montés dans la confirmation : la base refuse s'ils ont changé (DC-41, RR001).
+        const { error } = await rpc('supprimer_achat', { p_id: a.id, p_articles: a.nb_articles, p_sorties: a.nb_sorties });
+        if (error && error.code === 'RR001') return void ouvrirDetail(a.id, LOT_CHANGE);
+        if (error) return messageErreur(error, true);
+        retourListe();
+      }));
+    ecran.querySelectorAll('.article button').forEach((b) => b.addEventListener('click', () => ouvrirArticle(b.dataset.id)));
+  }
+
+  // Retour à la liste des achats, rechargée, avec un message éventuel.
+  async function retourListe(alerte) {
+    etat.achatOuvert = null;
+    etat.articleOuvert = null;
+    const g = changerVue('achats');
+    try { await chargerAchats(); } catch (x) { if (g === gen) afficherMessage(messageErreur(x)); return; }
+    if (g === gen) afficherAchats(alerte);
+  }
+
+  // ---------- Fiche d'un article (DC-42) ----------
+  async function ouvrirArticle(id, alerte) {
+    const g = changerVue('fiche');
+    const [ra, rs] = await Promise.all([
+      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
+        .eq('id', id).maybeSingle(),
+      db.from('sorties').select('id, motif, date_sortie, prix_centimes, frais_centimes, encaisse_par, cree_par, cree_le, modifie_par, modifie_le')
+        .eq('article_id', id).maybeSingle(),
+    ]);
+    if (g !== gen) return;
+    const err = ra.error || rs.error;
+    if (err) return afficherMessage(messageErreur(err));
+    if (!ra.data) return retourListe(SUPPRIMEE);
+    const a = ra.data;
+    const s = rs.data;
+    etat.articleOuvert = a.id;
+    const vendu = s && s.motif === 'vendu';
+    const quiSortie = s ? C.texteQui(etat.profils, s) : '';
+    ecran.innerHTML = `
+      <button type="button" id="btn-retour" class="secondaire">Retour</button>
+      <h2>Article</h2>
+      <div class="rappel">
+        <p><strong>${e(nomArticle(a))}</strong></p>
+        ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+        <p class="discret">${e(`Acheté le ${C.formatDate(a.date_achat)} · coût ${C.formatMontant(a.cout_centimes)}`)}</p>
+      </div>
+      <p id="etat-article">${e(C.texteSortie(s, etat.profils))}</p>
+      <p class="discret" id="qui">${e(C.texteQui(etat.profils, a))}</p>
+      ${s ? `<p class="discret" id="qui-sortie">${e(`${vendu ? 'Vente' : 'Sortie'} : ${quiSortie.charAt(0).toLowerCase()}${quiSortie.slice(1)}`)}</p>` : ''}
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      <div class="actions">
+        <button type="button" id="btn-modifier" class="secondaire">Modifier l'article</button>
+        <button type="button" id="btn-supprimer" class="danger">Supprimer l'article</button>
+      </div>
+      ${s ? `<div class="actions">
+        <button type="button" id="btn-modifier-vente" class="secondaire">${vendu ? 'Modifier la vente' : 'Modifier la sortie'}</button>
+        <button type="button" id="btn-annuler-vente" class="danger">${vendu ? 'Annuler la vente' : 'Remettre en stock'}</button>
+      </div>` : ''}`;
+    document.getElementById('btn-retour').addEventListener('click', () => ouvrirDetail(a.achat_id));
+    document.getElementById('btn-modifier').addEventListener('click', () => afficherModifArticle(a));
+    document.getElementById('btn-supprimer').addEventListener('click', () => confirmer(
+      C.texteConfirmationArticle(s), 'Oui, supprimer', async () => {
+        const { error } = await rpc('supprimer_article', { p_id: a.id, p_sorties: s ? 1 : 0 });
+        if (error && error.code === 'RR001') return void ouvrirArticle(a.id, LOT_CHANGE);
+        if (error) return messageErreur(error, true);
+        ouvrirDetail(a.achat_id);
+      }));
+    if (!s) return;
+    document.getElementById('btn-modifier-vente').addEventListener('click', () => afficherVente(a, s));
+    document.getElementById('btn-annuler-vente').addEventListener('click', () => confirmer(
+      C.texteConfirmationAnnulation(s), 'Oui, remettre en stock', async () => {
+        const { error } = await rpc('annuler_sortie', { p_id: s.id });
+        if (error) return messageErreur(error, true);
+        ouvrirArticle(a.id);
+      }));
+  }
+
+  // ---------- Corrections (DC-42) : mêmes champs et contrôles que la saisie, préremplis ----------
+  function quitterCorrection(suite) {
+    if (!etat.moi) return afficherConnexion('Reconnecte-toi');
+    suite();
+  }
+  function afficherModifAchat(a) {
+    changerVue('saisie');
+    ecran.innerHTML = `
+      <form id="f-saisie" class="formulaire" novalidate>
+        <h2>Modifier l'achat</h2>
+        ${htmlChampsAchat(a)}
+        <p class="erreur" role="alert" id="msg"></p>
+        <button type="submit" class="principal">Enregistrer</button>
+        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
+      </form>`;
+    const f = document.getElementById('f-saisie');
+    f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+    document.getElementById('btn-annuler').addEventListener('click', () => quitterCorrection(() => ouvrirDetail(a.id)));
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      const lu = lireChampsAchat(f);
+      if (lu.erreur) { msg.textContent = lu.erreur; return; }
+      const bouton = f.querySelector('[type=submit]');
+      const annuler = document.getElementById('btn-annuler');
+      bouton.disabled = true; annuler.disabled = true;
+      const { error } = await rpc('modifier_achat', { p: { id: a.id, ...lu.valeurs } });
+      bouton.disabled = false; annuler.disabled = false;
+      if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
+      if (error) { msg.textContent = messageErreur(error, true); return; }
+      ouvrirDetail(a.id);
+    });
+  }
+  function afficherModifArticle(a) {
+    changerVue('saisie');
+    ecran.innerHTML = `
+      <form id="f-saisie" class="formulaire" novalidate>
+        <h2>Modifier l'article</h2>
+        <datalist id="dl-cat">${options(etat.listes.categories.map((c) => c.nom))}</datalist>
+        <label>Catégorie<input name="categorie" list="dl-cat" maxlength="200" autocomplete="off" value="${e(a.categorie_nom || '')}"></label>
+        <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-m" maxlength="200" autocomplete="off" value="${e(a.sous_categorie_nom || '')}"></label>
+        <datalist id="dl-sous-m">${options(sousPour(a.categorie_nom || ''))}</datalist>
+        <label>Marque<input name="marque" list="dl-marque-m" maxlength="200" autocomplete="off" value="${e(a.marque_nom || '')}"></label>
+        <datalist id="dl-marque-m">${options(marquesPour(a.categorie_nom || ''))}</datalist>
+        <label>Détail de l'article<input name="detail" maxlength="200" value="${e(a.detail || '')}"></label>
+        <p class="erreur" role="alert" id="msg"></p>
+        <button type="submit" class="principal">Enregistrer</button>
+        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
+      </form>`;
+    const f = document.getElementById('f-saisie');
+    f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+    f.categorie.addEventListener('input', (ev) => {
+      document.getElementById('dl-sous-m').innerHTML = options(sousPour(ev.target.value));
+      document.getElementById('dl-marque-m').innerHTML = options(marquesPour(ev.target.value));
+    });
+    document.getElementById('btn-annuler').addEventListener('click', () => quitterCorrection(() => ouvrirArticle(a.id)));
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      const v = (nom) => f.querySelector(`[name=${nom}]`).value.trim();
+      if (!v('categorie')) { msg.textContent = 'Indique la catégorie'; return; }
+      const bouton = f.querySelector('[type=submit]');
+      const annuler = document.getElementById('btn-annuler');
+      bouton.disabled = true; annuler.disabled = true;
+      const { error } = await rpc('modifier_article', { p: { id: a.id, categorie: v('categorie'),
+        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, detail: v('detail') || null } });
+      bouton.disabled = false; annuler.disabled = false;
+      if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
+      if (error) { msg.textContent = messageErreur(error, true); return; }
+      ouvrirArticle(a.id);
+    });
   }
 
   // ---------- Saisie (nouvel achat, ou articles ajoutés à un achat) ----------
@@ -475,6 +699,28 @@
   function sousPour(nomCategorie) {
     const cat = categorieParNom(nomCategorie);
     return cat ? etat.listes.sous.filter((s) => s.categorie_id === cat.id).map((s) => s.nom) : [];
+  }
+
+  // Champs d'un achat, vides (saisie) ou préremplis (correction, DC-42).
+  function htmlChampsAchat(a) {
+    const paye = a ? a.paye_par : etat.moi.id;
+    return `
+      <label>Date<input type="date" name="date_achat" value="${e(a ? a.date_achat : C.dateDuJour())}" max="${e(C.dateDuJour())}" required></label>
+      <label>Lieu<input name="lieu" list="dl-lieux" maxlength="200" autocomplete="off" value="${e(a && a.lieu ? a.lieu : '')}"></label>
+      <datalist id="dl-lieux">${options(etat.listes.lieux)}</datalist>
+      <label>Prix payé<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50" value="${e(a ? C.montantSaisie(a.prix_centimes) : '')}"></label>
+      <label>Payé par<select name="paye_par">${etat.profils.map((p) =>
+        `<option value="${e(p.id)}"${p.id === paye ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
+      <label>Détail<textarea name="detail" maxlength="1000" rows="2">${e(a && a.detail ? a.detail : '')}</textarea></label>`;
+  }
+  // Contrôles d'un achat (saisie et correction) : { erreur } ou { valeurs } prêtes pour la base.
+  function lireChampsAchat(f) {
+    const prix = C.lireMontant(f.prix.value);
+    if (prix.erreur) return { erreur: prix.erreur };
+    if (!f.date_achat.value) return { erreur: 'Indique la date' };
+    if (f.date_achat.value > C.dateDuJour()) return { erreur: 'La date d\'achat ne peut pas être dans le futur' };
+    return { valeurs: { date_achat: f.date_achat.value, lieu: f.lieu.value.trim() || null, prix_centimes: prix.centimes,
+      paye_par: f.paye_par.value, detail: f.querySelector('textarea[name=detail]').value.trim() || null } };
   }
 
   let numLigne = 0;
@@ -509,13 +755,7 @@
       <h2>Ajouter des articles</h2>
       <p>Achat du ${e(C.formatDate(achat.date_achat))} · ${e(achat.lieu || 'Lieu non indiqué')}</p>` : `
       <h2>Nouvel achat</h2>
-      <label>Date<input type="date" name="date_achat" value="${e(C.dateDuJour())}" max="${e(C.dateDuJour())}" required></label>
-      <label>Lieu<input name="lieu" list="dl-lieux" maxlength="200" autocomplete="off"></label>
-      <datalist id="dl-lieux">${options(etat.listes.lieux)}</datalist>
-      <label>Prix payé<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50"></label>
-      <label>Payé par<select name="paye_par">${etat.profils.map((p) =>
-        `<option value="${e(p.id)}"${p.id === etat.moi.id ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
-      <label>Détail<textarea name="detail" maxlength="1000" rows="2"></textarea></label>`;
+      ${htmlChampsAchat(null)}`;
     ecran.innerHTML = `
       <form id="f-saisie" class="formulaire" novalidate>
         ${entete}
@@ -556,12 +796,9 @@
         if (!articles.length) { msg.textContent = 'Ajoute au moins une ligne'; return; }
         appelBase = () => db.rpc('ajouter_articles', { p_achat: achat.id, p_envoi: idEnvoi, p_lignes: articles });
       } else {
-        const prix = C.lireMontant(f.prix.value);
-        if (prix.erreur) { msg.textContent = prix.erreur; return; }
-        if (!f.date_achat.value) { msg.textContent = 'Indique la date'; return; }
-        if (f.date_achat.value > C.dateDuJour()) { msg.textContent = 'La date d\'achat ne peut pas être dans le futur'; return; }
-        const p = { id: idEnvoi, date_achat: f.date_achat.value, lieu: f.lieu.value.trim() || null, prix_centimes: prix.centimes,
-          paye_par: f.paye_par.value, detail: f.querySelector('textarea[name=detail]').value.trim() || null, articles };
+        const lu = lireChampsAchat(f);
+        if (lu.erreur) { msg.textContent = lu.erreur; return; }
+        const p = { id: idEnvoi, ...lu.valeurs, articles };
         appelBase = () => db.rpc('enregistrer_achat', { p });
       }
       const bouton = f.querySelector('[type=submit]');
@@ -569,6 +806,8 @@
       let err;
       try { ({ error: err } = await appelBase()); } catch (x) { err = x; }
       bouton.disabled = false;
+      // Achat supprimé sur l'autre téléphone pendant l'ajout : la base refuse la clé (23503, RD-1).
+      if (err && achat && err.code === '23503') return retourListe(SUPPRIMEE);
       if (err) { msg.textContent = messageErreur(err, true); return; }
       changerVue(achat ? 'detail' : 'achats');
       if (achat) etat.achatOuvert = achat;

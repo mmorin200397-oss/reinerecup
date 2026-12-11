@@ -214,8 +214,87 @@
     return `Sorti du stock (${libelleMotif(s.motif)}), coût ${formatMontant(s.cout_centimes)}`;
   }
 
+  // ---------- Tranche 3 (DC-46) ----------
+  // Montant en centimes remis dans un champ de saisie : « 12,50 », sans espace ni « € » (relu par lireMontant).
+  function montantSaisie(centimes) {
+    if (centimes === null || centimes === undefined) return '';
+    return `${Math.floor(centimes / 100)},${String(centimes % 100).padStart(2, '0')}`;
+  }
+  const deux = (n) => String(n).padStart(2, '0');
+  // Date AAAA-MM-JJ d'un horodatage, à l'heure du téléphone.
+  function jourLocal(horodatage) {
+    if (!horodatage) return '';
+    const d = new Date(horodatage);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+  }
+  function prenomDe(profils, id) {
+    const p = (profils || []).find((x) => x.id === id);
+    return p ? p.prenom : '?';
+  }
+  // « Saisi par Lys le 11/12/2026 · modifié par Léa le 12/12/2026 » (US-2.8, US-5.5).
+  function texteQui(profils, l) {
+    let t = `Saisi par ${prenomDe(profils, l.cree_par)} le ${formatDate(jourLocal(l.cree_le))}`;
+    if (l.modifie_par && l.modifie_le) t += ` · modifié par ${prenomDe(profils, l.modifie_par)} le ${formatDate(jourLocal(l.modifie_le))}`;
+    return t;
+  }
+  // Confirmations de suppression : elles disent ce qui sera supprimé (US-5.2, US-5.3).
+  function texteConfirmationAchat(date, nbArticles, nbSorties) {
+    let t = `Supprimer cet achat du ${formatDate(date)}`;
+    if (nbArticles === 0) t += ' (aucun article)';
+    else {
+      t += nbArticles === 1 ? ', son article' : `, ses ${nbArticles} articles`;
+      if (nbSorties === 0) t += ' (aucune vente)';
+      else t += nbSorties === 1 ? ' et 1 vente ou sortie' : ` et ${nbSorties} ventes ou sorties`;
+    }
+    return `${t} ? C'est définitif.`;
+  }
+  function texteConfirmationArticle(sortie) {
+    if (!sortie) return 'Supprimer cet article ? C\'est définitif.';
+    if (sortie.motif === 'vendu') return 'Supprimer cet article et sa vente ? C\'est définitif.';
+    return `Supprimer cet article et sa sortie (${libelleMotif(sortie.motif)}) ? C'est définitif.`;
+  }
+  function texteConfirmationAnnulation(sortie) {
+    if (sortie.motif === 'vendu') return 'Annuler la vente de cet article ? Il revient en stock.';
+    return `Annuler la sortie (${libelleMotif(sortie.motif)}) de cet article ? Il revient en stock.`;
+  }
+  // État d'un article dans sa fiche.
+  function texteSortie(s, profils) {
+    if (!s) return 'En stock';
+    const quand = `le ${formatDate(s.date_sortie)}`;
+    if (s.motif === 'vendu') {
+      return `Vendu ${quand} : ${formatMontant(s.prix_centimes)} − ${formatMontant(s.frais_centimes)} de frais, encaissé par ${prenomDe(profils, s.encaisse_par)}`;
+    }
+    const m = libelleMotif(s.motif);
+    return `${m.charAt(0).toUpperCase()}${m.slice(1)} ${quand}`;
+  }
+  // Base en pause : Supabase répond HTTP 540 (DC-45).
+  function estSommeil(err) {
+    if (!err) return false;
+    return err.status === 540 || /paused/i.test(String(err.message || ''));
+  }
+  function messageSommeil(admin) { return `La base est en sommeil : demande à ${admin} de la réveiller`; }
+  // Brouillon (DC-44) : une clé par personne ; tout échec du stockage = pas de brouillon, jamais d'erreur.
+  const cleBrouillon = (idCompte) => `rr-brouillon-${idCompte}`;
+  function lireBrouillon(stockage, idCompte) {
+    try {
+      const t = stockage && stockage.getItem(cleBrouillon(idCompte));
+      if (!t) return null;
+      const b = JSON.parse(t);
+      return b && typeof b === 'object' ? b : null;
+    } catch { return null; }
+  }
+  function ecrireBrouillon(stockage, idCompte, b) {
+    try { stockage.setItem(cleBrouillon(idCompte), JSON.stringify(b)); return true; } catch { return false; }
+  }
+  function effacerBrouillon(stockage, idCompte) {
+    try { stockage.removeItem(cleBrouillon(idCompte)); } catch { /* rien à faire */ }
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
-    joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau };
+    joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
+    jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
+    lireBrouillon, ecrireBrouillon, effacerBrouillon, montantSaisie };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

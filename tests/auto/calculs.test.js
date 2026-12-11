@@ -216,3 +216,82 @@ test('US-3.3 / US-4.4 : texte du bandeau après une vente ou une sortie', () => 
   assert.strictEqual(C.libelleMotif('perdu'), 'perdu');
   assert.strictEqual(C.libelleMotif('garde'), 'gardé');
 });
+
+// ---------- Tranche 3 (DC-46) ----------
+const PROFILS = [{ id: 'u-lys', prenom: 'Lys' }, { id: 'u-lea', prenom: 'Léa' }];
+
+test('US-5.5 : jourLocal donne la date du téléphone, pas la date UTC', () => {
+  const tz = process.env.TZ;
+  process.env.TZ = 'Europe/Paris';
+  try {
+    assert.strictEqual(C.jourLocal('2026-12-11T23:30:00+00:00'), '2026-12-12');
+    assert.strictEqual(C.jourLocal('2026-12-11T10:00:00Z'), '2026-12-11');
+    assert.strictEqual(C.jourLocal(null), '');
+  } finally { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; }
+});
+
+test('US-2.8 / US-5.5 : qui a saisi, qui a modifié et quand', () => {
+  const tz = process.env.TZ;
+  process.env.TZ = 'Europe/Paris';
+  try {
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par Lys le 11/12/2026');
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-11T10:00:00Z', modifie_par: 'u-lea', modifie_le: '2026-12-12T08:00:00Z' }),
+      'Saisi par Lys le 11/12/2026 · modifié par Léa le 12/12/2026');
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-x', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par ? le 11/12/2026');
+  } finally { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; }
+});
+
+test('US-5.2 / US-5.3 : la confirmation dit ce qui sera supprimé, avec les nombres', () => {
+  const d = '2026-12-11';
+  assert.strictEqual(C.texteConfirmationAchat(d, 3, 2), 'Supprimer cet achat du 11/12/2026, ses 3 articles et 2 ventes ou sorties ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationAchat(d, 3, 1), 'Supprimer cet achat du 11/12/2026, ses 3 articles et 1 vente ou sortie ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationAchat(d, 1, 0), 'Supprimer cet achat du 11/12/2026, son article (aucune vente) ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationAchat(d, 0, 0), 'Supprimer cet achat du 11/12/2026 (aucun article) ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationArticle(null), 'Supprimer cet article ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationArticle({ motif: 'vendu' }), 'Supprimer cet article et sa vente ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationArticle({ motif: 'donne' }), 'Supprimer cet article et sa sortie (donné) ? C\'est définitif.');
+  assert.strictEqual(C.texteConfirmationAnnulation({ motif: 'vendu' }), 'Annuler la vente de cet article ? Il revient en stock.');
+  assert.strictEqual(C.texteConfirmationAnnulation({ motif: 'perdu' }), 'Annuler la sortie (perdu) de cet article ? Il revient en stock.');
+});
+
+test('US-5 : état d\'un article dans sa fiche', () => {
+  assert.strictEqual(C.texteSortie(null, PROFILS), 'En stock');
+  assert.strictEqual(C.texteSortie({ motif: 'vendu', date_sortie: '2026-12-12', prix_centimes: 1250, frais_centimes: 200, encaisse_par: 'u-lea' }, PROFILS),
+    'Vendu le 12/12/2026 : 12,50\u00a0€ − 2,00\u00a0€ de frais, encaissé par Léa');
+  assert.strictEqual(C.texteSortie({ motif: 'garde', date_sortie: '2026-12-12' }, PROFILS), 'Gardé le 12/12/2026');
+});
+
+test('US-9.4 : une base en pause (HTTP 540) est reconnue, et le message nomme l\'administratrice', () => {
+  assert.strictEqual(C.estSommeil({ status: 540 }), true);
+  assert.strictEqual(C.estSommeil({ message: 'Project paused' }), true);
+  assert.strictEqual(C.estSommeil({ status: 500, message: 'boom' }), false);
+  assert.strictEqual(C.estSommeil(null), false);
+  assert.strictEqual(C.messageSommeil('Lys'), 'La base est en sommeil : demande à Lys de la réveiller');
+});
+
+test('US-9.2 : brouillon par personne, relu tel quel, effacé ; stockage cassé ou illisible = pas de brouillon', () => {
+  const m = new Map();
+  const st = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  const b = { type: 'achat', id: 'x1', champs: { prix: '12,50', lieu: 'Brocante <b>' } };
+  assert.strictEqual(C.lireBrouillon(st, 'u-lys'), null);
+  assert.strictEqual(C.ecrireBrouillon(st, 'u-lys', b), true);
+  assert.deepStrictEqual(C.lireBrouillon(st, 'u-lys'), b);
+  assert.strictEqual(C.lireBrouillon(st, 'u-lea'), null, 'le brouillon de Lys n\'est pas celui de Léa');
+  C.effacerBrouillon(st, 'u-lys');
+  assert.strictEqual(C.lireBrouillon(st, 'u-lys'), null);
+  m.set('rr-brouillon-u-lys', '{pas du json');
+  assert.strictEqual(C.lireBrouillon(st, 'u-lys'), null);
+  const casse = { getItem() { throw new Error('interdit'); }, setItem() { throw new Error('plein'); }, removeItem() { throw new Error('x'); } };
+  assert.strictEqual(C.lireBrouillon(casse, 'u-lys'), null);
+  assert.strictEqual(C.ecrireBrouillon(casse, 'u-lys', b), false);
+  C.effacerBrouillon(casse, 'u-lys'); // ne lève pas
+  assert.strictEqual(C.lireBrouillon(null, 'u-lys'), null);
+});
+
+test('US-5 : un montant enregistré se remet dans un champ et se relit à l\'identique', () => {
+  assert.strictEqual(C.montantSaisie(1250), '12,50');
+  assert.strictEqual(C.montantSaisie(0), '0,00');
+  assert.strictEqual(C.montantSaisie(123456), '1234,56');
+  assert.strictEqual(C.montantSaisie(null), '');
+  for (const c of [0, 5, 1250, 123456, 10000000]) assert.strictEqual(C.lireMontant(C.montantSaisie(c)).centimes, c);
+});

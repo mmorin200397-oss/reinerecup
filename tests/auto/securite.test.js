@@ -14,7 +14,8 @@ const S = Date.now().toString(36); // suffixe unique par exécution
 const id = () => crypto.randomUUID();
 const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties'];
 const VUES = ['achats_resume', 'lieux', 'articles_etat'];
-const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'enregistrer_sortie', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes'];
+const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'enregistrer_sortie', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes',
+  'modifier_achat', 'modifier_article', 'modifier_sortie', 'annuler_sortie', 'supprimer_article', 'supprimer_achat', '_valeurs_sortie'];
 const crees = { achats: [], noms: [], marques: [] }; // pour le nettoyage
 // Appels avec leurs vrais paramètres : un corps vide donnerait « fonction introuvable » (404) quels que soient les droits.
 const ARGS = () => ({
@@ -28,6 +29,13 @@ const ARGS = () => ({
   _trouver_marque: { p_cat: 1, p_nom: 'x' },
   _reponse_sortie: { p_id: id() },
   _lire_centimes: { p_texte: '1', p_quoi: 'x' },
+  modifier_achat: { p: { id: id(), date_achat: '2026-12-11', prix_centimes: 100, paye_par: lys.id } },
+  modifier_article: { p: { id: id(), categorie: 'Livres' } },
+  modifier_sortie: { p: { id: id(), motif: 'donne', date_sortie: '2026-12-11' } },
+  annuler_sortie: { p_id: id() },
+  supprimer_article: { p_id: id(), p_sorties: 0 },
+  supprimer_achat: { p_id: id(), p_articles: 0, p_sorties: 0 },
+  _valeurs_sortie: { p: {}, p_date_achat: '2026-12-11' },
 });
 const refuse = (r) => r.status === 401 || r.status === 403;
 
@@ -580,4 +588,152 @@ test.after(async () => {
     await appel(cfg, `/rest/v1/categories?id=eq.${c}`, { qui: 'secret', methode: 'DELETE' });
   }
   for (const m of crees.marques) await appel(cfg, `/rest/v1/marques?id=eq.${m}`, { qui: 'secret', methode: 'DELETE' });
+});
+
+
+// ---------- Tranche 3a : corriger et supprimer (DC-40, DC-41, DC-48) ----------
+const SUPPRIMEE = 'Cette saisie a été supprimée sur l\'autre téléphone';
+const etatsDe = async (achatId) => (await lire('secret', `articles_etat?select=*&achat_id=eq.${achatId}&order=rang,cree_le,id`)).data;
+async function lotDeLea(quantite) {
+  const a = achat({ date_achat: jour(-3), articles: [{ categorie: 'Livres', detail: `Corr ${S}`, quantite }] });
+  const r = await rpc(lea.jeton, 'enregistrer_achat', { p: a });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  return { a, arts: await articlesDe(a.id) };
+}
+
+test('US-5.1 / US-5.5 : Lys modifie l\'achat de Léa ; « modifié par » est l\'appelante, « saisi par » ne change pas ; coûts recalculés', { skip }, async () => {
+  const { a } = await lotDeLea(3);
+  const r = await rpc(lys.jeton, 'modifier_achat', { p: { id: a.id, date_achat: jour(-4), lieu: `Marché ${S}`, prix_centimes: 900, paye_par: lys.id, detail: 'corrigé', modifie_par: lea.id, cree_par: lys.id } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  const [lu] = (await lire(lea.jeton, `achats_resume?select=*&id=eq.${a.id}`)).data;
+  assert.deepStrictEqual([lu.date_achat, lu.lieu, lu.prix_centimes, lu.paye_par, lu.detail], [jour(-4), `Marché ${S}`, 900, lys.id, 'corrigé']);
+  assert.strictEqual(lu.cree_par, lea.id, 'cree_par inchangé');
+  assert.strictEqual(lu.modifie_par, lys.id, 'modifie_par = appelante');
+  assert.ok(lu.modifie_le > '2026');
+  assert.deepStrictEqual((await etatsDe(a.id)).map((x) => x.cout_centimes), [300, 300, 300]);
+  // Rejouer la même modification ne change rien d'autre (EG-3) ; lieu vide = effacé.
+  const r2 = await rpc(lea.jeton, 'modifier_achat', { p: { id: a.id, date_achat: jour(-4), lieu: '  ', prix_centimes: 900, paye_par: lys.id, detail: '' } });
+  assert.strictEqual(r2.status, 200, JSON.stringify(r2.data));
+  const [lu2] = (await lire(lea.jeton, `achats_resume?select=*&id=eq.${a.id}`)).data;
+  assert.deepStrictEqual([lu2.lieu, lu2.detail, lu2.modifie_par], [null, null, lea.id], 'la dernière sauvegarde gagne');
+  crees.achats.push(a.id);
+});
+
+test('US-5.1 : la correction d\'un achat garde les contrôles de la saisie, et refuse une date après une vente du lot', { skip }, async () => {
+  const { a, arts } = await lotDeLea(1);
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id, { date_sortie: jour(-2) }))).status, 200);
+  const base = { id: a.id, date_achat: a.date_achat, prix_centimes: 1000, paye_par: lea.id };
+  const cas = [
+    [{ prix_centimes: -1 }, null], [{ prix_centimes: 10000001 }, null], [{ date_achat: jour(2) }, 'La date d\'achat ne peut pas être dans le futur'],
+    [{ date_achat: jour(-1) }, 'La date d\'achat ne peut pas être après une vente ou sortie de ce lot'], [{ paye_par: id() }, null], [{ date_achat: null }, null],
+  ];
+  for (const [sur, message] of cas) {
+    const r = await rpc(lys.jeton, 'modifier_achat', { p: { ...base, ...sur } });
+    assert.ok(r.status >= 400 && r.status < 500, `${JSON.stringify(sur)} : ${r.status}`);
+    if (message) assert.strictEqual(r.data.message, message);
+  }
+  const [lu] = (await lire('secret', `achats?select=*&id=eq.${a.id}`)).data;
+  assert.deepStrictEqual([lu.date_achat, lu.prix_centimes, lu.modifie_par], [a.date_achat, 1000, null], 'rien n\'a changé');
+  const r = await rpc(lys.jeton, 'modifier_achat', { p: { ...base, id: id() } });
+  assert.strictEqual(r.data.message, SUPPRIMEE);
+});
+
+test('US-5.1 : modifier un article (catégorie, marque tapée, détail), « modifié par » posé', { skip }, async () => {
+  const { a, arts } = await lotDeLea(2);
+  const r = await rpc(lys.jeton, 'modifier_article', { p: { id: arts[1].id, categorie: 'Puzzles', sous_categorie: null, marque: 'djeco', detail: '<b>Neuf</b>' } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  const e = (await etatsDe(a.id))[1];
+  assert.deepStrictEqual([e.categorie_nom, e.marque_nom, e.detail, e.sous_categorie_id], ['Puzzles', 'Djeco', '<b>Neuf</b>', null]);
+  const [lu] = (await lire('secret', `articles?select=*&id=eq.${arts[1].id}`)).data;
+  assert.deepStrictEqual([lu.cree_par, lu.modifie_par], [lea.id, lys.id]);
+  const vide = await rpc(lys.jeton, 'modifier_article', { p: { id: arts[1].id, categorie: '  ' } });
+  assert.ok(vide.status >= 400 && vide.status < 500, `catégorie vide : ${vide.status}`);
+  assert.strictEqual((await rpc(lys.jeton, 'modifier_article', { p: { id: id(), categorie: 'Livres' } })).data.message, SUPPRIMEE);
+});
+
+test('US-5.1 : modifier une vente (prix), puis la changer en don : prix, frais et encaissé par sont vidés', { skip }, async () => {
+  const { arts } = await lotDeLea(1);
+  const v = vente(arts[0].id, { encaisse_par: lea.id });
+  assert.strictEqual((await sortir(lea.jeton, v)).status, 200);
+  let r = await rpc(lys.jeton, 'modifier_sortie', { p: { id: v.id, motif: 'vendu', date_sortie: v.date_sortie, prix_centimes: 1500, frais_centimes: 0, encaisse_par: lys.id } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.deepStrictEqual([r.data.prix_centimes, r.data.frais_centimes, r.data.encaisse_par, r.data.cree_par, r.data.modifie_par], [1500, 0, lys.id, lea.id, lys.id]);
+  assert.strictEqual(typeof r.data.cout_centimes, 'number');
+  r = await rpc(lys.jeton, 'modifier_sortie', { p: { id: v.id, motif: 'donne', date_sortie: v.date_sortie, prix_centimes: 1500, frais_centimes: 10, encaisse_par: lys.id } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.deepStrictEqual([r.data.motif, r.data.prix_centimes, r.data.frais_centimes, r.data.encaisse_par], ['donne', null, null, null]);
+  for (const sur of [{ motif: 'vendu', prix_centimes: -1, encaisse_par: lys.id }, { motif: 'vendu', encaisse_par: lys.id }, { motif: 'x' }, { date_sortie: jour(-10) }, { date_sortie: jour(2) }]) {
+    const x = await rpc(lys.jeton, 'modifier_sortie', { p: { id: v.id, motif: 'donne', date_sortie: v.date_sortie, ...sur } });
+    assert.ok(x.status >= 400 && x.status < 500, `${JSON.stringify(sur)} : ${x.status}`);
+  }
+  assert.strictEqual((await sortiesDe(arts[0].id))[0].motif, 'donne', 'les refus n\'ont rien écrit');
+  assert.strictEqual((await rpc(lys.jeton, 'modifier_sortie', { p: { id: id(), motif: 'donne', date_sortie: jour() } })).data.message, SUPPRIMEE);
+});
+
+test('US-5.4 / EG-3 : annuler une vente remet l\'article en stock ; rejouer l\'annulation réussit sans rien faire', { skip }, async () => {
+  const { a, arts } = await lotDeLea(1);
+  const v = vente(arts[0].id);
+  assert.strictEqual((await sortir(lys.jeton, v)).status, 200);
+  const r = await rpc(lea.jeton, 'annuler_sortie', { p_id: v.id });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.strictEqual((await etatsDe(a.id))[0].en_stock, true);
+  const r2 = await rpc(lea.jeton, 'annuler_sortie', { p_id: v.id });
+  assert.strictEqual(r2.status, 200, JSON.stringify(r2.data));
+  assert.strictEqual(r2.data.deja, true);
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200, 'l\'article se revend');
+});
+
+test('US-2.6 / US-5.2 : supprimer un article vendu supprime sa vente ; les coûts du lot sont recalculés ; nombre attendu faux = rien supprimé', { skip }, async () => {
+  const { a, arts } = await lotDeLea(3); // 10,00 € : 334, 333, 333
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200);
+  const faux = await rpc(lys.jeton, 'supprimer_article', { p_id: arts[0].id, p_sorties: 0 });
+  assert.ok(faux.status >= 400 && faux.status < 500, `${faux.status}`);
+  assert.strictEqual(faux.data.code, 'RR001');
+  assert.strictEqual(faux.data.message, 'Ce lot a changé sur l\'autre téléphone : relis avant de supprimer');
+  assert.strictEqual(await nbArticles(a.id), 3);
+  const r = await rpc(lys.jeton, 'supprimer_article', { p_id: arts[0].id, p_sorties: 1 });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.deepStrictEqual([r.data.articles, r.data.sorties], [1, 1]);
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 0);
+  const restants = await etatsDe(a.id);
+  assert.deepStrictEqual(restants.map((x) => x.cout_centimes), [500, 500]);
+  assert.strictEqual((await rpc(lys.jeton, 'supprimer_article', { p_id: arts[0].id, p_sorties: 1 })).data.deja, true);
+});
+
+test('US-5.3 / EG-3 : supprimer un achat supprime ses articles et leurs ventes, avec les nombres confirmés ; sinon rien', { skip }, async () => {
+  const { a, arts } = await lotDeLea(3);
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200);
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[1].id, { motif: 'perdu', prix_centimes: null, frais_centimes: null, encaisse_par: null }))).status, 200);
+  for (const [na, ns] of [[3, 1], [2, 2]]) {
+    const r = await rpc(lys.jeton, 'supprimer_achat', { p_id: a.id, p_articles: na, p_sorties: ns });
+    assert.strictEqual(r.data.code, 'RR001', `${na}/${ns} : ${JSON.stringify(r.data)}`);
+  }
+  assert.strictEqual(await nbArticles(a.id), 3, 'rien supprimé');
+  const r = await rpc(lys.jeton, 'supprimer_achat', { p_id: a.id, p_articles: 3, p_sorties: 2 });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.deepStrictEqual([r.data.articles, r.data.sorties], [3, 2]);
+  assert.strictEqual((await lire('secret', `achats?select=id&id=eq.${a.id}`)).data.length, 0);
+  assert.strictEqual(await nbArticles(a.id), 0);
+  assert.strictEqual((await lire('secret', `envois?select=id&achat_id=eq.${a.id}`)).data.length, 0);
+  for (const x of arts) assert.strictEqual((await sortiesDe(x.id)).length, 0);
+  const r2 = await rpc(lys.jeton, 'supprimer_achat', { p_id: a.id, p_articles: 3, p_sorties: 2 });
+  assert.strictEqual(r2.status, 200);
+  assert.strictEqual(r2.data.deja, true);
+});
+
+test('EG-8 : Intrus ne corrige ni ne supprime rien', { skip }, async () => {
+  const { a, arts } = await lotDeLea(1);
+  const v = vente(arts[0].id);
+  assert.strictEqual((await sortir(lys.jeton, v)).status, 200);
+  for (const [f, corps] of [
+    ['modifier_achat', { p: { id: a.id, date_achat: a.date_achat, prix_centimes: 1, paye_par: lys.id } }],
+    ['modifier_article', { p: { id: arts[0].id, categorie: 'Puzzles' } }],
+    ['modifier_sortie', { p: { id: v.id, motif: 'donne', date_sortie: v.date_sortie } }],
+    ['annuler_sortie', { p_id: v.id }], ['supprimer_article', { p_id: arts[0].id, p_sorties: 1 }], ['supprimer_achat', { p_id: a.id, p_articles: 1, p_sorties: 1 }],
+  ]) {
+    const r = await rpc(intrus.jeton, f, corps);
+    assert.ok(r.status >= 400 && r.status < 500 && r.status !== 404, `${f} : ${r.status}`);
+  }
+  assert.strictEqual((await sortiesDe(arts[0].id))[0].motif, 'vendu');
+  assert.strictEqual((await lire('secret', `achats?select=prix_centimes&id=eq.${a.id}`)).data[0].prix_centimes, 1000);
 });

@@ -65,7 +65,11 @@ input, select, textarea {
 .achat .haut, .achat .bas { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
 .achat .prix { font-weight: 700; }
 .a-trier { color: #8a5a00; font-weight: 700; }
-.article { display: flex; justify-content: space-between; gap: 8px; background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 1rem; }
+.article button {
+  width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
+  background: #fff; color: var(--texte); border: 1px solid #ecd9e1; border-radius: 10px; padding: 10px 12px; font-weight: 400;
+}
+.article .nom { display: flex; flex-direction: column; gap: 2px; }
 .article .cout { font-weight: 700; white-space: nowrap; }
 
 /* Tranche 2 : onglets, stock, vente (DC-34). */
@@ -88,3 +92,10 @@ input, select, textarea {
 .motifs button { padding: 10px 4px; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .motifs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .rappel { background: #fff; border-radius: 12px; padding: 10px 12px; }
+
+/* Tranche 3 : corrections, confirmation dans la page (DC-42). */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.actions button { flex: 1; }
+button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
+.confirmation { background: #fff4f4; border: 2px solid #b00020; border-radius: 12px; padding: 12px; margin: 8px 0; }
+.confirmation p { font-weight: 600; }

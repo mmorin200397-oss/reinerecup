@@ -1,4 +1,4 @@
-// Tranches 1 et 2 : parcours dans la vraie page (Chromium et WebKit), contre le projet Supabase de DEV (DC-24).
+// Tranches 1 à 3 : parcours dans la vraie page (Chromium et WebKit), contre le projet Supabase de DEV (DC-24).
 // Page servie par tests/serveur.js sur 3223. Sans .env complet, chaque test s'annonce « ignoré ».
 const test = require('node:test');
 const assert = require('node:assert');
@@ -110,6 +110,21 @@ async function sortiesDuMarqueur(m) {
 }
 const achatsDuLieu = async (lieu) =>
   (await appel(cfg, `/rest/v1/achats_resume?select=id,nb_articles&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' })).data;
+
+// Tranche 3 : ouvre le détail d'un achat de la liste ; vend par l'API le premier article d'un marqueur.
+async function ouvrirLot(p, lieu) {
+  await p.locator('.achat', { hasText: lieu }).click();
+  await p.getByRole('button', { name: 'Modifier l\'achat' }).waitFor();
+}
+async function vendreParApi(m, sur = {}) {
+  const lys = await lysApi();
+  const [art] = await articlesDuMarqueur(m);
+  const r = await appel(cfg, '/rest/v1/rpc/enregistrer_sortie', { qui: lys.jeton, methode: 'POST', corps: { p: {
+    id: require('node:crypto').randomUUID(), article_id: art.id, motif: 'vendu', date_sortie: jourLocal(0),
+    prix_centimes: 1250, frais_centimes: 0, encaisse_par: lys.id, ...sur } } });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+}
+const dialogue = (p) => p.getByRole('alertdialog');
 
 for (const nav of ['chromium', 'webkit']) {
   test(`[${nav}] US-1.3 : mauvais mot de passe ou mail inconnu, un seul message`, { skip }, async () => {
@@ -564,6 +579,185 @@ for (const nav of ['chromium', 'webkit']) {
       await p.locator('.stock-article').first().click();
       await p.getByLabel('Prix de vente').waitFor();
       assert.deepStrictEqual(await mesurer(p), [], 'vente');
+    } finally { await ctx.close(); }
+  });
+  // ---------- Tranche 3a : corriger, supprimer (US-5, US-2.6) ----------
+  test(`[${nav}] US-5.1 / US-5.5 / US-2.6 : Léa corrige le prix d'un achat de Lys ; coûts recalculés, « modifié par Léa »`, { skip }, async () => {
+    const lieu = `Corrige ${nav} ${S}`;
+    const d = fr(jourLocal(0));
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 1000, articles: [{ categorie: 'Livres', quantite: 2 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, cfg.comptes.lea);
+    try {
+      await ouvrirLot(p, lieu);
+      assert.strictEqual(net(await p.locator('#qui').innerText()), `Saisi par Lys le ${d}`);
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
+      assert.strictEqual(await p.getByLabel('Prix payé').inputValue(), '10,00');
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
+      assert.strictEqual(await p.getByLabel('Payé par').evaluate((x) => x.options[x.selectedIndex].text), 'Lys');
+      await p.getByLabel('Prix payé').fill('9');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('#qui', { hasText: 'modifié par Léa' }).waitFor();
+      assert.strictEqual(net(await p.locator('#qui').innerText()), `Saisi par Lys le ${d} · modifié par Léa le ${d}`);
+      assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['4,50 €', '4,50 €']);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-5.1 / US-5.4 : fiche d'un article vendu ; modifier la vente, l'article, puis annuler la vente ; texte piégé tel quel`, { skip }, async () => {
+    const m = `fiche${nav}${S}`;
+    const d = fr(jourLocal(0));
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(0), prix_centimes: 1000, articles: [{ categorie: 'Livres', detail: `<b>x</b> ${m}` }] });
+    await vendreParApi(m, { frais_centimes: 200 });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, `Lot ${m}`);
+      await p.locator('.article button', { hasText: m }).click();
+      const etatArt = p.locator('#etat-article');
+      await etatArt.waitFor();
+      assert.strictEqual(net(await etatArt.innerText()), `Vendu le ${d} : 12,50 € − 2,00 € de frais, encaissé par Lys`);
+      assert.match(await p.locator('#ecran').innerText(), /<b>x<\/b>/);
+      assert.strictEqual(await p.locator('#ecran b').count(), 0, 'balise interprétée');
+      // Modifier la vente : formulaire prérempli.
+      await p.getByRole('button', { name: 'Modifier la vente' }).click();
+      assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '12,50');
+      assert.strictEqual(await p.getByLabel('Frais').inputValue(), '2,00');
+      await p.getByLabel('Prix de vente').fill('15');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await etatArt.filter({ hasText: '15,00 €' }).waitFor();
+      assert.match(net(await p.locator('#qui-sortie').innerText()), /^Vente : saisi par Lys le .* · modifié par Lys le /);
+      // Modifier l'article.
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.strictEqual(await p.getByLabel('Catégorie', { exact: true }).inputValue(), 'Livres');
+      await p.getByLabel('Détail de l\'article').fill(`Nouveau ${m}`);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText(`Nouveau ${m}`).waitFor();
+      // Annuler la vente : confirmation, puis l'article est en stock.
+      await p.getByRole('button', { name: 'Annuler la vente' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Annuler la vente de cet article ? Il revient en stock.');
+      await dialogue(p).getByRole('button', { name: 'Oui, remettre en stock' }).click();
+      await etatArt.filter({ hasText: 'En stock' }).waitFor();
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-2.6 / US-5.2 : supprimer un article après confirmation ; coûts du lot recalculés`, { skip }, async () => {
+    const m = `retire${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(0), prix_centimes: 900, articles: [{ categorie: 'Livres', detail: `Livre ${m}`, quantite: 3 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, `Lot ${m}`);
+      assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['3,00 €', '3,00 €', '3,00 €']);
+      await p.locator('.article button').first().click();
+      await p.getByRole('button', { name: 'Supprimer l\'article' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Supprimer cet article ? C\'est définitif.');
+      await dialogue(p).getByRole('button', { name: 'Oui, supprimer' }).click();
+      await p.getByRole('heading', { name: '2 articles' }).waitFor();
+      assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['4,50 €', '4,50 €']);
+      assert.strictEqual((await articlesDuMarqueur(m)).length, 2);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-5.4 : « Annuler cette vente » depuis le bandeau remet l'article en stock`, { skip }, async () => {
+    const m = `oups${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-1), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('8');
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByRole('status').filter({ hasText: 'Vendu' }).waitFor();
+      await p.getByRole('button', { name: 'Annuler cette vente' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Annuler la vente de cet article ? Il revient en stock.');
+      await dialogue(p).getByRole('button', { name: 'Oui, remettre en stock' }).click();
+      await p.locator('.stock-article', { hasText: m }).waitFor();
+      assert.strictEqual(await p.getByRole('button', { name: 'Annuler cette vente' }).count(), 0);
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-5.3 : supprimer un achat, texte exact de la confirmation ; « Non » ne supprime rien`, { skip }, async () => {
+    const m = `suppr${nav}${S}`;
+    const lieu = `Lot ${m}`;
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 800, articles: [{ categorie: 'Livres', detail: `Livre ${m}`, quantite: 2 }] });
+    await vendreParApi(m);
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(),
+        `Supprimer cet achat du ${fr(jourLocal(0))}, ses 2 articles et 1 vente ou sortie ? C'est définitif.`);
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await dialogue(p).count(), 0);
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1);
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      await dialogue(p).getByRole('button', { name: 'Oui, supprimer' }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+      assert.strictEqual(await p.locator('.achat', { hasText: lieu }).count(), 0);
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 0);
+      assert.strictEqual((await articlesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] DC-47 : vente sur l'autre téléphone pendant la confirmation ; rien supprimé, message, détail relu`, { skip }, async () => {
+    const m = `course${nav}${S}`;
+    const lieu = `Lot ${m}`;
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 800, articles: [{ categorie: 'Livres', detail: `Livre ${m}`, quantite: 2 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      await dialogue(p).waitFor();
+      await vendreParApi(m);
+      await dialogue(p).getByRole('button', { name: 'Oui, supprimer' }).click();
+      await p.getByText('Ce lot a changé sur l\'autre téléphone : relis avant de supprimer').waitFor();
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1);
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      assert.match(await dialogue(p).locator('p').innerText(), /ses 2 articles et 1 vente ou sortie/);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] DC-42 : correction d'une saisie supprimée sur l'autre téléphone, message et retour à la liste`, { skip }, async () => {
+    const m = `disparu${nav}${S}`;
+    const lieu = `Lot ${m}`;
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 800, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.locator('.article button').first().click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      const [a] = await achatsDuLieu(lieu);
+      const lys = await lysApi();
+      const r = await appel(cfg, '/rest/v1/rpc/supprimer_achat', { qui: lys.jeton, methode: 'POST', corps: { p_id: a.id, p_articles: 1, p_sorties: 0 } });
+      assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+      await p.getByLabel('Détail de l\'article').fill('trop tard');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('Cette saisie a été supprimée sur l\'autre téléphone').waitFor();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] EG-5 / EG-6 : cibles d'au moins 44 px et textes d'au moins 16 px sur le détail, la fiche, la confirmation et les corrections`, { skip }, async () => {
+    const m = `mesure3${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(0), prix_centimes: 800, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    await vendreParApi(m);
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, `Lot ${m}`);
+      assert.deepStrictEqual(await mesurer(p), [], 'détail');
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'confirmation');
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'modifier l\'achat');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('.article button').first().click();
+      await p.locator('#etat-article').waitFor();
+      assert.deepStrictEqual(await mesurer(p), [], 'fiche');
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'modifier l\'article');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.getByRole('button', { name: 'Modifier la vente' }).click();
+      assert.deepStrictEqual(await mesurer(p), [], 'modifier la vente');
     } finally { await ctx.close(); }
   });
 }
