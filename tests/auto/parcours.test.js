@@ -1277,7 +1277,7 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
-  test(`[${nav}] EG-5 : les quatre onglets tiennent sur un écran étroit (360 px), sans débordement`, { skip }, async () => {
+  test(`[${nav}] EG-5 / choix 46 : les cinq onglets tiennent sur un écran étroit (360 px), sans débordement`, { skip }, async () => {
     const { ctx, page: p } = await ouvrirComptes(nav);
     try {
       await p.setViewportSize({ width: 360, height: 740 });
@@ -1286,9 +1286,128 @@ for (const nav of ['chromium', 'webkit']) {
         hors: [...document.querySelectorAll('#onglets button')]
           .filter((b) => b.getBoundingClientRect().right > innerWidth || b.scrollWidth > b.clientWidth).map((b) => b.textContent),
       }));
+      assert.strictEqual(await p.locator('#onglets button').count(), 5, 'cinq onglets (choix 46)');
       assert.deepStrictEqual(r.hors, [], 'onglets coupés ou hors écran');
       assert.ok(r.page <= r.large, `page plus large que l'écran : ${r.page} > ${r.large}`);
       assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
+    } finally { await ctx.close(); }
+  });
+}
+
+// Tranche 6 : « Bilan » (US-10, US-11, choix 28, 46 à 49). Année inventée 2002 : seuls les tests y écrivent ;
+// les attendus sont recalculés depuis la base (clé d'administration) avec les fonctions pures, car les exécutions s'additionnent.
+const C = require('../../docs/js/calculs.js');
+const AN = 2002;
+const NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+async function toutLireSecret(chemin) {
+  const tous = [];
+  for (let i = 0; ; i += 1000) {
+    const r = await appel(cfg, `${chemin}&order=id&offset=${i}&limit=1000`, { qui: 'secret' });
+    assert.ok(r.status < 300, JSON.stringify(r.data));
+    tous.push(...r.data);
+    if (r.data.length < 1000) return tous;
+  }
+}
+async function attendusBilan(periode) {
+  const [achats, sorties, arts] = await Promise.all([
+    toutLireSecret('/rest/v1/achats_resume?select=id,date_achat,prix_centimes'),
+    toutLireSecret('/rest/v1/sorties?select=id,article_id,motif,date_sortie,prix_centimes,frais_centimes'),
+    toutLireSecret('/rest/v1/articles_etat?select=id,categorie_nom,cout_centimes&en_stock=eq.false'),
+  ]);
+  const couts = Object.fromEntries(arts.map((a) => [a.id, a.cout_centimes]));
+  const cats = Object.fromEntries(arts.map((a) => [a.id, a.categorie_nom]));
+  const bilan = C.bilanMensuel(AN, achats, sorties, couts);
+  return { bilan, cumul: C.beneficeCumule(bilan, 12), barres: C.ventesParCategorie(sorties, cats, periode) };
+}
+// Un lot de deux articles en mars 2002 ; l'un vendu en mai (frais), l'autre donné en mai. Catégorie au nom piégé.
+async function preparerBilan(m) {
+  const cat = `<img src=x onerror=alert(1)> ${m}`;
+  await enregistrerParApi({ lieu: `Bilan ${m}`, date_achat: `${AN}-03-10`, prix_centimes: 1000,
+    articles: [{ categorie: cat, detail: `Bilan ${m}`, quantite: 2 }] });
+  const lys = await lysApi();
+  const arts = (await articlesDuMarqueur(m)).map((a) => a.id).sort();
+  const sortir = (article_id, sur) => appel(cfg, '/rest/v1/rpc/enregistrer_sortie', { qui: lys.jeton, methode: 'POST',
+    corps: { p: { id: require('node:crypto').randomUUID(), article_id, ...sur } } });
+  for (const r of [await sortir(arts[0], { motif: 'vendu', date_sortie: `${AN}-05-20`, prix_centimes: 1500, frais_centimes: 200, encaisse_par: lys.id }),
+    await sortir(arts[1], { motif: 'donne', date_sortie: `${AN}-05-21` })]) assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  return cat;
+}
+async function ouvrirBilan(nav) {
+  const o = await ouvrir(nav, lysCompte());
+  await o.page.getByRole('button', { name: 'Bilan', exact: true }).click();
+  await o.page.locator('#bilan-mois[data-lu] .mois').first().waitFor(); // données lues, pas seulement l'écran en mémoire
+  return o;
+}
+async function choisirAnnee(p, an) {
+  await p.getByLabel('Année', { exact: true }).selectOption(String(an));
+  await p.locator(`#bilan-mois[data-annee="${an}"]`).waitFor();
+}
+const fmt = (c) => net(C.formatMontant(c));
+const moisAffiche = async (p, k) => {
+  const l = p.locator(`#bilan-mois .mois[data-mois="${k}"]`);
+  return { depense: net(await l.locator('.depense').innerText()), encaisse: net(await l.locator('.encaisse').innerText()),
+    benefice: net(await l.locator('.benefice').innerText()), sansVente: net((await l.locator('.sans-vente').allInnerTexts()).join('')) };
+};
+const moisAttendu = (m) => ({ depense: `Dépensé ${fmt(m.depense)}`, encaisse: `Encaissé ${fmt(m.encaisse)}`,
+  benefice: `Bénéfice ${fmt(m.benefice)}`, sansVente: m.sansVente ? `dont sorti sans vente : ${fmt(m.sansVente)}` : '' });
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-10.1 / 10.2 / 10.3 / choix 28 / 47 : mois de l'année choisie, mois vides à 0 €, total, sorti sans vente à part`, { skip }, async () => {
+    await preparerBilan(`B${S}${nav[0]}`);
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      const annees = await p.getByLabel('Année', { exact: true }).evaluate((s) => [...s.options].map((o) => o.value));
+      assert.strictEqual(annees[0], String(new Date().getFullYear()), 'année en cours proposée d\'abord (choix 47)');
+      assert.ok(annees.includes(String(AN)), `${AN} proposée`);
+      await choisirAnnee(p, AN);
+      const { bilan } = await attendusBilan(null);
+      assert.strictEqual(await p.locator('#bilan-mois .mois').count(), 12);
+      for (let k = 1; k <= 12; k += 1) {
+        assert.deepStrictEqual(await moisAffiche(p, k), moisAttendu(bilan.mois[k - 1]), `mois ${k}`);
+        assert.ok(net(await p.locator(`#bilan-mois .mois[data-mois="${k}"] .nom`).innerText()).toLowerCase().startsWith(NOMS_MOIS[k - 1]));
+      }
+      assert.ok(bilan.mois[1].depense === 0 && bilan.mois[1].encaisse === 0, 'février 2002 vide (jeu de test)');
+      assert.ok(bilan.mois[4].sansVente > 0, 'mai : un article donné');
+      const t = p.locator('#bilan-total');
+      assert.strictEqual(net(await t.locator('.depense').innerText()), `Dépensé ${fmt(bilan.total.depense)}`);
+      assert.strictEqual(net(await t.locator('.encaisse').innerText()), `Encaissé ${fmt(bilan.total.encaisse)}`);
+      assert.strictEqual(net(await t.locator('.benefice').innerText()), `Bénéfice ${fmt(bilan.total.benefice)}`);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-11.1 / 11.2 / 11.3 / choix 48 / 49 / DC-56 : barres par catégorie et période, courbe cumulée, nom piégé tel quel`, { skip }, async () => {
+    const cat = await preparerBilan(`G${S}${nav[0]}`);
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      let alerte = false;
+      p.on('dialog', async (d) => { alerte = true; await d.dismiss(); });
+      await choisirAnnee(p, AN);
+      // Période : « Année » à l'ouverture, puis mai, puis tout.
+      for (const [valeur, periode] of [['annee', { annee: AN }], ['5', { annee: AN, mois: 5 }], ['tout', null]]) {
+        await p.getByLabel('Période', { exact: true }).selectOption(valeur);
+        await p.locator(`#barres[data-periode="${valeur}"]`).waitFor();
+        const { barres } = await attendusBilan(periode);
+        const vus = [];
+        for (const b of await p.locator('#barres .barre').all()) vus.push({ categorie: await b.locator('.nom').innerText(), n: Number(await b.locator('.valeur').innerText()) });
+        assert.deepStrictEqual(vus, barres, `barres, période ${valeur}`);
+        // La barre la plus longue occupe au moins la moitié de sa zone de dessin (sinon le graphique ne dit rien).
+        if (barres.length) assert.ok(await p.locator('#barres .barre').first().evaluate((b) => b.querySelector('.plein').getBoundingClientRect().width >= b.querySelector('.trait').getBoundingClientRect().width / 2), 'barre la plus longue trop courte');
+      }
+      assert.ok(await p.locator('#barres .barre .nom', { hasText: cat }).count() > 0, 'nom piégé affiché en texte');
+      // Courbe : 12 points pour une année passée ; toucher mars et mai.
+      const { cumul } = await attendusBilan(null);
+      assert.strictEqual(await p.locator('#courbe .point').count(), 12);
+      assert.strictEqual(net(await p.locator('#courbe-valeur').innerText()), `décembre : ${fmt(cumul[11].cumul)}`, 'dernier mois montré à l\'ouverture');
+      for (const k of [3, 5]) {
+        await p.locator(`#courbe .point[data-mois="${k}"]`).click();
+        assert.strictEqual(net(await p.locator('#courbe-valeur').innerText()), `${NOMS_MOIS[k - 1]} : ${fmt(cumul[k - 1].cumul)}`);
+      }
+      // Année en cours : de janvier au mois en cours (choix 49).
+      await choisirAnnee(p, new Date().getFullYear());
+      assert.strictEqual(await p.locator('#courbe .point').count(), new Date().getMonth() + 1);
+      assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'pas plus large que l\'écran');
+      assert.strictEqual(alerte, false, 'aucun script du nom piégé exécuté');
     } finally { await ctx.close(); }
   });
 }

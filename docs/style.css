@@ -74,7 +74,7 @@ input, select, textarea {
 
 /* Tranche 2 : onglets, stock, vente (DC-34). */
 .onglets { display: flex; gap: 6px; padding: 8px 16px; background: var(--fond); max-width: 640px; margin: 0 auto; }
-.onglets button { flex: 1; min-width: 0; padding-inline: 4px; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.onglets button { flex: 1 1 auto; min-width: 0; padding-inline: 4px; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .onglets button[aria-current="page"] { background: var(--accent); color: #fff; }
 .resume { font-weight: 700; }
 .filtres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 12px 0; }
@@ -115,3 +115,21 @@ button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
 .phrase { font-size: 1.5rem; font-weight: 700; margin: 12px 0; overflow-wrap: anywhere; }
 .reglement .ligne { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .reglement .montant { font-weight: 600; }
+/* Bilan (DC-75) : mois en blocs qui passent à la ligne, barres horizontales, courbe en SVG. */
+.mois .nom, #bilan-total .nom { font-weight: 700; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.sans-vente { display: block; opacity: 0.8; }
+#bilan-total { margin: 8px 0; border-width: 2px; }
+.champ { display: flex; flex-direction: column; gap: 4px; font-weight: 600; max-width: 320px; }
+.barre { display: grid; grid-template-columns: minmax(0, 2fr) 3fr; align-items: center; gap: 8px; }
+.barre .nom { overflow-wrap: anywhere; }
+.barre .trait { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.barre .plein { flex: 0 1 auto; }
+.barre .plein { display: block; height: 18px; min-width: 4px; background: var(--accent); border-radius: 4px; }
+.barre .valeur { font-weight: 700; }
+#courbe { display: block; width: 100%; max-width: 480px; height: auto; background: #fff; border: 1px solid #ecd9e1; border-radius: 12px; cursor: pointer; }
+#courbe polyline { fill: none; stroke: var(--accent); stroke-width: 3; }
+#courbe .zero { stroke: #999; stroke-dasharray: 4 4; }
+#courbe .point { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+#courbe .point.choisi { fill: var(--accent); }
+.valeur-courbe { font-weight: 700; }

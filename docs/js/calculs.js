@@ -322,10 +322,59 @@
     return `${prenomDe(profils, d.de)} doit ${formatMontant(d.centimes)} à ${prenomDe(profils, d.a)}`;
   }
 
+  // ---------- Tranche 6 (US-10, US-11, DC-74) ----------
+  // Année et mois lus dans la chaîne AAAA-MM-JJ (DC-8) : pas d'objet Date, pas de décalage de fuseau.
+  const anneeDe = (d) => Number(String(d).slice(0, 4));
+  const moisDe = (d) => Number(String(d).slice(5, 7));
+  // Années décroissantes qui ont un achat ou une sortie, plus l'année en cours (choix 47).
+  function anneesBilan(achats, sorties, anneeCourante) {
+    const a = new Set([anneeCourante]);
+    achats.forEach((x) => a.add(anneeDe(x.date_achat)));
+    sorties.forEach((x) => a.add(anneeDe(x.date_sortie)));
+    return [...a].sort((x, y) => y - x);
+  }
+  // 12 mois { mois, depense, encaisse, benefice, sansVente } et le total. Bénéfice = encaissé net − dépensé (US-10) ;
+  // le coût des sorties sans vente est affiché à part, jamais retiré du bénéfice (choix 28).
+  function bilanMensuel(annee, achats, sorties, couts) {
+    const mois = Array.from({ length: 12 }, (_, k) => ({ mois: k + 1, depense: 0, encaisse: 0, benefice: 0, sansVente: 0 }));
+    achats.forEach((x) => { if (anneeDe(x.date_achat) === annee) mois[moisDe(x.date_achat) - 1].depense += x.prix_centimes; });
+    sorties.forEach((s) => {
+      if (anneeDe(s.date_sortie) !== annee) return;
+      const m = mois[moisDe(s.date_sortie) - 1];
+      if (s.motif === 'vendu') m.encaisse += s.prix_centimes - (s.frais_centimes || 0);
+      else m.sansVente += (couts && couts[s.article_id]) || 0;
+    });
+    const total = { depense: 0, encaisse: 0, benefice: 0, sansVente: 0 };
+    mois.forEach((m) => {
+      m.benefice = m.encaisse - m.depense;
+      for (const k of Object.keys(total)) total[k] += m[k];
+    });
+    return { annee, mois, total };
+  }
+  // Cumul des bénéfices du même bilan, de janvier à dernierMois (US-11.3 : rien n'est recalculé).
+  function beneficeCumule(bilan, dernierMois) {
+    let cumul = 0;
+    return bilan.mois.slice(0, dernierMois).map((m) => { cumul += m.benefice; return { mois: m.mois, cumul }; });
+  }
+  // Ventes par catégorie sur une période : null (tout), { annee } ou { annee, mois } ; nombre décroissant, puis nom (choix 48).
+  function ventesParCategorie(sorties, categories, periode) {
+    const n = new Map();
+    sorties.forEach((s) => {
+      if (s.motif !== 'vendu') return;
+      if (periode && anneeDe(s.date_sortie) !== periode.annee) return;
+      if (periode && periode.mois && moisDe(s.date_sortie) !== periode.mois) return;
+      const c = (categories && categories[s.article_id]) || '?';
+      n.set(c, (n.get(c) || 0) + 1);
+    });
+    return [...n].map(([categorie, k]) => ({ categorie, n: k }))
+      .sort((x, y) => y.n - x.n || x.categorie.localeCompare(y.categorie, 'fr'));
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
-    lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette };
+    lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
+    anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

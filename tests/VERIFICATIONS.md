@@ -59,3 +59,14 @@
 - Trouvé par le développeur à la vérification visuelle : onglets qui débordent sous 390 px : corrigé, test d'abord (360 px).
 - Non joué : deux téléphones qui valident à la même seconde, vrais téléphones (prévus le 2026-12-12).
 - Données de dev : plus de 60 règlements de test écrits, dette de test remise à 0.
+
+## Tranche 6
+
+### Preuve (tranche sans risque : lecture seule, rien de neuf en base)
+- Qui : le développeur ; quand : 2026-12-11 ; base : `d4a67d1`.
+- Tests d'abord, vus rouges puis verts : 6 tests de calcul (`calculs.test.js`), 4 parcours (Chromium, WebKit) dont les attendus sont recalculés depuis la base de dev, plus le test des onglets à 360 px passé à cinq onglets.
+- Couverture de `calculs.js` (suite complète) : 99,74 % des lignes, 93,85 % des branches. Le code de l'écran (`appli.js`) n'est pas mesuré : il tourne dans le navigateur.
+- Défaut trouvé à la capture d'écran et corrigé, test d'abord : barres réduites à 4 px (la ligne n'était pas en grille).
+- Captures 390 × 844 (Chromium, WebKit) : écran conforme, aucune erreur de page.
+- Pas de relecture du code ni de testeur indépendant (tranche sans risque ; quota partagé serré) : la recette de fin de version rejoue tout.
+- Non joué : vrais téléphones (2026-12-12) ; temps de chargement avec le volume EG-1 (environ 7 lectures de 1 000 lignes ; EG-2 ne vise que le stock).

@@ -24,6 +24,8 @@
     // Écran « Listes » : liste choisie, catégorie des sous-catégories, élément en cours de renommage (DC-56).
     gestion: { liste: 'categorie', categorie: null, renomme: null, nouveau: '', elements: { categorie: [], sous_categorie: [], marque: [] } },
     comptes: { totaux: [], reglements: [], nbAffiches: PAGE, finDeListe: true }, // écran « Comptes » (DC-66)
+    // Écran « Bilan » (DC-75) : année, période des barres et mois touché sur la courbe gardés aux rechargements.
+    bilan: { annee: null, periode: 'annee', point: null, lu: false, achats: [], sorties: [], couts: {}, categories: {} },
     stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
@@ -305,9 +307,10 @@
     const stock = etat.onglet === 'stock';
     const listes = etat.onglet === 'listes'; // l'onglet « Listes » a ses propres lectures (DC-57, RD-2)
     const comptes = etat.onglet === 'comptes'; // l'onglet « Comptes » aussi (DC-67)
+    const bilan = etat.onglet === 'bilan'; // et l'onglet « Bilan » (DC-75)
     let articles;
     try {
-      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : listes ? chargerGestion() : comptes ? chargerComptes() : chargerAchats()]);
+      [, articles] = await Promise.all([chargerListes(), stock ? chargerStock() : listes ? chargerGestion() : comptes ? chargerComptes() : bilan ? chargerBilan() : chargerAchats()]);
     } catch (err) {
       if (g === gen) afficherMessage(messageErreur(err));
       return;
@@ -317,6 +320,7 @@
     if (stock) { etat.stock.articles = articles; return afficherStock(); }
     if (listes) return afficherListes();
     if (comptes) return afficherComptes();
+    if (bilan) return afficherBilan();
     if (etat.vue === 'fiche' && etat.articleOuvert) return ouvrirArticle(etat.articleOuvert);
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
@@ -334,7 +338,7 @@
     etat.stock.derniereSortie = null;
     majOnglets();
     // Données en mémoire tout de suite, puis rechargées.
-    if (nom === 'stock') afficherStock(); else if (nom === 'listes') afficherListes(); else if (nom === 'comptes') afficherComptes(); else afficherAchats();
+    if (nom === 'stock') afficherStock(); else if (nom === 'listes') afficherListes(); else if (nom === 'comptes') afficherComptes(); else if (nom === 'bilan') afficherBilan(); else afficherAchats();
     recharger();
   }
 
@@ -410,6 +414,109 @@
       c.nbAffiches += PAGE;
       try { await chargerComptes(); } catch (err) { if (n === gen) afficherMessage(messageErreur(err)); return; }
       if (n === gen) afficherComptes();
+    });
+  }
+
+  // ---------- Bilan (US-10, US-11, choix 28, 46 à 49, DC-72 à DC-75) : page mensuelle et graphiques ----------
+  const NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // Toutes les lignes d'une table, par pages de 1 000 enchaînées sur l'id (plafond de Supabase, DC-33, DC-73).
+  async function toutLire(table, colonnes, filtrer) {
+    const tous = [];
+    let dernier = null;
+    for (;;) {
+      let q = db.from(table).select(colonnes).order('id').limit(1000);
+      if (filtrer) q = filtrer(q);
+      if (dernier) q = q.gt('id', dernier);
+      const { data, error } = avecStatut(await q);
+      if (error) throw error;
+      if (!data.length) return tous;
+      tous.push(...data);
+      dernier = data[data.length - 1].id;
+    }
+  }
+  async function chargerBilan() {
+    const [achats, sorties, arts] = await Promise.all([
+      toutLire('achats_resume', 'id, date_achat, prix_centimes'),
+      toutLire('sorties', 'id, article_id, motif, date_sortie, prix_centimes, frais_centimes'),
+      toutLire('articles_etat', 'id, categorie_nom, cout_centimes', (q) => q.eq('en_stock', false)),
+    ]);
+    const b = etat.bilan;
+    Object.assign(b, { lu: true, achats, sorties, couts: {}, categories: {} });
+    arts.forEach((a) => { b.couts[a.id] = a.cout_centimes; b.categories[a.id] = a.categorie_nom; });
+  }
+  // Courbe du bénéfice cumulé en SVG écrit à la main (choix 3). Pas de texte dans le dessin : la valeur est écrite dessous.
+  function dessinerCourbe(cumul, point) {
+    const L = 320, H = 160, M = 12;
+    const valeurs = cumul.map((c) => c.cumul);
+    const haut = Math.max(0, ...valeurs), bas = Math.min(0, ...valeurs);
+    const x = (k) => (cumul.length < 2 ? L / 2 : M + (k * (L - 2 * M)) / (cumul.length - 1));
+    const y = (v) => (haut === bas ? H / 2 : M + ((haut - v) * (H - 2 * M)) / (haut - bas));
+    const ligne = cumul.map((c, k) => `${x(k).toFixed(1)},${y(c.cumul).toFixed(1)}`).join(' ');
+    const points = cumul.map((c, k) => `<circle class="point${c.mois === point ? ' choisi' : ''}" data-mois="${c.mois}" cx="${x(k).toFixed(1)}" cy="${y(c.cumul).toFixed(1)}" r="${c.mois === point ? 7 : 5}"></circle>`).join('');
+    return `<svg id="courbe" viewBox="0 0 ${L} ${H}" role="img" aria-label="Bénéfice cumulé mois par mois">
+      <line class="zero" x1="0" x2="${L}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}"></line>
+      <polyline points="${ligne}"></polyline>${points}</svg>`;
+  }
+  function afficherBilan(alerte) {
+    changerVue('bilan');
+    etat.achatOuvert = null;
+    etat.articleOuvert = null;
+    const b = etat.bilan;
+    const maintenant = new Date();
+    const anneeCourante = maintenant.getFullYear();
+    const annees = C.anneesBilan(b.achats, b.sorties, anneeCourante);
+    if (!annees.includes(b.annee)) b.annee = anneeCourante;
+    const bilan = C.bilanMensuel(b.annee, b.achats, b.sorties, b.couts);
+    const dernier = b.annee === anneeCourante ? maintenant.getMonth() + 1 : 12; // choix 49
+    const cumul = C.beneficeCumule(bilan, b.annee > anneeCourante ? 0 : dernier);
+    if (!cumul.some((c) => c.mois === b.point)) b.point = cumul.length ? cumul[cumul.length - 1].mois : null;
+    const periode = b.periode === 'tout' ? null : b.periode === 'annee' ? { annee: b.annee } : { annee: b.annee, mois: Number(b.periode) };
+    const barres = C.ventesParCategorie(b.sorties, b.categories, periode);
+    const plusGrande = Math.max(1, ...barres.map((x) => x.n));
+    const chiffres = (m) => `<div class="chiffres">
+        <span class="depense">Dépensé <b>${e(C.formatMontant(m.depense))}</b></span>
+        <span class="encaisse">Encaissé <b>${e(C.formatMontant(m.encaisse))}</b></span>
+        <span class="benefice">Bénéfice <b>${e(C.formatMontant(m.benefice))}</b></span>
+      </div>`;
+    const mois = bilan.mois.map((m) => `<li class="element mois" data-mois="${m.mois}">
+        <span class="nom">${e(majuscule(NOMS_MOIS[m.mois - 1]))}</span>${chiffres(m)}
+        ${m.sansVente ? `<span class="sans-vente">dont sorti sans vente : ${e(C.formatMontant(m.sansVente))}</span>` : ''}
+      </li>`).join('');
+    const choixPeriode = [['tout', 'Tout'], ['annee', `Année ${b.annee}`], ...NOMS_MOIS.map((n, k) => [String(k + 1), `${majuscule(n)} ${b.annee}`])]
+      .map(([v, t]) => `<option value="${e(v)}"${v === b.periode ? ' selected' : ''}>${e(t)}</option>`).join('');
+    const lignesBarres = barres.map((x) => `<li class="barre">
+        <span class="nom">${e(x.categorie)}</span>
+        <span class="trait"><span class="plein" style="width:${((100 * x.n) / plusGrande).toFixed(1)}%"></span><span class="valeur">${e(String(x.n))}</span></span>
+      </li>`).join('');
+    const choisi = cumul.find((c) => c.mois === b.point);
+    ecran.innerHTML = `
+      <h2>Bilan</h2>
+      <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
+      ${b.lu ? '' : '<p class="discret">Chargement…</p>'}
+      <div class="champ"><label for="bilan-annee">Année</label>
+        <select id="bilan-annee">${annees.map((a) => `<option value="${a}"${a === b.annee ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
+      <h3>Mois par mois</h3>
+      <ul class="liste" id="bilan-mois" data-annee="${b.annee}"${b.lu ? ' data-lu="1"' : ''}>${mois}</ul>
+      <div class="element" id="bilan-total"><span class="nom">Total ${b.annee}</span>${chiffres(bilan.total)}
+        ${bilan.total.sansVente ? `<span class="sans-vente">dont sorti sans vente : ${e(C.formatMontant(bilan.total.sansVente))}</span>` : ''}</div>
+      <h3>Ce qu'on vend le plus</h3>
+      <div class="champ"><label for="bilan-periode">Période</label><select id="bilan-periode">${choixPeriode}</select></div>
+      ${barres.length ? `<ul class="liste" id="barres" data-periode="${e(b.periode)}">${lignesBarres}</ul>`
+        : `<p class="discret" id="barres" data-periode="${e(b.periode)}">Aucune vente sur cette période.</p>`}
+      <h3>Bénéfice sur l'année</h3>
+      ${cumul.length ? `${dessinerCourbe(cumul, b.point)}
+        <p class="valeur-courbe" id="courbe-valeur">${choisi ? e(`${NOMS_MOIS[choisi.mois - 1]} : ${C.formatMontant(choisi.cumul)}`) : ''}</p>`
+        : '<p class="discret">Cette année n\'a pas commencé.</p>'}`;
+    document.getElementById('bilan-annee').addEventListener('change', (ev) => { b.annee = Number(ev.target.value); b.point = null; afficherBilan(); });
+    document.getElementById('bilan-periode').addEventListener('change', (ev) => { b.periode = ev.target.value; afficherBilan(); });
+    // Toucher la courbe : le mois le plus proche du doigt (toute la courbe est la cible, EG-5).
+    const svg = document.getElementById('courbe');
+    if (svg) svg.addEventListener('click', (ev) => {
+      const r = svg.getBoundingClientRect();
+      const k = cumul.length < 2 ? 0 : Math.round(((ev.clientX - r.left) / r.width * 320 - 12) / ((320 - 24) / (cumul.length - 1)));
+      b.point = cumul[Math.max(0, Math.min(cumul.length - 1, k))].mois;
+      afficherBilan();
     });
   }
 

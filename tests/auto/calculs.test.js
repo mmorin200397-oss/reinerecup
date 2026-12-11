@@ -349,3 +349,71 @@ test('US-8.2 : la phrase de l\'écran « Comptes entre nous »', () => {
   assert.strictEqual(C.phraseDette({ de: 'lea', a: 'lys', centimes: 1250 }, prenoms).replace(/\s/g, ' '), 'Léa doit 12,50 € à Lys');
   assert.strictEqual(C.phraseDette(null, prenoms), 'Vous êtes quittes');
 });
+
+// Tranche 6 : page mensuelle et graphiques (US-10, US-11, choix 28, 47 à 49, DC-74). Données inventées.
+const ACHATS6 = [
+  { id: 'a1', date_achat: '2025-01-31', prix_centimes: 1000 },
+  { id: 'a2', date_achat: '2025-03-01', prix_centimes: 2550 },
+  { id: 'a3', date_achat: '2025-12-31', prix_centimes: 300 },
+  { id: 'a4', date_achat: '2026-01-01', prix_centimes: 700 },
+];
+const SORTIES6 = [
+  { article_id: 'r1', motif: 'vendu', date_sortie: '2025-02-01', prix_centimes: 1500, frais_centimes: 200 },
+  { article_id: 'r2', motif: 'vendu', date_sortie: '2025-03-15', prix_centimes: 0, frais_centimes: 0 },
+  { article_id: 'r3', motif: 'vendu', date_sortie: '2025-03-20', prix_centimes: 400, frais_centimes: 600 },
+  { article_id: 'd1', motif: 'donne', date_sortie: '2025-03-02', prix_centimes: null, frais_centimes: null },
+  { article_id: 'p1', motif: 'perdu', date_sortie: '2025-03-03', prix_centimes: null, frais_centimes: null },
+  { article_id: 'g1', motif: 'garde', date_sortie: '2025-04-04', prix_centimes: null, frais_centimes: null },
+  { article_id: 'r4', motif: 'vendu', date_sortie: '2026-01-01', prix_centimes: 900, frais_centimes: 0 },
+];
+const COUTS6 = { r1: 500, r2: 100, r3: 250, d1: 375, p1: 125, g1: 333, r4: 700 };
+const CATS6 = { r1: 'Robes', r2: 'Jouets', r3: 'Robes', r4: 'Jouets', d1: 'Robes', p1: 'Livres', g1: 'Livres' };
+
+test('US-10.1 : par mois, dépensé, encaissé net, bénéfice = encaissé net − dépensé', () => {
+  const b = C.bilanMensuel(2025, ACHATS6, SORTIES6, COUTS6);
+  assert.strictEqual(b.mois.length, 12);
+  assert.deepStrictEqual(b.mois[0], { mois: 1, depense: 1000, encaisse: 0, benefice: -1000, sansVente: 0 });
+  assert.deepStrictEqual(b.mois[1], { mois: 2, depense: 0, encaisse: 1300, benefice: 1300, sansVente: 0 });
+  // Mars : vente à 0 €, vente à frais plus grands que le prix (encaissé −2 €), un donné et un perdu.
+  assert.deepStrictEqual(b.mois[2], { mois: 3, depense: 2550, encaisse: -200, benefice: -2750, sansVente: 500 });
+  assert.deepStrictEqual(b.mois[3], { mois: 4, depense: 0, encaisse: 0, benefice: 0, sansVente: 333 });
+  assert.deepStrictEqual(b.mois[11], { mois: 12, depense: 300, encaisse: 0, benefice: -300, sansVente: 0 });
+});
+
+test('US-10.2 / choix 47 : mois sans mouvement à 0 ; le 31/12 et le 01/01 tombent dans leur année', () => {
+  const b = C.bilanMensuel(2025, ACHATS6, SORTIES6, COUTS6);
+  for (const m of [5, 6, 7, 8, 9, 10, 11]) assert.deepStrictEqual(b.mois[m - 1], { mois: m, depense: 0, encaisse: 0, benefice: 0, sansVente: 0 });
+  const b26 = C.bilanMensuel(2026, ACHATS6, SORTIES6, COUTS6);
+  assert.deepStrictEqual(b26.mois[0], { mois: 1, depense: 700, encaisse: 900, benefice: 200, sansVente: 0 });
+  const vide = C.bilanMensuel(2019, ACHATS6, SORTIES6, COUTS6);
+  assert.ok(vide.mois.every((m) => m.depense === 0 && m.encaisse === 0 && m.benefice === 0 && m.sansVente === 0));
+  assert.deepStrictEqual(vide.total, { depense: 0, encaisse: 0, benefice: 0, sansVente: 0 });
+});
+
+test('US-10.3 / choix 28 : total de l\'année ; le coût des sorties sans vente est à part, pas retiré du bénéfice', () => {
+  const b = C.bilanMensuel(2025, ACHATS6, SORTIES6, COUTS6);
+  assert.deepStrictEqual(b.total, { depense: 3850, encaisse: 1100, benefice: -2750, sansVente: 833 });
+  assert.strictEqual(b.total.benefice, b.mois.reduce((s, m) => s + m.benefice, 0));
+});
+
+test('choix 47 : années proposées, décroissantes, avec l\'année en cours même sans mouvement', () => {
+  assert.deepStrictEqual(C.anneesBilan(ACHATS6, SORTIES6, 2027), [2027, 2026, 2025]);
+  assert.deepStrictEqual(C.anneesBilan([], [], 2026), [2026]);
+  assert.deepStrictEqual(C.anneesBilan([{ date_achat: '2024-06-01' }], [{ date_sortie: '2026-02-01' }], 2026), [2026, 2024]);
+});
+
+test('US-11.2 / US-11.3 / choix 49 : bénéfice cumulé = cumul des bénéfices de la page mensuelle', () => {
+  const b = C.bilanMensuel(2025, ACHATS6, SORTIES6, COUTS6);
+  const c = C.beneficeCumule(b, 12);
+  assert.strictEqual(c.length, 12);
+  assert.deepStrictEqual(c.slice(0, 4), [{ mois: 1, cumul: -1000 }, { mois: 2, cumul: 300 }, { mois: 3, cumul: -2450 }, { mois: 4, cumul: -2450 }]);
+  assert.strictEqual(c[11].cumul, b.total.benefice);
+  assert.deepStrictEqual(C.beneficeCumule(b, 3).map((x) => x.mois), [1, 2, 3]); // année en cours : jusqu'au mois en cours
+});
+
+test('US-11.1 / choix 48 : ventes par catégorie, période tout, année, mois ; tri par nombre puis nom', () => {
+  assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, null), [{ categorie: 'Jouets', n: 2 }, { categorie: 'Robes', n: 2 }]);
+  assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, { annee: 2025 }), [{ categorie: 'Robes', n: 2 }, { categorie: 'Jouets', n: 1 }]);
+  assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, { annee: 2025, mois: 3 }), [{ categorie: 'Jouets', n: 1 }, { categorie: 'Robes', n: 1 }]);
+  assert.deepStrictEqual(C.ventesParCategorie(SORTIES6, CATS6, { annee: 2025, mois: 4 }), []); // « gardé » n'est pas une vente
+});
