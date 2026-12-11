@@ -2,6 +2,7 @@
 // Crée 500 achats, 5 000 articles, 3 000 ventes inventés (lieu marqué VOL-xxx), mesure dans Chromium
 // en 4G lente simulée, puis nettoie tout ce qui porte la marque, même en cas d'erreur.
 // Usage : node outils/mesure-volume.js   (environ 2 min ; nettoie tout à la fin, même en cas d'erreur)
+//         node outils/mesure-volume.js --preuve-restauration   (tranche 8 : preuve de restauration et export au volume, seul sur le dev)
 const path = require('node:path');
 const crypto = require('node:crypto');
 const racine = path.resolve(__dirname, '..');
@@ -80,6 +81,7 @@ async function main() {
   console.log(`interblocages (deadlock) rencontrés puis réessayés : ${deadlocks}`);
   console.log(`ventes créées : ${ventes.length} en ${Math.round((Date.now() - t) / 1000)} s au total`);
 
+  if (process.argv.includes('--preuve-restauration')) return preuveAuVolume();
   // 3. Mesures dans Chromium, 4G lente, cache vide à chaque ouverture.
   const serveur = await demarrer(PORT);
   const nav = await pw.chromium.launch();
@@ -148,6 +150,32 @@ async function main() {
     console.log(`EG-2 ouverture jusqu'à la liste du stock : ${ouvertures.join(', ')} ms ; pire ${pire} ms : ${pire < 3000 ? 'OK (< 3 s)' : 'KO (>= 3 s)'}`);
     console.log(`EG-2 enregistrement (appel enregistrer_sortie seul) : ${rpcMs} ms : ${rpcMs !== null && rpcMs < 2000 ? 'OK (< 2 s)' : 'KO'}`);
     console.log(`info : bandeau affiché ${bandeauMs} ms après le clic ; stock rechargé ${rechargeMs} ms après le clic`);
+  } finally {
+    await nav.close();
+    serveur.close();
+  }
+}
+
+// Tranche 8 (RD-7) : preuve de restauration et export « Articles » au volume EG-1, à la place des mesures EG-2.
+async function preuveAuVolume() {
+  const { execFileSync } = require('node:child_process');
+  execFileSync(process.execPath, [path.join(racine, 'outils/preuve-restauration.js')], { stdio: 'inherit' });
+  const serveur = await demarrer(PORT);
+  const nav = await pw.chromium.launch();
+  try {
+    const p = await (await nav.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR', hasTouch: true })).newPage();
+    await p.goto(`http://127.0.0.1:${PORT}/`);
+    await p.getByLabel('Mail').fill(cfg.comptes.lys.mail);
+    await p.getByLabel('Mot de passe').fill(cfg.comptes.lys.mdp);
+    await p.getByRole('button', { name: 'Se connecter' }).click();
+    await p.locator('#stock-resume').waitFor({ timeout: 60000 });
+    await p.locator('#onglets').getByRole('button', { name: 'Bilan', exact: true }).click();
+    await p.getByRole('button', { name: 'Exporter', exact: true }).click();
+    const t0 = Date.now();
+    const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 120000 }), p.locator('#export').getByRole('button', { name: 'Articles', exact: true }).click()]);
+    const taille = require('node:fs').statSync(await dl.path()).size;
+    const lignes = require('node:fs').readFileSync(await dl.path(), 'utf8').split('\r\n').length - 2;
+    console.log(`export « Articles » : ${lignes} lignes, ${(taille / 1e6).toFixed(2)} Mo, en ${Date.now() - t0} ms (réseau du PC, sans 4G simulée)`);
   } finally {
     await nav.close();
     serveur.close();

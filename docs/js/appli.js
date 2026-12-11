@@ -27,7 +27,7 @@
     // Écran « Bilan » (DC-75) : année, période des barres et mois touché sur la courbe gardés aux rechargements.
     bilan: { annee: null, periode: 'annee', point: null, lu: false, achats: [], sorties: [], couts: {}, categories: {}, articles: [],
       // Statistiques (choix 50, 51, 54, DC-81) : vue choisie, période, catégorie et N gardés tant que l'appli est ouverte.
-      vue: 'mois', stats: { periode: 'tout', categorie: '', jours: 90, saisie: null, erreur: '' } },
+      vue: 'mois', preparation: null, stats: { periode: 'tout', categorie: '', jours: 90, saisie: null, erreur: '' } },
     stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '', derniereSortie: null },
   };
   const onglets = document.getElementById('onglets');
@@ -194,6 +194,7 @@
           <p class="erreur" role="alert" id="msg">${e(message || '')}</p>
           <button type="submit">Se connecter</button>
         </form>
+        <p class="lien-page"><a href="installer.html">Comment installer l'appli ?</a></p>
       </section>`;
     const f = document.getElementById('f-connexion');
     f.addEventListener('submit', async (ev) => {
@@ -465,22 +466,23 @@
       <line class="zero" x1="0" x2="${L}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}"></line>
       <polyline points="${ligne}"></polyline>${points}</svg>`;
   }
-  // Haut commun de « Bilan » : boutons « Mois » / « Statistiques » (choix 50), message, année.
+  // Haut commun de « Bilan » : boutons « Mois » / « Statistiques » / « Exporter » (choix 50, 59), message, année (sauf « Exporter », RD-9).
   function hautBilan(alerte, annees) {
     const b = etat.bilan;
     const bouton = (v, t) => `<button type="button" data-vue-bilan="${v}" aria-pressed="${b.vue === v}">${t}</button>`;
     return `
       <h2>Bilan</h2>
-      <div class="choix-liste choix-vue">${bouton('mois', 'Mois')}${bouton('stats', 'Statistiques')}</div>
+      <div class="choix-liste choix-vue">${bouton('mois', 'Mois')}${bouton('stats', 'Statistiques')}${bouton('export', 'Exporter')}</div>
       <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
-      ${b.lu ? '' : '<p class="discret">Chargement…</p>'}
-      <div class="champ"><label for="bilan-annee">Année</label>
-        <select id="bilan-annee">${annees.map((a) => `<option value="${a}"${a === b.annee ? ' selected' : ''}>${a}</option>`).join('')}</select></div>`;
+      ${b.lu || !annees ? '' : '<p class="discret">Chargement…</p>'}
+      ${annees ? `<div class="champ"><label for="bilan-annee">Année</label>
+        <select id="bilan-annee">${annees.map((a) => `<option value="${a}"${a === b.annee ? ' selected' : ''}>${a}</option>`).join('')}</select></div>` : ''}`;
   }
   function brancherHautBilan() {
     const b = etat.bilan;
     ecran.querySelectorAll('[data-vue-bilan]').forEach((x) => x.addEventListener('click', () => { b.vue = x.dataset.vueBilan; afficherBilan(); }));
-    document.getElementById('bilan-annee').addEventListener('change', (ev) => { b.annee = Number(ev.target.value); b.point = null; afficherBilan(); });
+    const annee = document.getElementById('bilan-annee');
+    if (annee) annee.addEventListener('change', (ev) => { b.annee = Number(ev.target.value); b.point = null; afficherBilan(); });
   }
   function afficherBilan(alerte) {
     changerVue('bilan');
@@ -492,6 +494,7 @@
     const annees = C.anneesBilan(b.achats, b.sorties, anneeCourante);
     if (!annees.includes(b.annee)) b.annee = anneeCourante;
     if (b.vue === 'stats') return afficherStats(alerte, annees);
+    if (b.vue === 'export') return afficherExport(alerte);
     const bilan = C.bilanMensuel(b.annee, b.achats, b.sorties, b.couts);
     const dernier = b.annee === anneeCourante ? maintenant.getMonth() + 1 : 12; // choix 49
     const cumul = C.beneficeCumule(bilan, b.annee > anneeCourante ? 0 : dernier);
@@ -538,6 +541,71 @@
       b.point = cumul[Math.max(0, Math.min(cumul.length - 1, k))].mois;
       afficherBilan();
     });
+  }
+
+  // ---------- Exporter (US-13.1, choix 59 à 61, DC-89, DC-91) : un fichier CSV par bouton ----------
+  const FICHIERS_EXPORT = [['achats', 'Achats'], ['articles', 'Articles'], ['ventes', 'Ventes'], ['reglements', 'Règlements'], ['listes', 'Listes']];
+  function afficherExport(alerte) {
+    const b = etat.bilan;
+    if (!alerte && b.erreurExport && !b.preparation) { alerte = b.erreurExport; b.erreurExport = ''; }
+    const boutons = FICHIERS_EXPORT.map(([q, t]) => `<button type="button" data-export="${q}"${b.preparation ? ' disabled' : ''}>${b.preparation === q ? 'Préparation…' : t}</button>`).join('');
+    ecran.innerHTML = `${hautBilan(alerte, null)}
+      <p>Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit.</p>
+      <div class="boutons-export" id="export">${boutons}</div>`;
+    brancherHautBilan();
+    ecran.querySelectorAll('[data-export]').forEach((x) => x.addEventListener('click', () => exporter(x.dataset.export)));
+  }
+  // Tout est lu avant de fabriquer le fichier : une coupure ne télécharge rien à moitié (DC-91).
+  async function texteExport(quoi) {
+    const lieux = () => toutLire('achats_resume', 'id, lieu');
+    const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes');
+    switch (quoi) {
+      case 'achats':
+        return C.csvAchats(await toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes, paye_par, nb_articles, detail, cree_par, cree_le'), etat.profils);
+      case 'articles': {
+        const [arts, sorties, achats] = await Promise.all([articles(), toutLire('sorties', 'id, article_id, motif, date_sortie'), lieux()]);
+        return C.csvArticles(arts, sorties, achats);
+      }
+      case 'ventes': {
+        const [sorties, arts, achats] = await Promise.all([
+          toutLire('sorties', 'id, article_id, motif, date_sortie, prix_centimes, frais_centimes, encaisse_par'), articles(), lieux()]);
+        return C.csvVentes(sorties, arts, achats, etat.profils);
+      }
+      case 'reglements':
+        return C.csvReglements(await toutLire('reglements', 'id, date_reglement, montant_centimes, de, a'), etat.profils);
+      default: {
+        const [cats, sous, marques] = await Promise.all([toutLire('categories', 'id, nom, masque'),
+          toutLire('sous_categories', 'id, categorie_id, nom, masque'), toutLire('marques', 'id, nom, masque')]);
+        return C.csvListes(cats, sous, marques);
+      }
+    }
+  }
+  function telecharger(nom, texte) {
+    const url = URL.createObjectURL(new Blob([texte], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nom;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  async function exporter(quoi) {
+    const b = etat.bilan;
+    if (b.preparation) return;
+    b.preparation = quoi;
+    b.erreurExport = '';
+    // Hors de la vue « Exporter », l'erreur attend le retour sur la vue (relecture m4).
+    const ici = () => etat.vue === 'bilan' && b.vue === 'export';
+    try {
+      if (ici()) afficherBilan();
+      telecharger(C.nomFichierCsv(quoi, new Date()), await texteExport(quoi));
+    } catch (err) {
+      b.erreurExport = messageErreur(err);
+    } finally {
+      b.preparation = null; // jamais de boutons bloqués sur « Préparation… » (relecture m3)
+    }
+    if (ici()) afficherBilan();
   }
 
   // ---------- Statistiques (US-12, choix 50 à 58, DC-78 à DC-81) : listes chiffrées, période et catégorie ----------

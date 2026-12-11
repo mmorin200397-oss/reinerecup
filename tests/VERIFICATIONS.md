@@ -70,3 +70,16 @@
 - Captures 390 × 844 (Chromium, WebKit) : écran conforme, aucune erreur de page.
 - Pas de relecture du code ni de testeur indépendant (tranche sans risque ; quota partagé serré) : la recette de fin de version rejoue tout.
 - Non joué : vrais téléphones (2026-12-12) ; temps de chargement avec le volume EG-1 (environ 7 lectures de 1 000 lignes ; EG-2 ne vise que le stock).
+
+## Tranche 8
+- **Revue de conception** (2026-12-11, commit de départ a762387) : agent `relecteur-conception`, 1 remarque bloquante (RD-1, étiquette du bloc SQL), 6 majeures (RD-2 à RD-7), 6 mineures (RD-8 à RD-13). Toutes reportées dans `CONCEPTION.md` (DC-88, DC-94) ; aucune écartée. Ses deux questions sont tranchées dans DC-94 : une sauvegarde du réel ne va jamais sur le dev (règle absolue) ; la restauration refuse si la base a des saisies plus récentes (option `--ecraser-recent`). 2e lecture non indépendante : la relance de l'agent a été refusée deux fois par le registre partagé du quota (1 sous-agent à la fois, place prise) ; le développeur a vérifié que RD-1 à RD-7 ont chacune leur correction écrite.
+- **Suite complète** (2026-12-11, après les corrections de la relecture) : 265 tests, 265 au vert (Chromium et WebKit pour les parcours) ; preuve de restauration rejouée après correction : 8/8.
+- Pas de testeur indépendant pour cette tranche (quota partagé serré, 1 sous-agent à la fois) : la recette V1 (tranche 9) rejoue tout.
+- **Preuve de restauration** (`outils/preuve-restauration.js`, dev) : 8 vérifications sur 8 au vert (garde des saisies récentes, restauration d'une sauvegarde vide, base relue égale à A, mêmes chiffres relus en base, profils aux identifiants changés, compteur des listes, base finale identique au départ).
+- **Volume RD-7** (2026-12-11, `node outils/mesure-volume.js --preuve-restauration`, dev) : 5 112 articles, 3 003 sorties, 754 achats ; sauvegarde 3,5 Mo ; preuve 8/8 au vert en 26 s ; export « Articles » 5 112 lignes, 0,9 Mo, 1,1 s (réseau du PC, sans 4G simulée) ; volume nettoyé (0 achat restant). Non prouvable : la taille acceptée par l'éditeur SQL du réel.
+- **Relecture du code** (2026-12-11, agent indépendant, lecture seule) : 0 bloquant, 1 majeur, 4 mineurs, tous corrigés, test d'abord (vu rouge, puis vert) :
+  - M1 : le SQL de restauration vérifie la base où il tourne (seul le dev porte `dev_executer_sql`) : une sauvegarde du dev collée sur le réel, ou l'inverse, s'arrête avant tout.
+  - m1 : date de la sauvegarde prise à l'heure du serveur (plus l'horloge du PC) ; la garde des saisies récentes voit aussi une catégorie, sous-catégorie ou marque ajoutée depuis.
+  - m2 : lecture par pages enchaînées sur l'identifiant (plus par décalage) ; une sauvegarde aux clés en double ou à un lien cassé est refusée avant d'être écrite (`coherence`). La suite complète l'a montré aussitôt (un achat saisi par un autre test pendant la lecture) : la base est alors relue, 3 fois au plus.
+  - m3, m4 : écran Export, les boutons ne restent jamais bloqués sur « Préparation… » ; une erreur survenue pendant qu'on regarde « Mois » s'affiche au retour sur « Exporter » (parcours Chromium et WebKit).
+  - À voir sur les vrais téléphones (2026-12-12) : téléchargement depuis l'appli installée sur iPhone ; demande d'autorisation de Chrome au deuxième fichier.

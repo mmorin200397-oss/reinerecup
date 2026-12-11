@@ -469,12 +469,88 @@
   }
   const nomArticleDort = (a) => [a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail].filter(Boolean).join(' · ');
 
+  // ---------- Export CSV pour Excel en français (US-13.1, choix 59 à 61, DC-87) ----------
+  // Un montant est marqué « brut » : écrit tel quel, jamais protégé comme une formule (« -3,00 » est un nombre).
+  function montantCsv(centimes) {
+    const c = Number(centimes) || 0;
+    const a = Math.abs(c);
+    return { brut: `${c < 0 ? '-' : ''}${Math.floor(a / 100)},${String(a % 100).padStart(2, '0')}` };
+  }
+  // Un texte saisi qui commence comme une formule est précédé d'une apostrophe (choix 60) ; guillemets si besoin.
+  function champCsv(v) {
+    if (v == null) return '';
+    let s;
+    if (typeof v === 'object' && 'brut' in v) s = String(v.brut);
+    else {
+      s = String(v);
+      if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    }
+    return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+  function versCsv(titres, lignes) {
+    return '\uFEFF' + [titres, ...lignes].map((l) => l.map(champCsv).join(';') + '\r\n').join('');
+  }
+  const nomFichierCsv = (quoi, d) => `reines-recup-${quoi}-${dateDuJour(d)}.csv`;
+  const dateCsv = (iso) => (iso ? formatDate(iso) : '');
+  const parCles = (...cles) => (x, y) => {
+    for (const k of cles) {
+      const a = x[k] == null ? '' : x[k], b = y[k] == null ? '' : y[k];
+      if (a < b) return -1;
+      if (a > b) return 1;
+    }
+    return 0;
+  };
+  function csvAchats(achats, profils) {
+    const l = [...achats].sort(parCles('date_achat', 'cree_le', 'id')).map((a) => [dateCsv(a.date_achat), a.lieu, montantCsv(a.prix_centimes),
+      prenomDe(profils, a.paye_par), a.nb_articles, a.detail, prenomDe(profils, a.cree_par), dateCsv(jourLocal(a.cree_le)), a.id]);
+    return versCsv(['Date', 'Lieu', 'Prix payé', 'Payé par', "Nombre d'articles", 'Détail', 'Saisi par', 'Saisi le', 'Identifiant'], l);
+  }
+  function csvArticles(articles, sorties, achats) {
+    const sortie = new Map(sorties.map((s) => [s.article_id, s]));
+    const lieu = new Map(achats.map((a) => [a.id, a.lieu]));
+    const l = [...articles].sort(parCles('date_achat', 'achat_id', 'rang', 'id')).map((a) => {
+      const s = sortie.get(a.id);
+      return [dateCsv(a.date_achat), lieu.get(a.achat_id), a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail, montantCsv(a.cout_centimes),
+        s ? libelleMotif(s.motif) : 'en stock', s ? dateCsv(s.date_sortie) : '', a.achat_id, a.id];
+    });
+    return versCsv(["Date d'achat", 'Lieu', 'Catégorie', 'Sous-catégorie', 'Marque', 'Détail', 'Coût', 'État', 'Date de sortie', "Identifiant de l'achat", 'Identifiant'], l);
+  }
+  function csvVentes(sorties, articles, achats, profils) {
+    const art = new Map(articles.map((a) => [a.id, a]));
+    const lieu = new Map(achats.map((a) => [a.id, a.lieu]));
+    const l = sorties.filter((s) => s.motif === 'vendu').sort(parCles('date_sortie', 'id')).map((s) => {
+      const a = art.get(s.article_id) || {};
+      const prix = s.prix_centimes || 0, frais = s.frais_centimes || 0, cout = a.cout_centimes || 0;
+      return [dateCsv(s.date_sortie), a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail, montantCsv(prix), montantCsv(frais), montantCsv(cout),
+        montantCsv(benefice(prix, frais, cout)), prenomDe(profils, s.encaisse_par), dateCsv(a.date_achat), lieu.get(a.achat_id), s.id];
+    });
+    return versCsv(['Date de vente', 'Catégorie', 'Sous-catégorie', 'Marque', 'Détail', 'Prix', 'Frais', 'Coût', 'Bénéfice', 'Encaissé par', "Date d'achat", "Lieu d'achat", 'Identifiant'], l);
+  }
+  function csvReglements(reglements, profils) {
+    const l = [...reglements].sort(parCles('date_reglement', 'id')).map((g) => [dateCsv(g.date_reglement), montantCsv(g.montant_centimes),
+      prenomDe(profils, g.de), prenomDe(profils, g.a), g.id]);
+    return versCsv(['Date', 'Montant', 'De', 'À', 'Identifiant'], l);
+  }
+  function csvListes(categories, sousCategories, marques) {
+    const fr = (x, y) => String(x).localeCompare(String(y), 'fr');
+    const nomCat = new Map(categories.map((c) => [c.id, c.nom]));
+    const oui = (m) => (m ? 'oui' : 'non');
+    const l = [
+      ...[...categories].sort((x, y) => fr(x.nom, y.nom)).map((c) => ['Catégorie', c.nom, '', oui(c.masque)]),
+      ...[...sousCategories].sort((x, y) => fr(nomCat.get(x.categorie_id), nomCat.get(y.categorie_id)) || fr(x.nom, y.nom))
+        .map((s) => ['Sous-catégorie', s.nom, nomCat.get(s.categorie_id), oui(s.masque)]),
+      ...[...marques].sort((x, y) => fr(x.nom, y.nom)).map((m) => ['Marque', m.nom, '', oui(m.masque)]),
+    ];
+    return versCsv(['Liste', 'Nom', 'Catégorie', 'Masqué'], l);
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
     anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie,
-    ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort };
+    ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort,
+    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1534,3 +1534,108 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+// Tranche 8 : « Exporter » dans « Bilan » (US-13.1, choix 59 à 61, DC-89, DC-93) et page « Comment installer » (US-1.2, choix 64).
+const FICHIERS_EXPORT = [
+  ['achats', 'Achats', () => C.csvAchats([], [])],
+  ['articles', 'Articles', () => C.csvArticles([], [], [])],
+  ['ventes', 'Ventes', () => C.csvVentes([], [], [], [])],
+  ['reglements', 'Règlements', () => C.csvReglements([], [])],
+  ['listes', 'Listes', () => C.csvListes([], [], [])],
+];
+const lienHaut = (p, nom) => p.getByRole('link', { name: nom, exact: true }).evaluate((a) => a.getBoundingClientRect().height);
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-13.1 / choix 59 à 61 : « Exporter » dans « Bilan », un fichier CSV par bouton, au bon nom, BOM et titres, avec l'achat de test`, { skip }, async () => {
+    const m = `E${S}${nav[0]}`;
+    const cat = await preparerBilan(m);
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      await p.getByRole('button', { name: 'Exporter', exact: true }).click();
+      assert.strictEqual(await p.getByRole('button', { name: 'Exporter', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.strictEqual(await p.getByLabel('Année', { exact: true }).count(), 0, "pas de choix d'année : l'export prend tout (RD-9)");
+      assert.deepStrictEqual(await mesurer(p), [], 'cibles de 44 px, textes de 16 px');
+      for (const [quoi, titre, vide] of FICHIERS_EXPORT) {
+        const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#export').getByRole('button', { name: titre, exact: true }).click()]);
+        assert.strictEqual(dl.suggestedFilename(), C.nomFichierCsv(quoi, new Date()), quoi);
+        const texte = require('node:fs').readFileSync(await dl.path(), 'utf8');
+        assert.ok(texte.startsWith(vide()), `${quoi} : BOM et ligne de titres`);
+        if (quoi === 'achats' || quoi === 'articles') assert.ok(texte.includes(`Bilan ${m}`), `${quoi} : l'achat de test`);
+        if (quoi === 'ventes') assert.ok(texte.includes('15,00;2,00;5,00;8,00'), 'ventes : prix, frais, coût, bénéfice de la vente de test');
+        if (quoi === 'listes') assert.ok(texte.includes(cat), 'listes : la catégorie de test');
+        await p.locator('#export').getByRole('button', { name: titre, exact: true }).waitFor(); // bouton revenu après « Préparation… »
+      }
+      assert.strictEqual(net(await p.locator('#msg').innerText()), '');
+      // Retour à « Mois » puis « Exporter » : la vue est gardée, le choix d'année revient sur « Mois ».
+      await p.getByRole('button', { name: 'Mois', exact: true }).click();
+      await p.getByLabel('Année', { exact: true }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-13.1 / DC-91 : réseau coupé pendant l'export, message et rien de téléchargé ; bouton désactivé pendant la préparation`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      await p.getByRole('button', { name: 'Exporter', exact: true }).click();
+      let telecharge = false;
+      p.on('download', () => { telecharge = true; });
+      let lacher;
+      const retenu = new Promise((r) => { lacher = r; });
+      await p.route('**/rest/v1/reglements*', async (route) => { await retenu; await route.abort('internetdisconnected'); });
+      await p.locator('#export').getByRole('button', { name: 'Règlements', exact: true }).click();
+      const prep = p.locator('#export').getByRole('button', { name: 'Préparation…', exact: true });
+      await prep.waitFor();
+      assert.ok(await prep.isDisabled(), 'bouton désactivé pendant la préparation');
+      assert.ok(await p.locator('#export').getByRole('button', { name: 'Achats', exact: true }).isDisabled(), 'les autres aussi');
+      lacher();
+      await p.locator('#msg').filter({ hasText: /\S/ }).waitFor();
+      await p.locator('#export').getByRole('button', { name: 'Règlements', exact: true }).waitFor();
+      assert.ok(!(await p.locator('#export').getByRole('button', { name: 'Règlements', exact: true }).isDisabled()));
+      await p.waitForTimeout(300);
+      assert.strictEqual(telecharge, false, 'aucun fichier');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-13.1 / relecture m4 : on quitte « Exporter » pendant la préparation, le message d'erreur attend au retour`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrirBilan(nav);
+    try {
+      await p.getByRole('button', { name: 'Exporter', exact: true }).click();
+      let lacher;
+      const retenu = new Promise((r) => { lacher = r; });
+      // Réponse 400 : la bibliothèque ne la réessaie pas (une coupure réseau, elle la réessaie avec un délai croissant).
+      let refuse;
+      const servi = new Promise((r) => { refuse = r; });
+      await p.route('**/rest/v1/reglements*', async (route) => {
+        await retenu;
+        await route.fulfill({ status: 400, contentType: 'application/json', body: '{"message":"panne simulée"}' });
+        refuse();
+      });
+      await p.locator('#export').getByRole('button', { name: 'Règlements', exact: true }).click();
+      await p.locator('#export').getByRole('button', { name: 'Préparation…', exact: true }).waitFor();
+      await p.getByRole('button', { name: 'Mois', exact: true }).click();
+      lacher();
+      await servi;
+      await p.waitForTimeout(300); // l'erreur arrive pendant qu'on est sur « Mois »
+      await p.getByRole('button', { name: 'Exporter', exact: true }).click();
+      await p.locator('#msg').filter({ hasText: /\S/ }).waitFor({ timeout: 3000 });
+      assert.ok(!(await p.locator('#export').getByRole('button', { name: 'Règlements', exact: true }).isDisabled()), 'boutons rendus');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-1.2 / choix 64 : lien « Comment installer l'appli ? » depuis la connexion, page Android et iPhone, retour`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrir(nav);
+    try {
+      await p.locator('#f-connexion').waitFor();
+      assert.ok(await lienHaut(p, "Comment installer l'appli ?") >= 44, 'lien de 44 px');
+      await p.getByRole('link', { name: "Comment installer l'appli ?", exact: true }).click();
+      await p.waitForURL(/installer\.html$/);
+      await p.getByRole('heading', { name: 'Sur Android (Chrome)', exact: true }).waitFor();
+      await p.getByRole('heading', { name: 'Sur iPhone (Safari)', exact: true }).waitFor();
+      assert.ok(await p.locator('ol li').count() >= 6, 'étapes numérotées');
+      assert.ok(await p.locator('svg').count() >= 2, 'schémas des boutons');
+      assert.deepStrictEqual(await mesurer(p), [], 'textes de 16 px');
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "pas plus large que l'écran");
+      assert.ok(await lienHaut(p, "Retour à l'appli") >= 44, 'lien retour de 44 px');
+      await p.getByRole('link', { name: "Retour à l'appli", exact: true }).click();
+      await p.locator('#f-connexion').waitFor();
+    } finally { await ctx.close(); }
+  });
+}

@@ -538,3 +538,118 @@ test('US-12 / DC-81 : textes des lignes de statistiques (pluriels, montants)', (
   assert.strictEqual(nb(C.texteStat('dort-total', { n: 2, valeur: 750 })), '2 articles · valeur 7,50 €');
   assert.strictEqual(C.nomArticleDort({ categorie_nom: 'Livres', sous_categorie_nom: null, marque_nom: 'Dupuis', detail: 'Tintin' }), 'Livres · Dupuis · Tintin');
 });
+
+// ---------- Tranche 8 : export CSV (US-13.1, choix 59 à 61, DC-87) ----------
+const BOM = '\uFEFF';
+const PROFILS8 = [{ id: 'p-lys', prenom: 'Lys' }, { id: 'p-lea', prenom: 'Léa' }];
+const lignesCsv = (t) => t.slice(1).split('\r\n');
+
+test('US-13.1 : champ CSV entre guillemets si ; " ou retour à la ligne, guillemets doublés', () => {
+  assert.strictEqual(C.champCsv('Djeco'), 'Djeco');
+  assert.strictEqual(C.champCsv('a;b'), '"a;b"');
+  assert.strictEqual(C.champCsv('dit "neuf"'), '"dit ""neuf"""');
+  assert.strictEqual(C.champCsv('ligne1\nligne2'), '"ligne1\nligne2"');
+  assert.strictEqual(C.champCsv('Éveil bébé'), 'Éveil bébé');
+  assert.strictEqual(C.champCsv(null), '');
+  assert.strictEqual(C.champCsv(undefined), '');
+  assert.strictEqual(C.champCsv(3), '3');
+});
+
+test('US-13.1 / choix 60 : un texte saisi qui ressemble à une formule est précédé d\'une apostrophe', () => {
+  assert.strictEqual(C.champCsv('=1+1'), "'=1+1");
+  assert.strictEqual(C.champCsv('+33 6'), "'+33 6");
+  assert.strictEqual(C.champCsv('-moitié'), "'-moitié");
+  assert.strictEqual(C.champCsv('@lys'), "'@lys");
+  assert.strictEqual(C.champCsv('\tx'), "'\tx");
+  assert.strictEqual(C.champCsv('=A1;B1'), '"\'=A1;B1"');
+  assert.strictEqual(C.champCsv('a=b'), 'a=b');
+});
+
+test('US-13.1 / choix 60 : montant « 12,50 » sans €, négatif non protégé (c\'est un nombre)', () => {
+  assert.strictEqual(C.champCsv(C.montantCsv(1250)), '12,50');
+  assert.strictEqual(C.champCsv(C.montantCsv(0)), '0,00');
+  assert.strictEqual(C.champCsv(C.montantCsv(5)), '0,05');
+  assert.strictEqual(C.champCsv(C.montantCsv(-300)), '-3,00');
+  assert.strictEqual(C.champCsv(C.montantCsv(123456789)), '1234567,89');
+});
+
+test('US-13.1 / choix 60 : fichier avec BOM, point-virgule, fins de ligne Windows, ligne de titres', () => {
+  const t = C.versCsv(['Nom', 'Prix'], [['a;b', C.montantCsv(150)], ['c', C.montantCsv(0)]]);
+  assert.ok(t.startsWith(BOM));
+  assert.strictEqual(t, `${BOM}Nom;Prix\r\n"a;b";1,50\r\nc;0,00\r\n`);
+  assert.strictEqual(C.versCsv(['A'], []), `${BOM}A\r\n`);
+});
+
+test('US-13.1 / choix 59 : nom du fichier avec la date locale du jour', () => {
+  assert.strictEqual(C.nomFichierCsv('achats', new Date(2026, 0, 5, 0, 30)), 'reines-recup-achats-2026-01-05.csv');
+});
+
+test('US-13.1 / choix 61 : fichier des achats', () => {
+  const t = C.csvAchats([
+    { id: 'a1', date_achat: '2026-03-02', lieu: 'Brocante de Vertou', prix_centimes: 1250, paye_par: 'p-lea', nb_articles: 3, detail: 'lot "jouets"', cree_par: 'p-lys', cree_le: '2026-03-02T10:00:00Z' },
+    { id: 'a2', date_achat: '2026-03-01', lieu: null, prix_centimes: 0, paye_par: 'p-lys', nb_articles: 0, detail: null, cree_par: 'p-lys', cree_le: '2026-03-01T10:00:00Z' },
+  ], PROFILS8);
+  const l = lignesCsv(t);
+  assert.strictEqual(l[0], "Date;Lieu;Prix payé;Payé par;Nombre d'articles;Détail;Saisi par;Saisi le;Identifiant");
+  assert.strictEqual(l[1], '01/03/2026;;0,00;Lys;0;;Lys;01/03/2026;a2'); // du plus ancien au plus récent
+  assert.strictEqual(l[2], '02/03/2026;Brocante de Vertou;12,50;Léa;3;"lot ""jouets""";Lys;02/03/2026;a1');
+  assert.strictEqual(l[3], '');
+});
+
+test('US-13.1 / choix 61 : fichier des articles, tous, avec leur état', () => {
+  const achats = [{ id: 'a1', lieu: 'Vertou' }];
+  const articles = [
+    { id: 'r2', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Livres', sous_categorie_nom: null, marque_nom: null, detail: null, cout_centimes: 417, en_stock: true },
+    { id: 'r1', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Puzzles', sous_categorie_nom: 'Cadre', marque_nom: 'Djeco', detail: '=SOMME(A1)', cout_centimes: 417, en_stock: false },
+    { id: 'r3', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Livres', sous_categorie_nom: 'BD', marque_nom: null, detail: null, cout_centimes: 416, en_stock: false },
+  ];
+  const sorties = [
+    { id: 's1', article_id: 'r1', motif: 'vendu', date_sortie: '2026-04-01' },
+    { id: 's3', article_id: 'r3', motif: 'donne', date_sortie: '2026-04-02' },
+  ];
+  const l = lignesCsv(C.csvArticles(articles, sorties, achats));
+  assert.strictEqual(l[0], "Date d'achat;Lieu;Catégorie;Sous-catégorie;Marque;Détail;Coût;État;Date de sortie;Identifiant de l'achat;Identifiant");
+  assert.deepStrictEqual(l.slice(1, 4), [
+    "02/03/2026;Vertou;Puzzles;Cadre;Djeco;'=SOMME(A1);4,17;vendu;01/04/2026;a1;r1",
+    '02/03/2026;Vertou;Livres;;;;4,17;en stock;;a1;r2',
+    '02/03/2026;Vertou;Livres;BD;;;4,16;donné;02/04/2026;a1;r3',
+  ]);
+});
+
+test('US-13.1 / choix 61 : fichier des ventes avec bénéfice, ventes seulement', () => {
+  const achats = [{ id: 'a1', lieu: 'Vertou' }];
+  const articles = [{ id: 'r1', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Puzzles', sous_categorie_nom: 'Cadre', marque_nom: 'Djeco', detail: 'complet', cout_centimes: 417 }];
+  const sorties = [
+    { id: 's1', article_id: 'r1', motif: 'vendu', date_sortie: '2026-04-01', prix_centimes: 300, frais_centimes: 50, encaisse_par: 'p-lea' },
+    { id: 's2', article_id: 'r9', motif: 'perdu', date_sortie: '2026-04-01', prix_centimes: null, frais_centimes: null, encaisse_par: null },
+  ];
+  const l = lignesCsv(C.csvVentes(sorties, articles, achats, PROFILS8));
+  assert.strictEqual(l[0], "Date de vente;Catégorie;Sous-catégorie;Marque;Détail;Prix;Frais;Coût;Bénéfice;Encaissé par;Date d'achat;Lieu d'achat;Identifiant");
+  assert.strictEqual(l[1], '01/04/2026;Puzzles;Cadre;Djeco;complet;3,00;0,50;4,17;-1,67;Léa;02/03/2026;Vertou;s1');
+  assert.strictEqual(l.length, 3);
+});
+
+test('US-13.1 / choix 61 : fichier des règlements', () => {
+  const l = lignesCsv(C.csvReglements([
+    { id: 'g2', date_reglement: '2026-05-02', montant_centimes: 1250, de: 'p-lea', a: 'p-lys' },
+    { id: 'g1', date_reglement: '2026-05-01', montant_centimes: 99, de: 'p-lys', a: 'p-lea' },
+  ], PROFILS8));
+  assert.deepStrictEqual(l.slice(0, 3), ['Date;Montant;De;À;Identifiant', '01/05/2026;0,99;Lys;Léa;g1', '02/05/2026;12,50;Léa;Lys;g2']);
+});
+
+test('US-13.1 / choix 61 : fichier des listes, masqués compris', () => {
+  const l = lignesCsv(C.csvListes(
+    [{ id: 2, nom: 'Puzzles', masque: false }, { id: 1, nom: 'Éveil bébé', masque: true }],
+    [{ id: 5, categorie_id: 2, nom: 'Cadre', masque: true }, { id: 4, categorie_id: 1, nom: 'Hochets', masque: false }],
+    [{ id: 7, nom: 'Djeco', masque: false }],
+  ));
+  assert.deepStrictEqual(l.slice(0, 7), [
+    'Liste;Nom;Catégorie;Masqué',
+    'Catégorie;Éveil bébé;;oui',
+    'Catégorie;Puzzles;;non',
+    'Sous-catégorie;Hochets;Éveil bébé;non',
+    'Sous-catégorie;Cadre;Puzzles;oui',
+    'Marque;Djeco;;non',
+    '',
+  ]);
+});
