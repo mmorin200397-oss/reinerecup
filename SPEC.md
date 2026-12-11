@@ -173,6 +173,13 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 32. **Administratrice** nommée dans le message de base en sommeil : son prénom est réglé à la mise en service (tranche 3, à valider).
 24. **Bénéfice affiché** après l'enregistrement, dans un bandeau en haut du stock : « Vendu 12,50 € − 2,00 € de frais − 1,25 € de coût = 9,25 € de bénéfice ». Il n'est pas figé : si un article est ajouté plus tard au même lot, le coût, donc le bénéfice, est recalculé (US-2.6) (tranche 2, à valider).
 25. **Sortie sans vente** : même écran que la vente ; on choisit Vendu (par défaut), Donné, Perdu ou Gardé ; pour une sortie, seule la date est demandée (aujourd'hui par défaut) ; pas de confirmation, l'annulation viendra avec la tranche 3 (tranche 2, à valider).
+33. **Écran « Listes »** : troisième onglet « Listes », à côté de « Stock » et « Achats ». On choisit la liste (Catégories, Sous-catégories d'une catégorie, Marques) ; chaque nom a « Renommer » et « Masquer » ; les noms masqués sont regroupés en bas, avec « Réafficher » (tranche 4, à valider).
+34. **Renommer vers un nom qui existe déjà** dans la même liste (même aux majuscules ou accents près) : refusé, avec le message « Ce nom existe déjà dans la liste » ; pas de fusion de deux éléments en V1 (tranche 4, à valider).
+35. **Masquer une catégorie** retire aussi ses sous-catégories des choix de saisie, sans les masquer elles-mêmes : réafficher la catégorie les rend de nouveau proposées. Les articles, le stock, ses filtres et les statistiques gardent les noms masqués (tranche 4, à valider).
+36. **Ajouter depuis « Listes »** un nom qui existe déjà : s'il est masqué il est réaffiché, sinon le message « Déjà dans la liste » ; une marque ajoutée là n'est liée à aucune catégorie (elle vient après les marques de la catégorie, choix d'US-7.3) (tranche 4, à valider).
+37. **Corriger un article dont la catégorie, la sous-catégorie ou la marque est masquée** : si le nom n'a pas été changé, l'élément reste masqué (on ne l'a pas retapé) ; un autre nom masqué tapé dans la correction est réaffiché, comme à la saisie (choix 14) (tranche 4, à valider).
+38. **Écran « Listes », sous-catégories** : le choix de la catégorie montre aussi les catégories masquées, suivies de « (masquée) », pour pouvoir gérer leurs sous-catégories (tranche 4, à valider).
+39. **Renommer vers le nom d'un élément masqué** : refusé, avec le message « Ce nom existe déjà parmi les masqués : réaffiche-le plutôt » (tranche 4, à valider).
 26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---
