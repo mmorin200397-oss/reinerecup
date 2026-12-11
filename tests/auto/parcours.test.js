@@ -1759,6 +1759,7 @@ for (const nav of ['chromium', 'webkit']) {
       const injecte = await p.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.__injecte = 1'; document.body.append(s); return window.__injecte === 1; });
       assert.strictEqual(injecte, false, 'un script en ligne injecté ne doit pas tourner');
       await p.waitForTimeout(200);
+      assert.ok(refusCSP.length > avant, 'détecteur de refus CSP sourd');
       refusCSP.splice(avant); // refus provoqué exprès
       const plein = p.locator('#barres .plein').first();
       if (await plein.count()) assert.ok(await plein.evaluate((b) => b.getBoundingClientRect().width > 0), 'barre sans largeur');
