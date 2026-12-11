@@ -1,4 +1,4 @@
-// Écrans de la tranche 1 (DC-19) : connexion, liste des achats, détail, saisie d'un achat ou d'articles.
+// Écrans des tranches 1 et 2 (DC-19, DC-34) : connexion, onglets, stock, vente ou sortie, achats, détail, saisie.
 // Tout texte venu de la base ou de la saisie passe par echapper() avant d'être affiché.
 (function () {
   'use strict';
@@ -16,9 +16,23 @@
     profils: [],
     listes: { categories: [], sous: [], marques: [], liens: [], lieux: [] },
     achats: [], nbAffiches: PAGE, finDeListe: false,
-    vue: 'aucune', // connexion | interdit | achats | detail | saisie
+    vue: 'aucune', // connexion | interdit | message | stock | achats | detail | saisie (achat ou vente)
     achatOuvert: null,
+    onglet: 'stock', // l'appli s'ouvre sur le stock (choix 18)
+    // Filtres, tri et bandeau vivent ici, jamais relus dans le DOM : ils survivent aux rechargements (DC-33).
+    stock: { articles: [], filtres: { categorie: '', sousCategorie: '', marque: '', texte: '' }, tri: 'ancien', nbAffiches: PAGE, bandeau: '' },
   };
+  const onglets = document.getElementById('onglets');
+  function montrerBarre(oui) {
+    barre.hidden = !oui;
+    onglets.hidden = !oui;
+  }
+  function majOnglets() {
+    onglets.querySelectorAll('button').forEach((b) => {
+      if (b.dataset.onglet === etat.onglet) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+  }
   // Chaque changement d'écran incrémente gen : un chargement qui revient après ne réaffiche rien (DC-19).
   let gen = 0;
   function changerVue(v) { etat.vue = v; return ++gen; }
@@ -51,7 +65,7 @@
   // ---------- Connexion ----------
   function afficherConnexion(message) {
     changerVue('connexion');
-    barre.hidden = true;
+    montrerBarre(false);
     ecran.innerHTML = `
       <section class="accueil">
         <img src="icones/icone-192.png" alt="" class="logo" width="96" height="96">
@@ -83,6 +97,7 @@
   }
 
   async function seDeconnecter() {
+    etat.stock = { ...etat.stock, articles: [], bandeau: '' };
     etat.moi = null; // avant signOut : la déconnexion voulue n'affiche pas « Reconnecte-toi »
     await db.auth.signOut({ scope: 'local' }).catch(() => {});
     afficherConnexion();
@@ -97,14 +112,15 @@
     if (!moi) return afficherInterdit();
     etat.moi = moi;
     etat.profils = profils;
-    barre.hidden = false;
+    montrerBarre(true);
+    majOnglets();
     document.getElementById('prenom').textContent = moi.prenom;
     await recharger();
   }
 
   function afficherInterdit() {
     changerVue('interdit');
-    barre.hidden = true;
+    montrerBarre(false);
     ecran.innerHTML = `
       <section class="accueil">
         <h1>Les Reines de la Récup</h1>
@@ -145,19 +161,226 @@
     etat.achats = data.slice(0, etat.nbAffiches);
   }
 
-  // Recharge listes et achats, puis réaffiche l'écran courant. Jamais pendant une saisie (DC-19).
+  // Stock : articles_etat en stock, par pages de 1 000 enchaînées sur le dernier id, jusqu'à une page vide (DC-33).
+  async function chargerStock() {
+    const tous = [];
+    let dernier = null;
+    for (;;) {
+      let q = db.from('articles_etat')
+        .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, cout_centimes')
+        .eq('en_stock', true).order('id').limit(1000);
+      if (dernier) q = q.gt('id', dernier);
+      const { data, error } = await q;
+      if (error) throw error;
+      if (!data.length) break;
+      tous.push(...data);
+      dernier = data[data.length - 1].id;
+    }
+    etat.stock.articles = tous;
+  }
+
+  // Recharge les listes et les données de l'onglet, puis réaffiche l'écran courant. Jamais pendant une saisie (DC-19).
   async function recharger() {
     if (!etat.moi || etat.vue === 'saisie') return;
     const g = gen;
+    const stock = etat.onglet === 'stock';
     try {
-      await Promise.all([chargerListes(), chargerAchats()]);
+      await Promise.all([chargerListes(), stock ? chargerStock() : chargerAchats()]);
     } catch (err) {
       if (g === gen) afficherMessage(messageErreur(err));
       return;
     }
     if (g !== gen) return; // l'écran a changé pendant le chargement (une saisie a pu commencer)
+    if (stock) return afficherStock();
     if (etat.vue === 'detail' && etat.achatOuvert) return ouvrirDetail(etat.achatOuvert.id);
     afficherAchats();
+  }
+
+  // ---------- Onglets (DC-34) ----------
+  function changerOnglet(nom) {
+    if (etat.vue === 'saisie') {
+      const msg = document.getElementById('msg');
+      if (msg) msg.textContent = 'Enregistre ou annule d\'abord';
+      return;
+    }
+    etat.onglet = nom;
+    etat.stock.bandeau = ''; // le bandeau se vide au changement d'onglet
+    majOnglets();
+    if (nom === 'stock') afficherStock(); else afficherAchats(); // données en mémoire tout de suite, puis rechargées
+    recharger();
+  }
+
+  // ---------- Stock (DC-33, DC-34) ----------
+  const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
+  function nomArticle(a) {
+    return `${a.categorie_nom || ''}${a.sous_categorie_nom ? ` › ${a.sous_categorie_nom}` : ''}${a.marque_nom ? ` · ${a.marque_nom}` : ''}`;
+  }
+  function infoArticle(a) {
+    return `Acheté le ${C.formatDate(a.date_achat)} · ${C.texteJours(C.joursEnStock(a.date_achat, C.dateDuJour()))} · coût ${C.formatMontant(a.cout_centimes)}`;
+  }
+  function optionsFiltre(liste, choisi, tous) {
+    return `<option value="">${tous}</option>` + liste.map((v) =>
+      `<option value="${e(v.id)}"${v.id === choisi ? ' selected' : ''}>${e(`${v.nom} (${v.nombre})`)}</option>`).join('');
+  }
+
+  function afficherStock(alerte) {
+    changerVue('stock');
+    const s = etat.stock;
+    s.filtres = C.ajusterFiltres(s.filtres, s.articles);
+    const f = s.filtres;
+    const tout = C.resumeStock(s.articles);
+    const choix = C.choixFiltres(s.articles, f.categorie);
+    ecran.innerHTML = `
+      <p class="bandeau" role="status" id="bandeau">${e(s.bandeau)}</p>
+      <p class="erreur" role="alert" id="stock-msg">${e(alerte || '')}</p>
+      <p class="resume" id="stock-resume">${e(`${pluriel(tout.nombre, 'article', 'articles')} en stock, valeur ${C.formatMontant(tout.valeurCentimes)}`)}</p>
+      <div class="filtres">
+        <div class="champ"><label for="f-categorie">Catégorie</label><select id="f-categorie">${optionsFiltre(choix.categories, f.categorie, 'Toutes')}</select></div>
+        <div class="champ"><label for="f-sous">Sous-catégorie</label><select id="f-sous"${f.categorie ? '' : ' disabled'}>${optionsFiltre(choix.sousCategories, f.sousCategorie, 'Toutes')}</select></div>
+        <div class="champ"><label for="f-marque">Marque</label><select id="f-marque">${optionsFiltre(choix.marques, f.marque, 'Toutes')}</select></div>
+        <div class="champ"><label for="f-tri">Trier</label><select id="f-tri">
+          <option value="ancien"${s.tri === 'ancien' ? ' selected' : ''}>Plus ancien d'abord</option>
+          <option value="categorie"${s.tri === 'categorie' ? ' selected' : ''}>Par catégorie</option></select></div>
+        <label class="large">Rechercher<input type="search" id="f-texte" value="${e(f.texte)}" autocomplete="off" enterkeyhint="search"></label>
+      </div>
+      <div id="stock-resultats"></div>`;
+    // Les listes rendent du texte ; les id de catégorie, sous-catégorie et marque sont des nombres en base.
+    const changer = (cle, valeur) => {
+      s.filtres = { ...s.filtres, [cle]: cle === 'texte' || valeur === '' ? valeur : Number(valeur) };
+      if (cle === 'categorie') s.filtres.sousCategorie = ''; // changer de catégorie remet « toutes »
+      s.nbAffiches = PAGE;
+    };
+    document.getElementById('f-categorie').addEventListener('change', (ev) => { changer('categorie', ev.target.value); afficherStock(); });
+    document.getElementById('f-sous').addEventListener('change', (ev) => { changer('sousCategorie', ev.target.value); dessinerResultats(); });
+    document.getElementById('f-marque').addEventListener('change', (ev) => { changer('marque', ev.target.value); dessinerResultats(); });
+    document.getElementById('f-tri').addEventListener('change', (ev) => { s.tri = ev.target.value; s.nbAffiches = PAGE; dessinerResultats(); });
+    // Le texte ne redessine que les résultats : le champ garde le focus pendant la frappe.
+    document.getElementById('f-texte').addEventListener('input', (ev) => { changer('texte', ev.target.value); dessinerResultats(); });
+    dessinerResultats();
+  }
+
+  function dessinerResultats() {
+    const s = etat.stock;
+    const zone = document.getElementById('stock-resultats');
+    if (!zone) return;
+    const choisis = C.trierStock(C.filtrerStock(s.articles, s.filtres), s.tri);
+    const actif = C.filtreActif(s.filtres);
+    const vus = choisis.slice(0, s.nbAffiches);
+    const r = C.resumeStock(choisis);
+    let corps;
+    if (!s.articles.length) corps = '<p class="discret">Rien en stock</p>';
+    else if (!choisis.length) corps = '<p class="discret">Aucun article ne correspond</p>';
+    else {
+      corps = `<ul class="liste">${vus.map((a) => `
+        <li><button type="button" class="stock-article" data-id="${e(a.id)}">
+          <span class="nom">${e(nomArticle(a))}</span>
+          ${a.detail ? `<span class="detail">${e(a.detail)}</span>` : ''}
+          <span class="info discret">${e(infoArticle(a))}</span>
+        </button></li>`).join('')}</ul>`;
+    }
+    zone.innerHTML = `
+      ${actif ? `<p class="resume" id="stock-filtre">${e(`${pluriel(r.nombre, 'affiché', 'affichés')}, valeur ${C.formatMontant(r.valeurCentimes)}`)}</p>
+        <button type="button" id="btn-effacer" class="secondaire">Effacer les filtres</button>` : ''}
+      ${corps}
+      ${choisis.length > vus.length ? '<button type="button" id="btn-stock-plus" class="secondaire principal">Voir plus</button>' : ''}`;
+    const effacer = document.getElementById('btn-effacer');
+    if (effacer) effacer.addEventListener('click', () => {
+      s.filtres = { categorie: '', sousCategorie: '', marque: '', texte: '' };
+      s.nbAffiches = PAGE;
+      afficherStock();
+    });
+    const plus = document.getElementById('btn-stock-plus');
+    if (plus) plus.addEventListener('click', () => { s.nbAffiches += PAGE; dessinerResultats(); });
+    const parId = new Map(vus.map((a) => [a.id, a]));
+    zone.querySelectorAll('.stock-article').forEach((b) => b.addEventListener('click', () => afficherVente(parId.get(b.dataset.id))));
+  }
+
+  // ---------- Vente ou sortie d'un article (DC-29, DC-30, DC-34, DC-36) ----------
+  const MOTIFS = [['vendu', 'Vendu'], ['donne', 'Donné'], ['perdu', 'Perdu'], ['garde', 'Gardé']];
+  function afficherVente(a) {
+    changerVue('saisie'); // même garde que la saisie d'achat : ni rechargement ni « Rafraîchir » n'effacent la saisie
+    etat.stock.bandeau = '';
+    const idEnvoi = C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
+    const aujourdhui = C.dateDuJour();
+    let motif = 'vendu';
+    ecran.innerHTML = `
+      <form id="f-vente" class="formulaire" novalidate>
+        <h2>Vendre ou sortir</h2>
+        <div class="rappel">
+          <p><strong>${e(nomArticle(a))}</strong></p>
+          ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+          <p class="discret">${e(infoArticle(a))}</p>
+        </div>
+        <div class="motifs" role="group" aria-label="Motif">
+          ${MOTIFS.map(([v, t]) => `<button type="button" data-motif="${v}" aria-pressed="${v === motif}">${t}</button>`).join('')}
+        </div>
+        <label>Date<input type="date" name="date_sortie" value="${e(aujourdhui)}" min="${e(a.date_achat)}" max="${e(aujourdhui)}" required></label>
+        <div id="champs-vente" class="formulaire">
+          <label>Prix de vente<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50"></label>
+          <label>Frais<input name="frais" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+          <label>Encaissé par<select name="encaisse_par">${etat.profils.map((p) =>
+            `<option value="${e(p.id)}"${p.id === etat.moi.id ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
+        </div>
+        <p class="erreur" role="alert" id="msg"></p>
+        <button type="button" id="btn-retour-stock" class="secondaire" hidden>Retour au stock</button>
+        <button type="submit" class="principal">Enregistrer la vente</button>
+        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
+      </form>`;
+    const f = document.getElementById('f-vente');
+    const bouton = f.querySelector('[type=submit]');
+    const msg = document.getElementById('msg');
+    f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+    f.querySelectorAll('[data-motif]').forEach((b) => b.addEventListener('click', () => {
+      motif = b.dataset.motif;
+      f.querySelectorAll('[data-motif]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('champs-vente').hidden = motif !== 'vendu';
+      bouton.textContent = motif === 'vendu' ? 'Enregistrer la vente' : 'Sortir du stock';
+    }));
+    const retourStock = () => {
+      if (!etat.moi) return afficherConnexion('Reconnecte-toi');
+      changerVue('stock');
+      recharger();
+    };
+    document.getElementById('btn-annuler').addEventListener('click', retourStock);
+    document.getElementById('btn-retour-stock').addEventListener('click', retourStock);
+    f.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      msg.textContent = '';
+      const date = f.date_sortie.value;
+      if (!date) { msg.textContent = 'Indique la date'; return; }
+      if (date > C.dateDuJour()) { msg.textContent = 'La date ne peut pas être dans le futur'; return; }
+      if (date < a.date_achat) { msg.textContent = 'La date ne peut pas être avant l\'achat'; return; }
+      const p = { id: idEnvoi, article_id: a.id, motif, date_sortie: date };
+      if (motif === 'vendu') {
+        const prix = C.lireMontant(f.prix.value);
+        if (prix.erreur) { msg.textContent = prix.erreur; return; }
+        const frais = C.lireFrais(f.frais.value);
+        if (frais.erreur) { msg.textContent = frais.erreur; return; }
+        Object.assign(p, { prix_centimes: prix.centimes, frais_centimes: frais.centimes, encaisse_par: f.encaisse_par.value });
+      }
+      bouton.disabled = true;
+      let data, err;
+      try { ({ data, error: err } = await db.rpc('enregistrer_sortie', { p })); } catch (x) { err = x; }
+      bouton.disabled = false;
+      if (err) {
+        if (err.code === '23505') {
+          msg.textContent = 'Cet article n\'est plus en stock : il a été vendu ou sorti sur l\'autre téléphone';
+          document.getElementById('btn-retour-stock').hidden = false;
+        } else msg.textContent = messageErreur(err, true);
+        return;
+      }
+      // Bandeau d'après la réponse de la base, pas d'après le formulaire (DC-29 étape 7, DC-30).
+      etat.stock.bandeau = C.texteBandeau(data);
+      const g = changerVue('stock');
+      try {
+        await Promise.all([chargerListes(), chargerStock()]);
+      } catch (x) {
+        if (g !== gen) return;
+        etat.stock.articles = etat.stock.articles.filter((x2) => x2.id !== a.id);
+        return afficherStock('Enregistré, mais le stock n\'a pas pu être rechargé : touche Rafraîchir');
+      }
+      if (g === gen) afficherStock();
+    });
   }
 
   // ---------- Liste des achats ----------
@@ -276,7 +499,7 @@
       <h2>Ajouter des articles</h2>
       <p>Achat du ${e(C.formatDate(achat.date_achat))} · ${e(achat.lieu || 'Lieu non indiqué')}</p>` : `
       <h2>Nouvel achat</h2>
-      <label>Date<input type="date" name="date_achat" value="${e(C.dateDuJour())}" required></label>
+      <label>Date<input type="date" name="date_achat" value="${e(C.dateDuJour())}" max="${e(C.dateDuJour())}" required></label>
       <label>Lieu<input name="lieu" list="dl-lieux" maxlength="200" autocomplete="off"></label>
       <datalist id="dl-lieux">${options(etat.listes.lieux)}</datalist>
       <label>Prix payé<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50"></label>
@@ -326,6 +549,7 @@
         const prix = C.lireMontant(f.prix.value);
         if (prix.erreur) { msg.textContent = prix.erreur; return; }
         if (!f.date_achat.value) { msg.textContent = 'Indique la date'; return; }
+        if (f.date_achat.value > C.dateDuJour()) { msg.textContent = 'La date d\'achat ne peut pas être dans le futur'; return; }
         const p = { id: idEnvoi, date_achat: f.date_achat.value, lieu: f.lieu.value.trim() || null, prix_centimes: prix.centimes,
           paye_par: f.paye_par.value, detail: f.querySelector('textarea[name=detail]').value.trim() || null, articles };
         appelBase = () => db.rpc('enregistrer_achat', { p });
@@ -370,6 +594,7 @@
     } else afficherConnexion('Reconnecte-toi');
   });
   document.getElementById('btn-deconnexion').addEventListener('click', seDeconnecter);
+  onglets.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => changerOnglet(b.dataset.onglet)));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recharger(); });
   demarrerSession().catch((err) => afficherMessage(messageErreur(err)));
 })();
