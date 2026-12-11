@@ -3,4 +3,6 @@
 window.CONFIG = {
   supabaseUrl: 'https://lpfahmedmotrgrfxqlnh.supabase.co',
   clePublique: 'sb_publishable_6guq8gea_CKiIkTq1chqFw_uLjUw7-L',
+  // Qui réveille la base en pause (US-9.4, DC-45) : texte générique en dev, prénom réglé à la mise en service (REGLAGES.md).
+  administratrice: 'l\'administratrice',
 };

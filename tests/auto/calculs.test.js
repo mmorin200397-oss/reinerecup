@@ -295,3 +295,18 @@ test('US-5 : un montant enregistré se remet dans un champ et se relit à l\'ide
   assert.strictEqual(C.montantSaisie(null), '');
   for (const c of [0, 5, 1250, 123456, 10000000]) assert.strictEqual(C.lireMontant(C.montantSaisie(c)).centimes, c);
 });
+
+test('US-9.2 / RD-9 : un brouillon relu n\'est repris que s\'il a la bonne forme', () => {
+  const ligne = { categorie: 'Livres', sous_categorie: '', marque: '', quantite: '2', detail: '<b>x</b>' };
+  assert.strictEqual(C.brouillonValide({ type: 'achat', id: 'a1', champs: { lieu: 'Brocante', prix: '12,50', lignes: [ligne] } }), true);
+  assert.strictEqual(C.brouillonValide({ type: 'articles', id: 'e1', cible: 'a1', champs: { lignes: [] } }), true);
+  assert.strictEqual(C.brouillonValide({ type: 'vente', id: 's1', cible: 'r1', champs: { motif: 'vendu', prix: '3' } }), true);
+  for (const b of [null, 'texte', [], {}, { type: 'autre', id: 'x', champs: {} },
+    { type: 'achat', champs: {} }, { type: 'achat', id: 3, champs: {} },
+    { type: 'vente', id: 's1', champs: {} }, { type: 'articles', id: 'e1', cible: 'a1' },
+    { type: 'achat', id: 'a1', champs: { prix: 12 } }, { type: 'achat', id: 'a1', champs: { lieu: { html: '<b>' } } },
+    { type: 'achat', id: 'a1', champs: { lignes: 'x' } }, { type: 'achat', id: 'a1', champs: { lignes: [{ categorie: 1 }] } },
+    { type: 'achat', id: 'a1', champs: { lignes: [null] } }, { type: 'achat', id: 'a1', champs: [] }]) {
+    assert.strictEqual(C.brouillonValide(b), false, JSON.stringify(b));
+  }
+});

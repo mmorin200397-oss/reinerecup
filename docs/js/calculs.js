@@ -284,6 +284,19 @@
       return b && typeof b === 'object' ? b : null;
     } catch { return null; }
   }
+  // Forme d'un brouillon relu (RD-9) : type connu, id texte, cible pour « articles » et « vente »,
+  // champs texte seulement, lignes = liste d'objets de champs texte. Sinon il est ignoré.
+  const TYPES_BROUILLON = ['achat', 'articles', 'vente'];
+  const objet = (o) => Boolean(o) && typeof o === 'object' && !Array.isArray(o);
+  const textes = (o) => objet(o) && Object.values(o).every((v) => typeof v === 'string');
+  function brouillonValide(b) {
+    if (!objet(b) || !TYPES_BROUILLON.includes(b.type) || typeof b.id !== 'string' || !b.id) return false;
+    if (b.type !== 'achat' && (typeof b.cible !== 'string' || !b.cible)) return false;
+    if (!objet(b.champs)) return false;
+    const { lignes, ...autres } = b.champs;
+    if (!textes(autres)) return false;
+    return lignes === undefined || (Array.isArray(lignes) && lignes.every(textes));
+  }
   function ecrireBrouillon(stockage, idCompte, b) {
     try { stockage.setItem(cleBrouillon(idCompte), JSON.stringify(b)); return true; } catch { return false; }
   }
@@ -294,7 +307,7 @@
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
-    lireBrouillon, ecrireBrouillon, effacerBrouillon, montantSaisie };
+    lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

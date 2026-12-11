@@ -49,7 +49,10 @@
       || err.status === 401 || /JWT|expired/i.test(err.message || ''));
   }
   // Message de l'écran de connexion : identifiants faux ou inconnus = un seul message (US-1.3).
+  // Base en pause (US-9.4, DC-45) : testé avant tout le reste (RD-4).
+  const sommeil = () => C.messageSommeil(window.CONFIG.administratrice || 'l\'administratrice');
   function messageConnexion(err) {
+    if (C.estSommeil(err)) return sommeil();
     if (estReseau(err)) return 'Pas de réseau, réessaie';
     if (err && (err.status === 429 || err.code === 'over_request_rate_limit')) return 'Trop d\'essais, attends quelques minutes';
     if (err && err.status >= 500) return 'Service indisponible, réessaie';
@@ -57,6 +60,7 @@
   }
   // ecriture : vrai pour un enregistrement, faux pour une lecture.
   function messageErreur(err, ecriture) {
+    if (C.estSommeil(err)) return sommeil();
     if (estReseau(err)) return 'Pas de réseau, réessaie';
     if (estSessionExpiree(err)) return 'Reconnecte-toi';
     const detail = err && err.message ? err.message : 'erreur inconnue';
@@ -68,9 +72,76 @@
   function estSupprimee(err) {
     return Boolean(err && (err.code === 'P0002' || /Article inconnu/.test(err.message || '')));
   }
+  // Le statut HTTP de la réponse est joint à l'erreur : 540 = base en pause (RD-4).
+  function avecStatut(r) {
+    if (r && r.error && r.error.status == null) { try { r.error.status = r.status; } catch { /* erreur figée : tant pis */ } }
+    return r;
+  }
   // Appel d'une fonction de la base : une panne réseau rend { error } comme les autres refus.
   async function rpc(nom, args) {
-    try { return await db.rpc(nom, args); } catch (x) { return { data: null, error: x }; }
+    try { return avecStatut(await db.rpc(nom, args)); } catch (x) { return { data: null, error: x }; }
+  }
+  // Une ligne lue par son id ; un id mal formé (22P02, brouillon abîmé) vaut « absente ».
+  async function lireUne(requete) {
+    const r = avecStatut(await requete);
+    if (r.error && r.error.code !== '22P02') throw r.error;
+    return r.error ? null : r.data;
+  }
+
+  // ---------- Brouillon (US-9.2, DC-44, RD-2, RD-3, RD-9) ----------
+  const stockage = (() => { try { return window.localStorage; } catch { return null; } })();
+  const CHAMPS_ACHAT = ['date_achat', 'lieu', 'prix', 'paye_par', 'detail'];
+  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'detail'];
+  const CHAMPS_VENTE = ['date_sortie', 'prix', 'frais', 'encaisse_par'];
+  const BROUILLON_RETROUVE = 'Brouillon retrouvé : vérifie puis enregistre';
+  // Brouillon de la personne connectée, s'il a la bonne forme ; sinon effacé (RD-9).
+  function brouillonEnAttente() {
+    if (!etat.moi) return null;
+    const b = C.lireBrouillon(stockage, etat.moi.id);
+    if (b && C.brouillonValide(b)) return b;
+    if (b) C.effacerBrouillon(stockage, etat.moi.id);
+    return null;
+  }
+  // Remet des valeurs de brouillon dans des champs, par .value seulement (jamais du HTML, RD-9).
+  // Une liste déroulante ne prend qu'une valeur qu'elle propose.
+  function remplir(champ, valeur) {
+    if (!champ || typeof valeur !== 'string') return;
+    if (champ.tagName === 'SELECT' && ![...champ.options].some((o) => o.value === valeur)) return;
+    champ.value = valeur;
+  }
+  // Rouvre l'écran d'un brouillon, prérempli, avec le même id (DC-44). Lève une erreur de chargement.
+  async function reprendreBrouillon(b) {
+    const g = changerVue('saisie'); // ni rechargement ni onglet pendant la reprise
+    await chargerListes();
+    if (g !== gen) return;
+    if (b.type === 'achat') { etat.onglet = 'achats'; majOnglets(); return afficherSaisie(null, b); }
+    if (b.type === 'articles') {
+      const achat = await lireUne(db.from('achats_resume').select('id, date_achat, lieu').eq('id', b.cible).maybeSingle());
+      if (g !== gen) return;
+      etat.onglet = 'achats'; majOnglets();
+      if (!achat) return afficherAbandon();
+      etat.achatOuvert = achat;
+      return afficherSaisie(achat, b);
+    }
+    const [art, sortie] = await Promise.all([
+      lireUne(db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock')
+        .eq('id', b.cible).maybeSingle()),
+      lireUne(db.from('sorties').select('id').eq('id', b.id).maybeSingle()),
+    ]);
+    if (g !== gen) return;
+    etat.onglet = 'stock'; majOnglets();
+    // Plus en stock sans sortie de même id : vendu ou sorti sur l'autre téléphone (RD-3).
+    if (!art || (!art.en_stock && !sortie)) return afficherAbandon();
+    return afficherVente(art, null, b);
+  }
+  function afficherAbandon() {
+    changerVue('message');
+    ecran.innerHTML = `<p class="erreur" role="alert">Ce brouillon visait une saisie supprimée ou déjà vendue</p>
+      <button type="button" id="btn-abandon">Abandonner le brouillon</button>`;
+    document.getElementById('btn-abandon').addEventListener('click', () => {
+      if (etat.moi) C.effacerBrouillon(stockage, etat.moi.id);
+      recharger();
+    });
   }
 
   // ---------- Confirmation dans la page, jamais window.confirm (DC-42) ----------
@@ -146,7 +217,7 @@
   async function demarrerSession() {
     const { data: { session } } = await db.auth.getSession();
     if (!session) return afficherConnexion();
-    const { data: profils, error } = await db.from('profils').select('id, prenom').order('prenom');
+    const { data: profils, error } = avecStatut(await db.from('profils').select('id, prenom').order('prenom'));
     if (error) return afficherMessage(messageErreur(error));
     const moi = (profils || []).find((p) => p.id === session.user.id);
     if (!moi) return afficherInterdit();
@@ -155,6 +226,9 @@
     montrerBarre(true);
     majOnglets();
     document.getElementById('prenom').textContent = moi.prenom;
+    // Un brouillon de cette personne rouvre son écran avant tout (DC-44, RD-2).
+    const b = brouillonEnAttente();
+    if (b) return reprendreBrouillon(b);
     await recharger();
   }
 
@@ -174,7 +248,8 @@
     changerVue('message');
     ecran.innerHTML = `<p class="erreur" role="alert">${e(texte)}</p>
       <button type="button" id="btn-reessayer">Réessayer</button>`;
-    document.getElementById('btn-reessayer').addEventListener('click', demarrerSession);
+    document.getElementById('btn-reessayer').addEventListener('click', () =>
+      demarrerSession().catch((err) => afficherMessage(messageErreur(err))));
   }
 
   // ---------- Chargement ----------
@@ -187,15 +262,15 @@
       db.from('lieux').select('lieu'),
     ]);
     const err = [cat, sous, mar, liens, lieux].find((r) => r.error);
-    if (err) throw err.error;
+    if (err) throw avecStatut(err).error;
     etat.listes = { categories: cat.data, sous: sous.data, marques: mar.data, liens: liens.data, lieux: lieux.data.map((l) => l.lieu) };
   }
 
   async function chargerAchats() {
-    const { data, error } = await db.from('achats_resume')
+    const { data, error } = avecStatut(await db.from('achats_resume')
       .select('id, date_achat, lieu, prix_centimes, paye_par_prenom, detail, nb_articles')
       .order('date_achat', { ascending: false }).order('cree_le', { ascending: false })
-      .range(0, etat.nbAffiches); // un de plus pour savoir s'il en reste
+      .range(0, etat.nbAffiches)); // un de plus pour savoir s'il en reste
     if (error) throw error;
     etat.finDeListe = data.length <= etat.nbAffiches;
     etat.achats = data.slice(0, etat.nbAffiches);
@@ -210,7 +285,7 @@
         .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, cout_centimes')
         .eq('en_stock', true).order('id').limit(1000);
       if (dernier) q = q.gt('id', dernier);
-      const { data, error } = await q;
+      const { data, error } = avecStatut(await q);
       if (error) throw error;
       if (!data.length) break;
       tous.push(...data);
@@ -356,13 +431,19 @@
   // ---------- Vente ou sortie d'un article (DC-29, DC-30, DC-34, DC-36) ----------
   const MOTIFS = [['vendu', 'Vendu'], ['donne', 'Donné'], ['perdu', 'Perdu'], ['garde', 'Gardé']];
   // sortie : la vente ou sortie à corriger, depuis la fiche (tranche 3) ; absente, nouvelle vente depuis le stock.
-  function afficherVente(a, sortie) {
+  // brouillon : vente reprise à l'ouverture de l'appli (DC-44), même id.
+  function afficherVente(a, sortie, brouillon) {
+    if (!sortie && !brouillon) { const ex = brouillonEnAttente(); if (ex) return void reprendreBrouillon(ex).catch((x) => afficherMessage(messageErreur(x))); } // RD-2
     changerVue('saisie'); // même garde que la saisie d'achat : ni rechargement ni « Rafraîchir » n'effacent la saisie
     if (!sortie) { etat.stock.bandeau = ''; etat.stock.derniereSortie = null; }
-    const idEnvoi = sortie ? sortie.id : C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
+    // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
+    const idEnvoi = sortie ? sortie.id : brouillon ? brouillon.id : C.nouvelId();
+    const compte = etat.moi.id;
     const aujourdhui = C.dateDuJour();
-    let motif = sortie ? sortie.motif : 'vendu';
-    const texteBouton = () => (sortie ? 'Enregistrer' : motif === 'vendu' ? 'Enregistrer la vente' : 'Sortir du stock');
+    const motifBrouillon = brouillon && MOTIFS.some(([v]) => v === brouillon.champs.motif) ? brouillon.champs.motif : null;
+    let motif = sortie ? sortie.motif : motifBrouillon || 'vendu';
+    let echec = false; // après un échec d'envoi, le bouton devient « Réessayer » (DC-43)
+    const texteBouton = () => (echec ? 'Réessayer' : sortie ? 'Enregistrer' : motif === 'vendu' ? 'Enregistrer la vente' : 'Sortir du stock');
     const encaisse = sortie && sortie.encaisse_par ? sortie.encaisse_par : etat.moi.id;
     ecran.innerHTML = `
       <form id="f-vente" class="formulaire" novalidate>
@@ -391,13 +472,28 @@
     const bouton = f.querySelector('[type=submit]');
     const msg = document.getElementById('msg');
     f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+    // Brouillon : pas pour une correction (DC-44) ; réécrit à chaque frappe ou choix.
+    const noter = () => {
+      if (sortie) return;
+      const champs = { motif };
+      for (const n of CHAMPS_VENTE) champs[n] = f[n].value;
+      C.ecrireBrouillon(stockage, compte, { type: 'vente', id: idEnvoi, cible: a.id, champs });
+    };
+    if (brouillon) {
+      for (const n of CHAMPS_VENTE) remplir(f[n], brouillon.champs[n]);
+      msg.textContent = BROUILLON_RETROUVE;
+    }
+    f.addEventListener('input', noter);
+    f.addEventListener('change', noter);
     f.querySelectorAll('[data-motif]').forEach((b) => b.addEventListener('click', () => {
       motif = b.dataset.motif;
       f.querySelectorAll('[data-motif]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       document.getElementById('champs-vente').hidden = motif !== 'vendu';
       bouton.textContent = texteBouton();
+      noter();
     }));
     const retourStock = () => {
+      if (!sortie) C.effacerBrouillon(stockage, compte); // Annuler, ou article parti sur l'autre téléphone
       if (!etat.moi) return afficherConnexion('Reconnecte-toi');
       if (sortie) return ouvrirArticle(a.id);
       afficherStock(); // tout de suite, avec le stock en mémoire : la vente quitte l'écran sans attendre le réseau
@@ -433,10 +529,15 @@
           msg.textContent = err.code === '23505' ? 'Cet article n\'est plus en stock : il a été vendu ou sorti sur l\'autre téléphone' : SUPPRIMEE;
           etat.stock.articles = etat.stock.articles.filter((x) => x.id !== a.id); // il n'est plus en stock
           document.getElementById('btn-retour-stock').hidden = false;
-        } else msg.textContent = messageErreur(err, true);
+        } else {
+          msg.textContent = messageErreur(err, true);
+          echec = true;
+          bouton.textContent = texteBouton();
+        }
         return;
       }
       if (sortie) return ouvrirArticle(a.id);
+      C.effacerBrouillon(stockage, compte);
       // Bandeau d'après la réponse de la base, pas d'après le formulaire (DC-29 étape 7, DC-30).
       etat.stock.bandeau = C.texteBandeau(data);
       etat.stock.derniereSortie = data;
@@ -499,7 +600,7 @@
         .eq('achat_id', id).order('rang').order('cree_le').order('id'),
     ]);
     if (g !== gen) return;
-    const err = ra.error || rart.error;
+    const err = avecStatut(ra).error || avecStatut(rart).error;
     if (err) return afficherMessage(messageErreur(err));
     if (!ra.data) return retourListe(SUPPRIMEE);
     const a = ra.data;
@@ -558,7 +659,7 @@
         .eq('article_id', id).maybeSingle(),
     ]);
     if (g !== gen) return;
-    const err = ra.error || rs.error;
+    const err = avecStatut(ra).error || avecStatut(rs).error;
     if (err) return afficherMessage(messageErreur(err));
     if (!ra.data) return retourListe(SUPPRIMEE);
     const a = ra.data;
@@ -635,7 +736,7 @@
       const { error } = await rpc('modifier_achat', { p: { id: a.id, ...lu.valeurs } });
       bouton.disabled = false; annuler.disabled = false;
       if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
-      if (error) { msg.textContent = messageErreur(error, true); return; }
+      if (error) { msg.textContent = messageErreur(error, true); bouton.textContent = 'Réessayer'; return; } // DC-43
       ouvrirDetail(a.id);
     });
   }
@@ -675,7 +776,7 @@
         sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, detail: v('detail') || null } });
       bouton.disabled = false; annuler.disabled = false;
       if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
-      if (error) { msg.textContent = messageErreur(error, true); return; }
+      if (error) { msg.textContent = messageErreur(error, true); bouton.textContent = 'Réessayer'; return; } // DC-43
       ouvrirArticle(a.id);
     });
   }
@@ -748,9 +849,12 @@
     fs.querySelector('.retirer').addEventListener('click', () => fs.remove());
   }
 
-  function afficherSaisie(achat) {
+  // brouillon : saisie reprise à l'ouverture de l'appli (DC-44), même id.
+  function afficherSaisie(achat, brouillon) {
+    if (!brouillon) { const ex = brouillonEnAttente(); if (ex) return void reprendreBrouillon(ex).catch((x) => afficherMessage(messageErreur(x))); } // RD-2
     changerVue('saisie');
-    const idEnvoi = C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès (DC-16)
+    const idEnvoi = brouillon ? brouillon.id : C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès (DC-16)
+    const compte = etat.moi.id;
     const entete = achat ? `
       <h2>Ajouter des articles</h2>
       <p>Achat du ${e(C.formatDate(achat.date_achat))} · ${e(achat.lieu || 'Lieu non indiqué')}</p>` : `
@@ -770,11 +874,37 @@
     // Entrée dans un champ (ex. valider une suggestion) n'envoie pas l'achat : seul le bouton Enregistrer envoie.
     f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
     const lignes = document.getElementById('lignes');
-    document.getElementById('btn-ligne').addEventListener('click', () => {
+    const msgSaisie = document.getElementById('msg');
+    // Champs de l'achat : enfants directs du formulaire (les lignes ont aussi un « detail »).
+    const champAchat = (n) => f.querySelector(`:scope > label > [name=${n}]`);
+    const noter = () => {
+      const champs = {};
+      if (!achat) for (const n of CHAMPS_ACHAT) champs[n] = champAchat(n).value;
+      champs.lignes = [...lignes.querySelectorAll('.ligne')].map((fs) =>
+        Object.fromEntries(CHAMPS_LIGNE.map((n) => [n, fs.querySelector(`[name=${n}]`).value])));
+      C.ecrireBrouillon(stockage, compte, achat ? { type: 'articles', id: idEnvoi, cible: achat.id, champs } : { type: 'achat', id: idEnvoi, champs });
+    };
+    const ajouterLigne = () => {
       lignes.insertAdjacentHTML('beforeend', htmlLigne());
-      brancherLigne(lignes.lastElementChild);
-    });
+      const fs = lignes.lastElementChild;
+      brancherLigne(fs);
+      fs.querySelector('.retirer').addEventListener('click', noter);
+      return fs;
+    };
+    document.getElementById('btn-ligne').addEventListener('click', () => { ajouterLigne(); noter(); });
+    if (brouillon) {
+      if (!achat) for (const n of CHAMPS_ACHAT) remplir(champAchat(n), brouillon.champs[n]);
+      for (const l of brouillon.champs.lignes || []) {
+        const fs = ajouterLigne();
+        for (const n of CHAMPS_LIGNE) remplir(fs.querySelector(`[name=${n}]`), l[n]);
+        fs.querySelector('[name=categorie]').dispatchEvent(new Event('input')); // listes de la catégorie
+      }
+      msgSaisie.textContent = BROUILLON_RETROUVE;
+    }
+    f.addEventListener('input', noter);
+    f.addEventListener('change', noter);
     document.getElementById('btn-annuler').addEventListener('click', () => {
+      C.effacerBrouillon(stockage, compte);
       if (!etat.moi) return afficherConnexion('Reconnecte-toi');
       changerVue(achat ? 'detail' : 'achats');
       recharger();
@@ -794,21 +924,22 @@
       let appelBase;
       if (achat) {
         if (!articles.length) { msg.textContent = 'Ajoute au moins une ligne'; return; }
-        appelBase = () => db.rpc('ajouter_articles', { p_achat: achat.id, p_envoi: idEnvoi, p_lignes: articles });
+        appelBase = () => rpc('ajouter_articles', { p_achat: achat.id, p_envoi: idEnvoi, p_lignes: articles });
       } else {
         const lu = lireChampsAchat(f);
         if (lu.erreur) { msg.textContent = lu.erreur; return; }
         const p = { id: idEnvoi, ...lu.valeurs, articles };
-        appelBase = () => db.rpc('enregistrer_achat', { p });
+        appelBase = () => rpc('enregistrer_achat', { p });
       }
       const bouton = f.querySelector('[type=submit]');
       bouton.disabled = true;
-      let err;
-      try { ({ error: err } = await appelBase()); } catch (x) { err = x; }
+      const { error: err } = await appelBase();
       bouton.disabled = false;
       // Achat supprimé sur l'autre téléphone pendant l'ajout : la base refuse la clé (23503, RD-1).
-      if (err && achat && err.code === '23503') return retourListe(SUPPRIMEE);
-      if (err) { msg.textContent = messageErreur(err, true); return; }
+      if (err && achat && err.code === '23503') { C.effacerBrouillon(stockage, compte); return retourListe(SUPPRIMEE); }
+      // Échec : la saisie reste, « Réessayer » renvoie le même id, donc jamais de doublon (DC-43).
+      if (err) { msg.textContent = messageErreur(err, true); bouton.textContent = 'Réessayer'; return; }
+      C.effacerBrouillon(stockage, compte);
       changerVue(achat ? 'detail' : 'achats');
       if (achat) etat.achatOuvert = achat;
       const g = gen;

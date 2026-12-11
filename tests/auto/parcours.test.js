@@ -229,7 +229,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByText('Pas de réseau, réessaie').waitFor();
       assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
       await ctx.setOffline(false);
-      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Réessayer' }).click();
       await p.locator('.achat', { hasText: lieu }).waitFor();
       assert.strictEqual((await achatsDuLieu(lieu)).length, 1);
     } finally { await ctx.close(); }
@@ -547,7 +547,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByText('Pas de réseau, réessaie').waitFor();
       assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '6');
       assert.strictEqual((await sortiesDuMarqueur(m)).length, 1, 'la première requête est bien passée');
-      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByRole('button', { name: 'Réessayer' }).click();
       await p.getByRole('status').filter({ hasText: 'Vendu' }).waitFor();
       assert.strictEqual((await sortiesDuMarqueur(m)).length, 1);
     } finally { await ctx.close(); }
@@ -758,6 +758,144 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Annuler' }).click();
       await p.getByRole('button', { name: 'Modifier la vente' }).click();
       assert.deepStrictEqual(await mesurer(p), [], 'modifier la vente');
+    } finally { await ctx.close(); }
+  });
+  // ---------- Tranche 3b : ne jamais perdre une saisie (US-9) ----------
+  test(`[${nav}] US-9.2 / US-9.3 : achat commencé, réponse perdue, appli rechargée ; brouillon retrouvé, enregistré une seule fois`, { skip }, async () => {
+    const lieu = `Brouillon ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('6,40');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      await p.getByLabel('Quantité').fill('2');
+      await p.route('**/rest/v1/rpc/enregistrer_achat', async (r) => { await r.fetch(); return r.abort('failed'); });
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Réessayer' }).waitFor();
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1, 'la première requête est bien passée');
+      await p.unroute('**/rest/v1/rpc/enregistrer_achat');
+      await p.reload();
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
+      assert.strictEqual(await p.getByLabel('Prix payé').inputValue(), '6,40');
+      assert.strictEqual(await p.getByLabel('Catégorie', { exact: true }).inputValue(), 'Livres');
+      assert.strictEqual(await p.getByLabel('Quantité').inputValue(), '2');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+      const a = await achatsDuLieu(lieu);
+      assert.deepStrictEqual(a.map((x) => x.nb_articles), [2], 'un seul achat, sans articles en double');
+      await p.reload();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.getByText('Brouillon retrouvé').count(), 0, 'brouillon effacé au succès');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-9.2 : vente commencée, appli rechargée ; brouillon retrouvé ; Annuler l'efface`, { skip }, async () => {
+    const m = `brvente${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('7,30');
+      await p.getByLabel('Frais').fill('1');
+      await p.reload();
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '7,30');
+      assert.strictEqual(await p.getByLabel('Frais').inputValue(), '1');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('#stock-resume').waitFor();
+      await p.reload();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.getByText('Brouillon retrouvé').count(), 0, 'brouillon effacé par Annuler');
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] RD-3 : brouillon de vente d'un article vendu entre-temps sur l'autre téléphone ; abandon proposé`, { skip }, async () => {
+    const m = `brvendu${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('4');
+      await vendreParApi(m);
+      await p.reload();
+      await p.getByText('Ce brouillon visait une saisie supprimée ou déjà vendue').waitFor();
+      await p.getByRole('button', { name: 'Abandonner le brouillon' }).click();
+      await p.locator('#stock-resume').waitFor();
+      await p.reload();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.getByText('Ce brouillon visait').count(), 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] RD-9 : brouillon piégé ou abîmé ; textes remis tels quels, forme fausse ignorée`, { skip }, async () => {
+    const lys = await lysApi();
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      const cle = `rr-brouillon-${lys.id}`;
+      await p.evaluate(([k]) => localStorage.setItem(k, JSON.stringify({ type: 'achat', id: 'pas-un-uuid', champs: { lieu: 12 } })), [cle]);
+      await p.reload();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.evaluate(([k]) => localStorage.getItem(k), [cle]), null, 'brouillon abîmé effacé');
+      const piege = `<img src=x onerror="document.title='pirate'"><b>gras</b>`;
+      await p.evaluate(([k, l]) => localStorage.setItem(k, JSON.stringify({ type: 'achat', id: crypto.randomUUID(),
+        champs: { lieu: l, prix: '1', lignes: [{ categorie: l, quantite: '1' }] } })), [cle, piege]);
+      await p.reload();
+      await p.getByText('Brouillon retrouvé').waitFor();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), piege);
+      assert.strictEqual(await p.getByLabel('Catégorie', { exact: true }).inputValue(), piege);
+      assert.strictEqual(await p.locator('#ecran b, #ecran img[src=x]').count(), 0);
+      assert.notStrictEqual(await p.title(), 'pirate');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-9.4 : base en pause (réponse 540) au chargement puis à l'envoi ; message de sommeil, saisie gardée`, { skip }, async () => {
+    const lieu = `Sommeil ${nav} ${S}`;
+    const sommeil = (r) => r.fulfill({ status: 540, contentType: 'text/plain', headers: { 'access-control-allow-origin': '*' }, body: 'Project paused' });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.route('**/rest/v1/**', sommeil);
+      await p.reload();
+      await p.getByText('La base est en sommeil : demande à l\'administratrice de la réveiller').waitFor();
+      await p.unroute('**/rest/v1/**');
+      await p.getByRole('button', { name: 'Réessayer' }).click();
+      await p.locator('#stock-resume').waitFor();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('2');
+      await p.route('**/rest/v1/rpc/enregistrer_achat', sommeil);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('La base est en sommeil : demande à l\'administratrice de la réveiller').waitFor();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
+      await p.unroute('**/rest/v1/rpc/enregistrer_achat');
+      await p.getByRole('button', { name: 'Réessayer' }).click();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-9.1 / US-9.3 : réseau coupé pendant une correction ; « Réessayer », corrigé une fois`, { skip }, async () => {
+    const lieu = `Corrige hors réseau ${nav} ${S}`;
+    await enregistrerParApi({ lieu, date_achat: jourLocal(0), prix_centimes: 1000, articles: [] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
+      await p.getByLabel('Prix payé').fill('11');
+      await ctx.setOffline(true);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('Pas de réseau, réessaie').waitFor();
+      await ctx.setOffline(false);
+      await p.getByRole('button', { name: 'Réessayer' }).click();
+      await p.getByRole('heading', { name: /Achat du/ }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), /11,00 €/);
     } finally { await ctx.close(); }
   });
 }
