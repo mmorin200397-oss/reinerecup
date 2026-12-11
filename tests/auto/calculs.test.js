@@ -35,7 +35,10 @@ test('US-2.3 : le prix accepte la virgule ou le point, refuse négatif, trop de 
   const ok = (t, c) => assert.deepStrictEqual(C.lireMontant(t), { centimes: c }, t);
   ok('12,50', 1250); ok('12.50', 1250); ok('12,5', 1250); ok('12', 1200); ok(' 7 ', 700);
   ok('0', 0); ok('0,07', 7); ok(',5', 50); ok('100000', 10000000);
-  for (const t of ['-1', '12,505', '1.2.3', 'abc', '', '  ', '12,', '1e3', '100000,01', '12 50', '+3']) {
+  // Espace des milliers (ordinaire, insécable ou fine insécable, selon le clavier) : SPEC choix 16.
+  ok('1 000', 100000); ok('1 000,50', 100050); ok('1 000', 100000); ok('100 000', 10000000);
+  for (const t of ['-1', '12,505', '1.2.3', 'abc', '', '  ', '12,', '1e3', '100000,01', '12 50', '+3',
+    '1 00', '10 0000', '1  000', '1 000 0', '1 000,5 0']) {
     assert.ok(C.lireMontant(t).erreur, `devrait refuser « ${t} »`);
   }
   assert.match(C.lireMontant('-1').erreur, /négatif/);

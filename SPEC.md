@@ -157,6 +157,8 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 13. **Longueur des textes** : 200 caractères pour un nom de liste, un lieu, un détail d'article ; 1 000 pour le détail d'un achat ; prix plafonné à 100 000 € (tranche 1, à valider).
 14. **Noms de liste et lieux** : espaces en trop et apostrophe typographique (’ ou ') ne comptent pas, comme les majuscules et les accents : « L’École » = « l'ecole » ; un nom masqué retapé redevient visible (tranche 1, à valider).
 15. **Liste des achats** : les 50 plus récents, puis « Voir plus » (tranche 1, à valider).
+16. **Prix tapé** : un prix de 0 € est accepté (objet donné) ; l'espace qui sépare les milliers est acceptée (« 1 000 » = 1 000,00 €), mais pas une espace ailleurs (« 12 50 » refusé, trop ambigu) (décidé le 11/12/2026).
+17. **Détail d'un achat** : affiché dans l'écran de l'achat, pas dans la liste (décidé le 11/12/2026).
 
 ---
 

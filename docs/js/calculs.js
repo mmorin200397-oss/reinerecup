@@ -30,9 +30,11 @@
 
   // Lit un prix tapé (« 12,50 » ou « 12.50 ») sur la chaîne, sans calcul à virgule.
   function lireMontant(texte) {
-    const t = String(texte == null ? '' : texte).trim();
+    let t = String(texte == null ? '' : texte).trim();
     if (t === '') return { erreur: 'Indique un prix' };
     if (t.startsWith('-')) return { erreur: 'Le prix ne peut pas être négatif' };
+    // Espace des milliers (ordinaire, insécable, fine insécable) : seulement par groupes de 3 chiffres.
+    if (/^\d{1,3}([   ]\d{3})+([.,]\d*)?$/.test(t)) t = t.replace(/[   ]/g, '');
     const m = /^(\d*)(?:[.,](\d+))?$/.exec(t);
     if (!m || (m[1] === '' && m[2] === undefined)) return { erreur: 'Prix illisible : tape par exemple 12,50' };
     if (m[2] !== undefined && m[2].length > 2) return { erreur: 'Pas plus de deux chiffres après la virgule' };

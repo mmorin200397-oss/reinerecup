@@ -243,6 +243,9 @@ for (const nav of ['chromium', 'webkit']) {
       await p.locator('.achat', { hasText: lieu }).waitFor();
       const r = await appel(cfg, `/rest/v1/achats?select=detail&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' });
       assert.deepStrictEqual(r.data, [{ detail: 'lot de 30 livres, carton abîmé' }]);
+      // SPEC choix 17 : le détail s'affiche dans l'écran de l'achat.
+      await p.locator('.achat', { hasText: lieu }).click();
+      await p.getByText('lot de 30 livres, carton abîmé').waitFor();
     } finally { await ctx.close(); }
   });
 
