@@ -39,3 +39,23 @@
 - Observations : OBS-1 les trois boutons de liste sont grisés pendant un renommage, sans explication à l'écran ; OBS-2 après un refus de renommage, « Annuler » est la seule sortie ; OBS-3 des noms de test traînent masqués dans la base de dev (sans effet).
 - Non joué : réseau coupé, nom de plus de 200 caractères côté base (couvert par `listes.test.js`), lecteur d'écran, vrais téléphones (prévus le 2026-12-12). Une partie des scénarios (Léa, choix 37, double appui) seulement en Chromium.
 - Revue de sécurité outillée (skill `security-review`, diff `1b761b4..c2d653b`, 2026-12-11) : faite dans le fil principal (sous-agents refusés par le quota partagé). Fonctions de `007_listes.sql` (membre d'abord, `search_path` vide, droits), échappement de chaque texte de l'écran « Listes » (noms, ids, messages, options de catégorie) : aucune vulnérabilité trouvée.
+
+## Tranche 5
+
+### Revue de conception (avant tout test et tout code)
+- Qui : agent `relecteur-conception` ; quand : 2026-12-11 ; note relue avant le code (section « Tranche 5 » de `CONCEPTION.md`).
+- 9 remarques RD-1 à RD-9, aucune faille ; toutes reportées dans DC-61 à DC-71 (commit `a3e0abc`). Écartées : aucune.
+
+### Relecture du code et revue de sécurité
+- Qui : le développeur, fil principal (quota partagé : un seul sous-agent à la fois, gardé pour le testeur) ; **non indépendante** ; quand : 2026-12-11 ; diff `01f52a4..55c2151` (`008_comptes.sql`, `calculs.js`, `appli.js`, `style.css`, `index.html`).
+- Vérifié : même formule de dette en SQL (`_dette`) et en JS (`dette`), symétrique, donc l'ordre des profils n'y change rien ; table `reglements` en lecture seule pour les membres (RLS), aucune écriture directe, tout passe par `enregistrer_reglement` et `supprimer_reglement` (membre vérifié d'abord, `search_path` vide, même verrou) ; vue `comptes_totaux` aux droits de l'appelant ; aides retirées à public, anon et authenticated ; chaque texte de l'écran passe par `e()`, confirmations comprises.
+- Trouvé : aucun défaut. Remarque mineure gardée : « Voir plus » sur les règlements n'est pas remis à 50 lignes quand on change d'onglet (sans effet sur les comptes).
+- Achat saisi au même instant qu'un règlement : pas sous le verrou ; le règlement solde la dette lue, l'achat crée ensuite une nouvelle dette, juste. Non rejoué à deux téléphones.
+
+### Contre-vérification indépendante (testeur)
+- Qui : agent `testeur`, boîte noire, Chromium et WebKit 390 × 844, instance de dev (port 3222) ; quand : 2026-12-11 ; base : `a3e0abc` + écran non commité.
+- Verdicts : 15 critères OK (US-8.1, US-8.2, US-8.3, choix 40 à 45, refus « Les comptes ont changé », double appui, réseau coupé, EG-5, EG-6). Aucun KO. Calcul refait à part depuis les tables dans 14 états.
+- Observations : OBS-1 titre « Comptes » au lieu de « Comptes entre nous » (US-8.2) : corrigé, test d'abord ; OBS-2 le message « Les comptes ont changé » reste affiché jusqu'au prochain affichage (accepté).
+- Trouvé par le développeur à la vérification visuelle : onglets qui débordent sous 390 px : corrigé, test d'abord (360 px).
+- Non joué : deux téléphones qui valident à la même seconde, vrais téléphones (prévus le 2026-12-12).
+- Données de dev : plus de 60 règlements de test écrits, dette de test remise à 0.
