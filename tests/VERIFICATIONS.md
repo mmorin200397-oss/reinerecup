@@ -103,3 +103,13 @@
   - R-4 écarté : cas d'un « Réessayer » de vente dont la première tentative a été annulée sur l'autre téléphone ; l'article disparaît seulement de l'affichage jusqu'au prochain rechargement (Rafraîchir ou changement d'onglet), la base est juste.
 - Écart 63 904 / 62 904 sur la copie du test des tests : le test US-8.1 / DC-64 comparait deux lectures des totaux seulement ; une écriture d'un autre test (ou de la suite lancée en même temps sur la même base de dev) pouvait tomber entre les lectures sans changer les totaux. Il compare maintenant une photo complète (totaux, achats, ventes, règlements) prise deux fois.
 - Suite complète après ces corrections : 287 tests, 287 au vert.
+
+### Relecture de sécurité de toute la version
+- Qui : agent indépendant (Sonnet, lecture seule, rien exécuté) ; quand : 2026-12-11 ; commit relu : `fab1076`.
+- Sain : RLS actif sur les 11 tables, lecture seule `est_membre()`, droits par défaut retirés, vues en `security_invoker` ; fonctions `security definer` avec `search_path = ''` et contrôle de membre ; aucun SQL dynamique exploitable ; tout texte affiché passe par `e()` ; brouillons relus par forme stricte et `.value` ; aucun secret suivi par Git ; gardes dev/réel des outils ; CSV protégé contre les formules ; pas de service worker.
+- Résultat : 0 bloquant, 0 majeur, 3 mineurs.
+  - S-1 : pas de règle CSP dans `index.html` (seconde barrière si un échappement manquait un jour ; le jeton de session est dans le stockage local).
+  - S-2 : la garde « bonne base » de la restauration repose sur la présence de `dev_executer_sql` ; si ce fichier de dev était collé sur le réel, la garde s'inverserait.
+  - S-3 : le brouillon en cours reste dans le téléphone après « Se déconnecter ».
+- Non couvert : réglages réels du tableau de bord Supabase, corps complet de chaque fonction SQL, `installer.html`, bibliothèque `vendor/`.
+- Traitement : en attente de décision.

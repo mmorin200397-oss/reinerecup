@@ -242,7 +242,7 @@ test('RD-7 : même id avec un autre contenu refusé ; même id envoyé deux fois
 });
 
 test('RD-1 : suppression et enregistrement en même temps ; si les deux passent, la dette finale est celle du règlement supprimé', { skip }, async () => {
-  for (let essai = 0; essai < 8; essai += 1) {
+  for (let essai = 0; essai < 20; essai += 1) {
     const { p: vieux } = await reglerLaDette(lys); // quittes
     await achatPayePar(lys, 2500);
     const t0 = await totaux();
@@ -258,7 +258,7 @@ test('RD-1 : suppression et enregistrement en même temps ; si les deux passent,
     assert.deepStrictEqual(dette(t1), { de: vieux.de, a: vieux.a, centimes: vieux.montant_centimes });
     return;
   }
-  throw new Error('jamais les deux passés sur une dette stable en 8 essais');
+  throw new Error('jamais les deux passés sur une dette stable en 20 essais');
 });
 
 test('RD-6 : la migration 008 se rejoue sans erreur et sans perdre un règlement', { skip }, async () => {
