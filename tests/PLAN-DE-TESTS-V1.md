@@ -107,7 +107,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-8.3 | Le bouton « On a fait les comptes » enregistre un… | haute | CT-56, CT-59 | 3 : calculs, comptes, parcours | complète |
 | US-9.1 | Si l'enregistrement échoue (pas de réseau, serveur… | haute | CT-60, CT-92 | 1 : parcours | partielle |
 | US-9.2 | Si l'appli est fermée avant que l'enregistrement r… | haute | CT-62 | 5 : calculs, parcours | complète |
-| US-9.3 | Une saisie n'est jamais enregistrée deux fois, mêm… | haute | CT-60, CT-61 | 2 : parcours | complète |
+| US-9.3 | Une saisie n'est jamais enregistrée deux fois, mêm… | haute | CT-60, CT-61 | 3 : parcours | complète |
 | US-9.4 | Si la base en ligne est en pause (inactivité), l'a… | moyenne | CT-63 | 2 : calculs, parcours | partielle |
 | US-10.1 | Pour chaque mois : dépensé (somme des achats du mo… | haute | CT-64, CT-67 | 2 : calculs, parcours | complète |
 | US-10.2 | Un sélecteur d'année ; les mois sans mouvement aff… | moyenne | CT-64, CT-65, CT-66, CT-68 | 2 : calculs, parcours | complète |
