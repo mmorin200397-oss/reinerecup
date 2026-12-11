@@ -216,5 +216,5 @@ test('le vrai cahier V1 couvre toute la spec, sans défaut', () => {
   const r = lancer([]);
   assert.deepStrictEqual(r.defauts, []);
   assert.strictEqual(r.code, 0);
-  assert.match(r.texte, /Spec : 129 exigences/);
+  assert.match(r.texte, /Spec : 130 exigences/);
 });

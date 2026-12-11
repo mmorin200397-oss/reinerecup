@@ -82,7 +82,7 @@ const lysApi = async () => (sessionApi = sessionApi || await connecter(cfg, lysC
 // Achat créé par l'API au nom de Lys (pour préparer un écran sans passer par la saisie).
 async function enregistrerParApi(sur, qui) {
   const moi = qui || await lysApi();
-  const p = { id: require('node:crypto').randomUUID(), date_achat: '2026-12-11', paye_par: moi.id, articles: [], ...sur };
+  const p = { id: require('node:crypto').randomUUID(), date_achat: jourLocal(), paye_par: moi.id, articles: [], ...sur };
   const r = await appel(cfg, '/rest/v1/rpc/enregistrer_achat', { qui: moi.jeton, methode: 'POST', corps: { p } });
   assert.strictEqual(r.status, 200, JSON.stringify(r.data));
 }
@@ -266,7 +266,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
       const lys = await lysApi();
       const r = await appel(cfg, '/rest/v1/rpc/enregistrer_achat', { qui: lys.jeton, methode: 'POST',
-        corps: { p: { id: require('node:crypto').randomUUID(), date_achat: '2026-12-11', lieu, prix_centimes: 300, paye_par: lys.id, articles: [] } } });
+        corps: { p: { id: require('node:crypto').randomUUID(), date_achat: jourLocal(), lieu, prix_centimes: 300, paye_par: lys.id, articles: [] } } });
       assert.strictEqual(r.status, 200);
       await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
       const ligne = p.locator('.achat', { hasText: lieu });
@@ -931,6 +931,31 @@ for (const nav of ['chromium', 'webkit']) {
       await p.reload();
       await p.locator('#stock-resume').waitFor();
       assert.strictEqual(await p.getByText('Brouillon retrouvé').count(), 0, 'brouillon effacé par Annuler');
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] CD-65 / S-3 : « Se déconnecter » garde le brouillon ; il revient à Lys, jamais à Léa`, { skip }, async () => {
+    const m = `brsortie${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('6,40');
+      await p.locator('#btn-deconnexion').click();
+      await p.getByRole('button', { name: 'Se connecter' }).waitFor();
+      await seConnecter(p, cfg.comptes.lea);
+      await p.locator('#prenom').getByText('Léa').waitFor();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await p.getByText('Brouillon retrouvé').count(), 0, 'le brouillon de Lys ne va jamais à Léa');
+      await p.locator('#btn-deconnexion').click();
+      await p.getByRole('button', { name: 'Se connecter' }).waitFor();
+      await seConnecter(p, lysCompte());
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '6,40');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('#stock-resume').waitFor();
       assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
     } finally { await ctx.close(); }
   });
