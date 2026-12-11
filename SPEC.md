@@ -153,6 +153,10 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 9. **Chacune peut tout modifier** ; la dernière sauvegarde gagne.
 10. **Stock qui dort** : seuil de 90 jours par défaut.
 11. **Mot de passe** : connexion par mail + mot de passe (pas de lien magique, qui s'ouvrirait dans Safari au lieu de l'appli sur iPhone).
+12. **Quantité** : 1 à 100 articles identiques par ligne d'article ; au-delà, plusieurs lignes (tranche 1, à valider).
+13. **Longueur des textes** : 200 caractères pour un nom de liste, un lieu, un détail d'article ; 1 000 pour le détail d'un achat ; prix plafonné à 100 000 € (tranche 1, à valider).
+14. **Noms de liste et lieux** : espaces en trop et apostrophe typographique (’ ou ') ne comptent pas, comme les majuscules et les accents : « L’École » = « l'ecole » ; un nom masqué retapé redevient visible (tranche 1, à valider).
+15. **Liste des achats** : les 50 plus récents, puis « Voir plus » (tranche 1, à valider).
 
 ---
 
