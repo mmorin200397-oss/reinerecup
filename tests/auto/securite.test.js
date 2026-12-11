@@ -1,4 +1,4 @@
-// Tranche 1 : règles d'accès, fonctions d'enregistrement et listes de départ, contre le projet Supabase de DEV (DC-24).
+// Tranches 1 et 2 : règles d'accès, fonctions d'enregistrement et listes de départ, contre le projet Supabase de DEV (DC-24).
 // Sans .env complet ou sans réseau, chaque test s'annonce « ignoré », jamais « passé ».
 const test = require('node:test');
 const assert = require('node:assert');
@@ -6,24 +6,28 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { configDev, appel, connecter } = require('../supabase-dev.js');
+const { coutsDesArticles } = require('../../docs/js/calculs.js');
 
 const cfg = configDev(); // lève une erreur si .env vise une autre instance que le dev
 const skip = cfg.raison ? `ignoré : ${cfg.raison}` : false;
 const S = Date.now().toString(36); // suffixe unique par exécution
 const id = () => crypto.randomUUID();
-const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles'];
-const VUES = ['achats_resume', 'lieux'];
-const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque'];
-const crees = { achats: [], noms: [] }; // pour le nettoyage
+const TABLES = ['profils', 'categories', 'sous_categories', 'marques', 'marques_categories', 'achats', 'envois', 'articles', 'sorties'];
+const VUES = ['achats_resume', 'lieux', 'articles_etat'];
+const FONCTIONS = ['enregistrer_achat', 'ajouter_articles', 'enregistrer_sortie', 'est_membre', 'cle_nom', '_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes'];
+const crees = { achats: [], noms: [], marques: [] }; // pour le nettoyage
 // Appels avec leurs vrais paramètres : un corps vide donnerait « fonction introuvable » (404) quels que soient les droits.
 const ARGS = () => ({
   enregistrer_achat: { p: { id: id(), date_achat: '2026-12-11', prix_centimes: 100, paye_par: lys.id, articles: [] } },
   ajouter_articles: { p_achat: id(), p_envoi: id(), p_lignes: [] },
+  enregistrer_sortie: { p: { id: id(), article_id: id(), motif: 'donne', date_sortie: '2026-12-11' } },
   est_membre: {},
   cle_nom: { nom: 'x' },
   _inserer_articles: { p_achat: id(), p_envoi: id(), p_lignes: [], p_moi: lys.id },
   _trouver_categorie: { p_nom: 'x' },
   _trouver_marque: { p_cat: 1, p_nom: 'x' },
+  _reponse_sortie: { p_id: id() },
+  _lire_centimes: { p_texte: '1', p_quoi: 'x' },
 });
 const refuse = (r) => r.status === 401 || r.status === 403;
 
@@ -35,6 +39,9 @@ test.before(async () => {
   const a = achat({ lieu: `Fixture ${S}`, articles: [{ categorie: 'Puzzles', marque: 'Djeco', quantite: 1 }] });
   const r = await rpc(lys.jeton, 'enregistrer_achat', { p: a });
   if (r.status !== 200) throw new Error(`fixture : ${r.status} ${JSON.stringify(r.data)}`);
+  const [art] = await articlesDe(a.id);
+  const v = await rpc(lys.jeton, 'enregistrer_sortie', { p: { id: id(), article_id: art.id, motif: 'donne', date_sortie: a.date_achat } });
+  if (v.status !== 200) throw new Error(`fixture sortie : ${v.status} ${JSON.stringify(v.data)}`);
   for (const t of [...TABLES, ...VUES]) {
     const n = (await lire('secret', `${t}?select=*&limit=1`)).data.length;
     if (n < 1) throw new Error(`fixture : ${t} est vide, le test « zéro ligne » ne prouverait rien`);
@@ -48,6 +55,7 @@ function achat(sur = {}) {
   crees.achats.push(a.id);
   return a;
 }
+const articlesDe = async (achatId) => (await lire('secret', `articles?select=*&achat_id=eq.${achatId}&order=rang,cree_le,id`)).data;
 const nbArticles = async (achatId) => (await lire('secret', `articles?select=id&achat_id=eq.${achatId}`)).data.length;
 
 // Zéro ligne : refus net (401/403) ou liste vide.
@@ -88,7 +96,7 @@ test('US-6.2 / EG-8 : un troisième compte (sans profil) lit zéro ligne et ne p
   assert.strictEqual(await nbArticles(a.id), 0);
   assert.strictEqual((await lire('secret', `achats?id=eq.${a.id}`)).data.length, 0);
   const args = ARGS();
-  for (const f of ['_inserer_articles', '_trouver_categorie', '_trouver_marque']) {
+  for (const f of ['_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes']) {
     const r = await rpc(intrus.jeton, f, args[f]);
     assert.ok(refuse(r), `intrus appelle ${f} : ${r.status}`);
   }
@@ -108,7 +116,7 @@ test('EG-8 : même un membre ne peut écrire directement dans aucune table (prof
   const p = await appel(cfg, `/rest/v1/profils?id=eq.${lys.id}`, { qui: lys.jeton, methode: 'PATCH', corps: { prenom: 'Léa' } });
   assert.ok(p.status === 401 || p.status === 403, `modif de profil : ${p.status}`);
   const args = ARGS();
-  for (const f of ['_inserer_articles', '_trouver_categorie', '_trouver_marque']) {
+  for (const f of ['_inserer_articles', '_trouver_categorie', '_trouver_marque', '_reponse_sortie', '_lire_centimes']) {
     const r = await rpc(lys.jeton, f, args[f]);
     assert.ok(refuse(r), `membre appelle ${f} : ${r.status}`);
   }
@@ -241,9 +249,267 @@ test('US-7.1 / US-7.3 : les listes de départ sont celles de l\'annexe A, marque
   assert.deepStrictEqual(m, ['Djeco', 'Janod', 'Nathan', 'Ravensburger']);
 });
 
+// ---------- Tranche 2 : ventes et sorties (DC-27 à DC-32, preuves DC-38) ----------
+const jour = (n = 0) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); // date UTC, comme current_date du serveur
+const sortiesDe = async (articleId) => (await lire('secret', `sorties?select=*&article_id=eq.${articleId}`)).data;
+const vente = (articleId, sur = {}) => ({ id: id(), article_id: articleId, motif: 'vendu', date_sortie: jour(), prix_centimes: 1250, frais_centimes: 200, encaisse_par: lys.id, ...sur });
+const sortir = (qui, p) => rpc(qui, 'enregistrer_sortie', { p });
+async function lotEnStock(quantite = 1, sur = {}) {
+  const a = achat({ date_achat: jour(-3), articles: [{ categorie: 'Livres', detail: `Vente ${S}`, quantite }], ...sur });
+  const r = await rpc(lys.jeton, 'enregistrer_achat', { p: a });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  return { a, arts: await articlesDe(a.id) };
+}
+
+test('US-6.2 / EG-8 : un compte sans profil ne vend ni ne sort rien', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  const r = await sortir(intrus.jeton, vente(arts[0].id, { encaisse_par: lys.id }));
+  assert.ok(r.status >= 400 && r.status < 500 && r.status !== 404, `intrus vend : ${r.status}`);
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 0);
+});
+
+test('US-3.2 / US-6.1 / US-3.3 : Lys vend, Léa ne voit plus l\'article en stock ; « qui » ne se falsifie pas ; le coût rendu est celui de la vue', { skip }, async () => {
+  const { arts } = await lotEnStock(2); // 10,00 € pour 2 : 500 chacun
+  const etat = async () => (await lire(lea.jeton, `articles_etat?select=id,en_stock,cout_centimes&id=in.(${arts.map((x) => x.id).join(',')})`)).data;
+  assert.ok((await etat()).every((x) => x.en_stock === true));
+  const v = vente(arts[0].id, { encaisse_par: lea.id, cree_par: lea.id, cree_le: '2000-01-01T00:00:00Z' });
+  const r = await sortir(lys.jeton, v);
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.strictEqual(r.data.id, v.id);
+  assert.strictEqual(r.data.motif, 'vendu');
+  assert.strictEqual(r.data.prix_centimes, 1250);
+  assert.strictEqual(r.data.frais_centimes, 200);
+  assert.strictEqual(r.data.encaisse_par, lea.id);
+  assert.strictEqual(r.data.cree_par, lys.id, 'cree_par doit être l\'appelant');
+  assert.ok(r.data.cree_le > '2026', 'cree_le doit être l\'heure de la base');
+  const apres = await etat();
+  assert.strictEqual(apres.find((x) => x.id === arts[0].id).en_stock, false);
+  assert.strictEqual(apres.find((x) => x.id === arts[1].id).en_stock, true);
+  assert.strictEqual(r.data.cout_centimes, apres.find((x) => x.id === arts[0].id).cout_centimes);
+  assert.strictEqual(r.data.cout_centimes, 500);
+  const lu = (await lire(lea.jeton, `sorties?select=*&article_id=eq.${arts[0].id}`)).data;
+  assert.strictEqual(lu.length, 1);
+  assert.strictEqual(lu[0].cree_par, lys.id);
+});
+
+test('US-3.4 : un article déjà vendu ne se vend ni ne se sort une seconde fois, même en même temps', { skip }, async () => {
+  const { arts } = await lotEnStock(2);
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200);
+  for (const p of [vente(arts[0].id), vente(arts[0].id, { motif: 'donne', prix_centimes: null, frais_centimes: null, encaisse_par: null })]) {
+    const r = await sortir(lea.jeton, p);
+    assert.strictEqual(r.status, 409, JSON.stringify(r.data));
+    assert.strictEqual(r.data.message, 'Cet article n\'est plus en stock');
+  }
+  const [r1, r2] = await Promise.all([sortir(lys.jeton, vente(arts[1].id)), sortir(lea.jeton, vente(arts[1].id, { encaisse_par: lea.id }))]);
+  assert.deepStrictEqual([r1.status, r2.status].sort(), [200, 409], `${r1.status} ${r2.status}`);
+  assert.strictEqual([r1, r2].find((x) => x.status === 409).data.message, 'Cet article n\'est plus en stock');
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 1);
+  assert.strictEqual((await sortiesDe(arts[1].id)).length, 1);
+});
+
+test('US-3.4 : la base refuse une seconde sortie même insérée directement avec la clé secrète', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  assert.strictEqual((await sortir(lys.jeton, vente(arts[0].id))).status, 200);
+  const r = await appel(cfg, '/rest/v1/sorties', { qui: 'secret', methode: 'POST', corps: { id: id(), article_id: arts[0].id, motif: 'perdu', date_sortie: jour(), cree_par: lys.id } });
+  assert.strictEqual(r.status, 409, JSON.stringify(r.data));
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 1);
+});
+
+test('US-3.2 : la table refuse « vendu » sans prix et un prix sur une sortie sans vente, même avec la clé secrète', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  const base = { article_id: arts[0].id, date_sortie: jour(), cree_par: lys.id };
+  for (const [nom, corps] of Object.entries({
+    'vendu sans prix': { motif: 'vendu', frais_centimes: 0, encaisse_par: lys.id },
+    'donné avec prix': { motif: 'donne', prix_centimes: 100 },
+    'motif inconnu': { motif: 'vole' },
+    'prix > 100 000 €': { motif: 'vendu', prix_centimes: 10000001, frais_centimes: 0, encaisse_par: lys.id },
+  })) {
+    const r = await appel(cfg, '/rest/v1/sorties', { qui: 'secret', methode: 'POST', corps: { id: id(), ...base, ...corps } });
+    assert.ok(r.status >= 400, `${nom} accepté (${r.status})`);
+  }
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 0);
+});
+
+test('EG-3 : rejouer une vente (même id), même en même temps, n\'écrit qu\'une ligne ; la première version gagne', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  const v = vente(arts[0].id);
+  const [r1, r2] = await Promise.all([sortir(lys.jeton, v), sortir(lea.jeton, v)]);
+  assert.strictEqual(r1.status, 200, JSON.stringify(r1.data));
+  assert.strictEqual(r2.status, 200, JSON.stringify(r2.data));
+  assert.deepStrictEqual(r2.data, r1.data);
+  const r3 = await sortir(lys.jeton, { ...v, motif: 'donne', prix_centimes: 9999 });
+  assert.strictEqual(r3.status, 200);
+  assert.deepStrictEqual(r3.data, r1.data, 'la première version gagne et la réponse la montre');
+  assert.strictEqual((await sortiesDe(arts[0].id)).length, 1);
+});
+
+test('EG-3 : un id déjà utilisé sur un autre article est refusé', { skip }, async () => {
+  const { arts } = await lotEnStock(2);
+  const v = vente(arts[0].id);
+  assert.strictEqual((await sortir(lys.jeton, v)).status, 200);
+  const r = await sortir(lys.jeton, { ...v, article_id: arts[1].id });
+  assert.ok(r.status >= 400 && r.status < 500, `${r.status}`);
+  assert.strictEqual(r.data.message, 'Identifiant déjà utilisé');
+  assert.strictEqual((await sortiesDe(arts[1].id)).length, 0);
+});
+
+test('US-3.2 : la base refuse prix et frais hors bornes, prix manquant, motif inconnu, date avant l\'achat ou à J+2, article inconnu ; accepte J+1', { skip }, async () => {
+  const { a, arts } = await lotEnStock();
+  const art = arts[0].id;
+  const cas = {
+    'prix -1': [{ prix_centimes: -1 }],
+    'prix 10 000 001': [{ prix_centimes: 10000001 }],
+    'frais -1': [{ frais_centimes: -1 }],
+    'frais 10 000 001': [{ frais_centimes: 10000001 }],
+    'prix manquant': [{ prix_centimes: null }, 'Indique le prix de vente'],
+    'encaissé par manquant': [{ encaisse_par: null }],
+    'encaissé par un inconnu': [{ encaisse_par: intrus.id }],
+    'motif inconnu': [{ motif: 'vole' }],
+    'sans date': [{ date_sortie: null }],
+    'date avant l\'achat': [{ date_sortie: jour(-4) }, 'La date ne peut pas être avant l\'achat'],
+    'date à J+2': [{ date_sortie: jour(2) }, 'La date ne peut pas être dans le futur'],
+    'article inconnu': [{ article_id: id() }, 'Article inconnu'],
+  };
+  for (const [nom, [sur, message]] of Object.entries(cas)) {
+    const r = await sortir(lys.jeton, vente(art, sur));
+    assert.ok(r.status >= 400 && r.status < 500, `${nom} accepté (${r.status})`);
+    if (message) assert.strictEqual(r.data.message, message, nom);
+  }
+  assert.strictEqual((await sortiesDe(art)).length, 0, 'rien d\'écrit');
+  assert.strictEqual(a.date_achat, jour(-3));
+  const ok = await sortir(lys.jeton, vente(art, { date_sortie: jour(1), frais_centimes: null }));
+  assert.strictEqual(ok.status, 200, `J+1 refusé : ${JSON.stringify(ok.data)}`);
+  assert.strictEqual(ok.data.frais_centimes, 0, 'frais absents = 0');
+});
+
+test('US-4.4 : une sortie « donné » n\'a ni prix, ni frais, ni encaissé par, même si la page en envoie', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  const r = await sortir(lea.jeton, vente(arts[0].id, { motif: 'donne', prix_centimes: 500, frais_centimes: 100, encaisse_par: lea.id }));
+  assert.strictEqual(r.status, 200, JSON.stringify(r.data));
+  assert.strictEqual(r.data.motif, 'donne');
+  assert.strictEqual(r.data.prix_centimes, null);
+  assert.strictEqual(r.data.frais_centimes, null);
+  assert.strictEqual(r.data.encaisse_par, null);
+  assert.strictEqual(r.data.cout_centimes, 1000);
+  for (const motif of ['perdu', 'garde']) {
+    const { arts: autres } = await lotEnStock();
+    assert.strictEqual((await sortir(lys.jeton, vente(autres[0].id, { motif }))).status, 200, motif);
+  }
+});
+
+test('US-3.2 : prix, date ou identifiants mal formés donnent un message clair, jamais l\'erreur technique', { skip }, async () => {
+  const { arts } = await lotEnStock();
+  const art = arts[0].id;
+  const cas = {
+    'prix texte': [{ prix_centimes: 'abc' }, 'Montant invalide'],
+    'prix à virgule': [{ prix_centimes: 12.5 }, 'Montant invalide'],
+    'frais texte': [{ frais_centimes: 'abc' }, 'Montant invalide'],
+    'date impossible': [{ date_sortie: '2026-13-45' }, 'Date invalide'],
+    'id non uuid': [{ id: 'pas-un-uuid' }, 'Identifiant invalide'],
+    'article non uuid': [{ article_id: 'x' }, 'Identifiant invalide'],
+    'encaissé par non uuid': [{ encaisse_par: 'x' }, 'Identifiant invalide'],
+    'id manquant': [{ id: null }, 'Identifiant manquant'],
+  };
+  for (const [nom, [sur, message]] of Object.entries(cas)) {
+    const r = await sortir(lys.jeton, vente(art, sur));
+    assert.strictEqual(r.status, 400, `${nom} : ${r.status} ${JSON.stringify(r.data)}`);
+    assert.strictEqual(r.data.message, message, nom);
+  }
+  assert.strictEqual((await sortiesDe(art)).length, 0);
+});
+
+test('DC-32 : la base refuse un achat daté à J+2 et accepte J+1', { skip }, async () => {
+  const a = achat({ date_achat: jour(2) });
+  const r = await rpc(lys.jeton, 'enregistrer_achat', { p: a });
+  assert.ok(r.status >= 400 && r.status < 500, `${r.status}`);
+  assert.strictEqual(r.data.message, 'La date d\'achat ne peut pas être dans le futur');
+  assert.strictEqual((await lire('secret', `achats?id=eq.${a.id}`)).data.length, 0);
+  assert.strictEqual((await rpc(lys.jeton, 'enregistrer_achat', { p: achat({ date_achat: jour(1) }) })).status, 200);
+});
+
+// Compare, lot par lot, le coût de la vue à coutsDesArticles (DC-28 : la règle est écrite deux fois).
+async function comparerCouts(a) {
+  const arts = await articlesDe(a.id);
+  const vue = (await lire(lys.jeton, `articles_etat?select=*&achat_id=eq.${a.id}`)).data;
+  assert.strictEqual(vue.length, arts.length, 'chaque article est dans la vue, une seule fois');
+  const attendu = coutsDesArticles(a.prix_centimes, arts);
+  assert.deepStrictEqual(Object.fromEntries(vue.map((x) => [x.id, x.cout_centimes])), attendu);
+  assert.strictEqual(vue.reduce((s, x) => s + x.cout_centimes, 0), a.prix_centimes, 'somme des coûts = prix du lot');
+  return vue;
+}
+
+test('US-2.5 / DC-28 : le coût de articles_etat égale celui de coutsDesArticles', { skip }, async () => {
+  // 10,00 € pour 3, dont un sans sous-catégorie ni marque, et un vendu (toujours compté).
+  const a1 = achat({ prix_centimes: 1000, articles: [{ categorie: 'Puzzles', sous_categorie: 'Cadre', marque: 'Djeco', quantite: 2 }, { categorie: 'Livres' }] });
+  assert.strictEqual((await rpc(lys.jeton, 'enregistrer_achat', { p: a1 })).status, 200);
+  const [premier] = await articlesDe(a1.id);
+  assert.strictEqual((await sortir(lys.jeton, vente(premier.id, { date_sortie: a1.date_achat }))).status, 200);
+  const vue = await comparerCouts(a1);
+  const nu = vue.find((x) => x.categorie_nom === 'Livres');
+  assert.strictEqual(nu.sous_categorie_nom, null);
+  assert.strictEqual(nu.marque_nom, null);
+  assert.strictEqual(vue.find((x) => x.id === premier.id).en_stock, false);
+  const plein = vue.find((x) => x.id !== premier.id && x.categorie_nom === 'Puzzles');
+  assert.deepStrictEqual([plein.sous_categorie_nom, plein.marque_nom, plein.date_achat], ['Cadre', 'Djeco', a1.date_achat]);
+  // 0 € pour 2, 0,01 € pour 3.
+  for (const [prix, quantite] of [[0, 2], [1, 3]]) {
+    const a = achat({ prix_centimes: prix, articles: [{ categorie: 'Livres', quantite }] });
+    assert.strictEqual((await rpc(lys.jeton, 'enregistrer_achat', { p: a })).status, 200);
+    await comparerCouts(a);
+  }
+  // Rangs à trous, même rang avec cree_le différents, même rang et même cree_le (départage par id) : posés avec la clé secrète.
+  const a4 = achat({ prix_centimes: 1003 });
+  assert.strictEqual((await rpc(lys.jeton, 'enregistrer_achat', { p: a4 })).status, 200);
+  const ligne = (rang, cree_le) => ({ id: id(), achat_id: a4.id, envoi_id: a4.id, categorie_id: plein.categorie_id, rang, cree_par: lys.id, cree_le });
+  const lignes = [ligne(7, '2026-12-01T08:00:00Z'), ligne(3, '2026-12-01T10:00:00Z'), ligne(3, '2026-12-01T09:00:00Z'),
+    ligne(1, '2026-12-01T11:00:00Z'), ligne(5, '2026-12-01T09:30:00Z'), ligne(5, '2026-12-01T09:30:00Z')];
+  const r = await appel(cfg, '/rest/v1/articles', { qui: 'secret', methode: 'POST', corps: lignes });
+  assert.ok(r.status < 300, JSON.stringify(r.data));
+  await comparerCouts(a4);
+});
+
+test('DC-32 : les achats et articles de la forme v1, sans sortie, sont tous en stock avec leur coût juste', { skip }, async () => {
+  const v1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'jeux', 'donnees-v1.json'), 'utf8'));
+  const poster = async (table, corps) => {
+    const r = await appel(cfg, `/rest/v1/${table}`, { qui: 'secret', methode: 'POST', corps, entetes: { Prefer: 'return=representation' } });
+    assert.ok(r.status < 300, `${table} : ${r.status} ${JSON.stringify(r.data)}`);
+    return r.data;
+  };
+  const profil = Object.fromEntries(v1.profils.map((p) => [p.id, p.prenom === 'Lys' ? lys.id : lea.id]));
+  const cat = {}; const sc = {}; const mq = {}; const ach = {}; const art = {};
+  for (const c of v1.categories) {
+    [{ id: cat[c.id] }] = await poster('categories', { nom: `V1 ${S} ${c.nom}`, masque: c.masque, ordre: 5000 + c.ordre });
+    crees.noms.push(cat[c.id]);
+  }
+  for (const s of v1.sous_categories) [{ id: sc[s.id] }] = await poster('sous_categories', { categorie_id: cat[s.categorie_id], nom: `V1 ${S} ${s.nom}`, masque: s.masque, ordre: s.ordre });
+  for (const m of v1.marques) {
+    [{ id: mq[m.id] }] = await poster('marques', { nom: `V1 ${S} ${m.nom}`, masque: m.masque });
+    crees.marques.push(mq[m.id]);
+  }
+  await poster('marques_categories', v1.marques_categories.map((x) => ({ marque_id: mq[x.marque_id], categorie_id: cat[x.categorie_id], ordre: x.ordre })));
+  for (const a of v1.achats) { ach[a.id] = id(); crees.achats.push(ach[a.id]); }
+  for (const x of v1.articles) art[x.id] = id();
+  await poster('achats', v1.achats.map((a) => ({ ...a, id: ach[a.id], paye_par: profil[a.paye_par], cree_par: profil[a.cree_par] })));
+  await poster('envois', v1.envois.map((e) => ({ ...e, id: ach[e.id], achat_id: ach[e.achat_id], cree_par: profil[e.cree_par] })));
+  await poster('articles', v1.articles.map((x) => ({ ...x, id: art[x.id], achat_id: ach[x.achat_id], envoi_id: ach[x.envoi_id],
+    categorie_id: cat[x.categorie_id], sous_categorie_id: x.sous_categorie_id && sc[x.sous_categorie_id], marque_id: x.marque_id && mq[x.marque_id], cree_par: profil[x.cree_par] })));
+  const [a1, a2] = v1.achats.map((a) => ach[a.id]);
+  const vue = (await lire(lea.jeton, `articles_etat?select=*&achat_id=in.(${a1},${a2})&order=rang`)).data;
+  assert.strictEqual(vue.length, v1.articles.length);
+  assert.ok(vue.every((x) => x.en_stock === true && x.achat_id === a1));
+  assert.deepStrictEqual(vue.map((x) => x.cout_centimes), v1.attendu.couts_achat_1);
+  assert.deepStrictEqual(vue.map((x) => [x.categorie_nom, x.sous_categorie_nom, x.marque_nom, x.detail, x.date_achat]), [
+    [`V1 ${S} Puzzles`, `V1 ${S} Cadre`, `V1 ${S} Djeco`, null, '2026-11-28'],
+    [`V1 ${S} Livres`, null, `V1 ${S} L'École des loisirs`, 'tome 2', '2026-11-28'],
+  ]);
+});
+
 test.after(async () => {
   if (skip || !crees.achats.length) return;
   const liste = crees.achats.join(',');
+  // Sorties d'abord : leur clé étrangère refuse la suppression des articles (DC-27).
+  const arts = (await lire('secret', `articles?select=id&achat_id=in.(${liste})`)).data.map((x) => x.id);
+  if (arts.length) await appel(cfg, `/rest/v1/sorties?article_id=in.(${arts.join(',')})`, { qui: 'secret', methode: 'DELETE' });
   for (const t of ['articles', 'envois']) await appel(cfg, `/rest/v1/${t}?achat_id=in.(${liste})`, { qui: 'secret', methode: 'DELETE' });
   await appel(cfg, `/rest/v1/achats?id=in.(${liste})`, { qui: 'secret', methode: 'DELETE' });
   for (const c of crees.noms) {
@@ -251,4 +517,5 @@ test.after(async () => {
     await appel(cfg, `/rest/v1/sous_categories?categorie_id=eq.${c}`, { qui: 'secret', methode: 'DELETE' });
     await appel(cfg, `/rest/v1/categories?id=eq.${c}`, { qui: 'secret', methode: 'DELETE' });
   }
+  for (const m of crees.marques) await appel(cfg, `/rest/v1/marques?id=eq.${m}`, { qui: 'secret', methode: 'DELETE' });
 });
