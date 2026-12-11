@@ -10,6 +10,7 @@ test('US-2.5 : le coût du lot est réparti, la somme fait le prix, les centimes
   assert.deepStrictEqual(C.repartirCout(2, 3), [1, 1, 0]);
   assert.deepStrictEqual(C.repartirCout(0, 2), [0, 0]);
   assert.deepStrictEqual(C.repartirCout(500, 0), []);
+  assert.deepStrictEqual(C.repartirCout(500, 1), [500]); // lot d'un seul article (M2)
   for (const [p, n] of [[999, 7], [12345, 13], [1, 100]]) {
     assert.strictEqual(C.repartirCout(p, n).reduce((a, b) => a + b, 0), p);
   }

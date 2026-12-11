@@ -935,6 +935,27 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] US-9.3 (M26) : vente envoyée, réponse perdue, appli rechargée ; brouillon repris, vente enregistrée une seule fois`, { skip }, async () => {
+    const m = `brv2${nav}${S}`;
+    await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      await p.getByLabel('Rechercher').fill(m);
+      await p.locator('.stock-article').first().click();
+      await p.getByLabel('Prix de vente').fill('9');
+      await p.route('**/rest/v1/rpc/enregistrer_sortie', async (r) => { await r.fetch(); return r.abort('failed'); });
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).click();
+      await p.getByRole('button', { name: /Réessayer/ }).waitFor();
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 1, 'la première requête est bien passée');
+      await p.unroute('**/rest/v1/rpc/enregistrer_sortie');
+      await p.reload();
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      await p.getByRole('button', { name: /Enregistrer la vente|Réessayer/ }).click();
+      await p.getByRole('status').filter({ hasText: 'Vendu' }).waitFor();
+      assert.strictEqual((await sortiesDuMarqueur(m)).length, 1, 'une seule vente');
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] RD-3 : brouillon de vente d'un article vendu entre-temps sur l'autre téléphone ; abandon proposé`, { skip }, async () => {
     const m = `brvendu${nav}${S}`;
     await enregistrerParApi({ lieu: `Lot ${m}`, date_achat: jourLocal(-2), prix_centimes: 500, articles: [{ categorie: 'Livres', detail: `Livre ${m}` }] });
