@@ -36,6 +36,9 @@
 - [ ] Le coût d'un article = prix du lot ÷ nombre d'articles du lot, arrondi au centime ; les centimes restants vont aux premiers articles pour que la somme des coûts égale le prix du lot.
 - [ ] Ajouter ou retirer un article d'un lot recalcule le coût de tous les articles du lot.
 - [ ] Un achat sans aucun article est permis (lot pas encore trié) ; il est signalé « à trier » dans la liste des achats.
+- [ ] **Prix par article** (V1.1, demande du 12/12/2026) : chaque ligne d'article a un champ « Prix » facultatif, prix d'un article (une quantité de 3 à 2,00 € fait trois articles à 2,00 €). Le coût d'un article qui a un prix est ce prix ; les articles sans prix se partagent, comme ci-dessus, le reste du prix du lot (prix du lot − prix des articles qui en ont un, jamais moins de 0).
+- [ ] Quand toutes les lignes d'un nouvel achat ont un prix, le prix payé se calcule seul (somme des articles) et ne se tape pas. Dès qu'un lot a au moins un article et que tous ses articles ont un prix, son prix est la somme de leurs prix, tenue par la base à chaque ajout, modification ou suppression d'article.
+- [ ] Dans un lot où certains articles n'ont pas de prix, la somme des prix des articles ne peut pas dépasser le prix du lot : message « Les prix des articles dépassent le prix payé pour le lot ».
 - [ ] Chaque achat et chaque article garde qui l'a saisi et quand.
 
 ## US-3 : Saisir une vente
@@ -137,6 +140,7 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 - **EG-6 Accessibilité** : pas d'exigence au-delà d'EG-5 et de textes lisibles (taille minimale 16 px).
 - [ ] **EG-7 Échanges** : export CSV (US-13). Pas d'import en V1.
 - [ ] **EG-8 Sécurité** : règles d'accès par ligne sur toutes les tables ; seuls les deux comptes lisent et écrivent ; la clé d'administration n'est jamais dans le code ni dans Git.
+- [ ] **EG-10 Bandeau du haut** (V1.1) : une seule ligne, discrète : nom de l'appli et prénom à gauche, « Rafraîchir » et « Se déconnecter » en boutons-icônes à droite (zone touchable 44 px, nom lisible par l'accessibilité et en bulle d'aide).
 - [ ] **EG-9 Coût** : 0 € par mois (offres gratuites de Supabase et GitHub Pages).
 
 ---
@@ -206,6 +210,9 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 63. **Restauration** : `node outils/restauration.js <sauvegarde.json>` écrit un fichier SQL qui **remplace** toutes les données (achats, articles, ventes, règlements, listes) par celles de la sauvegarde, en une seule fois : tout ou rien ; elle refuse si la base a des saisies plus récentes que la sauvegarde (option `--ecraser-recent` pour forcer, après une sauvegarde du moment). Une sauvegarde du réel ne se restaure jamais sur le dev. Les comptes ne sont pas restaurés : Lys et Léa sont retrouvées par leur prénom ; s'il manque un prénom, rien n'est touché. Sur le dev, `--appliquer-dev` l'applique ; sur le réel, le fichier se colle dans l'éditeur SQL de Supabase, avec l'administratrice (tranche 8, à valider).
 64. **Page « Comment installer »** : page à part (`installer.html`), ouverte par un lien sous le formulaire de connexion. En attendant les captures des vrais téléphones (le 2026-12-12), les images sont des schémas dessinés des boutons à toucher (tranche 8, à valider).
 65. **Brouillon et déconnexion** : « Se déconnecter » n'efface pas le brouillon en cours ; il reste rangé pour ce compte sur ce téléphone et revient à la prochaine connexion du même compte, jamais pour l'autre. Raison : chaque téléphone est personnel, et l'effacer ferait perdre une saisie non enregistrée (relecture de sécurité V1, S-3, à valider).
+66. **Prix par article** : facultatif, pour garder la saisie au pouce et les anciens articles (sans prix) ; le prix du lot reste la base des comptes 50/50 et du « dépensé » du Bilan, il devient la somme des articles dès qu'ils ont tous un prix (V1.1, à valider).
+67. **Prix du lot déjà saisi** : sur un lot « à trier » payé 30,00 €, ajouter des articles qui ont tous un prix (total 25,00 €) remplace le prix du lot par 25,00 € ; les comptes 50/50 suivent (V1.1, à valider).
+68. **Bandeau** : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnecter), sans texte, pour tenir sur une ligne à 360 px (V1.1, à valider).
 26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---

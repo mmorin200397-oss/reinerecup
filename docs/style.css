@@ -51,12 +51,19 @@ input, select, textarea {
 .ligne legend { font-weight: 600; padding: 0 4px; }
 .erreur { color: #b00020; font-weight: 600; min-height: 1em; }
 .erreur:empty { display: none; }
-.barre {
-  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 16px; background: #fff; border-bottom: 1px solid #ecd9e1;
+/* Bandeau du haut (EG-10) : une ligne ; classe distincte des barres du Bilan (.barre). */
+.entete {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px;
+  padding: 2px 8px 2px 16px; background: #fff; border-bottom: 1px solid #ecd9e1;
 }
-.barre .titre { font-weight: 700; color: var(--accent); }
-.barre .prenom { flex: 1; font-size: 1rem; }
+.entete .titre { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.entete .prenom { flex: 1; min-width: 0; color: #7a6470; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entete .prenom:not(:empty)::before { content: "· "; }
+.entete button.icone {
+  background: none; border: none; color: var(--accent); padding: 0; width: 44px; height: 44px;
+  font-size: 1.4rem; line-height: 1; border-radius: 50%;
+}
+.entete button.icone:active { background: #fbe3ec; }
 .liste { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .achat {
   width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left;
