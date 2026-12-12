@@ -58,7 +58,10 @@ test.before(async () => {
 });
 
 test('US-8.1 / DC-64 : comptes_totaux a une ligne par profil ; ses sommes sont celles des achats, ventes et règlements', { skip }, async () => {
-  for (let essai = 0; essai < 8; essai += 1) {
+  // Les autres fichiers de la suite écrivent sans cesse sur la même base : jusqu'à 40 essais espacés
+  // pour trouver un moment calme (8 essais d'affilée ne suffisaient pas quand toute la suite tourne).
+  for (let essai = 0; essai < 40; essai += 1) {
+    if (essai) await new Promise((ok) => setTimeout(ok, 150 + Math.floor(Math.random() * 300)));
     // Tout est lu deux fois : une écriture d'un autre test entre deux lectures peut laisser les totaux
     // inchangés (un achat supprimé, un autre créé) ; seule une photo identique deux fois de suite compte.
     const photo = async () => {
@@ -84,7 +87,7 @@ test('US-8.1 / DC-64 : comptes_totaux a une ligne par profil ; ses sommes sont c
     }
     return;
   }
-  throw new Error('totaux jamais stables en 8 essais');
+  throw new Error('totaux jamais stables en 40 essais');
 });
 
 test('US-8.3 / DC-64 : Lys enregistre le règlement de la dette affichée ; date du jour de Paris, « qui » posé par la base ; Léa le lit', { skip }, async () => {
@@ -258,7 +261,18 @@ test('RD-1 : suppression et enregistrement en même temps ; si les deux passent,
     crees.reglements.push(q.id);
     const t1 = await totaux();
     if (mouvements(t1) !== mouvements(t0)) continue; // un autre test a écrit
-    assert.deepStrictEqual(dette(t1), { de: vieux.de, a: vieux.a, centimes: vieux.montant_centimes });
+    // Totaux attendus : t0 sans le vieux règlement, avec q. La dette en découle (arrondie au centime inférieur :
+    // un écart impair laissé par d'autres tests la fait différer d'un centime du vieux règlement).
+    const appliquer = (t, g, signe) => t.map((x) => ({
+      ...x,
+      verse_centimes: x.verse_centimes + (x.profil === g.de ? signe * g.montant_centimes : 0),
+      recu_centimes: x.recu_centimes + (x.profil === g.a ? signe * g.montant_centimes : 0),
+    }));
+    const attendu = appliquer(appliquer(t0, vieux, -1), q, 1);
+    assert.deepStrictEqual(t1, attendu);
+    const d1 = dette(t1);
+    assert.deepStrictEqual({ de: d1.de, a: d1.a }, { de: vieux.de, a: vieux.a });
+    assert.ok(Math.abs(d1.centimes - vieux.montant_centimes) <= 1, `dette ${d1.centimes}, vieux règlement ${vieux.montant_centimes}`);
     return;
   }
   throw new Error('jamais les deux passés sur une dette stable en 20 essais');

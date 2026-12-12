@@ -167,7 +167,7 @@
       if (f.sousCategorie && a.sous_categorie_id !== f.sousCategorie) return false;
       if (f.marque && a.marque_id !== f.marque) return false;
       if (mots.length === 0) return true;
-      const texte = cleNom([a.detail, a.categorie_nom, a.sous_categorie_nom, a.marque_nom].filter(Boolean).join(' '));
+      const texte = cleNom([a.detail, a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.emplacement].filter(Boolean).join(' '));
       return mots.every((m) => texte.includes(m));
     });
   }
@@ -549,10 +549,10 @@
     const lieu = new Map(achats.map((a) => [a.id, a.lieu]));
     const l = [...articles].sort(parCles('date_achat', 'achat_id', 'rang', 'id')).map((a) => {
       const s = sortie.get(a.id);
-      return [dateCsv(a.date_achat), lieu.get(a.achat_id), a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail, montantCsv(a.cout_centimes),
+      return [dateCsv(a.date_achat), lieu.get(a.achat_id), a.categorie_nom, a.sous_categorie_nom, a.marque_nom, a.detail, a.emplacement, montantCsv(a.cout_centimes),
         s ? libelleMotif(s.motif) : 'en stock', s ? dateCsv(s.date_sortie) : '', a.achat_id, a.id];
     });
-    return versCsv(["Date d'achat", 'Lieu', 'Catégorie', 'Sous-catégorie', 'Marque', 'Détail', 'Coût', 'État', 'Date de sortie', "Identifiant de l'achat", 'Identifiant'], l);
+    return versCsv(["Date d'achat", 'Lieu', 'Catégorie', 'Sous-catégorie', 'Marque', 'Détail', 'Emplacement', 'Coût', 'État', 'Date de sortie', "Identifiant de l'achat", 'Identifiant'], l);
   }
   function csvVentes(sorties, articles, achats, profils) {
     const art = new Map(articles.map((a) => [a.id, a]));
@@ -583,13 +583,19 @@
     return versCsv(['Liste', 'Nom', 'Catégorie', 'Masqué'], l);
   }
 
+  // Photo (US-15.3, DC-106) : dimensions ramenées à un grand côté de « max » px au plus, jamais agrandies.
+  function tailleReduite(largeur, hauteur, max) {
+    const r = Math.min(1, max / Math.max(largeur, hauteur));
+    return { largeur: Math.max(1, Math.round(largeur * r)), hauteur: Math.max(1, Math.round(hauteur * r)) };
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, prixDesLignes, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
     anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie,
     ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort,
-    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes };
+    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes, tailleReduite };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);
