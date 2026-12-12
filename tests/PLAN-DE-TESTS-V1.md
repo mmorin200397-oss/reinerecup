@@ -82,6 +82,9 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-2.6 | Ajouter ou retirer un article d'un lot recalcule l… | haute | CT-19, CT-36 | 6 : calculs, parcours, securite | complète |
 | US-2.7 | Un achat sans aucun article est permis (lot pas en… | moyenne | CT-20 | 2 : parcours, securite | complète |
 | US-2.8 | Chaque achat et chaque article garde qui l'a saisi… | moyenne | CT-12, CT-21 | 2 : calculs, securite | partielle |
+| US-2.9 | Prix par article (V1.1, demande du 12/12/2026) : c… | haute | CT-108, CT-109 | 4 : prix-articles | complète |
+| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 1 : prix-articles | complète |
+| US-2.11 | Dans un lot où certains articles n'ont pas de prix… | moyenne | CT-109 | 1 : prix-articles | complète |
 | US-3.1 | On choisit l'article dans le stock en filtrant par… | moyenne | CT-23 | 1 : parcours | complète |
 | US-3.2 | Une vente a : date (aujourd'hui par défaut), prix… | haute | CT-23, CT-24, CT-25 | 6 : calculs, parcours, securite | partielle |
 | US-3.3 | Bénéfice de l'article = prix de vente − frais − co… | haute | CT-23, CT-24 | 4 : calculs, parcours, securite | partielle |
@@ -133,6 +136,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | EG-7 | Échanges : export CSV (US-13). Pas d'import en V1. | basse | CT-82, CT-84, CT-102 | manuel : ouverture réelle dans Excel | complète |
 | EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 9 : comptes, listes, securite | partielle |
 | EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | manuel : consoles Supabase et GitHub, lues par l'administratrice | partielle |
+| EG-10 | Bandeau du haut (V1.1) : une seule ligne, discrète… | basse | CT-111 | 1 : parcours | complète |
 | CD-1 | Appli web installable (PWA) : un seul code pour An… | moyenne | CT-1, CT-2 | manuel : installation sur téléphones réels | complète |
 | CD-2 | Supabase (offre gratuite, région Europe) pour les… | basse | CT-105 | manuel : région et hébergement lus dans les consoles | partielle |
 | CD-3 | Bibliothèque Supabase copiée une fois dans le proj… | basse | CT-105 | manuel : choix d'architecture, relecture du dépôt | complète |
@@ -198,6 +202,9 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-63 | Restauration : node outils/restauration.js <sauveg… | haute | CT-88, CT-89 |  | complète |
 | CD-64 | Page « Comment installer » : page à part (installe… | basse | CT-4 | 1 : parcours | complète |
 | CD-65 | Brouillon et déconnexion : « Se déconnecter » n'ef… | moyenne | CT-107 | 1 : parcours | complète |
+| CD-66 | Prix par article : facultatif, pour garder la sais… | moyenne | CT-108 | 1 : prix-articles | complète |
+| CD-67 | Prix du lot déjà saisi : sur un lot « à trier » pa… | haute | CT-110 | 1 : prix-articles | complète |
+| CD-68 | Bandeau : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnect… | basse | CT-111 | 1 : parcours | complète |
 
 ## 6. Cas de test
 
@@ -255,3 +262,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 |---|---|---|
 | 2026-12-11 | commit `6cdc713` | Création du cahier V1 : tous les cas (CT-1 et suivants) sont nouveaux ; matrice des critères d'US, des EG et des CD ; premier relevé de la colonne Auto. |
 | 2026-12-11 | commit `6cdc713` | Relecture indépendante : RC-1 à RC-8 corrigées (CT-19, CT-25, CT-37, CT-39, CT-48, CT-59, CT-81, nouveau CT-106) ; RC-9 à RC-16 traitées par hypothèses H-29 à H-35 ou corrections ; questions Q-29 à Q-40 ajoutées. Restent ouvertes : RC-17 à RC-22 (seuil de saisonnalité en CT-80, limites de saisie du prix, règlement entre 0 h et 2 h, cas de Léa connectée, criticité des statistiques, clarté de noms). |
+| 2026-12-12 | V1.1 | Prix par article (US-2.9 à US-2.11, choix 66 et 67 : CT-108 à CT-110) et bandeau du haut (EG-10, choix 68 : CT-111). Les critères V1.1 sont placés après US-2.8 pour ne pas renuméroter. |

@@ -1799,7 +1799,7 @@ test('S-1 : aucun refus de la règle CSP pendant tous les parcours', { skip }, (
 
 // ---------- V1.1 (demandes du 12/12/2026) ----------
 for (const nav of ['chromium', 'webkit']) {
-  test(`[${nav}] EG-10 : bandeau du haut sur une ligne, boutons-icônes de 44 px nommés`, { skip }, async () => {
+  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes de 44 px nommés`, { skip }, async () => {
     const { ctx, page: p } = await ouvrir(nav, lysCompte());
     try {
       const barre = await p.locator('#barre').boundingBox();
