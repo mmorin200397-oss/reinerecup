@@ -8,7 +8,7 @@
 - Les comptes réels (Supabase, GitHub) appartiennent à l'une d'elles. Le développement se fait sur un compte de dev séparé, avec des données inventées.
 
 ## Hors périmètre V1
-- Photos des articles (pas prévu, même en V2 : seulement si Lys et Léa le demandent).
+- ~~Photos des articles~~ : demandées le 12/12/2026, entrées dans la spec (US-15).
 - Mode hors ligne complet (seul un brouillon protège une saisie en cours, voir US-9).
 - Notifications, temps réel (on recharge, on ne pousse pas).
 - Version ordinateur (l'appli marche dans un navigateur de PC, mais n'est pas recettée en format PC).
@@ -40,6 +40,7 @@
 - [ ] **Prix par article** (V1.1, demande du 12/12/2026) : chaque ligne d'article a un champ « Prix » facultatif, prix d'un article (une quantité de 3 à 2,00 € fait trois articles à 2,00 €). Le coût d'un article qui a un prix est ce prix ; les articles sans prix se partagent, comme ci-dessus, le reste du prix du lot (prix du lot − prix des articles qui en ont un, jamais moins de 0).
 - [ ] Quand toutes les lignes d'un nouvel achat ont un prix, le prix payé se calcule seul (somme des articles) et ne se tape pas ; si une ligne sans prix s'ajoute ensuite, le prix payé redevient à taper et reprend la valeur tapée avant le calcul (vide si rien n'avait été tapé), jamais la somme calculée. Dès qu'un lot a au moins un article et que tous ses articles ont un prix, son prix est la somme de leurs prix, tenue par la base à chaque ajout, modification ou suppression d'article.
 - [ ] Dans un lot où certains articles n'ont pas de prix, la somme des prix des articles ne peut pas dépasser le prix du lot : message « Les prix des articles dépassent le prix payé pour le lot ».
+- [ ] **Emplacement** (V1.2, demande du 12/12/2026) : chaque ligne d'article a un champ « Emplacement » facultatif, en texte libre (ex. « carton 3, garage »), qui propose les emplacements déjà saisis. Une quantité de 3 donne le même emplacement aux trois articles. L'emplacement se voit dans le stock, se cherche par le filtre texte, se corrige avec l'article (US-5), sort dans l'export « Articles » et passe dans la sauvegarde. Un ancien téléphone qui n'envoie pas d'emplacement enregistre l'article sans emplacement (choix 70).
 
 ## US-3 : Saisir une vente
 **En tant que** Lys ou Léa, **je veux** saisir la vente d'un article du stock, **afin de** suivre ce que je gagne.
@@ -79,6 +80,7 @@
 - [ ] À la saisie, on choisit dans la liste en tapant les premières lettres ; si le nom n'existe pas, on peut l'écrire et il est ajouté à la liste.
 - [ ] La liste des marques proposées dépend de la catégorie choisie (les marques de l'annexe pour cette catégorie d'abord, puis toutes les autres).
 - [ ] Un écran « Listes » permet d'ajouter, renommer et masquer un élément. Renommer met à jour tous les articles qui l'utilisent ; masquer le retire des choix sans toucher les articles existants.
+- [ ] **Supprimer une catégorie** (V1.2, demande du 12/12/2026) : dans « Listes », une catégorie n'a plus « Masquer » mais « Supprimer ». Après confirmation (« Supprimer la catégorie X ? »), elle disparaît pour de bon, avec ses sous-catégories et ses liens aux marques. Si au moins un article l'utilise (en stock, vendu ou sorti), rien n'est supprimé et le message dit « N articles utilisent cette catégorie : change d'abord leur catégorie ». Une catégorie déjà masquée se supprime pareil. Les sous-catégories et les marques gardent « Masquer » (choix 71).
 - [ ] Deux noms qui ne diffèrent que par les majuscules ou les accents ne peuvent pas coexister dans une même liste.
 
 ## US-8 : Compter qui doit combien (partage 50/50)
@@ -136,6 +138,17 @@ Toutes les statistiques portent sur une période choisie (mois, année, tout) et
 - [ ] Dans la liste des achats, il est marqué « consommables », jamais « à trier » ; son écran ne propose pas « Ajouter des articles ».
 - [ ] Il compte comme tout achat dans ce qu'a payé la personne (comptes 50/50, US-8) et dans le « dépensé » du mois (US-10).
 - [ ] Il se corrige et se supprime comme un achat (US-5), garde son brouillon et n'est jamais enregistré deux fois (US-9), et l'export des achats dit « oui » dans la colonne « Consommables » (choix 61). Une sauvegarde puis une restauration le gardent consommable.
+
+## US-15 : Photo d'un article (V1.2, demande du 12/12/2026)
+**En tant que** Lys ou Léa, **je veux** prendre une photo de chaque article, **afin de** le reconnaître d'un coup d'œil dans le stock.
+
+- [ ] Dans la fiche d'un article, un bouton « Ajouter une photo » ouvre l'appareil photo ou la galerie du téléphone. La photo s'enregistre tout de suite ; « Changer la photo » la remplace, « Retirer la photo » l'enlève (après confirmation).
+- [ ] Dans le stock, chaque article qui a une photo la montre en vignette à gauche de sa ligne ; la fiche la montre en grand.
+- [ ] La photo est réduite sur le téléphone avant l'envoi (grand côté 1 200 px au plus, plus une vignette de 200 px), pour tenir dans l'offre gratuite (EG-9) et garder le stock rapide (EG-2) : les vignettes se chargent au fil du défilement.
+- [ ] Seules Lys et Léa voient les photos : un inconnu, même avec l'adresse d'une photo, n'obtient rien (EG-8).
+- [ ] Supprimer un article, ou l'achat qui le contient, supprime sa photo.
+- [ ] Un envoi raté affiche « Photo non enregistrée, réessaie » et l'article reste tel qu'avant ; rien n'est gardé en brouillon (choix 72).
+- [ ] Les photos ne sont pas dans l'export CSV ni dans la sauvegarde JSON (choix 73).
 
 ---
 
@@ -221,8 +234,12 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 65. **Brouillon et déconnexion** : « Se déconnecter » n'efface pas le brouillon en cours ; il reste rangé pour ce compte sur ce téléphone et revient à la prochaine connexion du même compte, jamais pour l'autre. Raison : chaque téléphone est personnel, et l'effacer ferait perdre une saisie non enregistrée (relecture de sécurité V1, S-3, à valider).
 66. **Prix par article** : facultatif, pour garder la saisie au pouce et les anciens articles (sans prix) ; le prix du lot reste la base des comptes 50/50 et du « dépensé » du Bilan, il devient la somme des articles dès qu'ils ont tous un prix (V1.1, à valider).
 67. **Prix du lot déjà saisi** : sur un lot « à trier » payé 30,00 €, ajouter des articles qui ont tous un prix (total 25,00 €) remplace le prix du lot par 25,00 € ; les comptes 50/50 suivent (V1.1, à valider).
-68. **Bandeau** : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnecter), sans texte, pour tenir sur une ligne à 360 px (V1.1, à valider).
+68. **Bandeau** : icônes Rafraîchir (flèche en cercle) et Se déconnecter (porte avec une flèche qui sort), sans texte, pour tenir sur une ligne à 360 px. Depuis la V1.2, elles sont **dessinées dans la page** (SVG) au lieu d'être des caractères ⟳ et ⏻ : le caractère ⏻ manque dans certaines polices de téléphone et s'affiche en carré vide ou en signe peu clair (retour du 12/12/2026 « icône déconnexion à revoir », cause supposée, à valider).
 69. **Consommables** : une case dans « Nouvel achat » plutôt qu'un écran à part, car un consommable est un achat comme un autre (date, prix, payé par) : il entre ainsi tout seul dans les comptes, le Bilan, l'export et la sauvegarde. La case ne se change pas après l'enregistrement : un achat coché par erreur se supprime et se ressaisit (V1.1, à valider).
+70. **Emplacement** : texte libre sur l'article (pas sur l'achat), car les articles d'un même lot peuvent être rangés à des endroits différents ; il ne compte pour rien dans les calculs (V1.2, à valider).
+71. **Suppression d'une catégorie** : refusée tant qu'un article l'utilise, car un article a toujours une catégorie et aucune donnée ne doit se perdre ; pour vider une catégorie, on corrige la catégorie de ses articles (US-5). Seules les catégories sont concernées, comme demandé ; « Masquer » reste pour les sous-catégories et les marques. Si un ancien brouillon renvoie plus tard le nom d'une catégorie supprimée, elle est recréée comme un texte libre (US-7.2) (V1.2, à valider).
+72. **Photo ajoutée depuis la fiche** : une photo par article, ajoutée depuis la fiche de l'article déjà enregistré, et pas pendant la saisie de l'achat : la saisie reste rapide, et une photo (trop lourde pour le brouillon) ne bloque jamais l'enregistrement d'un achat (V1.2, à valider).
+73. **Photos hors sauvegarde** : la sauvegarde JSON et l'export restent des fichiers texte légers ; une restauration remet les articles sans leur photo si les fichiers ont disparu. Les photos restent dans Supabase tant que l'article existe (V1.2, à valider).
 26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---

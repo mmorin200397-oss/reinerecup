@@ -1799,7 +1799,7 @@ test('S-1 : aucun refus de la règle CSP pendant tous les parcours', { skip }, (
 
 // ---------- V1.1 (demandes du 12/12/2026) ----------
 for (const nav of ['chromium', 'webkit']) {
-  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes de 44 px nommés`, { skip }, async () => {
+  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes dessinés de 44 px nommés`, { skip }, async () => {
     const { ctx, page: p } = await ouvrir(nav, lysCompte());
     try {
       const barre = await p.locator('#barre').boundingBox();
@@ -1809,7 +1809,10 @@ for (const nav of ['chromium', 'webkit']) {
         const r = await b.boundingBox();
         assert.ok(r.width >= 44 && r.height >= 44, `${nom} : zone de 44 px (${r.width}×${r.height})`);
         assert.strictEqual(await b.getAttribute('title'), nom, `${nom} : bulle d'aide`);
-        assert.strictEqual((await b.innerText()).trim().length <= 2, true, `${nom} : icône, pas de texte`);
+        assert.strictEqual((await b.innerText()).trim(), '', `${nom} : icône dessinée, aucun caractère (choix 68)`);
+        assert.strictEqual(await b.locator('svg').count(), 1, `${nom} : icône en SVG, indépendante des polices`);
+        const ic = await b.locator('svg').boundingBox();
+        assert.ok(ic.width >= 20 && ic.height >= 20, `${nom} : icône visible (${ic.width}×${ic.height})`);
       }
       assert.strictEqual(await p.locator('#prenom').innerText(), 'Lys');
     } finally { await ctx.close(); }
