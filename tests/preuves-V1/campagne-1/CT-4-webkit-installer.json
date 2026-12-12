@@ -1,0 +1,25 @@
+{
+  "titres": [
+    {
+      "niveau": "H1",
+      "texte": "Comment installer l'appli"
+    },
+    {
+      "niveau": "H2",
+      "texte": "Sur Android (Chrome)"
+    },
+    {
+      "niveau": "H2",
+      "texte": "Sur iPhone (Safari)"
+    }
+  ],
+  "imgs": [],
+  "liens": [
+    {
+      "texte": "Retour à l'appli",
+      "href": "./"
+    }
+  ],
+  "etapes": 10,
+  "url": "http://localhost:3225/installer.html"
+}

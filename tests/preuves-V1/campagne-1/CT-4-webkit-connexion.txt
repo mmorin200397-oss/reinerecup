@@ -1,0 +1,8 @@
+URL : http://localhost:3225/
+
+Les Reines de la Récup
+Mail
+Mot de passe
+Se connecter
+
+Comment installer l'appli ?

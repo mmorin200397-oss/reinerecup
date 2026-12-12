@@ -1,0 +1,118 @@
+CT-3 {"accueil":200,"hrefManifeste":"manifest.webmanifest","manifeste":{"status":200,"name":"Les Reines de la Récup","short_name":"Reines Récup","display":"standalone","start_url":"./"},"pageDepart":{"start_url":"./","status":200},"icones":[{"src":"icones/icone-192.png","tailleAnnoncee":"192x192","purpose":"any","status":200,"type":"image/png","tailleReelle":"192x192"},{"src":"icones/icone-512.png","tailleAnnoncee":"512x512","purpose":"any","status":200,"type":"image/png","tailleReelle":"512x512"},{"src":"icones/icone-512.png","tailleAnnoncee":"512x512","purpose":"maskable","status":200,"type":"image/png","tailleReelle":"512x512"}],"appleTouchIcon":{"href":"icones/icone-180.png","status":200,"tailleReelle":"180x180"}} 
+balises: <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#c2185b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Reines Récup">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+
+## version-chromium 
+  160.0.8195.19
+
+## CT-4-chromium 
+  lien href=installer.html
+  url=http://localhost:3225/installer.html
+  titres=Comment installer l'appli | Sur Android (Chrome) | Sur iPhone (Safari)
+  images=0 chargées=0
+  étapes ol li=10
+  liens=[{"texte":"Retour à l'appli","href":"./"}]
+  après retour : url=http://localhost:3225/ formulaire=true
+  rechargement installer.html : titre=Comment installer l'appli — Les Reines de la Récup
+
+## bords-chromium 
+  erreurs CT-4 : []
+  {"id":"B-long","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"B-special","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["A part followed by '@' should not contain the symbol '<'.",""],"dialogues":[]}
+  erreurs CT-7 : ["console: Failed to load resource: the server responded with a status of 400 ()","console: Failed to load resource: the server responded with a status of 400 ()","console: Failed to load resource: the server responded with a status of 400 ()","console: Failed to load resource: the server responded with a status of 400 ()","console: Failed to load resource: the server responded with a status of 400 ()","console: Failed to load resource: the server responded with a status of 400 ()"]
+  dialogues=[]
+  rechargement après connexion : connecté=true en-tête="Reines Récup\nLys\nRafraîchir\nSe déconnecter"
+
+## CT-6-chromium 
+  champs=[{"type":"email","required":true,"autocomplete":"username"},{"type":"password","required":true,"autocomplete":"current-password"}]
+  texte de connexion=["Les Reines de la Récup","Mail","Mot de passe","Se connecter","Comment installer l'appli ?"]
+  lys : en-tête="Reines Récup\nLys\nRafraîchir\nSe déconnecter" contient « Lys »=true ; appels auth=1 ; erreurs=[]
+  lys : après déconnexion formulaire=true session=0
+  lea : en-tête="Reines Récup\nLéa\nRafraîchir\nSe déconnecter" contient « Léa »=true ; appels auth=1 ; erreurs=[]
+  lea : après déconnexion formulaire=true session=0
+
+## CT-7-chromium 
+  {"id":"L1","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"L2","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"L3","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["Please fill out this field.",""],"dialogues":[]}
+  {"id":"L4","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["","Please fill out this field."],"dialogues":[]}
+
+## CT-8-chromium 
+  étape 2 (onglet rouvert) connecté=true ; demande de mot de passe=false
+  étape 3 (rechargement) connecté=true
+  étape 4 (navigateur rouvert, état du stockage conservé) connecté=true
+  étape 6 (réouverture après déconnexion) connecté=false formulaire=true
+
+## CT-11-chromium 
+  390x844 onglets=[{"texte":"Stock","ariaSelected":null,"ariaCurrent":"page","classe":""},{"texte":"Achats","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Listes","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Comptes","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Bilan","ariaSelected":null,"ariaCurrent":null,"classe":""}]
+  à l'ouverture, texte principal : ["0 article en stock, valeur 0,00 €","Catégorie","Toutes"]
+  contenu par onglet (6 premières lignes) {"Stock":["0 article en stock, valeur 0,00 €","Catégorie","Toutes","Sous-catégorie","Toutes","Marque"],"Achats":["Nouvel achat","Achats","Aucun achat pour l'instant."],"Listes":["Listes","Catégories","Sous-catégories","Marques","Nouveau nom","Ajouter"],"Comptes":["Comptes entre nous","Vous êtes quittes","Règlements","Aucun règlement pour l'instant."],"Bilan":["Bilan","Mois","Statistiques","Exporter","Année","2026"]}
+  erreurs en naviguant : []
+  360x780 {"largeurFenetre":360,"navScrollWidth":360,"navClientWidth":360,"docScrollWidth":360,"boutons":[{"texte":"Stock","gauche":16,"droite":71,"coupe":false},{"texte":"Achats","gauche":77,"droite":140,"coupe":false},{"texte":"Listes","gauche":146,"droite":202,"coupe":false},{"texte":"Comptes","gauche":208,"droite":287,"coupe":false},{"texte":"Bilan","gauche":293,"droite":344,"coupe":false}]}
+
+## CT-10-chromium 
+  texte connecté, recherche de inscri|créer un compte|nouveau compte : false
+
+## CT-9 
+  +29 j (2027-01-10) : connecté=true ; appels /auth/v1/token=4 ; erreurs=[]
+  +30 j (2027-01-11) : connecté=true ; appels /auth/v1/token=4 ; erreurs=[]
+  +31 j (2027-01-12) : connecté=true ; appels /auth/v1/token=4 ; erreurs=[]
+
+## version-webkit 
+  27.2
+
+## CT-4-webkit 
+  lien href=installer.html
+  url=http://localhost:3225/installer.html
+  titres=Comment installer l'appli | Sur Android (Chrome) | Sur iPhone (Safari)
+  images=0 chargées=0
+  étapes ol li=10
+  liens=[{"texte":"Retour à l'appli","href":"./"}]
+  après retour : url=http://localhost:3225/ formulaire=true
+  rechargement installer.html : titre=Comment installer l'appli — Les Reines de la Récup
+
+## bords-webkit 
+  erreurs CT-4 : ["console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."]
+  {"id":"B-long","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"B-special","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["Enter an email address",""],"dialogues":[]}
+  erreurs CT-7 : ["console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.","console: Failed to load resource: the server responded with a status of 400 ()","console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."]
+  dialogues=[]
+  rechargement après connexion : connecté=true en-tête="Reines Récup\nLys\nRafraîchir\nSe déconnecter"
+
+## CT-6-webkit 
+  champs=[{"type":"email","required":true,"autocomplete":"username"},{"type":"password","required":true,"autocomplete":"current-password"}]
+  texte de connexion=["Les Reines de la Récup","Mail","Mot de passe","Se connecter","Comment installer l'appli ?"]
+  lys : en-tête="Reines Récup\nLys\nRafraîchir\nSe déconnecter" contient « Lys »=true ; appels auth=1 ; erreurs=[]
+  lys : après déconnexion formulaire=true session=0
+  lea : en-tête="Reines Récup\nLéa\nRafraîchir\nSe déconnecter" contient « Léa »=true ; appels auth=1 ; erreurs=[]
+  lea : après déconnexion formulaire=true session=0
+
+## CT-7-webkit 
+  {"id":"L1","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"L2","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["",""],"dialogues":[]}
+  {"id":"L3","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["Fill out this field",""],"dialogues":[]}
+  {"id":"L4","nouveauTexte":["Mail ou mot de passe incorrect"],"appelsAuth":1,"sessionOuverte":0,"connecte":false,"formulaireVisible":true,"validationNative":["","Fill out this field"],"dialogues":[]}
+
+## CT-8-webkit 
+  étape 2 (onglet rouvert) connecté=true ; demande de mot de passe=false
+  étape 3 (rechargement) connecté=true
+  étape 4 (navigateur rouvert, état du stockage conservé) connecté=true
+  étape 6 (réouverture après déconnexion) connecté=false formulaire=true
+
+## CT-11-webkit 
+  390x844 onglets=[{"texte":"Stock","ariaSelected":null,"ariaCurrent":"page","classe":""},{"texte":"Achats","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Listes","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Comptes","ariaSelected":null,"ariaCurrent":null,"classe":""},{"texte":"Bilan","ariaSelected":null,"ariaCurrent":null,"classe":""}]
+  à l'ouverture, texte principal : ["0 article en stock, valeur 0,00 €","Catégorie","Sous-catégorie"]
+  contenu par onglet (6 premières lignes) {"Stock":["0 article en stock, valeur 0,00 €","Catégorie","Sous-catégorie","Marque","Trier","Rechercher"],"Achats":["Nouvel achat","Achats","Aucun achat pour l'instant."],"Listes":["Listes","Catégories","Sous-catégories","Marques","Nouveau nom","Ajouter"],"Comptes":["Comptes entre nous","Vous êtes quittes","Règlements","Aucun règlement pour l'instant."],"Bilan":["Bilan","Mois","Statistiques","Exporter","Année","Mois par mois"]}
+  erreurs en naviguant : []
+  360x780 {"largeurFenetre":360,"navScrollWidth":360,"navClientWidth":360,"docScrollWidth":360,"boutons":[{"texte":"Stock","gauche":16,"droite":71,"coupe":false},{"texte":"Achats","gauche":77,"droite":140,"coupe":false},{"texte":"Listes","gauche":146,"droite":202,"coupe":false},{"texte":"Comptes","gauche":208,"droite":287,"coupe":false},{"texte":"Bilan","gauche":293,"droite":344,"coupe":false}]}
+
+## CT-10-webkit 
+  texte connecté, recherche de inscri|créer un compte|nouveau compte : false
+
+## api 
+  {"comptesAvant":{"statut":200,"nb":3},"inscription":{"status":422,"corps":"{\"code\":422,\"error_code\":\"signup_disabled\",\"msg\":\"Signups not allowed for this instance\"}"},"connexionDuNouveau":{"status":400,"code":"invalid_credentials"},"comptesApres":{"statut":200,"nb":3},"lecture-anonyme":{"achats":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ac","articles":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ar","sorties":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.so","reglements":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.re","envois":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.en","profils":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.pr","categories":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ca","sous_categories":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.so","marques":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ma","instance":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"},"lecture-intrus":{"achats":"200 lignes=0","articles":"200 lignes=0","sorties":"200 lignes=0","reglements":"200 lignes=0","envois":"200 lignes=0","profils":"200 lignes=0","categories":"200 lignes=0","sous_categories":"200 lignes=0","marques":"200 lignes=0","instance":"403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"},"lecture-lys":{"achats":"200 lignes=0","articles":"200 lignes=0","sorties":"200 lignes=0","reglements":"200 lignes=0","envois":"200 lignes=0","profils":"200 lignes=2","categories":"200 lignes=7","sous_categories":"200 lignes=51","marques":"200 lignes=72","instance":"403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"},"ecriture-anonyme":{"categories":"401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.ca","achats":"400 {\"code\":\"PGRST204\",\"details\":null,\"hint\":null,\"message\":\"Could not find the 'prix' column of 'achats' in the schema cach"},"ecriture-intrus":{"categories":"403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.ca","achats":"400 {\"code\":\"PGRST204\",\"details\":null,\"hint\":null,\"message\":\"Could not find the 'prix' column of 'achats' in the schema cach","profilsMiseAJour":"400 {\"code\":\"21000\",\"details\":null,\"hint\":null,\"message\":\"UPDATE requires a WHERE clause\"}"},"residuCategories":0}

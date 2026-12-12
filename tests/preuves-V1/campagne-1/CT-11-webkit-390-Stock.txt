@@ -1,0 +1,21 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+0 article en stock, valeur 0,00 €
+
+Catégorie
+Sous-catégorie
+Marque
+Trier
+Rechercher
+
+Rien en stock

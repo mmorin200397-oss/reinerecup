@@ -1,0 +1,20 @@
+[
+  {
+    "section": "Sur Android (Chrome)",
+    "w": 72,
+    "h": 72,
+    "titre": "Bouton aux trois points verticaux"
+  },
+  {
+    "section": "Sur iPhone (Safari)",
+    "w": 72,
+    "h": 72,
+    "titre": "Bouton Partager : carré et flèche vers le haut"
+  },
+  {
+    "section": "Sur iPhone (Safari)",
+    "w": 72,
+    "h": 72,
+    "titre": "Icône : carré avec un plus"
+  }
+]

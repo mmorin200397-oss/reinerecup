@@ -1,0 +1,24 @@
+{
+  "cols": [
+    "id",
+    "date_achat",
+    "lieu",
+    "prix_centimes",
+    "paye_par",
+    "detail",
+    "cree_par",
+    "cree_le",
+    "modifie_par",
+    "modifie_le"
+  ],
+  "corps": {
+    "date_achat": "2026-12-01",
+    "paye_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+    "cree_par": "961a6400-3e6a-42e1-98a0-4a4770e950f1"
+  },
+  "POST achats anonyme": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.achats TO anon;\",\"message\":\"permission den",
+  "POST achats intrus": "403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.achats TO authenticated;\",\"message\":\"permi",
+  "PATCH profil de Lys par intrus": "403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.profils TO authenticated;\",\"message\":\"perm",
+  "profil Lys ensuite": "[{\"prenom\":\"Lys\"}]",
+  "achats en base ensuite": 0
+}

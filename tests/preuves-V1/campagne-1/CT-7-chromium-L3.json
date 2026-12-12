@@ -1,0 +1,15 @@
+{
+  "id": "L3",
+  "nouveauTexte": [
+    "Mail ou mot de passe incorrect"
+  ],
+  "appelsAuth": 1,
+  "sessionOuverte": 0,
+  "connecte": false,
+  "formulaireVisible": true,
+  "validationNative": [
+    "Please fill out this field.",
+    ""
+  ],
+  "dialogues": []
+}

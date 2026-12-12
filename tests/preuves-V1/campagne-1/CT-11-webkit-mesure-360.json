@@ -1,0 +1,38 @@
+{
+  "largeurFenetre": 360,
+  "navScrollWidth": 360,
+  "navClientWidth": 360,
+  "docScrollWidth": 360,
+  "boutons": [
+    {
+      "texte": "Stock",
+      "gauche": 16,
+      "droite": 71,
+      "coupe": false
+    },
+    {
+      "texte": "Achats",
+      "gauche": 77,
+      "droite": 140,
+      "coupe": false
+    },
+    {
+      "texte": "Listes",
+      "gauche": 146,
+      "droite": 202,
+      "coupe": false
+    },
+    {
+      "texte": "Comptes",
+      "gauche": 208,
+      "droite": 287,
+      "coupe": false
+    },
+    {
+      "texte": "Bilan",
+      "gauche": 293,
+      "droite": 344,
+      "coupe": false
+    }
+  ]
+}

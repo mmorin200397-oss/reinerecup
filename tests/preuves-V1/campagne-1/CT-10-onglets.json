@@ -1,0 +1,89 @@
+{
+  "Stock": {
+    "motTrouve": false,
+    "boutonsEtLiens": [
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan"
+    ]
+  },
+  "Achats": {
+    "motTrouve": false,
+    "boutonsEtLiens": [
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Nouvel achat"
+    ]
+  },
+  "Listes": {
+    "motTrouve": false,
+    "boutonsEtLiens": [
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Ajouter",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer",
+      "Renommer",
+      "Masquer"
+    ]
+  },
+  "Comptes": {
+    "motTrouve": false,
+    "boutonsEtLiens": [
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan"
+    ]
+  },
+  "Bilan": {
+    "motTrouve": false,
+    "boutonsEtLiens": [
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Mois",
+      "Statistiques",
+      "Exporter"
+    ]
+  },
+  "installer": {
+    "motTrouve": false
+  },
+  "navigateur": "chromium 160.0.8195.19",
+  "erreurs": []
+}
