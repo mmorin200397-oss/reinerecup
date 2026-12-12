@@ -1265,7 +1265,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Listes', exact: true }).click();
       await p.getByRole('button', { name: 'Sous-catégories', exact: true }).click();
       await p.locator('#l-cat').selectOption({ label: `${nom} (masquée)` }); // le nom accessible d'un select inclut l'option choisie
-      await element(p, sous).getByRole('button', { name: 'Masquer' }).waitFor();
+      await element(p, sous).getByRole('button', { name: 'Supprimer' }).waitFor(); // US-7.7
     } finally { await ctx.close(); }
   });
 
@@ -1299,6 +1299,47 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Marques', exact: true }).click();
       await element(p, marque).getByRole('button', { name: 'Masquer' }).waitFor();
       assert.strictEqual(await element(p, marque).getByRole('button', { name: 'Supprimer' }).count(), 0, 'les marques gardent « Masquer »');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-7.7 / choix 74 : « Supprimer » remplace « Masquer » sur les sous-catégories, sans liste « Masqués » ; refusée si un article l'utilise`, { skip }, async () => {
+    const cat = `Mère sous ${nav} ${S}`;
+    const vide = `Sous jetable ${nav} ${S}`;
+    const pleine = `Sous pleine ${nav} ${S}`;
+    const restauree = `Sous restaurée ${nav} ${S}`;
+    const c = await ajouterParApi('categorie', cat);
+    await ajouterParApi('sous_categorie', vide, c.id);
+    const r = await ajouterParApi('sous_categorie', restauree, c.id);
+    await enregistrerParApi({ lieu: `SupprSous ${nav} ${S}`, prix_centimes: 300, articles: [{ categorie: cat, sous_categorie: pleine, quantite: 1 }] });
+    // Masquée comme par une restauration de sauvegarde (choix 74) : l'écran la montre comme les autres.
+    assert.ok((await appel(cfg, `/rest/v1/sous_categories?id=eq.${r.id}`, { qui: 'secret', methode: 'PATCH', corps: { masque: true } })).status < 300);
+    const { ctx, page: p } = await ouvrirListes(nav, 'Sous-catégories');
+    try {
+      await p.locator('#l-cat').selectOption({ label: cat });
+      await element(p, restauree).getByRole('button', { name: 'Supprimer' }).waitFor();
+      assert.strictEqual(await p.locator('#masques').count(), 0, 'plus de liste « Masqués »');
+      assert.strictEqual(await p.getByRole('heading', { name: 'Masqués' }).count(), 0);
+      for (const n of [vide, pleine, restauree]) {
+        assert.strictEqual(await element(p, n).getByRole('button', { name: 'Masquer' }).count(), 0, `plus de « Masquer » : ${n}`);
+        assert.strictEqual(await element(p, n).getByRole('button', { name: 'Réafficher' }).count(), 0, `pas de « Réafficher » : ${n}`);
+      }
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), `Supprimer la sous-catégorie ${vide} ?`);
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await element(p, vide).count(), 1, '« Non » ne supprime rien');
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await element(p, vide).waitFor({ state: 'detached' });
+      await element(p, pleine).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await p.locator('#msg', { hasText: 'utilise' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), '1 article utilise cette sous-catégorie : change d\'abord sa sous-catégorie');
+      assert.strictEqual(await element(p, pleine).count(), 1, 'sous-catégorie utilisée gardée');
+      await element(p, restauree).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await element(p, restauree).waitFor({ state: 'detached' });
+      await p.getByRole('button', { name: 'Catégories', exact: true }).click();
+      await element(p, cat).waitFor(); // la catégorie reste
     } finally { await ctx.close(); }
   });
 

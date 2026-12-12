@@ -264,7 +264,8 @@
   async function chargerListes() {
     const [cat, sous, mar, liens, lieux, empl] = await Promise.all([
       db.from('categories').select('id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
-      db.from('sous_categories').select('id, categorie_id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
+      // Sous-catégories : toutes, une masquée (restauration) se comporte comme les autres (choix 74, DC-107).
+      db.from('sous_categories').select('id, categorie_id, nom, ordre').order('ordre').order('nom'),
       db.from('marques').select('id, nom').eq('masque', false).order('nom'),
       db.from('marques_categories').select('marque_id, categorie_id, ordre').order('ordre'),
       db.from('lieux').select('lieu'),
@@ -667,7 +668,7 @@
     });
   }
 
-  // ---------- Listes (US-7.4, US-7.5, US-7.6, DC-56, DC-105) : ajouter, renommer, masquer ; une catégorie se supprime ----------
+  // ---------- Listes (US-7.4 à US-7.7, DC-56, DC-105, DC-107) : ajouter, renommer ; catégories et sous-catégories se suppriment, les marques se masquent ----------
   const LISTES = [['categorie', 'Catégories'], ['sous_categorie', 'Sous-catégories'], ['marque', 'Marques']];
   async function chargerGestion() {
     const rs = await Promise.all([
@@ -698,6 +699,7 @@
     if (!cats.some((c) => c.id === g.categorie)) g.categorie = (cats.find((c) => !c.masque) || cats[0] || {}).id || null;
     const tous = g.liste === 'sous_categorie' ? g.elements.sous_categorie.filter((s) => s.categorie_id === g.categorie) : g.elements[g.liste];
     const occupe = g.renomme ? ' disabled' : '';
+    const supprimable = g.liste === 'categorie' || g.liste === 'sous_categorie';
     const ligne = (x) => {
       if (x.id === g.renomme) {
         return `<li class="element"><form id="f-renommer" class="formulaire" novalidate>
@@ -705,16 +707,17 @@
           <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
         </form></li>`;
       }
-      // Catégorie : « Supprimer » à la place de « Masquer », masquée comprise (US-7.6) ; les autres listes gardent « Masquer ».
+      // Catégorie et sous-catégorie : « Supprimer » à la place de « Masquer » (US-7.6, US-7.7) ; les marques gardent « Masquer ».
+      // Une sous-catégorie masquée (restauration) s'affiche comme les autres : pas de « Réafficher » (choix 74).
       const bouton = (act, texte) => `<button type="button" class="secondaire" data-act="${act}" data-id="${e(x.id)}"${occupe}>${texte}</button>`;
-      const retirer = g.liste === 'categorie' ? bouton('supprimer', 'Supprimer') : bouton('masquer', 'Masquer');
-      const boutons = x.masque
-        ? `${bouton('afficher', 'Réafficher')}${g.liste === 'categorie' ? retirer : ''}`
+      const retirer = supprimable ? bouton('supprimer', 'Supprimer') : bouton('masquer', 'Masquer');
+      const boutons = x.masque && g.liste !== 'sous_categorie'
+        ? `${bouton('afficher', 'Réafficher')}${supprimable ? retirer : ''}`
         : `${bouton('renommer', 'Renommer')}${retirer}`;
       return `<li class="element"><span class="nom">${e(x.nom)}</span><div class="actions">${boutons}</div></li>`;
     };
-    const visibles = tous.filter((x) => !x.masque);
-    const masques = tous.filter((x) => x.masque);
+    const visibles = tous.filter((x) => !x.masque || g.liste === 'sous_categorie');
+    const masques = tous.filter((x) => x.masque && g.liste !== 'sous_categorie');
     const tapait = document.activeElement && document.activeElement.closest('#f-ajout'); // un rechargement ne coupe pas la frappe (DC-19)
     ecran.innerHTML = `
       <h2>Listes</h2>
@@ -771,11 +774,15 @@
       const idEl = Number(b.dataset.id);
       if (b.dataset.act === 'renommer') { g.renomme = idEl; afficherListes(); document.querySelector('#f-renommer input').focus(); return; }
       if (b.dataset.act === 'supprimer') {
-        const cat = g.elements.categorie.find((c) => c.id === idEl);
+        const sous = g.liste === 'sous_categorie';
+        const x = g.elements[g.liste].find((c) => c.id === idEl);
+        const question = sous ? `Supprimer la sous-catégorie ${x ? x.nom : ''} ?`
+          : `Supprimer la catégorie ${x ? x.nom : ''} ? Ses sous-catégories seront supprimées aussi.`;
         // Refus de la base (articles qui l'utilisent) : affiché tel quel dans la zone de message (agir).
-        confirmer(`Supprimer la catégorie ${cat ? cat.nom : ''} ? Ses sous-catégories seront supprimées aussi.`, 'Supprimer', async () => {
+        confirmer(question, 'Supprimer', async () => {
           document.getElementById('confirmation').remove();
-          await agir('supprimer_categorie', { p_id: idEl }, (d) => (d && d.supprime === false ? 'Déjà supprimée sur l\'autre téléphone' : ''));
+          await agir(sous ? 'supprimer_sous_categorie' : 'supprimer_categorie', { p_id: idEl },
+            (d) => (d && d.supprime === false ? 'Déjà supprimée sur l\'autre téléphone' : ''));
         });
         return;
       }

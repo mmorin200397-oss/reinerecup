@@ -171,7 +171,9 @@ test('Choix 37 / RD-1 : corriger un article sans retaper ses noms garde catégor
   const sc = await ok(await ajouter(lys.jeton, 'sous_categorie', `Sous cachée ${S}`, c.id));
   const m = await ok(await ajouter(lys.jeton, 'marque', `Marque cachée ${S}`));
   const [art] = await achatDeLea([{ categorie: `Cachée ${S}`, sous_categorie: `Sous cachée ${S}`, marque: `Marque cachée ${S}`, quantite: 1 }]);
-  for (const [l, x] of [['categorie', c], ['sous_categorie', sc], ['marque', m]]) await ok(await masquer(lys.jeton, l, x.id));
+  for (const [l, x] of [['categorie', c], ['marque', m]]) await ok(await masquer(lys.jeton, l, x.id));
+  // Une sous-catégorie ne se masque plus (choix 74) : masquée ici comme par une restauration de sauvegarde.
+  assert.ok((await appel(cfg, `/rest/v1/sous_categories?id=eq.${sc.id}`, { qui: 'secret', methode: 'PATCH', corps: { masque: true } })).status < 300);
   // La page renvoie les noms préremplis, tels qu'affichés (DC-55).
   await ok(await rpc(lys.jeton, 'modifier_article', { p: { id: art.id, categorie: `Cachée ${S}`, sous_categorie: `Sous cachée ${S}`, marque: `marque cachée ${S}`, detail: 'Corrigé' } }));
   const [lu] = (await lire('secret', `articles?select=*&id=eq.${art.id}`)).data;
