@@ -1,0 +1,675 @@
+{
+ "S": {
+  "CT-13": {
+   "etape2_vid": {
+    "saisi": "vid",
+    "datalist": [
+     "Vide-greniers Lyon",
+     "Livres",
+     "Puzzles",
+     "Jeux éducatifs",
+     "Jeux de cartes et de société",
+     "Jeux de construction",
+     "Gros jouets",
+     "Éveil bébé"
+    ],
+    "texteApparu": []
+   },
+   "etape4": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "5,00 €",
+     "Brocante Annecy",
+     "à trier",
+     "12/12/2026",
+     "12,50 €"
+    ],
+    "natif": null
+   },
+   "suggestion_apres_etape4": {
+    "saisi": "bro",
+    "datalist": [
+     "Brocante Annecy",
+     "Vide-greniers Lyon",
+     "Livres",
+     "Puzzles",
+     "Jeux éducatifs",
+     "Jeux de cartes et de société",
+     "Jeux de construction",
+     "Gros jouets",
+     "Éveil bébé"
+    ],
+    "texteApparu": []
+   },
+   "etape5_sans_lieu": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "6,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "5,00 €"
+    ],
+    "natif": null
+   },
+   "etape6": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "7,00 €",
+     "VIDE-GRENIERS LYON",
+     "à trier",
+     "12/12/2026",
+     "6,00 €"
+    ],
+    "natif": null,
+    "lieu_en_base": "VIDE-GRENIERS  LYON"
+   },
+   "suggestion_vid_final": {
+    "saisi": "vid",
+    "datalist": [
+     "Brocante Annecy",
+     "Vide-greniers Lyon",
+     "Livres",
+     "Puzzles",
+     "Jeux éducatifs",
+     "Jeux de cartes et de société",
+     "Jeux de construction",
+     "Gros jouets",
+     "Éveil bébé"
+    ],
+    "texteApparu": []
+   },
+   "table_lieux": [
+    {
+     "lieu": "Brocante Annecy"
+    },
+    {
+     "lieu": "Vide-greniers Lyon"
+    }
+   ],
+   "achats_lieux": [
+    "Vide-greniers Lyon",
+    "Brocante Annecy",
+    null,
+    "VIDE-GRENIERS  LYON"
+   ],
+   "erreurs": []
+  },
+  "CT-14": {
+   "L1 [12,50]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "12,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "7,00 €"
+    ],
+    "natif": null
+   },
+   "L2 [12.50]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "12,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "12,50 €"
+    ],
+    "natif": null
+   },
+   "L3 [12,5]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "12,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "12,50 €"
+    ],
+    "natif": null
+   },
+   "L4 [0]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "0,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "12,50 €"
+    ],
+    "natif": null
+   },
+   "L5 [1 000]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "1 000,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "0,00 €"
+    ],
+    "natif": null
+   },
+   "L6 [100000]": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "100 000,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "1 000,00 €"
+    ],
+    "natif": null
+   },
+   "L7 [-1]": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Le prix ne peut pas être négatif"
+    ],
+    "natif": null
+   },
+   "L8 [12,505]": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Pas plus de deux chiffres après la virgule"
+    ],
+    "natif": null
+   },
+   "L9 [12 50]": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "L10 [100000,01]": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Le prix ne peut pas dépasser 100 000 €"
+    ],
+    "natif": null
+   },
+   "L11 [abc]": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "L12 []": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Indique un prix"
+    ],
+    "natif": null
+   }
+  },
+  "bords-prix": {
+   "B-1000,50": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "1 000,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "100 000,00 €"
+    ],
+    "natif": null
+   },
+   "B-12 500": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "12 500,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "1 000,50 €"
+    ],
+    "natif": null
+   },
+   "B-nbsp 1 000": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "1 000,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "12 500,00 €"
+    ],
+    "natif": null
+   },
+   "B-nbsp 1 000,50": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "1 000,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "1 000,00 €"
+    ],
+    "natif": null
+   },
+   "B-fin 12,50 €": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "B-1e3": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "B-espaces autour": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "12,50 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "1 000,50 €"
+    ],
+    "natif": null
+   },
+   "B-0,00": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "0,00 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "12,50 €"
+    ],
+    "natif": null
+   },
+   "B-virgule seule": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "B-12,": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Prix illisible : tape par exemple 12,50"
+    ],
+    "natif": null
+   },
+   "B-99999,99": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "99 999,99 €",
+     "Lieu non indiqué",
+     "à trier",
+     "12/12/2026",
+     "0,00 €"
+    ],
+    "natif": null
+   }
+  },
+  "CT-16": {
+   "dates": {
+    "auj": "2026-12-12",
+    "demain": "2026-12-13",
+    "hier": "2026-12-11"
+   },
+   "L1_date_vide": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Indique la date"
+    ],
+    "natif": "date_achat: Please fill out this field."
+   },
+   "L2_prix_vide": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Indique un prix"
+    ],
+    "natif": null
+   },
+   "L3_lieu_detail_vides": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "10,00 €",
+     "Lieu non indiqué",
+     "1 article",
+     "12/12/2026",
+     "99 999,99 €"
+    ],
+    "natif": null
+   },
+   "L4_demain": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "La date d'achat ne peut pas être dans le futur"
+    ],
+    "natif": "date_achat: Value must be 12/12/2026 or earlier."
+   },
+   "L5_aujourdhui": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-12",
+    "message": [
+     "12/12/2026",
+     "10,00 €",
+     "Lieu non indiqué",
+     "1 article",
+     "12/12/2026",
+     "10,00 €"
+    ],
+    "natif": null
+   },
+   "L6_hier": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-11",
+    "message": [
+     "12/12/2026",
+     "10,00 €",
+     "Lieu non indiqué",
+     "1 article",
+     "12/12/2026",
+     "10,00 €"
+    ],
+    "natif": null
+   },
+   "L7_article_sans_categorie": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+     "Chaque ligne a besoin d'une catégorie"
+    ],
+    "natif": null
+   },
+   "L8_base_J1": {
+    "date": "2026-12-13",
+    "status": 400,
+    "data": {
+     "code": "PGRST204",
+     "details": null,
+     "hint": null,
+     "message": "Could not find the 'prix' column of 'achats' in the schema cache"
+    }
+   },
+   "L9_base_J2": {
+    "date": "2026-12-14",
+    "status": 400,
+    "data": {
+     "code": "PGRST204",
+     "details": null,
+     "hint": null,
+     "message": "Could not find the 'prix' column of 'achats' in the schema cache"
+    }
+   }
+  },
+  "bords-dates": {
+   "base_J3": {
+    "date": "2026-12-15",
+    "status": 400,
+    "data": {
+     "code": "PGRST204",
+     "details": null,
+     "hint": null,
+     "message": "Could not find the 'prix' column of 'achats' in the schema cache"
+    }
+   },
+   "base_J10": {
+    "date": "2026-12-22",
+    "status": 400,
+    "data": {
+     "code": "PGRST204",
+     "details": null,
+     "hint": null,
+     "message": "Could not find the 'prix' column of 'achats' in the schema cache"
+    }
+   }
+  },
+  "CC-1": "mêmes observations que CT-16 (même jeu), attendu L8 et L9 acceptés"
+ },
+ "T": {
+  "L1_detail_article_200": {
+   "enregistre": true,
+   "articles": 1,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "1 article",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L2_detail_article_201": {
+   "enregistre": true,
+   "articles": 1,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "1 article",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L3_lieu_200": {
+   "enregistre": true,
+   "articles": 0,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééçààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààà",
+    "à trier",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L4_lieu_201": {
+   "enregistre": true,
+   "articles": 0,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééçààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààà",
+    "à trier",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L5_detail_achat_1000": {
+   "enregistre": true,
+   "articles": 0,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "à trier",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L6_detail_achat_1001": {
+   "enregistre": true,
+   "articles": 0,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "à trier",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L7_qte_1": {
+   "enregistre": true,
+   "articles": 1,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "1 article",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L8_qte_100": {
+   "enregistre": true,
+   "articles": 100,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "100 articles",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  },
+  "L9_qte_0": {
+   "enregistre": false,
+   "articles": 0,
+   "prix_base": null,
+   "date_base": null,
+   "message": [
+    "Quantité : de 1 à 100"
+   ],
+   "natif": ": "
+  },
+  "L10_qte_101": {
+   "enregistre": false,
+   "articles": 0,
+   "prix_base": null,
+   "date_base": null,
+   "message": [
+    "Quantité : de 1 à 100"
+   ],
+   "natif": ": "
+  },
+  "L11_150": {
+   "enregistre": true,
+   "articles": 150,
+   "date_base": "2026-12-12",
+   "message": [
+    "12/12/2026",
+    "10,00 €",
+    "Lieu non indiqué",
+    "150 articles",
+    "12/12/2026",
+    "10,00 €"
+   ],
+   "natif": null
+  }
+ },
+ "erreursLys": []
+}

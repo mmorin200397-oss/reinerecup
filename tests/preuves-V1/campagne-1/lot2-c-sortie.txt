@@ -1,0 +1,164 @@
+{
+ "capture": [
+  {
+   "url": "/rest/v1/rpc/enregistrer_achat",
+   "corps": "{\"p\":{\"id\":\"5e3105b0-e313-4396-8db1-fb02d7f0e0fa\",\"date_achat\":\"2026-12-12\",\"lieu\":\"CT-rpc\",\"prix_centimes\":300,\"paye_par\":\"ea2bae0b-479c-46c7-8684-04cb21625c0e\",\"detail\":null,\"articles\":[{\"categorie\":\"Livres\",\"sous_categorie\":null,\"marque\":null,\"quantite\":2,\"detail\":\"dd\"}]}}"
+  }
+ ],
+ "forge": {
+  "rejeu_identique_lieu_CT_rpc2": {
+   "status": 200,
+   "msg": "5e3105b0-e313-4396-8db1-fb02d7f0e0fa"
+  },
+  "date_J+1_2026-12-13": {
+   "status": 200,
+   "msg": "5e3105b0-e313-4396-8db1-fb02d7f0e0fa"
+  },
+  "date_J+2_2026-12-14": {
+   "status": 400,
+   "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "date_J+3_2026-12-15": {
+   "status": 400,
+   "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "date_J+10_2026-12-22": {
+   "status": 400,
+   "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "lieu_201": {
+   "status": 400,
+   "msg": "new row for relation \"achats\" violates check constraint \"achats_lieu_check\""
+  },
+  "detail_achat_1001": {
+   "status": 200,
+   "msg": "5e3105b0-e313-4396-8db1-fb02d7f0e0fa"
+  },
+  "detail_article_201": {
+   "status": 200,
+   "msg": "5e3105b0-e313-4396-8db1-fb02d7f0e0fa"
+  },
+  "prix_negatif": {
+   "status": 400,
+   "msg": "new row for relation \"achats\" violates check constraint \"achats_prix_centimes_check\""
+  },
+  "prix_trop_grand": {
+   "status": 400,
+   "msg": "new row for relation \"achats\" violates check constraint \"achats_prix_centimes_check\""
+  },
+  "anonyme": 401,
+  "relus": [
+   {
+    "lieu": "CT-rpc",
+    "long_lieu": 6,
+    "long_detail": 0,
+    "date": "2026-12-12"
+   }
+  ],
+  "articles_detail_longs": 0
+ },
+ "CT-18": {
+  "L1 (12,50 ; 3)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "4,17€",
+    "4,17€",
+    "4,16€"
+   ],
+   "nb": 3,
+   "somme_centimes": 1250
+  },
+  "L2 (10,00 ; 3)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "3,34€",
+    "3,33€",
+    "3,33€"
+   ],
+   "nb": 3,
+   "somme_centimes": 1000
+  },
+  "L3 (10,00 ; 4)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "2,50€",
+    "2,50€",
+    "2,50€",
+    "2,50€"
+   ],
+   "nb": 4,
+   "somme_centimes": 1000
+  },
+  "L4 (0,01 ; 3)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "0,01€",
+    "0,00€",
+    "0,00€"
+   ],
+   "nb": 3,
+   "somme_centimes": 1
+  },
+  "L5 (0,00 ; 2)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "0,00€",
+    "0,00€"
+   ],
+   "nb": 2,
+   "somme_centimes": 0
+  },
+  "L6 (99,99 ; 100)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": {
+    "1,00€": 99,
+    "0,99€": 1
+   },
+   "nb": 100,
+   "somme_centimes": 9999
+  },
+  "L7 (100000,00 ; 100)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": {
+    "1000,00€": 100
+   },
+   "nb": 100,
+   "somme_centimes": 10000000
+  },
+  "L8 (10,00 ; 1)": {
+   "enregistre": true,
+   "couts_dans_l_ordre": [
+    "10,00€"
+   ],
+   "nb": 1,
+   "somme_centimes": 1000
+  }
+ },
+ "CT-19": {
+  "depart": [
+   "3,34€",
+   "3,33€",
+   "3,33€"
+  ],
+  "etape1_apres_ajout": [
+   "2,50€",
+   "2,50€",
+   "2,50€",
+   "2,50€"
+  ],
+  "etape2_apres_retrait_de_2": [
+   "5,00€",
+   "5,00€"
+  ],
+  "etape3_ecran": "Reines Récup | Retour | Achat du 12/12/2026 | CT-19b · 10,00 € · payé par Lys | Saisi par Lys le 12/12/2026 | Modifier l'achat | Supprimer l'achat | Articles : à trier | Ajouter des articles",
+  "etape4_liste": "Reines Récup | Nouvel achat | 12/12/2026 | 10,00 € | CT-19b | à trier | 12/12/2026 | 10,00 €"
+ },
+ "CT-22-stock": {
+  "recherche_oeuf": "Reines Récup | 699 articles en stock, valeur 200 406,50 € | Livres (646) | Puzzles (53) | Plus ancien d'abord | Par catégorie | Rechercher | 1 affiché, valeur 2,00 €",
+  "dom": {
+   "b": 0,
+   "script": 0
+  }
+ },
+ "erreurs": []
+}

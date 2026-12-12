@@ -1,0 +1,17 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Nouvel achat
+Achats
+12/12/2026
+12,50 €
+Vide-greniers Lyon
+3 articles

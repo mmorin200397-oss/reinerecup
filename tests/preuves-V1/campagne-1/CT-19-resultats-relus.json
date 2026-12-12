@@ -1,0 +1,19 @@
+{
+  "depart": [
+    "3,34€",
+    "3,33€",
+    "3,33€"
+  ],
+  "etape1_apres_ajout": [
+    "2,50€",
+    "2,50€",
+    "2,50€",
+    "2,50€"
+  ],
+  "etape2_apres_retrait_de_2": [
+    "5,00€",
+    "5,00€"
+  ],
+  "etape3_ecran": "Reines Récup | Retour | Achat du 12/12/2026 | CT-19b · 10,00 € · payé par Lys | Saisi par Lys le 12/12/2026 | Modifier l'achat | Supprimer l'achat | Articles : à trier | Ajouter des articles",
+  "etape4_liste": "Reines Récup | Nouvel achat | 12/12/2026 | 10,00 € | CT-19b | à trier | 12/12/2026 | 10,00 €"
+}

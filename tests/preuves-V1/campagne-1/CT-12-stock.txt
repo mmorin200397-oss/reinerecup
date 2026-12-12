@@ -1,0 +1,32 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+3 articles en stock, valeur 12,50 €
+
+Catégorie
+Toutes
+Livres (1)
+Puzzles (2)
+Sous-catégorie
+Toutes
+Marque
+Toutes
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+Livres
+Acheté le 12/12/2026 · 0 jour · coût 4,17 €
+Puzzles
+Acheté le 12/12/2026 · 0 jour · coût 4,17 €
+Puzzles
+Acheté le 12/12/2026 · 0 jour · coût 4,16 €
