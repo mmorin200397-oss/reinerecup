@@ -29,10 +29,12 @@ function ecrireEnv(valeurs) {
 
 function clePublique() {
   const t = fs.readFileSync(path.join(RACINE, 'docs', 'js', 'config.js'), 'utf8');
-  // La page servie aux tests lit config.js : elle doit viser le dev, jamais l'instance réelle.
-  const url = (/supabaseUrl:\s*'([^']+)'/.exec(t) || [])[1];
-  if (!url || url.replace(/\/$/, '') !== URL_DEV) throw new Error(`Refus : docs/js/config.js vise ${url}, pas le projet de dev ${URL_DEV}`);
-  return /clePublique:\s*'([^']+)'/.exec(t)[1];
+  // La page servie aux tests (127.0.0.1) lit config.js : elle doit y viser le dev, jamais l'instance réelle (DC-100).
+  const window = {};
+  require('node:vm').runInNewContext(t, { window, location: { hostname: '127.0.0.1' } });
+  const url = window.CONFIG && window.CONFIG.supabaseUrl;
+  if (!url || url.replace(/\/$/, '') !== URL_DEV) throw new Error(`Refus : docs/js/config.js vise ${url} en local, pas le projet de dev ${URL_DEV}`);
+  return window.CONFIG.clePublique;
 }
 
 // Configuration du dev, ou { raison } si elle manque. Lève une erreur si .env vise une autre instance.
