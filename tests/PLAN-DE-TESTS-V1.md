@@ -82,8 +82,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-2.6 | Ajouter ou retirer un article d'un lot recalcule l… | haute | CT-19, CT-36 | 6 : calculs, parcours, securite | complète |
 | US-2.7 | Un achat sans aucun article est permis (lot pas en… | moyenne | CT-20 | 2 : parcours, securite | complète |
 | US-2.8 | Chaque achat et chaque article garde qui l'a saisi… | moyenne | CT-12, CT-21 | 2 : calculs, securite | partielle |
-| US-2.9 | Prix par article (V1.1, demande du 12/12/2026) : c… | haute | CT-108, CT-109 | 4 : prix-articles | complète |
-| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 1 : prix-articles | complète |
+| US-2.9 | Prix par article (V1.1, demande du 12/12/2026) : c… | haute | CT-108, CT-109 | 6 : calculs, parcours, prix-articles | complète |
+| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 3 : calculs, parcours, prix-articles | complète |
 | US-2.11 | Dans un lot où certains articles n'ont pas de prix… | moyenne | CT-109 | 1 : prix-articles | complète |
 | US-3.1 | On choisit l'article dans le stock en filtrant par… | moyenne | CT-23 | 1 : parcours | complète |
 | US-3.2 | Une vente a : date (aujourd'hui par défaut), prix… | haute | CT-23, CT-24, CT-25 | 6 : calculs, parcours, securite | partielle |
@@ -202,7 +202,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-63 | Restauration : node outils/restauration.js <sauveg… | haute | CT-88, CT-89 |  | complète |
 | CD-64 | Page « Comment installer » : page à part (installe… | basse | CT-4 | 1 : parcours | complète |
 | CD-65 | Brouillon et déconnexion : « Se déconnecter » n'ef… | moyenne | CT-107 | 1 : parcours | complète |
-| CD-66 | Prix par article : facultatif, pour garder la sais… | moyenne | CT-108 | 1 : prix-articles | complète |
+| CD-66 | Prix par article : facultatif, pour garder la sais… | moyenne | CT-108 | 3 : calculs, parcours, prix-articles | complète |
 | CD-67 | Prix du lot déjà saisi : sur un lot « à trier » pa… | haute | CT-110 | 1 : prix-articles | complète |
 | CD-68 | Bandeau : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnect… | basse | CT-111 | 1 : parcours | complète |
 

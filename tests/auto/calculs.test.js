@@ -678,3 +678,19 @@ test('ANO-2 (recette V1, choix 13) : un texte trop long est refusé avec un mess
   assert.strictEqual(C.messageLongueur('Le nom', nom, 200, true), '');
   assert.strictEqual(C.messageLongueur('Le détail', nom, 200), 'Le détail ne peut pas dépasser 200 caractères (il en a 204)');
 });
+
+test('US-2.9 / US-2.10 / choix 66 : prix des lignes d\'un achat et prix payé calculé seul', () => {
+  // Toutes les lignes ont un prix : le prix payé est la somme (prix × quantité).
+  assert.deepStrictEqual(C.prixDesLignes([{ prix: '2,50', quantite: '2' }, { prix: '2', quantite: '1' }]),
+    { prix: [250, 200], total: 700 });
+  // Une ligne sans prix (facultatif) : pas de total, le prix payé se tape.
+  assert.deepStrictEqual(C.prixDesLignes([{ prix: '3', quantite: '1' }, { prix: ' ', quantite: '2' }]),
+    { prix: [300, null], total: null });
+  // Aucune ligne : pas de total.
+  assert.deepStrictEqual(C.prixDesLignes([]), { prix: [], total: null });
+  // Prix illisible ou négatif : message qui nomme le prix de l'article.
+  assert.match(C.prixDesLignes([{ prix: '-1', quantite: '1' }]).erreur, /^Prix de l'article/);
+  assert.match(C.prixDesLignes([{ prix: '1,234', quantite: '1' }]).erreur, /^Prix de l'article/);
+  // Quantité illisible pendant la frappe : pas de total (le contrôle de la quantité se fait à l'envoi).
+  assert.strictEqual(C.prixDesLignes([{ prix: '2', quantite: '' }]).total, null);
+});

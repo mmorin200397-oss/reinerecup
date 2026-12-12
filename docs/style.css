@@ -45,6 +45,8 @@ button:disabled { opacity: 0.5; }
 input, select, textarea {
   width: 100%; padding: 8px 12px; border: 1px solid #c9b3bd; border-radius: 10px; background: #fff; color: var(--texte);
 }
+/* Prix payé calculé (somme des prix des articles, US-2.10) : lisible, mais visiblement pas à taper. */
+input[readonly] { background: #f4ecef; border-style: dashed; }
 .formulaire { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; text-align: left; }
 .formulaire label { display: flex; flex-direction: column; gap: 4px; font-size: 1rem; font-weight: 600; }
 .ligne { border: 1px solid #e3cfd8; border-radius: 12px; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }

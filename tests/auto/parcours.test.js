@@ -1815,3 +1815,48 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-2.9 / US-2.10 / choix 66 : prix sur chaque ligne, prix payé calculé seul, prix d'un article modifiable`, { skip }, async () => {
+    const lieu = `Ressourcerie ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Quantité').fill('2');
+      assert.strictEqual(await l1.getByLabel('Prix de l\'article').getAttribute('inputmode'), 'decimal');
+      await l1.getByLabel('Prix de l\'article').fill('2,50');
+      const prix = p.getByLabel('Prix payé');
+      assert.strictEqual(net(await prix.inputValue()), '5,00', 'une ligne à prix : prix payé = 2 × 2,50');
+      assert.ok(await prix.evaluate((x) => x.readOnly), 'prix payé calculé : pas à taper');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l2 = p.locator('.ligne').nth(1);
+      await l2.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'une ligne sans prix : le prix payé se tape');
+      await l2.getByLabel('Prix de l\'article').fill('2');
+      assert.strictEqual(await prix.inputValue(), '7,00');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+
+      const ligne = p.locator('.achat', { hasText: lieu });
+      await ligne.waitFor();
+      assert.match(net(await ligne.innerText()), /7,00 €/);
+      await ligne.click();
+      await p.locator('.article .cout').first().waitFor();
+      assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['2,50 €', '2,50 €', '2,00 €']);
+
+      // US-2.10 : changer le prix du livre recalcule le lot.
+      await p.locator('.article', { hasText: 'Livres' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.strictEqual(await p.getByLabel('Prix de l\'article').inputValue(), '2,00');
+      await p.getByLabel('Prix de l\'article').fill('9');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), /coût 9,00 €/);
+      const [a] = (await appel(cfg, `/rest/v1/achats?select=prix_centimes&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' })).data;
+      assert.strictEqual(a.prix_centimes, 1400);
+    } finally { await ctx.close(); }
+  });
+}

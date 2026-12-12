@@ -98,7 +98,7 @@
   // ---------- Brouillon (US-9.2, DC-44, RD-2, RD-3, RD-9) ----------
   const stockage = (() => { try { return window.localStorage; } catch { return null; } })();
   const CHAMPS_ACHAT = ['date_achat', 'lieu', 'prix', 'paye_par', 'detail'];
-  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'detail'];
+  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'prix', 'detail'];
   const CHAMPS_VENTE = ['date_sortie', 'prix', 'frais', 'encaisse_par'];
   const BROUILLON_RETROUVE = 'Brouillon retrouvé : vérifie puis enregistre';
   // Brouillon de la personne connectée, s'il a la bonne forme ; sinon effacé (RD-9).
@@ -1109,7 +1109,7 @@
   async function ouvrirArticle(id, alerte) {
     const g = changerVue('fiche');
     const [ra, rs] = await Promise.all([
-      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
+      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, prix_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
         .eq('id', id).maybeSingle(),
       db.from('sorties').select('id, motif, date_sortie, prix_centimes, frais_centimes, encaisse_par, cree_par, cree_le, modifie_par, modifie_le')
         .eq('article_id', id).maybeSingle(),
@@ -1207,6 +1207,7 @@
         <datalist id="dl-sous-m">${options(sousPour(a.categorie_nom || ''))}</datalist>
         <label>Marque<input name="marque" list="dl-marque-m" autocomplete="off" value="${e(a.marque_nom || '')}"></label>
         <datalist id="dl-marque-m">${options(marquesPour(a.categorie_nom || ''))}</datalist>
+        <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif" value="${e(C.montantSaisie(a.prix_centimes))}"></label>
         <label>Détail de l'article<input name="detail" value="${e(a.detail || '')}"></label>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
@@ -1227,11 +1228,13 @@
       if (!v('categorie')) { msg.textContent = 'Indique la catégorie'; return; }
       const long = longueurArticle(v);
       if (long) { msg.textContent = long; return; }
+      const lu = C.prixDesLignes([{ prix: v('prix'), quantite: '1' }]);
+      if (lu.erreur) { msg.textContent = lu.erreur; return; }
       const bouton = f.querySelector('[type=submit]');
       const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true; annuler.disabled = true;
       const { error } = await rpc('modifier_article', { p: { id: a.id, categorie: v('categorie'),
-        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, detail: v('detail') || null } });
+        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, prix_centimes: lu.prix[0], detail: v('detail') || null } });
       bouton.disabled = false; annuler.disabled = false;
       if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
       if (error) { msg.textContent = messageErreur(error, true); bouton.textContent = 'Réessayer'; return; } // DC-43
@@ -1279,7 +1282,7 @@
   }
   // Contrôles d'un achat (saisie et correction) : { erreur } ou { valeurs } prêtes pour la base.
   function lireChampsAchat(f) {
-    const prix = C.lireMontant(f.prix.value);
+    const prix = C.lireMontant(f.querySelector(':scope > label > [name=prix]').value); // les lignes ont aussi un « prix »
     if (prix.erreur) return { erreur: prix.erreur };
     if (!f.date_achat.value) return { erreur: 'Indique la date' };
     if (f.date_achat.value > C.dateDuJour()) return { erreur: 'La date d\'achat ne peut pas être dans le futur' };
@@ -1302,6 +1305,7 @@
         <label>Marque<input name="marque" list="dl-marque-${n}" autocomplete="off"></label>
         <datalist id="dl-marque-${n}">${options(marquesPour(''))}</datalist>
         <label>Quantité<input name="quantite" type="number" inputmode="numeric" min="1" max="100" value="1"></label>
+        <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
         <label>Détail de l'article<input name="detail"></label>
         <button type="button" class="secondaire retirer">Retirer cette ligne</button>
       </fieldset>`;
@@ -1350,11 +1354,22 @@
         Object.fromEntries(CHAMPS_LIGNE.map((n) => [n, fs.querySelector(`[name=${n}]`).value])));
       C.ecrireBrouillon(stockage, compte, achat ? { type: 'articles', id: idEnvoi, cible: achat.id, champs } : { type: 'achat', id: idEnvoi, champs });
     };
+    const valeursLignes = () => [...lignes.querySelectorAll('.ligne')].map((fs) =>
+      ({ prix: fs.querySelector('[name=prix]').value, quantite: fs.querySelector('[name=quantite]').value }));
+    // Nouvel achat dont toutes les lignes ont un prix : le prix payé est leur somme, pas à taper (US-2.10).
+    const recalculer = () => {
+      if (achat) return;
+      const champ = champAchat('prix');
+      const r = C.prixDesLignes(valeursLignes());
+      const auto = !r.erreur && r.total !== null;
+      if (auto) champ.value = C.montantSaisie(r.total);
+      champ.readOnly = auto;
+    };
     const ajouterLigne = () => {
       lignes.insertAdjacentHTML('beforeend', htmlLigne());
       const fs = lignes.lastElementChild;
       brancherLigne(fs);
-      fs.querySelector('.retirer').addEventListener('click', noter);
+      fs.querySelector('.retirer').addEventListener('click', () => { recalculer(); noter(); });
       return fs;
     };
     document.getElementById('btn-ligne').addEventListener('click', () => { ajouterLigne(); noter(); });
@@ -1367,6 +1382,8 @@
       }
       msgSaisie.textContent = BROUILLON_RETROUVE;
     }
+    recalculer();
+    f.addEventListener('input', recalculer);
     f.addEventListener('input', noter);
     f.addEventListener('change', noter);
     document.getElementById('btn-annuler').addEventListener('click', () => {
@@ -1380,6 +1397,8 @@
       const msg = document.getElementById('msg');
       msg.textContent = '';
       const articles = [];
+      const lus = C.prixDesLignes(valeursLignes());
+      if (lus.erreur) { msg.textContent = lus.erreur; return; }
       for (const fs of lignes.querySelectorAll('.ligne')) {
         const v = (nom) => fs.querySelector(`[name=${nom}]`).value.trim();
         const q = Number(v('quantite'));
@@ -1387,7 +1406,7 @@
         if (!Number.isInteger(q) || q < 1 || q > 100) { msg.textContent = 'Quantité : de 1 à 100'; return; }
         const long = longueurArticle(v);
         if (long) { msg.textContent = long; return; }
-        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, detail: v('detail') || null });
+        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, prix_centimes: lus.prix[articles.length], detail: v('detail') || null });
       }
       let appelBase;
       if (achat) {
