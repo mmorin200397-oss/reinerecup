@@ -1212,10 +1212,14 @@ for (const nav of ['chromium', 'webkit']) {
     const sous = `Sous ${nav} ${S}`;
     const c = await ajouterParApi('categorie', nom);
     await ajouterParApi('sous_categorie', sous, c.id);
+    // Depuis la V1.2 (US-7.6), l'écran ne masque plus une catégorie : masquée par la base, comme un ancien téléphone.
+    const lys = await lysApi();
+    const r = await appel(cfg, '/rest/v1/rpc/masquer_element', { qui: lys.jeton, methode: 'POST', corps: { p_liste: 'categorie', p_id: c.id, p_masque: true } });
+    assert.strictEqual(r.status, 200, JSON.stringify(r.data));
     const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
     try {
-      await element(p, nom).getByRole('button', { name: 'Masquer' }).click();
       await element(p, nom).getByRole('button', { name: 'Réafficher' }).waitFor();
+      await element(p, nom).getByRole('button', { name: 'Supprimer' }).waitFor(); // US-7.6 : une catégorie masquée se supprime pareil
       await p.getByRole('button', { name: 'Achats', exact: true }).click();
       await p.getByRole('button', { name: 'Nouvel achat' }).click();
       await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
@@ -1227,6 +1231,39 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Sous-catégories', exact: true }).click();
       await p.locator('#l-cat').selectOption({ label: `${nom} (masquée)` }); // le nom accessible d'un select inclut l'option choisie
       await element(p, sous).getByRole('button', { name: 'Masquer' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-7.6 / choix 71 : « Supprimer » remplace « Masquer » sur les catégories, après confirmation ; refusée si un article l'utilise`, { skip }, async () => {
+    const vide = `Jetable ${nav} ${S}`;
+    const pleine = `Pleine ${nav} ${S}`;
+    const marque = `Gardée ${nav} ${S}`;
+    const c = await ajouterParApi('categorie', vide);
+    await ajouterParApi('sous_categorie', `Sous jetable ${nav} ${S}`, c.id);
+    await ajouterParApi('categorie', pleine);
+    await ajouterParApi('marque', marque);
+    await enregistrerParApi({ lieu: `Suppr ${nav} ${S}`, prix_centimes: 300, articles: [{ categorie: pleine, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
+    try {
+      assert.strictEqual(await element(p, vide).getByRole('button', { name: 'Masquer' }).count(), 0, 'plus de « Masquer » sur une catégorie');
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), `Supprimer la catégorie ${vide} ? Ses sous-catégories seront supprimées aussi.`);
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await dialogue(p).count(), 0);
+      assert.strictEqual(await element(p, vide).count(), 1, '« Non » ne supprime rien');
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await element(p, vide).waitFor({ state: 'detached' });
+
+      await element(p, pleine).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await p.locator('#msg', { hasText: 'utilise' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), '1 article utilise cette catégorie : change d\'abord sa catégorie');
+      assert.strictEqual(await element(p, pleine).count(), 1, 'catégorie utilisée gardée');
+
+      await p.getByRole('button', { name: 'Marques', exact: true }).click();
+      await element(p, marque).getByRole('button', { name: 'Masquer' }).waitFor();
+      assert.strictEqual(await element(p, marque).getByRole('button', { name: 'Supprimer' }).count(), 0, 'les marques gardent « Masquer »');
     } finally { await ctx.close(); }
   });
 

@@ -667,7 +667,7 @@
     });
   }
 
-  // ---------- Listes (US-7.4, US-7.5, DC-56) : ajouter, renommer, masquer ; masqués compris ----------
+  // ---------- Listes (US-7.4, US-7.5, US-7.6, DC-56, DC-105) : ajouter, renommer, masquer ; une catégorie se supprime ----------
   const LISTES = [['categorie', 'Catégories'], ['sous_categorie', 'Sous-catégories'], ['marque', 'Marques']];
   async function chargerGestion() {
     const rs = await Promise.all([
@@ -705,10 +705,12 @@
           <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
         </form></li>`;
       }
+      // Catégorie : « Supprimer » à la place de « Masquer », masquée comprise (US-7.6) ; les autres listes gardent « Masquer ».
+      const bouton = (act, texte) => `<button type="button" class="secondaire" data-act="${act}" data-id="${e(x.id)}"${occupe}>${texte}</button>`;
+      const retirer = g.liste === 'categorie' ? bouton('supprimer', 'Supprimer') : bouton('masquer', 'Masquer');
       const boutons = x.masque
-        ? `<button type="button" class="secondaire" data-act="afficher" data-id="${e(x.id)}"${occupe}>Réafficher</button>`
-        : `<button type="button" class="secondaire" data-act="renommer" data-id="${e(x.id)}"${occupe}>Renommer</button>
-           <button type="button" class="secondaire" data-act="masquer" data-id="${e(x.id)}"${occupe}>Masquer</button>`;
+        ? `${bouton('afficher', 'Réafficher')}${g.liste === 'categorie' ? retirer : ''}`
+        : `${bouton('renommer', 'Renommer')}${retirer}`;
       return `<li class="element"><span class="nom">${e(x.nom)}</span><div class="actions">${boutons}</div></li>`;
     };
     const visibles = tous.filter((x) => !x.masque);
@@ -768,6 +770,15 @@
     ecran.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const idEl = Number(b.dataset.id);
       if (b.dataset.act === 'renommer') { g.renomme = idEl; afficherListes(); document.querySelector('#f-renommer input').focus(); return; }
+      if (b.dataset.act === 'supprimer') {
+        const cat = g.elements.categorie.find((c) => c.id === idEl);
+        // Refus de la base (articles qui l'utilisent) : affiché tel quel dans la zone de message (agir).
+        confirmer(`Supprimer la catégorie ${cat ? cat.nom : ''} ? Ses sous-catégories seront supprimées aussi.`, 'Supprimer', async () => {
+          document.getElementById('confirmation').remove();
+          await agir('supprimer_categorie', { p_id: idEl }, (d) => (d && d.supprime === false ? 'Déjà supprimée sur l\'autre téléphone' : ''));
+        });
+        return;
+      }
       agir('masquer_element', { p_liste: g.liste, p_id: idEl, p_masque: b.dataset.act === 'masquer' });
     }));
     const fr = document.getElementById('f-renommer');

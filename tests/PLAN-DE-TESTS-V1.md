@@ -106,7 +106,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-7.3 | La liste des marques proposées dépend de la catégo… | basse | CT-47 | 1 : securite | complète |
 | US-7.4 | Un écran « Listes » permet d'ajouter, renommer et… | haute | CT-48, CT-51 | 7 : listes, parcours | complète |
 | US-7.5 | Deux noms qui ne diffèrent que par les majuscules… | moyenne | CT-49, CT-50 | 5 : calculs, listes, securite | complète |
-| US-7.6 | Supprimer une catégorie (V1.2, demande du 12/12/20… | haute | — |  | aucune : pas encore codé (tranche 12 c, V1.2) |
+| US-7.6 | Supprimer une catégorie (V1.2, demande du 12/12/20… | haute | CT-116 | 9 : parcours, supprimer-categorie | complète |
 | US-8.1 | Solde d'une personne = ce qu'elle a payé (achats,… | haute | CT-54, CT-55 | 4 : calculs, comptes, parcours | complète |
 | US-8.2 | L'écran « Comptes entre nous » affiche une seule p… | haute | CT-54, CT-57 | 3 : calculs, parcours | complète |
 | US-8.3 | Le bouton « On a fait les comptes » enregistre un… | haute | CT-56, CT-59 | 3 : calculs, comptes, parcours | complète |
@@ -143,12 +143,12 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-15.7 | Les photos ne sont pas dans l'export CSV ni dans l… | basse | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
-| EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 13 : calculs, comptes, listes, parcours, securite | complète |
+| EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 14 : calculs, comptes, listes, parcours, securite, supprimer-categorie | complète |
 | EG-4 | Appareils : Chrome sur Redmi Note 13 Pro et Safari… | moyenne | CT-97, CT-98 | manuel : téléphones réels (Chrome Android, Safari iPhone) | partielle |
 | EG-5 | Ergonomie au pouce : zones touchables d'au moins 4… | moyenne | CT-99, CT-100 | 7 : parcours | partielle |
 | EG-6 | Accessibilité : pas d'exigence au-delà d'EG-5 et d… | basse | CT-101 | 5 : parcours | complète |
 | EG-7 | Échanges : export CSV (US-13). Pas d'import en V1. | basse | CT-82, CT-84, CT-102 | manuel : ouverture réelle dans Excel | complète |
-| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 9 : comptes, listes, securite | partielle |
+| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 10 : comptes, listes, securite, supprimer-categorie | partielle |
 | EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | manuel : consoles Supabase et GitHub, lues par l'administratrice | partielle |
 | EG-10 | Bandeau du haut (V1.1) : une seule ligne, discrète… | basse | CT-111 | 1 : parcours | complète |
 | CD-1 | Appli web installable (PWA) : un seul code pour An… | moyenne | CT-1, CT-2 | manuel : installation sur téléphones réels | complète |
@@ -221,7 +221,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-68 | Bandeau : icônes Rafraîchir (flèche en cercle) et… | basse | CT-111 | 1 : parcours | complète |
 | CD-69 | Consommables : une case dans « Nouvel achat » plut… | moyenne | CT-112 | 2 : consommables, parcours | complète |
 | CD-70 | Emplacement : texte libre sur l'article (pas sur l… | moyenne | CT-115 | 2 : emplacement, parcours | complète |
-| CD-71 | Suppression d'une catégorie : refusée tant qu'un a… | haute | — |  | aucune : pas encore codé (tranche 12 c, V1.2) |
+| CD-71 | Suppression d'une catégorie : refusée tant qu'un a… | haute | CT-116 | 4 : parcours, supprimer-categorie | complète |
 | CD-72 | Photo ajoutée depuis la fiche : une photo par arti… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
 | CD-73 | Photos hors sauvegarde : la sauvegarde JSON et l'e… | basse | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
 
@@ -284,3 +284,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-12 | V1.1 | Prix par article (US-2.9 à US-2.11, choix 66 et 67 : CT-108 à CT-110) et bandeau du haut (EG-10, choix 68 : CT-111). Les critères V1.1 sont placés après US-2.8 pour ne pas renuméroter. |
 | 2026-12-12 | V1.1 | Achats de consommables (US-14, choix 69 : CT-112 à CT-114) ; US-8.1, US-10.1 et choix 61 précisés (consommables compris). |
 | 2026-12-12 | V1.2 | Emplacement (US-2.12, choix 70 : CT-115). Suppression d'une catégorie (US-7.6, choix 71) et photo (US-15, choix 72 et 73) : lignes ajoutées sans cas, en attendant leur code. Dans la spec, la suppression est placée après la règle des doublons pour garder US-7.5. Choix 68 : icônes dessinées. |
+| 2026-12-12 | V1.2 | Suppression d'une catégorie (US-7.6, choix 71 : CT-116) ; CT-51 masque la catégorie par la base (l'écran ne le fait plus). |
