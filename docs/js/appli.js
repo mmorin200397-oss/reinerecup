@@ -1350,6 +1350,7 @@
     const noter = () => {
       const champs = {};
       if (!achat) for (const n of CHAMPS_ACHAT) champs[n] = champAchat(n).value;
+      if (!achat && champAchat('prix').readOnly) champs.prix = prixTape; // le brouillon garde le prix tapé, pas la somme
       champs.lignes = [...lignes.querySelectorAll('.ligne')].map((fs) =>
         Object.fromEntries(CHAMPS_LIGNE.map((n) => [n, fs.querySelector(`[name=${n}]`).value])));
       C.ecrireBrouillon(stockage, compte, achat ? { type: 'articles', id: idEnvoi, cible: achat.id, champs } : { type: 'achat', id: idEnvoi, champs });
@@ -1357,12 +1358,16 @@
     const valeursLignes = () => [...lignes.querySelectorAll('.ligne')].map((fs) =>
       ({ prix: fs.querySelector('[name=prix]').value, quantite: fs.querySelector('[name=quantite]').value }));
     // Nouvel achat dont toutes les lignes ont un prix : le prix payé est leur somme, pas à taper (US-2.10).
+    // Dès qu'une ligne est sans prix, le prix tapé avant le calcul revient, jamais la somme.
+    let prixTape = '';
     const recalculer = () => {
       if (achat) return;
       const champ = champAchat('prix');
+      if (!champ.readOnly) prixTape = champ.value;
       const r = C.prixDesLignes(valeursLignes());
       const auto = !r.erreur && r.total !== null;
       if (auto) champ.value = C.montantSaisie(r.total);
+      else if (champ.readOnly) champ.value = prixTape;
       champ.readOnly = auto;
     };
     const ajouterLigne = () => {

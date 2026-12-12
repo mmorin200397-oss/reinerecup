@@ -83,8 +83,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-2.7 | Un achat sans aucun article est permis (lot pas en… | moyenne | CT-20 | 2 : parcours, securite | complète |
 | US-2.8 | Chaque achat et chaque article garde qui l'a saisi… | moyenne | CT-12, CT-21 | 2 : calculs, securite | partielle |
 | US-2.9 | Prix par article (V1.1, demande du 12/12/2026) : c… | haute | CT-108, CT-109 | 6 : calculs, parcours, prix-articles | complète |
-| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 3 : calculs, parcours, prix-articles | complète |
-| US-2.11 | Dans un lot où certains articles n'ont pas de prix… | moyenne | CT-109 | 1 : prix-articles | complète |
+| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 4 : calculs, parcours, prix-articles | complète |
+| US-2.11 | Dans un lot où certains articles n'ont pas de prix… | moyenne | CT-109 | 2 : parcours, prix-articles | complète |
 | US-3.1 | On choisit l'article dans le stock en filtrant par… | moyenne | CT-23 | 1 : parcours | complète |
 | US-3.2 | Une vente a : date (aujourd'hui par défaut), prix… | haute | CT-23, CT-24, CT-25 | 6 : calculs, parcours, securite | partielle |
 | US-3.3 | Bénéfice de l'article = prix de vente − frais − co… | haute | CT-23, CT-24 | 4 : calculs, parcours, securite | partielle |

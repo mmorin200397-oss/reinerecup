@@ -38,7 +38,7 @@
 - [ ] Un achat sans aucun article est permis (lot pas encore trié) ; il est signalé « à trier » dans la liste des achats.
 - [ ] Chaque achat et chaque article garde qui l'a saisi et quand.
 - [ ] **Prix par article** (V1.1, demande du 12/12/2026) : chaque ligne d'article a un champ « Prix » facultatif, prix d'un article (une quantité de 3 à 2,00 € fait trois articles à 2,00 €). Le coût d'un article qui a un prix est ce prix ; les articles sans prix se partagent, comme ci-dessus, le reste du prix du lot (prix du lot − prix des articles qui en ont un, jamais moins de 0).
-- [ ] Quand toutes les lignes d'un nouvel achat ont un prix, le prix payé se calcule seul (somme des articles) et ne se tape pas. Dès qu'un lot a au moins un article et que tous ses articles ont un prix, son prix est la somme de leurs prix, tenue par la base à chaque ajout, modification ou suppression d'article.
+- [ ] Quand toutes les lignes d'un nouvel achat ont un prix, le prix payé se calcule seul (somme des articles) et ne se tape pas ; si une ligne sans prix s'ajoute ensuite, le prix payé redevient à taper et reprend la valeur tapée avant le calcul (vide si rien n'avait été tapé), jamais la somme calculée. Dès qu'un lot a au moins un article et que tous ses articles ont un prix, son prix est la somme de leurs prix, tenue par la base à chaque ajout, modification ou suppression d'article.
 - [ ] Dans un lot où certains articles n'ont pas de prix, la somme des prix des articles ne peut pas dépasser le prix du lot : message « Les prix des articles dépassent le prix payé pour le lot ».
 
 ## US-3 : Saisir une vente

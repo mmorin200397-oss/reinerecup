@@ -1859,4 +1859,28 @@ for (const nav of ['chromium', 'webkit']) {
       assert.strictEqual(a.prix_centimes, 1400);
     } finally { await ctx.close(); }
   });
+
+  test(`[${nav}] US-2.10 / US-2.11 (CT-109 L2) : prix payé tapé avant les prix d'articles, repris dès qu'une ligne est sans prix ; dépassement refusé à l'écran`, { skip }, async () => {
+    const lieu = `Depassement ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      const prix = p.getByLabel('Prix payé');
+      await prix.fill('2');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Prix de l\'article').fill('3');
+      assert.strictEqual(net(await prix.inputValue()), '3,00', 'toutes les lignes à prix : somme');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.locator('.ligne').nth(1).getByLabel('Catégorie', { exact: true }).fill('Livres');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'une ligne sans prix : le prix payé se tape');
+      assert.strictEqual(await prix.inputValue(), '2', 'le prix tapé revient, pas la somme calculée');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('Les prix des articles dépassent le prix payé pour le lot').waitFor();
+      const r = await appel(cfg, `/rest/v1/achats?select=id&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' });
+      assert.deepStrictEqual(r.data, [], 'rien n\'est enregistré');
+    } finally { await ctx.close(); }
+  });
 }
