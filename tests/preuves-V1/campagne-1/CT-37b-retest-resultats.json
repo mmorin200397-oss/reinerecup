@@ -1,0 +1,98 @@
+{
+  "jrf": true,
+  "form_article": [
+    "categorie=Livres",
+    "sous_categorie=Albums / histoires",
+    "marque=Disney",
+    "detail="
+  ],
+  "apres_article": [
+    "Retour",
+    "Article",
+    "Livres › BD · Disney",
+    "Acheté le 10/11/2025 · coût 10,00 €",
+    "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+    "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 29",
+    "Vente : saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'article",
+    "Supprimer l'article",
+    "Modifier la vente",
+    "Annuler la vente"
+  ],
+  "base": {
+    "id": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+    "achat_id": "1e16e190-90bd-4215-a78d-06ede15fd568",
+    "date_achat": "2025-11-10",
+    "rang": 1,
+    "cree_le": "2026-12-12T09:24:44.893608+00:00",
+    "categorie_id": 1,
+    "categorie_nom": "Livres",
+    "sous_categorie_id": 6,
+    "sous_categorie_nom": "BD",
+    "marque_id": 2,
+    "marque_nom": "Disney",
+    "detail": null,
+    "cout_centimes": 1000,
+    "en_stock": false,
+    "cree_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+    "modifie_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+    "modifie_le": "2026-12-12T11:29:48.089435+00:00"
+  },
+  "preuve_article": [
+    "tests/preuves-V1/campagne-1/CT-37-fiche-P1a-apres-article.txt",
+    "tests/preuves-V1/campagne-1/CT-37-fiche-P1a-apres-article.png"
+  ],
+  "bord_detail_201": {
+    "ecran": [
+      "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "detail_en_base": null
+  },
+  "form_sortie": [
+    "date_sortie=2026-05-02",
+    "prix=",
+    "frais=",
+    "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+  ],
+  "fiche_P3a_apres_date": [
+    "Retour",
+    "Article",
+    "Jeux de construction › Briques · Lego",
+    "Acheté le 05/03/2026 · coût 15,00 €",
+    "Donné le 03/05/2026",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Sortie : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 29",
+    "Modifier l'article",
+    "Supprimer l'article",
+    "Modifier la sortie",
+    "Remettre en stock"
+  ],
+  "sortie_donne": [
+    {
+      "date": "2026-05-03",
+      "modifie_le": "2026-12-12T11:29:58.363846+00:00"
+    }
+  ],
+  "preuve_P3a": [
+    "tests/preuves-V1/campagne-1/CT-37-fiche-P3a-date.txt",
+    "tests/preuves-V1/campagne-1/CT-37-fiche-P3a-date.png"
+  ],
+  "confirmation": [
+    "Annuler la sortie (donné) de cet article ? Il revient en stock.",
+    "Oui, remettre en stock",
+    "Non"
+  ],
+  "apres_remise": [
+    "Retour",
+    "Article",
+    "Jeux de construction › Briques · Lego",
+    "Acheté le 05/03/2026 · coût 15,00 €",
+    "En stock",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'article",
+    "Supprimer l'article"
+  ],
+  "P3a_en_stock": true,
+  "sorties": 7,
+  "erreurs": []
+}

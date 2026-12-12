@@ -1,0 +1,59 @@
+{
+  "jrf": true,
+  "depart": [
+    "Retour",
+    "Achat du 12/01/2026",
+    "vide-greniers lyon · 20,01 € · payé par Léa",
+    "Saisi par Léa le 12/12/2026 à 10 h 24"
+  ],
+  "bord_lieu_201": {
+    "message": [
+      "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "lieu_en_base": "vide-greniers lyon"
+  },
+  "lys_apres": [
+    "Retour",
+    "Achat du 12/01/2026",
+    "vide-greniers lyon · 25,00 € · payé par Léa",
+    "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 31"
+  ],
+  "lea_apres": [
+    "Retour",
+    "Achat du 12/01/2026",
+    "vide-greniers lyon · 30,00 € · payé par Léa",
+    "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 31",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "2 articles",
+    "Puzzles › Cadre · Djeco",
+    "Sorti du stock",
+    "15,00 €"
+  ],
+  "relu_lys": [
+    "Retour",
+    "Achat du 12/01/2026",
+    "vide-greniers lyon · 30,00 € · payé par Léa",
+    "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 31",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "2 articles",
+    "Puzzles › Cadre · Djeco",
+    "Sorti du stock",
+    "15,00 €"
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-41-relu.txt",
+    "tests/preuves-V1/campagne-1/CT-41-relu.png"
+  ],
+  "base": {
+    "prix": 3000,
+    "modifie_par_est_lea": false,
+    "lieu": "vide-greniers lyon"
+  },
+  "couts": [
+    1500,
+    1500
+  ],
+  "erreurs": []
+}

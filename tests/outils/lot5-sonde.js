@@ -1,0 +1,21 @@
+'use strict';
+const L3 = require('./lot3-lib.js'); const { r } = L3;
+const champs = (p) => p.evaluate(() => [...document.querySelectorAll('input,select,textarea,button')].filter((e) => e.offsetParent).map((e) => `${e.tagName.toLowerCase()}[${e.name || e.id}]=${(e.value || e.innerText || '').slice(0, 30)}`));
+(async () => {
+  const o = await r.ouvrir({ compte: 'lea' }); const p = o.page; const R = {};
+  await p.getByRole('button', { name: /^Achats$/ }).click(); await p.waitForTimeout(800);
+  await p.getByText('10/11/2025').first().click(); await p.waitForTimeout(800);
+  R.achat_boutons = await champs(p);
+  await p.locator('button', { hasText: /Modifier l.achat/ }).click(); await p.waitForTimeout(600);
+  R.form_achat = await champs(p); R.form_achat_texte = L3.lignes(await L3.txt(p));
+  await p.locator('#btn-annuler, button:has-text("Annuler")').first().click(); await p.waitForTimeout(500);
+  await p.locator('button', { hasText: /Disney/ }).first().click().catch(() => {}); await p.waitForTimeout(800);
+  R.fiche_texte = L3.lignes(await L3.txt(p)); R.fiche_boutons = await champs(p);
+  await p.locator('button', { hasText: /Modifier la vente/ }).click(); await p.waitForTimeout(600);
+  R.form_vente = await champs(p);
+  await p.locator('button:has-text("Annuler")').first().click(); await p.waitForTimeout(500);
+  await p.locator('button', { hasText: /Modifier l.article/ }).click(); await p.waitForTimeout(600);
+  R.form_article = await champs(p); R.form_article_texte = L3.lignes(await L3.txt(p));
+  R.erreurs = o.erreurs; await o.fermer();
+  console.log(JSON.stringify(R, null, 1));
+})().catch((e) => { console.error(e); process.exit(1); });

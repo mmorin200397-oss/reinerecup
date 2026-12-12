@@ -1,0 +1,50 @@
+{
+  "banniere": [
+    "Vendu 10,00 € − 0,00 € de frais − 3,33 € de coût = 6,67 € de bénéfice"
+  ],
+  "couts": [
+    {
+      "rang": 1,
+      "detail": "Le petit ours brun",
+      "cout_centimes": 250,
+      "en_stock": false
+    },
+    {
+      "rang": 2,
+      "detail": null,
+      "cout_centimes": 250,
+      "en_stock": true
+    },
+    {
+      "rang": 3,
+      "detail": null,
+      "cout_centimes": 249,
+      "en_stock": true
+    },
+    {
+      "rang": 4,
+      "detail": null,
+      "cout_centimes": 249,
+      "en_stock": true
+    }
+  ],
+  "fiche_depuis_achat": [
+    "Reines Récup",
+    "Retour",
+    "Article",
+    "Livres › Albums / histoires · Nathan",
+    "Le petit ours brun",
+    "Acheté le 15/06/2026 · coût 2,50 €",
+    "Vendu le 12/12/2026 : 10,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 7,50 €",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Vente : saisi par Lys le 12/12/2026 à 12 h 21",
+    "Modifier l'article",
+    "Supprimer l'article",
+    "Modifier la vente",
+    "Annuler la vente"
+  ],
+  "preuve1": [
+    "tests/preuves-V1/campagne-1/CT-24-retest-fiche-P5a-depuis-achat.txt",
+    "tests/preuves-V1/campagne-1/CT-24-retest-fiche-P5a-depuis-achat.png"
+  ]
+}

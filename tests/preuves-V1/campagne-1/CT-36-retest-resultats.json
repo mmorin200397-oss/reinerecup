@@ -1,0 +1,107 @@
+{
+  "jrf": true,
+  "avant": [
+    "Retour",
+    "Achat du 10/11/2025",
+    "Vide-greniers Lyon · 30,00 € · payé par Lys",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Livres › Albums / histoires · Disney",
+    "Sorti du stock",
+    "10,00 €",
+    "Livres › BD · Dupuis",
+    "Sorti du stock",
+    "10,00 €",
+    "Puzzles › 100 à 500 pièces · Ravensburger",
+    "Sorti du stock",
+    "10,00 €",
+    "Ajouter des articles"
+  ],
+  "formulaire": [
+    "Modifier l'achat",
+    "Date",
+    "Lieu",
+    "Prix payé",
+    "Payé par",
+    "Détail",
+    "Enregistrer",
+    "Annuler"
+  ],
+  "apres_enregistrement": [
+    "Retour",
+    "Achat du 10/11/2025",
+    "Vide-greniers Lyon · 33,00 € · payé par Lys",
+    "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 22",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Livres › Albums / histoires · Disney",
+    "Sorti du stock",
+    "11,00 €",
+    "Livres › BD · Dupuis",
+    "Sorti du stock",
+    "11,00 €",
+    "Puzzles › 100 à 500 pièces · Ravensburger",
+    "Sorti du stock",
+    "11,00 €",
+    "Ajouter des articles"
+  ],
+  "relu": [
+    "Retour",
+    "Achat du 10/11/2025",
+    "Vide-greniers Lyon · 33,00 € · payé par Lys",
+    "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 22",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Livres › Albums / histoires · Disney",
+    "Sorti du stock",
+    "11,00 €",
+    "Livres › BD · Dupuis",
+    "Sorti du stock",
+    "11,00 €",
+    "Puzzles › 100 à 500 pièces · Ravensburger",
+    "Sorti du stock",
+    "11,00 €",
+    "Ajouter des articles"
+  ],
+  "preuve_achat": [
+    "tests/preuves-V1/campagne-1/CT-36-achat-P1-apres.txt",
+    "tests/preuves-V1/campagne-1/CT-36-achat-P1-apres.png"
+  ],
+  "base_achat": {
+    "prix_centimes": 3300,
+    "cree_par": "Lys",
+    "modifie_par": "Léa",
+    "modifie_le": "2026-12-12T11:22:56.774216+00:00",
+    "cree_le": "2026-12-12T09:24:44.893608+00:00",
+    "colonnes": [
+      "id",
+      "date_achat",
+      "lieu",
+      "prix_centimes",
+      "paye_par",
+      "detail",
+      "cree_par",
+      "cree_le",
+      "modifie_par",
+      "modifie_le"
+    ]
+  },
+  "couts": [
+    1100,
+    1100,
+    1100
+  ],
+  "stock": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)"
+  ],
+  "tables_historique": 200,
+  "erreurs": [],
+  "dialogues": []
+}

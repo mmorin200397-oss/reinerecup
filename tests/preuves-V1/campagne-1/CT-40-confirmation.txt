@@ -1,0 +1,36 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+Supprimer cet achat du 10/11/2025, ses 3 articles et 3 ventes ou sorties ? C'est définitif.
+
+Oui, supprimer
+Non
+Retour
+Achat du 10/11/2025
+
+Vide-greniers Lyon · 30,00 € · payé par Lys
+
+Saisi par Lys le 12/12/2026 à 10 h 24
+
+Modifier l'achat
+Supprimer l'achat
+3 articles
+Livres › Albums / histoires · Disney
+Sorti du stock
+10,00 €
+Livres › BD · Dupuis
+Sorti du stock
+10,00 €
+Puzzles › 100 à 500 pièces · Ravensburger
+Sorti du stock
+10,00 €
+Ajouter des articles

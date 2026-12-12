@@ -1,0 +1,127 @@
+{
+  "jrf": true,
+  "stock_avant": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes"
+  ],
+  "vente": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes"
+  ],
+  "boutons_banniere": [
+    "#btn-rafraichir:Rafraîchir",
+    "#btn-deconnexion:Se déconnecter",
+    "#btn-annuler-vente:Annuler cette vente",
+    "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+    "Livres › Albums / histoires · Nathan / Le petit ou",
+    "Livres › BD · Dupuis / Acheté le 15/06/2026 · 180 ",
+    "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+  ],
+  "apres_clic": [
+    "Annuler la vente de cet article ? Il revient en stock.",
+    "Oui, remettre en stock",
+    "Non",
+    "Vendu 12,00 € − 0,00 € de frais − 10,00 € de coût = 2,00 € de bénéfice",
+    "Annuler cette vente",
+    "4 articles en stock, valeur 19,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)",
+    "Livres (2)"
+  ],
+  "boutons_conf": [
+    "#btn-rafraichir:Rafraîchir",
+    "#btn-deconnexion:Se déconnecter",
+    "#conf-oui:Oui, remettre en stock",
+    "#conf-non:Non",
+    "#btn-annuler-vente:Annuler cette vente",
+    "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+    "Livres › Albums / histoires · Nathan / Le petit ou",
+    "Livres › BD · Dupuis / Acheté le 15/06/2026 · 180 ",
+    "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+  ],
+  "apres_annulation": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)",
+    "Livres (3)",
+    "Puzzles (1)",
+    "Sous-catégorie",
+    "Toutes"
+  ],
+  "stock_apres": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes"
+  ],
+  "P4b_en_stock": true,
+  "sorties_apres_1": 8,
+  "vente2": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter"
+  ],
+  "fiche_P5b": [
+    "Retour",
+    "Article",
+    "Livres › BD · Dupuis",
+    "Acheté le 15/06/2026 · coût 3,33 €",
+    "Vendu le 12/12/2026 : 5,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 1,67 €",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Vente : saisi par Lys le 12/12/2026 à 12 h 24",
+    "Modifier l'article",
+    "Supprimer l'article",
+    "Modifier la vente",
+    "Annuler la vente"
+  ],
+  "conf_fiche": [
+    "Annuler la vente de cet article ? Il revient en stock.",
+    "Oui, remettre en stock",
+    "Non",
+    "Retour",
+    "Article",
+    "Livres › BD · Dupuis",
+    "Acheté le 15/06/2026 · coût 3,33 €",
+    "Vendu le 12/12/2026 : 5,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 1,67 €",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Vente : saisi par Lys le 12/12/2026 à 12 h 24"
+  ],
+  "boutons_conf2": [
+    "#btn-rafraichir:Rafraîchir",
+    "#btn-deconnexion:Se déconnecter",
+    "#conf-oui:Oui, remettre en stock",
+    "#conf-non:Non",
+    "#btn-retour:Retour",
+    "#btn-modifier:Modifier l'article",
+    "#btn-supprimer:Supprimer l'article",
+    "#btn-modifier-vente:Modifier la vente",
+    "#btn-annuler-vente:Annuler la vente"
+  ],
+  "apres_fiche": [
+    "Retour",
+    "Article",
+    "Livres › BD · Dupuis",
+    "Acheté le 15/06/2026 · coût 3,33 €",
+    "En stock",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'article",
+    "Supprimer l'article"
+  ],
+  "stock_fin": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes"
+  ],
+  "sorties_fin": 8,
+  "erreurs": [],
+  "dialogues": []
+}

@@ -1,0 +1,366 @@
+{
+  "CT-36": {
+    "jrf": true,
+    "avant": [
+      "Retour",
+      "Achat du 10/11/2025",
+      "Vide-greniers Lyon · 30,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres › Albums / histoires · Disney",
+      "Sorti du stock",
+      "10,00 €",
+      "Livres › BD · Dupuis",
+      "Sorti du stock",
+      "10,00 €",
+      "Puzzles › 100 à 500 pièces · Ravensburger",
+      "Sorti du stock",
+      "10,00 €",
+      "Ajouter des articles"
+    ],
+    "formulaire": [
+      "Modifier l'achat",
+      "Date",
+      "Lieu",
+      "Prix payé",
+      "Payé par",
+      "Détail",
+      "Enregistrer",
+      "Annuler"
+    ],
+    "apres_enregistrement": [
+      "Retour",
+      "Achat du 10/11/2025",
+      "Vide-greniers Lyon · 33,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 22",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres › Albums / histoires · Disney",
+      "Sorti du stock",
+      "11,00 €",
+      "Livres › BD · Dupuis",
+      "Sorti du stock",
+      "11,00 €",
+      "Puzzles › 100 à 500 pièces · Ravensburger",
+      "Sorti du stock",
+      "11,00 €",
+      "Ajouter des articles"
+    ],
+    "relu": [
+      "Retour",
+      "Achat du 10/11/2025",
+      "Vide-greniers Lyon · 33,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 22",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres › Albums / histoires · Disney",
+      "Sorti du stock",
+      "11,00 €",
+      "Livres › BD · Dupuis",
+      "Sorti du stock",
+      "11,00 €",
+      "Puzzles › 100 à 500 pièces · Ravensburger",
+      "Sorti du stock",
+      "11,00 €",
+      "Ajouter des articles"
+    ],
+    "preuve_achat": [
+      "tests/preuves-V1/campagne-1/CT-36-achat-P1-apres.txt",
+      "tests/preuves-V1/campagne-1/CT-36-achat-P1-apres.png"
+    ],
+    "base_achat": {
+      "prix_centimes": 3300,
+      "cree_par": "Lys",
+      "modifie_par": "Léa",
+      "modifie_le": "2026-12-12T11:22:56.774216+00:00",
+      "cree_le": "2026-12-12T09:24:44.893608+00:00",
+      "colonnes": [
+        "id",
+        "date_achat",
+        "lieu",
+        "prix_centimes",
+        "paye_par",
+        "detail",
+        "cree_par",
+        "cree_le",
+        "modifie_par",
+        "modifie_le"
+      ]
+    },
+    "couts": [
+      1100,
+      1100,
+      1100
+    ],
+    "stock": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)"
+    ],
+    "tables_historique": 200,
+    "erreurs": [],
+    "dialogues": []
+  },
+  "CT-37": {
+    "jrf": true,
+    "fiche_avant": [
+      "Retour",
+      "Article",
+      "Livres › Albums / histoires · Disney",
+      "Acheté le 10/11/2025 · coût 10,00 €",
+      "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Vente : saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "apres_vente": [
+      "Retour",
+      "Article",
+      "Livres › Albums / histoires · Disney",
+      "Acheté le 10/11/2025 · coût 10,00 €",
+      "Vendu le 20/01/2026 : 13,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 1,00 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 23",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "apres_article": [
+      "Modifier l'article",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail de l'article",
+      "Enregistrer",
+      "Annuler"
+    ],
+    "preuve_P1a": [
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P1a.txt",
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P1a.png"
+    ],
+    "base_P1a": {
+      "id": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+      "achat_id": "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "date_achat": "2025-11-10",
+      "rang": 1,
+      "cree_le": "2026-12-12T09:24:44.893608+00:00",
+      "categorie_id": 1,
+      "categorie_nom": "Livres",
+      "sous_categorie_id": 6,
+      "sous_categorie_nom": "BD",
+      "marque_id": 2,
+      "marque_nom": "Disney",
+      "detail": null,
+      "cout_centimes": 1000,
+      "en_stock": false,
+      "cree_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "modifie_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "modifie_le": "2026-12-12T11:23:17.939527+00:00"
+    },
+    "sortie_P1a": [
+      {
+        "id": "c483ff2d-48ee-4767-9641-6cdfd1e93e29",
+        "article_id": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+        "motif": "vendu",
+        "date_sortie": "2026-01-20",
+        "prix_centimes": 1300,
+        "frais_centimes": 200,
+        "encaisse_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_le": "2026-12-12T09:24:45.529223+00:00",
+        "modifie_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "modifie_le": "2026-12-12T11:23:15.160415+00:00"
+      }
+    ],
+    "achat_P3": [
+      "Retour",
+      "Achat du 05/03/2026",
+      "Lieu non indiqué · 15,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "1 article",
+      "Jeux de construction › Briques · Lego",
+      "Sorti du stock",
+      "15,00 €",
+      "Ajouter des articles"
+    ],
+    "boutons_P3": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "#btn-retour:Retour",
+      "#btn-modifier:Modifier l'achat",
+      "#btn-supprimer:Supprimer l'achat",
+      "Jeux de construction › Briques · Lego / Sorti du s",
+      "#btn-ajouter:Ajouter des articles"
+    ],
+    "fiche_P3a_avant": [
+      "Retour",
+      "Article",
+      "Jeux de construction › Briques · Lego",
+      "Acheté le 05/03/2026 · coût 15,00 €",
+      "Donné le 02/05/2026",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Sortie : saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la sortie",
+      "Remettre en stock"
+    ],
+    "boutons_fiche_P3a": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "#btn-retour:Retour",
+      "#btn-modifier:Modifier l'article",
+      "#btn-supprimer:Supprimer l'article",
+      "#btn-modifier-vente:Modifier la sortie",
+      "#btn-annuler-vente:Remettre en stock"
+    ],
+    "form_sortie": [
+      "Modifier l'article",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail de l'article",
+      "Enregistrer",
+      "Annuler"
+    ],
+    "exception": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('form [name=date_sortie]').first()\u001b[22m\n"
+  },
+  "CT-38": {
+    "jrf": true,
+    "stock_avant": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "vente": [
+      "Reines Récup",
+      "Lys",
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes"
+    ],
+    "boutons_banniere": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "#btn-annuler-vente:Annuler cette vente",
+      "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+      "Livres › Albums / histoires · Nathan / Le petit ou",
+      "Livres › BD · Dupuis / Acheté le 15/06/2026 · 180 ",
+      "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+    ],
+    "apres_clic": [
+      "Annuler la vente de cet article ? Il revient en stock.",
+      "Oui, remettre en stock",
+      "Non",
+      "Vendu 12,00 € − 0,00 € de frais − 10,00 € de coût = 2,00 € de bénéfice",
+      "Annuler cette vente",
+      "4 articles en stock, valeur 19,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (2)"
+    ],
+    "boutons_conf": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "#conf-oui:Oui, remettre en stock",
+      "#conf-non:Non",
+      "#btn-annuler-vente:Annuler cette vente",
+      "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+      "Livres › Albums / histoires · Nathan / Le petit ou",
+      "Livres › BD · Dupuis / Acheté le 15/06/2026 · 180 ",
+      "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+    ],
+    "apres_annulation": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes"
+    ],
+    "stock_apres": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "P4b_en_stock": true,
+    "sorties_apres_1": 8,
+    "vente2": [
+      "Reines Récup",
+      "Lys",
+      "Rafraîchir",
+      "Se déconnecter"
+    ],
+    "fiche_P5b": [
+      "Retour",
+      "Article",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · coût 3,33 €",
+      "Vendu le 12/12/2026 : 5,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 1,67 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Vente : saisi par Lys le 12/12/2026 à 12 h 24",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "conf_fiche": [
+      "Annuler la vente de cet article ? Il revient en stock.",
+      "Oui, remettre en stock",
+      "Non",
+      "Retour",
+      "Article",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · coût 3,33 €",
+      "Vendu le 12/12/2026 : 5,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 1,67 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Vente : saisi par Lys le 12/12/2026 à 12 h 24"
+    ],
+    "boutons_conf2": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "#conf-oui:Oui, remettre en stock",
+      "#conf-non:Non",
+      "#btn-retour:Retour",
+      "#btn-modifier:Modifier l'article",
+      "#btn-supprimer:Supprimer l'article",
+      "#btn-modifier-vente:Modifier la vente",
+      "#btn-annuler-vente:Annuler la vente"
+    ],
+    "apres_fiche": [
+      "Retour",
+      "Article",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · coût 3,33 €",
+      "En stock",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "stock_fin": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "sorties_fin": 8,
+    "erreurs": [],
+    "dialogues": []
+  }
+}
