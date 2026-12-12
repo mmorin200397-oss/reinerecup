@@ -14,7 +14,7 @@
   const etat = {
     moi: null, // { id, prenom }
     profils: [],
-    listes: { categories: [], sous: [], marques: [], liens: [], lieux: [] },
+    listes: { categories: [], sous: [], marques: [], liens: [], lieux: [], emplacements: [] },
     achats: [], nbAffiches: PAGE, finDeListe: false,
     vue: 'aucune', // connexion | interdit | message | stock | achats | detail | fiche | listes | saisie (achat, vente, correction ou renommage)
     achatOuvert: null,
@@ -98,7 +98,7 @@
   // ---------- Brouillon (US-9.2, DC-44, RD-2, RD-3, RD-9) ----------
   const stockage = (() => { try { return window.localStorage; } catch { return null; } })();
   const CHAMPS_ACHAT = ['date_achat', 'lieu', 'prix', 'paye_par', 'detail'];
-  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'prix', 'detail'];
+  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'prix', 'detail', 'emplacement'];
   const CHAMPS_VENTE = ['date_sortie', 'prix', 'frais', 'encaisse_par'];
   const BROUILLON_RETROUVE = 'Brouillon retrouvé : vérifie puis enregistre';
   // Brouillon de la personne connectée, s'il a la bonne forme ; sinon effacé (RD-9).
@@ -262,16 +262,18 @@
 
   // ---------- Chargement ----------
   async function chargerListes() {
-    const [cat, sous, mar, liens, lieux] = await Promise.all([
+    const [cat, sous, mar, liens, lieux, empl] = await Promise.all([
       db.from('categories').select('id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
       db.from('sous_categories').select('id, categorie_id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
       db.from('marques').select('id, nom').eq('masque', false).order('nom'),
       db.from('marques_categories').select('marque_id, categorie_id, ordre').order('ordre'),
       db.from('lieux').select('lieu'),
+      db.from('emplacements').select('emplacement'),
     ]);
-    const err = [cat, sous, mar, liens, lieux].find((r) => r.error);
+    const err = [cat, sous, mar, liens, lieux, empl].find((r) => r.error);
     if (err) throw avecStatut(err).error;
-    etat.listes = { categories: cat.data, sous: sous.data, marques: mar.data, liens: liens.data, lieux: lieux.data.map((l) => l.lieu) };
+    etat.listes = { categories: cat.data, sous: sous.data, marques: mar.data, liens: liens.data, lieux: lieux.data.map((l) => l.lieu),
+      emplacements: empl.data.map((l) => l.emplacement) };
   }
 
   async function chargerAchats() {
@@ -290,7 +292,7 @@
     let dernier = null;
     for (;;) {
       let q = db.from('articles_etat')
-        .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, cout_centimes')
+        .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, emplacement, cout_centimes, photo')
         .eq('en_stock', true).order('id').limit(1000);
       if (dernier) q = q.gt('id', dernier);
       const { data, error } = avecStatut(await q);
@@ -560,7 +562,7 @@
   // Tout est lu avant de fabriquer le fichier : une coupure ne télécharge rien à moitié (DC-91).
   async function texteExport(quoi) {
     const lieux = () => toutLire('achats_resume', 'id, lieu');
-    const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes');
+    const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, emplacement, cout_centimes');
     switch (quoi) {
       case 'achats':
         return C.csvAchats(await toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes, paye_par, nb_articles, consommable, detail, cree_par, cree_le'), etat.profils);
@@ -665,7 +667,7 @@
     });
   }
 
-  // ---------- Listes (US-7.4, US-7.5, DC-56) : ajouter, renommer, masquer ; masqués compris ----------
+  // ---------- Listes (US-7.4, US-7.5, US-7.6, DC-56, DC-105) : ajouter, renommer, masquer ; une catégorie se supprime ----------
   const LISTES = [['categorie', 'Catégories'], ['sous_categorie', 'Sous-catégories'], ['marque', 'Marques']];
   async function chargerGestion() {
     const rs = await Promise.all([
@@ -703,10 +705,12 @@
           <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
         </form></li>`;
       }
+      // Catégorie : « Supprimer » à la place de « Masquer », masquée comprise (US-7.6) ; les autres listes gardent « Masquer ».
+      const bouton = (act, texte) => `<button type="button" class="secondaire" data-act="${act}" data-id="${e(x.id)}"${occupe}>${texte}</button>`;
+      const retirer = g.liste === 'categorie' ? bouton('supprimer', 'Supprimer') : bouton('masquer', 'Masquer');
       const boutons = x.masque
-        ? `<button type="button" class="secondaire" data-act="afficher" data-id="${e(x.id)}"${occupe}>Réafficher</button>`
-        : `<button type="button" class="secondaire" data-act="renommer" data-id="${e(x.id)}"${occupe}>Renommer</button>
-           <button type="button" class="secondaire" data-act="masquer" data-id="${e(x.id)}"${occupe}>Masquer</button>`;
+        ? `${bouton('afficher', 'Réafficher')}${g.liste === 'categorie' ? retirer : ''}`
+        : `${bouton('renommer', 'Renommer')}${retirer}`;
       return `<li class="element"><span class="nom">${e(x.nom)}</span><div class="actions">${boutons}</div></li>`;
     };
     const visibles = tous.filter((x) => !x.masque);
@@ -766,6 +770,15 @@
     ecran.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const idEl = Number(b.dataset.id);
       if (b.dataset.act === 'renommer') { g.renomme = idEl; afficherListes(); document.querySelector('#f-renommer input').focus(); return; }
+      if (b.dataset.act === 'supprimer') {
+        const cat = g.elements.categorie.find((c) => c.id === idEl);
+        // Refus de la base (articles qui l'utilisent) : affiché tel quel dans la zone de message (agir).
+        confirmer(`Supprimer la catégorie ${cat ? cat.nom : ''} ? Ses sous-catégories seront supprimées aussi.`, 'Supprimer', async () => {
+          document.getElementById('confirmation').remove();
+          await agir('supprimer_categorie', { p_id: idEl }, (d) => (d && d.supprime === false ? 'Déjà supprimée sur l\'autre téléphone' : ''));
+        });
+        return;
+      }
       agir('masquer_element', { p_liste: g.liste, p_id: idEl, p_masque: b.dataset.act === 'masquer' });
     }));
     const fr = document.getElementById('f-renommer');
@@ -857,10 +870,14 @@
     else if (!choisis.length) corps = '<p class="discret">Aucun article ne correspond</p>';
     else {
       corps = `<ul class="liste">${vus.map((a) => `
-        <li><button type="button" class="stock-article" data-id="${e(a.id)}">
+        <li><button type="button" class="stock-article${a.photo ? ' avec-photo' : ''}" data-id="${e(a.id)}">
+          ${a.photo ? `<img class="vignette" alt="" data-photo="${e(`${a.photo}-v.jpg`)}">` : ''}
+          <span class="textes">
           <span class="nom">${e(nomArticle(a))}</span>
           ${a.detail ? `<span class="detail">${e(a.detail)}</span>` : ''}
+          ${a.emplacement ? `<span class="info discret emplacement">${e(`Emplacement : ${a.emplacement}`)}</span>` : ''}
           <span class="info discret">${e(infoArticle(a))}</span>
+          </span>
         </button></li>`).join('')}</ul>`;
     }
     zone.innerHTML = `
@@ -878,6 +895,7 @@
     if (plus) plus.addEventListener('click', () => { s.nbAffiches += PAGE; dessinerResultats(); });
     const parId = new Map(vus.map((a) => [a.id, a]));
     zone.querySelectorAll('.stock-article').forEach((b) => b.addEventListener('click', () => afficherVente(parId.get(b.dataset.id))));
+    chargerVignettes(zone);
   }
 
   // ---------- Vente ou sortie d'un article (DC-29, DC-30, DC-34, DC-36) ----------
@@ -903,6 +921,7 @@
         <div class="rappel">
           <p><strong>${e(nomArticle(a))}</strong></p>
           ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+          ${a.emplacement ? `<p>${e(`Emplacement : ${a.emplacement}`)}</p>` : ''}
           <p class="discret">${e(infoArticle(a))}</p>
         </div>
         <div class="motifs" role="group" aria-label="Motif">
@@ -1089,10 +1108,14 @@
     document.getElementById('btn-modifier').addEventListener('click', () => afficherModifAchat(a));
     document.getElementById('btn-supprimer').addEventListener('click', () => confirmer(
       C.texteConfirmationAchat(a.date_achat, a.nb_articles, a.nb_sorties), 'Oui, supprimer', async () => {
+        // Articles lus juste avant, pour effacer leurs photos (US-15.5) ; lecture ratée : fichiers orphelins (DC-106).
+        // RR001 garantit qu'aucun article n'a été ajouté entre cette lecture et la suppression (RD-2).
+        const rp = await db.from('articles').select('id').eq('achat_id', a.id).then((r) => r, () => ({ data: null }));
         // Nombres montés dans la confirmation : la base refuse s'ils ont changé (DC-41, RR001).
         const { error } = await rpc('supprimer_achat', { p_id: a.id, p_articles: a.nb_articles, p_sorties: a.nb_sorties });
         if (error && error.code === 'RR001') return void ouvrirDetail(a.id, LOT_CHANGE);
         if (error) return messageErreur(error, true);
+        effacerDossiers((rp.data || []).map((x) => x.id));
         retourListe();
       }));
     ecran.querySelectorAll('.article button').forEach((b) => b.addEventListener('click', () => ouvrirArticle(b.dataset.id)));
@@ -1107,11 +1130,109 @@
     if (g === gen) afficherAchats(alerte);
   }
 
+  // ---------- Photos (US-15, DC-106) : bucket privé, fichiers lus avec la session, jamais par une adresse publique ----------
+  const PHOTO_RATEE = 'Photo non enregistrée, réessaie';
+  const photos = () => db.storage.from('photos');
+  const fichiersDe = (chemin) => [`${chemin}.jpg`, `${chemin}-v.jpg`];
+  // Effacement au mieux : un échec laisse un fichier orphelin, visible par personne d'autre (DC-106).
+  function effacerPhotos(chemins) {
+    const l = chemins.filter(Boolean).flatMap(fichiersDe);
+    if (l.length) photos().remove(l).then(() => {}, () => {});
+  }
+  function effacerDossiers(ids) {
+    ids.filter(Boolean).forEach((id) => {
+      photos().list(id, { limit: 100 }).then(({ data }) => {
+        const l = (data || []).map((f) => `${id}/${f.name}`);
+        if (l.length) return photos().remove(l);
+        return null;
+      }).then(() => {}, () => {});
+    });
+  }
+  // Fichier téléchargé une fois par session, montré par une adresse locale ; échec : '' (rien n'est affiché).
+  const adressesPhotos = new Map();
+  function adressePhoto(fichier) {
+    if (!adressesPhotos.has(fichier)) {
+      const p = photos().download(fichier).then(({ data, error }) => (error || !data ? '' : URL.createObjectURL(data)), () => '');
+      adressesPhotos.set(fichier, p);
+      p.then((a) => { if (!a) adressesPhotos.delete(fichier); }); // réessayée la prochaine fois
+    }
+    return adressesPhotos.get(fichier);
+  }
+  async function montrerPhoto(img) {
+    const a = await adressePhoto(img.dataset.photo);
+    if (a) img.src = a; else img.hidden = true;
+  }
+  // Vignettes du stock : téléchargées en arrivant à l'écran (EG-2).
+  let observateurPhotos = null;
+  function chargerVignettes(zone) {
+    const imgs = zone.querySelectorAll('img[data-photo]');
+    if (!imgs.length) return;
+    if (!('IntersectionObserver' in window)) { imgs.forEach(montrerPhoto); return; }
+    if (!observateurPhotos) {
+      observateurPhotos = new IntersectionObserver((entrees) => entrees.forEach((en) => {
+        if (!en.isIntersecting) return;
+        observateurPhotos.unobserve(en.target);
+        montrerPhoto(en.target);
+      }), { rootMargin: '300px' });
+    }
+    imgs.forEach((img) => observateurPhotos.observe(img));
+  }
+  // Réduction sur le téléphone (US-15.3) : grande 1 200 px, vignette 200 px, JPEG.
+  async function reduirePhoto(fichier) {
+    const image = await createImageBitmap(fichier, { imageOrientation: 'from-image' });
+    const vers = (max) => {
+      const t = C.tailleReduite(image.width, image.height, max);
+      const c = document.createElement('canvas');
+      c.width = t.largeur;
+      c.height = t.hauteur;
+      c.getContext('2d').drawImage(image, 0, 0, t.largeur, t.hauteur);
+      const jpeg = (q) => new Promise((ok, ko) => c.toBlob((b) => (b ? ok(b) : ko(new Error('Photo illisible'))), 'image/jpeg', q));
+      return jpeg(0.8).then((b) => (b.size > 1000000 ? jpeg(0.6) : b));
+    };
+    try { return [await vers(1200), await vers(200)]; } finally { if (image.close) image.close(); }
+  }
+  // Ajout ou changement : réduire, envoyer les deux fichiers, poser le chemin, effacer l'ancienne (DC-106).
+  // Rend '' si tout va bien, SUPPRIMEE si l'article a disparu, sinon PHOTO_RATEE (l'article reste tel qu'avant).
+  async function envoyerPhoto(article, fichier) {
+    const chemin = `${article.id}/${C.nouvelId()}`;
+    const envoyes = [];
+    let pose = false;
+    try {
+      const blobs = await reduirePhoto(fichier);
+      const noms = fichiersDe(chemin);
+      for (let i = 0; i < noms.length; i += 1) {
+        const { error } = await photos().upload(noms[i], blobs[i], { contentType: 'image/jpeg', upsert: false });
+        if (error) throw error;
+        envoyes[envoyes.length] = noms[i];
+      }
+      pose = true;
+      const { data, error } = await rpc('poser_photo', { p_article: article.id, p_photo: chemin });
+      if (error) throw error;
+      effacerPhotos([data && data.ancienne]);
+      return '';
+    } catch (err) {
+      if (estSupprimee(err)) { photos().remove(envoyes).then(() => {}, () => {}); return SUPPRIMEE; }
+      // Refus explicite de la base, ou panne avant poser_photo : les fichiers envoyés ne servent à rien.
+      // Panne pendant poser_photo (réponse perdue) : la base a peut-être enregistré ; on la relit d'abord (RD-1).
+      const refus = err && typeof err.code === 'string' && /^[0-9A-Z]{5}$/.test(err.code);
+      if (pose && !refus) {
+        const r = await db.from('articles').select('photo').eq('id', article.id).maybeSingle().then((x) => x, () => ({ error: true }));
+        if (r.error) return PHOTO_RATEE; // relecture impossible : on garde tout (au pire un orphelin)
+        if (r.data && r.data.photo === chemin) {
+          if (article.photo && article.photo !== chemin) effacerPhotos([article.photo]);
+          return '';
+        }
+      }
+      if (envoyes.length) photos().remove(envoyes).then(() => {}, () => {});
+      return PHOTO_RATEE;
+    }
+  }
+
   // ---------- Fiche d'un article (DC-42) ----------
   async function ouvrirArticle(id, alerte) {
     const g = changerVue('fiche');
     const [ra, rs] = await Promise.all([
-      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, prix_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
+      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, emplacement, cout_centimes, prix_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le, photo')
         .eq('id', id).maybeSingle(),
       db.from('sorties').select('id, motif, date_sortie, prix_centimes, frais_centimes, encaisse_par, cree_par, cree_le, modifie_par, modifie_le')
         .eq('article_id', id).maybeSingle(),
@@ -1131,8 +1252,15 @@
       <div class="rappel">
         <p><strong>${e(nomArticle(a))}</strong></p>
         ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+        ${a.emplacement ? `<p>${e(`Emplacement : ${a.emplacement}`)}</p>` : ''}
         <p class="discret">${e(`Acheté le ${C.formatDate(a.date_achat)} · coût ${C.formatMontant(a.cout_centimes)}`)}</p>
       </div>
+      ${a.photo ? `<img id="photo-article" class="photo" alt="${e(`Photo : ${nomArticle(a)}`)}" data-photo="${e(`${a.photo}.jpg`)}">` : ''}
+      <div class="actions">
+        <button type="button" id="btn-photo" class="secondaire">${a.photo ? 'Changer la photo' : 'Ajouter une photo'}</button>
+        ${a.photo ? '<button type="button" id="btn-retirer-photo" class="danger">Retirer la photo</button>' : ''}
+      </div>
+      <input type="file" id="choix-photo" accept="image/*" hidden>
       <p id="etat-article">${e(C.texteSortie(s, etat.profils, a.cout_centimes))}</p>
       <p class="discret" id="qui">${e(C.texteQui(etat.profils, a))}</p>
       ${s ? `<p class="discret" id="qui-sortie">${e(`${vendu ? 'Vente' : 'Sortie'} : ${quiSortie.charAt(0).toLowerCase()}${quiSortie.slice(1)}`)}</p>` : ''}
@@ -1147,11 +1275,43 @@
       </div>` : ''}`;
     document.getElementById('btn-retour').addEventListener('click', () => ouvrirDetail(a.achat_id));
     document.getElementById('btn-modifier').addEventListener('click', () => afficherModifArticle(a));
+    const grande = document.getElementById('photo-article');
+    if (grande) montrerPhoto(grande);
+    // Photo (US-15.1) : le téléphone propose appareil photo ou galerie (pas de « capture »).
+    const choix = document.getElementById('choix-photo');
+    document.getElementById('btn-photo').addEventListener('click', () => choix.click());
+    choix.addEventListener('change', async () => {
+      const fichier = choix.files && choix.files[0];
+      choix.value = '';
+      if (!fichier) return;
+      const boutons = [...ecran.querySelectorAll('button')];
+      boutons.forEach((b) => { b.disabled = true; });
+      const msg = document.getElementById('msg');
+      msg.textContent = 'Envoi de la photo…';
+      const erreur = await envoyerPhoto(a, fichier);
+      if (g !== gen) return;
+      if (erreur === SUPPRIMEE) return void retourListe(SUPPRIMEE);
+      if (erreur) {
+        boutons.forEach((b) => { b.disabled = false; });
+        msg.textContent = erreur;
+        return;
+      }
+      ouvrirArticle(a.id);
+    });
+    const retirer = document.getElementById('btn-retirer-photo');
+    if (retirer) retirer.addEventListener('click', () => confirmer('Retirer la photo ?', 'Retirer', async () => {
+      const { data, error } = await rpc('poser_photo', { p_article: a.id, p_photo: null });
+      if (error && estSupprimee(error)) return void retourListe(SUPPRIMEE);
+      if (error) return messageErreur(error, true);
+      effacerPhotos([data && data.ancienne]);
+      ouvrirArticle(a.id);
+    }));
     document.getElementById('btn-supprimer').addEventListener('click', () => confirmer(
       C.texteConfirmationArticle(s), 'Oui, supprimer', async () => {
         const { error } = await rpc('supprimer_article', { p_id: a.id, p_sorties: s ? 1 : 0 });
         if (error && error.code === 'RR001') return void ouvrirArticle(a.id, LOT_CHANGE);
         if (error) return messageErreur(error, true);
+        effacerDossiers([a.id]); // US-15.5 : tout le dossier de l'article (RD-2)
         ouvrirDetail(a.achat_id);
       }));
     if (!s) return;
@@ -1211,6 +1371,8 @@
         <datalist id="dl-marque-m">${options(marquesPour(a.categorie_nom || ''))}</datalist>
         <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif" value="${e(C.montantSaisie(a.prix_centimes))}"></label>
         <label>Détail de l'article<input name="detail" value="${e(a.detail || '')}"></label>
+        <label>Emplacement<input name="emplacement" list="dl-empl-m" autocomplete="off" placeholder="facultatif, ex. carton 3" value="${e(a.emplacement || '')}"></label>
+        <datalist id="dl-empl-m">${options(etat.listes.emplacements)}</datalist>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
         <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
@@ -1236,7 +1398,7 @@
       const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true; annuler.disabled = true;
       const { error } = await rpc('modifier_article', { p: { id: a.id, categorie: v('categorie'),
-        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, prix_centimes: lu.prix[0], detail: v('detail') || null } });
+        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, prix_centimes: lu.prix[0], detail: v('detail') || null, emplacement: v('emplacement') || null } });
       bouton.disabled = false; annuler.disabled = false;
       if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
       if (error) { msg.textContent = messageErreur(error, true); bouton.textContent = 'Réessayer'; return; } // DC-43
@@ -1280,7 +1442,8 @@
   // Textes d'un article (saisie, ajout, modification) : 200 caractères au plus, sinon un message (ANO-2).
   function longueurArticle(v) {
     return C.messageLongueur('La catégorie', v('categorie'), 200, true) || C.messageLongueur('La sous-catégorie', v('sous_categorie'), 200, true)
-      || C.messageLongueur('La marque', v('marque'), 200, true) || C.messageLongueur('Le détail de l\'article', v('detail'), 200);
+      || C.messageLongueur('La marque', v('marque'), 200, true) || C.messageLongueur('Le détail de l\'article', v('detail'), 200)
+      || C.messageLongueur('L\'emplacement', v('emplacement'), 200);
   }
   // Contrôles d'un achat (saisie et correction) : { erreur } ou { valeurs } prêtes pour la base.
   function lireChampsAchat(f) {
@@ -1309,6 +1472,8 @@
         <label>Quantité<input name="quantite" type="number" inputmode="numeric" min="1" max="100" value="1"></label>
         <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
         <label>Détail de l'article<input name="detail"></label>
+        <label>Emplacement<input name="emplacement" list="dl-empl-${n}" autocomplete="off" placeholder="facultatif, ex. carton 3"></label>
+        <datalist id="dl-empl-${n}">${options(etat.listes.emplacements)}</datalist>
         <button type="button" class="secondaire retirer">Retirer cette ligne</button>
       </fieldset>`;
   }
@@ -1420,7 +1585,7 @@
         if (!Number.isInteger(q) || q < 1 || q > 100) { msg.textContent = 'Quantité : de 1 à 100'; return; }
         const long = longueurArticle(v);
         if (long) { msg.textContent = long; return; }
-        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, prix_centimes: lus.prix[articles.length], detail: v('detail') || null });
+        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, prix_centimes: lus.prix[articles.length], detail: v('detail') || null, emplacement: v('emplacement') || null });
       }
       let appelBase;
       if (achat) {

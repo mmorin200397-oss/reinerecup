@@ -35,10 +35,45 @@ test.after(async () => {
     // Sorties d'abord : leur clé étrangère refuse la suppression des articles (DC-27).
     const arts = ((await appel(cfg, `/rest/v1/articles?select=id&achat_id=in.(${liste})`, { qui: 'secret' })).data || []).map((x) => x.id);
     if (arts.length) await appel(cfg, `/rest/v1/sorties?article_id=in.(${arts.join(',')})`, { qui: 'secret', methode: 'DELETE' });
+    for (const a of arts) { // photos (US-15) : fichiers de chaque article
+      const noms = await fichiersPhoto(a);
+      if (noms.length) await appel(cfg, '/storage/v1/object/photos', { qui: 'secret', methode: 'DELETE', corps: { prefixes: noms }, entetes: { Authorization: `Bearer ${cfg.secrete}` } });
+    }
     for (const t of ['articles', 'envois']) await appel(cfg, `/rest/v1/${t}?achat_id=in.(${liste})`, { qui: 'secret', methode: 'DELETE' });
     await appel(cfg, `/rest/v1/achats?id=in.(${liste})`, { qui: 'secret', methode: 'DELETE' });
   }
 });
+// Fichiers photo d'un article dans le stockage (clé secrète), triés.
+async function fichiersPhoto(article) {
+  const r = await appel(cfg, '/storage/v1/object/list/photos', { qui: 'secret', methode: 'POST', corps: { prefix: `${article}/`, limit: 100 },
+    entetes: { Authorization: `Bearer ${cfg.secrete}` } });
+  return Array.isArray(r.data) ? r.data.map((f) => `${article}/${f.name}`).sort() : [];
+}
+// L'écran efface les anciens fichiers en arrière-plan : on attend jusqu'à 5 s que la liste soit celle attendue.
+async function fichiersPhotoAttendus(article, attendus) {
+  let l = await fichiersPhoto(article);
+  for (let i = 0; i < 20 && l.join() !== [...attendus].sort().join(); i += 1) {
+    await new Promise((ok) => setTimeout(ok, 250));
+    l = await fichiersPhoto(article);
+  }
+  return l;
+}
+// Image PNG unie de l x h (US-15.3) : assez grande pour vérifier la réduction, sans fichier joint au dépôt.
+function imagePng(l, h) {
+  const zlib = require('node:zlib');
+  const morceau = (type, donnees) => {
+    const t = Buffer.concat([Buffer.from(type), donnees]);
+    const lg = Buffer.alloc(4); lg.writeUInt32BE(donnees.length);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(t));
+    return Buffer.concat([lg, t, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(l, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const ligne = Buffer.alloc(1 + 3 * l);
+  for (let x = 0; x < l; x += 1) ligne.set([200, 80 + (x % 100), 120], 1 + 3 * x);
+  const brut = Buffer.concat(Array.from({ length: h }, () => ligne));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), morceau('IHDR', ihdr), morceau('IDAT', zlib.deflateSync(brut)), morceau('IEND', Buffer.alloc(0))]);
+}
 
 // Une connexion par l'écran par compte et par navigateur, puis session réutilisée :
 // Supabase limite le nombre de connexions par minute (réponse 429).
@@ -1212,10 +1247,14 @@ for (const nav of ['chromium', 'webkit']) {
     const sous = `Sous ${nav} ${S}`;
     const c = await ajouterParApi('categorie', nom);
     await ajouterParApi('sous_categorie', sous, c.id);
+    // Depuis la V1.2 (US-7.6), l'écran ne masque plus une catégorie : masquée par la base, comme un ancien téléphone.
+    const lys = await lysApi();
+    const r = await appel(cfg, '/rest/v1/rpc/masquer_element', { qui: lys.jeton, methode: 'POST', corps: { p_liste: 'categorie', p_id: c.id, p_masque: true } });
+    assert.strictEqual(r.status, 200, JSON.stringify(r.data));
     const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
     try {
-      await element(p, nom).getByRole('button', { name: 'Masquer' }).click();
       await element(p, nom).getByRole('button', { name: 'Réafficher' }).waitFor();
+      await element(p, nom).getByRole('button', { name: 'Supprimer' }).waitFor(); // US-7.6 : une catégorie masquée se supprime pareil
       await p.getByRole('button', { name: 'Achats', exact: true }).click();
       await p.getByRole('button', { name: 'Nouvel achat' }).click();
       await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
@@ -1227,6 +1266,39 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Sous-catégories', exact: true }).click();
       await p.locator('#l-cat').selectOption({ label: `${nom} (masquée)` }); // le nom accessible d'un select inclut l'option choisie
       await element(p, sous).getByRole('button', { name: 'Masquer' }).waitFor();
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-7.6 / choix 71 : « Supprimer » remplace « Masquer » sur les catégories, après confirmation ; refusée si un article l'utilise`, { skip }, async () => {
+    const vide = `Jetable ${nav} ${S}`;
+    const pleine = `Pleine ${nav} ${S}`;
+    const marque = `Gardée ${nav} ${S}`;
+    const c = await ajouterParApi('categorie', vide);
+    await ajouterParApi('sous_categorie', `Sous jetable ${nav} ${S}`, c.id);
+    await ajouterParApi('categorie', pleine);
+    await ajouterParApi('marque', marque);
+    await enregistrerParApi({ lieu: `Suppr ${nav} ${S}`, prix_centimes: 300, articles: [{ categorie: pleine, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirListes(nav, 'Catégories');
+    try {
+      assert.strictEqual(await element(p, vide).getByRole('button', { name: 'Masquer' }).count(), 0, 'plus de « Masquer » sur une catégorie');
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), `Supprimer la catégorie ${vide} ? Ses sous-catégories seront supprimées aussi.`);
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await dialogue(p).count(), 0);
+      assert.strictEqual(await element(p, vide).count(), 1, '« Non » ne supprime rien');
+      await element(p, vide).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await element(p, vide).waitFor({ state: 'detached' });
+
+      await element(p, pleine).getByRole('button', { name: 'Supprimer' }).click();
+      await dialogue(p).getByRole('button', { name: 'Supprimer' }).click();
+      await p.locator('#msg', { hasText: 'utilise' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), '1 article utilise cette catégorie : change d\'abord sa catégorie');
+      assert.strictEqual(await element(p, pleine).count(), 1, 'catégorie utilisée gardée');
+
+      await p.getByRole('button', { name: 'Marques', exact: true }).click();
+      await element(p, marque).getByRole('button', { name: 'Masquer' }).waitFor();
+      assert.strictEqual(await element(p, marque).getByRole('button', { name: 'Supprimer' }).count(), 0, 'les marques gardent « Masquer »');
     } finally { await ctx.close(); }
   });
 
@@ -1799,7 +1871,7 @@ test('S-1 : aucun refus de la règle CSP pendant tous les parcours', { skip }, (
 
 // ---------- V1.1 (demandes du 12/12/2026) ----------
 for (const nav of ['chromium', 'webkit']) {
-  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes de 44 px nommés`, { skip }, async () => {
+  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes dessinés de 44 px nommés`, { skip }, async () => {
     const { ctx, page: p } = await ouvrir(nav, lysCompte());
     try {
       const barre = await p.locator('#barre').boundingBox();
@@ -1809,9 +1881,177 @@ for (const nav of ['chromium', 'webkit']) {
         const r = await b.boundingBox();
         assert.ok(r.width >= 44 && r.height >= 44, `${nom} : zone de 44 px (${r.width}×${r.height})`);
         assert.strictEqual(await b.getAttribute('title'), nom, `${nom} : bulle d'aide`);
-        assert.strictEqual((await b.innerText()).trim().length <= 2, true, `${nom} : icône, pas de texte`);
+        assert.strictEqual((await b.innerText()).trim(), '', `${nom} : icône dessinée, aucun caractère (choix 68)`);
+        assert.strictEqual(await b.locator('svg').count(), 1, `${nom} : icône en SVG, indépendante des polices`);
+        const ic = await b.locator('svg').boundingBox();
+        assert.ok(ic.width >= 20 && ic.height >= 20, `${nom} : icône visible (${ic.width}×${ic.height})`);
       }
       assert.strictEqual(await p.locator('#prenom').innerText(), 'Lys');
+    } finally { await ctx.close(); }
+  });
+}
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-15.1 / US-15.2 / US-15.3 : ajouter une photo depuis la fiche (réduite), vignette dans le stock ; la changer ; la retirer`, { skip }, async () => {
+    const lieu = `Photo ${nav} ${S}`;
+    const detail = `Robe à pois ${nav} ${S}`;
+    await enregistrerParApi({ lieu, prix_centimes: 700, articles: [{ categorie: 'Vêtements', detail, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Ajouter une photo' }).waitFor();
+      assert.strictEqual(await p.locator('#choix-photo').getAttribute('accept'), 'image/*');
+      assert.strictEqual(await p.locator('#choix-photo').getAttribute('capture'), null, 'appareil photo ou galerie, au choix');
+      await p.locator('#choix-photo').setInputFiles({ name: 'grande.png', mimeType: 'image/png', buffer: imagePng(3000, 2000) });
+      await p.getByRole('button', { name: 'Changer la photo' }).waitFor();
+      const grande = p.locator('#photo-article');
+      await p.waitForFunction(() => { const i = document.getElementById('photo-article'); return i && i.complete && i.naturalWidth > 0; });
+      assert.deepStrictEqual(await grande.evaluate((i) => [i.naturalWidth, i.naturalHeight]), [1200, 800], 'grande réduite à 1 200 px');
+      const art = (await appel(cfg, `/rest/v1/articles?select=id,photo&detail=eq.${encodeURIComponent(detail)}`, { qui: 'secret' })).data[0];
+      const premiere = art.photo;
+      assert.deepStrictEqual(await fichiersPhoto(art.id), [`${premiere}-v.jpg`, `${premiere}.jpg`].sort(), 'deux fichiers');
+
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.getByLabel('Rechercher').fill(detail);
+      const vignette = p.locator('.stock-article', { hasText: detail }).locator('img.vignette');
+      await vignette.scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => { const i = document.querySelector('.stock-article img.vignette'); return i && i.complete && i.naturalWidth > 0; });
+      assert.deepStrictEqual(await vignette.evaluate((i) => [i.naturalWidth, i.naturalHeight]), [200, 133], 'vignette de 200 px');
+
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Changer la photo' }).waitFor();
+      await p.locator('#choix-photo').setInputFiles({ name: 'haute.png', mimeType: 'image/png', buffer: imagePng(1000, 2500) });
+      await p.waitForFunction(() => { const i = document.getElementById('photo-article'); return i && i.complete && i.naturalHeight === 1200; });
+      const seconde = (await appel(cfg, `/rest/v1/articles?select=photo&id=eq.${art.id}`, { qui: 'secret' })).data[0].photo;
+      assert.notStrictEqual(seconde, premiere);
+      assert.deepStrictEqual(await fichiersPhotoAttendus(art.id, [`${seconde}-v.jpg`, `${seconde}.jpg`]), [`${seconde}-v.jpg`, `${seconde}.jpg`].sort(), 'anciens fichiers effacés');
+
+      await p.getByRole('button', { name: 'Retirer la photo' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Retirer la photo ?');
+      await dialogue(p).getByRole('button', { name: 'Retirer' }).click();
+      await p.getByRole('button', { name: 'Ajouter une photo' }).waitFor();
+      assert.strictEqual(await p.locator('#photo-article').count(), 0);
+      assert.deepStrictEqual(await fichiersPhotoAttendus(art.id, []), [], 'fichiers effacés');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-15.6 / US-15.5 : envoi raté, message et article inchangé ; supprimer l'article efface sa photo`, { skip }, async () => {
+    const lieu = `Photo ratée ${nav} ${S}`;
+    const detail = `Gilet ${nav} ${S}`;
+    const detail2 = `Bonnet ${nav} ${S}`;
+    await enregistrerParApi({ lieu, prix_centimes: 400, articles: [{ categorie: 'Vêtements', detail, quantite: 1 }, { categorie: 'Vêtements', detail: detail2, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Ajouter une photo' }).waitFor();
+      const art = (await appel(cfg, `/rest/v1/articles?select=id&detail=eq.${encodeURIComponent(detail)}`, { qui: 'secret' })).data[0];
+      await p.route('**/storage/v1/object/photos/**', (r) => r.abort());
+      await p.locator('#choix-photo').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: imagePng(800, 600) });
+      await p.locator('#msg', { hasText: 'Photo non enregistrée' }).waitFor();
+      assert.strictEqual(net(await p.locator('#msg').innerText()), 'Photo non enregistrée, réessaie');
+      assert.ok(await p.getByRole('button', { name: 'Ajouter une photo' }).isEnabled(), 'on peut réessayer');
+      assert.strictEqual((await appel(cfg, `/rest/v1/articles?select=photo&id=eq.${art.id}`, { qui: 'secret' })).data[0].photo, null);
+      await p.unroute('**/storage/v1/object/photos/**');
+
+      await p.locator('#choix-photo').setInputFiles({ name: 'b.png', mimeType: 'image/png', buffer: imagePng(800, 600) });
+      await p.getByRole('button', { name: 'Changer la photo' }).waitFor();
+      assert.strictEqual((await fichiersPhoto(art.id)).length, 2);
+      await p.getByRole('button', { name: 'Supprimer l\'article' }).click();
+      await dialogue(p).getByRole('button', { name: 'Oui, supprimer' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).waitFor();
+      for (let i = 0; i < 20 && (await fichiersPhoto(art.id)).length; i += 1) await new Promise((ok) => setTimeout(ok, 250));
+      assert.deepStrictEqual(await fichiersPhoto(art.id), [], 'photo effacée avec l\'article');
+
+      // Supprimer l'achat efface les photos de ses articles (dossier de chaque article, RD-2).
+      await p.locator('.article', { hasText: detail2 }).click();
+      await p.locator('#choix-photo').setInputFiles({ name: 'c.png', mimeType: 'image/png', buffer: imagePng(800, 600) });
+      await p.getByRole('button', { name: 'Changer la photo' }).waitFor();
+      const art2 = (await appel(cfg, `/rest/v1/articles?select=id&detail=eq.${encodeURIComponent(detail2)}`, { qui: 'secret' })).data[0];
+      assert.strictEqual((await fichiersPhoto(art2.id)).length, 2);
+      await p.getByRole('button', { name: 'Retour' }).click();
+      await p.getByRole('button', { name: 'Supprimer l\'achat' }).click();
+      await dialogue(p).getByRole('button', { name: 'Oui, supprimer' }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+      for (let i = 0; i < 20 && (await fichiersPhoto(art2.id)).length; i += 1) await new Promise((ok) => setTimeout(ok, 250));
+      assert.deepStrictEqual(await fichiersPhoto(art2.id), [], 'photo effacée avec l\'achat');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-15.6 / DC-106 RD-1 : réponse perdue après l'enregistrement de la photo, la photo est gardée`, { skip }, async () => {
+    const lieu = `Photo perdue ${nav} ${S}`;
+    const detail = `Écharpe ${nav} ${S}`;
+    await enregistrerParApi({ lieu, prix_centimes: 400, articles: [{ categorie: 'Vêtements', detail, quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Ajouter une photo' }).waitFor();
+      const art = (await appel(cfg, `/rest/v1/articles?select=id&detail=eq.${encodeURIComponent(detail)}`, { qui: 'secret' })).data[0];
+      // La base enregistre, puis la réponse se perd (4G coupée).
+      await p.route('**/rest/v1/rpc/poser_photo', async (r) => { await r.fetch(); await r.abort(); });
+      await p.locator('#choix-photo').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: imagePng(800, 600) });
+      await p.getByRole('button', { name: 'Changer la photo' }).waitFor();
+      const photo = (await appel(cfg, `/rest/v1/articles?select=photo&id=eq.${art.id}`, { qui: 'secret' })).data[0].photo;
+      assert.ok(photo, 'photo enregistrée');
+      assert.deepStrictEqual(await fichiersPhoto(art.id), [`${photo}-v.jpg`, `${photo}.jpg`].sort(), 'ses fichiers sont gardés');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-2.12 / choix 70 : emplacement saisi sur la ligne, vu dans le stock et la fiche, proposé ensuite, corrigé`, { skip }, async () => {
+    const lieu = `Grange emplacement ${nav} ${S}`;
+    const detail = `Pull rayé ${nav} ${S}`;
+    const place = `Carton 7 ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('4');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Détail de l\'article').fill(detail);
+      const champ = l1.getByLabel('Emplacement');
+      assert.ok(await champ.getAttribute('list'), 'propose les emplacements déjà saisis');
+      await champ.fill(place);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.getByLabel('Rechercher').fill(place);
+      const ligne = p.locator('.stock-article', { hasText: detail });
+      await ligne.waitFor();
+      assert.match(net(await ligne.innerText()), new RegExp(`Emplacement : ${place}`));
+      await ligne.click();
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).waitFor();
+      assert.match(net(await p.locator('.rappel').innerText()), new RegExp(`Emplacement : ${place}`), 'vu au moment de vendre');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('#stock-resume').waitFor();
+
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), new RegExp(`Emplacement : ${place}`), 'fiche');
+
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.strictEqual(await p.getByLabel('Emplacement').inputValue(), place);
+      await p.getByLabel('Emplacement').fill(`Cave ${nav} ${S}`);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), new RegExp(`Emplacement : Cave ${nav} ${S}`));
+
+      // Proposé à la saisie suivante (après Rafraîchir, les listes sont relues).
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const dl = await p.locator('.ligne').nth(0).getByLabel('Emplacement').getAttribute('list');
+      const proposes = await p.locator(`#${dl} option`).evaluateAll((o) => o.map((x) => x.value));
+      assert.ok(proposes.includes(`Cave ${nav} ${S}`), 'emplacement proposé');
     } finally { await ctx.close(); }
   });
 }
