@@ -37,6 +37,9 @@
 - [ ] Ajouter ou retirer un article d'un lot recalcule le coût de tous les articles du lot.
 - [ ] Un achat sans aucun article est permis (lot pas encore trié) ; il est signalé « à trier » dans la liste des achats.
 - [ ] Chaque achat et chaque article garde qui l'a saisi et quand.
+- [ ] **Prix par article** (V1.1, demande du 12/12/2026) : chaque ligne d'article a un champ « Prix » facultatif, prix d'un article (une quantité de 3 à 2,00 € fait trois articles à 2,00 €). Le coût d'un article qui a un prix est ce prix ; les articles sans prix se partagent, comme ci-dessus, le reste du prix du lot (prix du lot − prix des articles qui en ont un, jamais moins de 0).
+- [ ] Quand toutes les lignes d'un nouvel achat ont un prix, le prix payé se calcule seul (somme des articles) et ne se tape pas ; si une ligne sans prix s'ajoute ensuite, le prix payé redevient à taper et reprend la valeur tapée avant le calcul (vide si rien n'avait été tapé), jamais la somme calculée. Dès qu'un lot a au moins un article et que tous ses articles ont un prix, son prix est la somme de leurs prix, tenue par la base à chaque ajout, modification ou suppression d'article.
+- [ ] Dans un lot où certains articles n'ont pas de prix, la somme des prix des articles ne peut pas dépasser le prix du lot : message « Les prix des articles dépassent le prix payé pour le lot ».
 
 ## US-3 : Saisir une vente
 **En tant que** Lys ou Léa, **je veux** saisir la vente d'un article du stock, **afin de** suivre ce que je gagne.
@@ -81,7 +84,7 @@
 ## US-8 : Compter qui doit combien (partage 50/50)
 **En tant que** Lys ou Léa, **je veux** savoir qui doit de l'argent à l'autre, **afin de** partager moitié-moitié sans calcul.
 
-- [ ] Solde d'une personne = ce qu'elle a payé (achats) − ce qu'elle a encaissé net (ventes − frais) + ce qu'elle a versé à l'autre en règlement − ce qu'elle a reçu de l'autre.
+- [ ] Solde d'une personne = ce qu'elle a payé (achats, consommables compris, US-14) − ce qu'elle a encaissé net (ventes − frais) + ce qu'elle a versé à l'autre en règlement − ce qu'elle a reçu de l'autre.
 - [ ] L'écran « Comptes entre nous » affiche une seule phrase : « Léa doit X € à Lys » (ou l'inverse), avec X = différence des deux soldes ÷ 2, ou « Vous êtes quittes » si X = 0.
 - [ ] Le bouton « On a fait les comptes » enregistre un règlement (date, montant, de qui à qui) qui remet la dette à 0 ; l'historique des règlements reste visible.
 
@@ -96,7 +99,7 @@
 ## US-10 : Page mensuelle
 **En tant que** Lys ou Léa, **je veux** voir par mois ce qu'on a dépensé, gagné et le bénéfice, **afin de** suivre nos comptes.
 
-- [ ] Pour chaque mois : dépensé (somme des achats du mois), encaissé net (ventes du mois − frais), bénéfice du mois = encaissé net − dépensé.
+- [ ] Pour chaque mois : dépensé (somme des achats du mois, consommables compris, US-14), encaissé net (ventes du mois − frais), bénéfice du mois = encaissé net − dépensé.
 - [ ] Un sélecteur d'année ; les mois sans mouvement affichent 0 €.
 - [ ] Le total de l'année est affiché sous les mois.
 
@@ -125,6 +128,15 @@ Toutes les statistiques portent sur une période choisie (mois, année, tout) et
 - [ ] Un bouton « Exporter » produit des fichiers CSV (achats, articles, ventes, règlements, listes) lisibles par Excel en français (séparateur point-virgule, accents corrects, montants avec virgule).
 - [ ] Un script lancé sur un PC fait une sauvegarde datée de toutes les données ; une restauration depuis cette sauvegarde est prouvée sur l'instance de dev (mêmes chiffres avant et après).
 
+## US-14 : Acheter des consommables (V1.1, demande du 12/12/2026)
+**En tant que** Lys ou Léa, **je veux** noter les achats de fournitures pour les colis (scotch, cartons, stylos), qui ne se revendent pas, **afin qu'**ils comptent dans nos dépenses et nos comptes 50/50.
+
+- [ ] Dans « Nouvel achat », une case « Consommables (scotch, cartons, stylos…) », décochée au départ. Cochée, les lignes d'articles et « Ajouter une ligne » disparaissent : l'achat n'a que date, lieu, prix payé, payé par et détail, avec les mêmes règles qu'un achat (US-2).
+- [ ] Un achat de consommables n'a jamais d'article : la base refuse d'en ajouter, avec le message « Un achat de consommables n'a pas d'articles ». Il n'entre donc ni dans le stock, ni dans les ventes, ni dans les statistiques.
+- [ ] Dans la liste des achats, il est marqué « consommables », jamais « à trier » ; son écran ne propose pas « Ajouter des articles ».
+- [ ] Il compte comme tout achat dans ce qu'a payé la personne (comptes 50/50, US-8) et dans le « dépensé » du mois (US-10).
+- [ ] Il se corrige et se supprime comme un achat (US-5), garde son brouillon et n'est jamais enregistré deux fois (US-9), et l'export des achats dit « oui » dans la colonne « Consommables » (choix 61). Une sauvegarde puis une restauration le gardent consommable.
+
 ---
 
 ## Exigences générales
@@ -137,6 +149,7 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 - **EG-6 Accessibilité** : pas d'exigence au-delà d'EG-5 et de textes lisibles (taille minimale 16 px).
 - [ ] **EG-7 Échanges** : export CSV (US-13). Pas d'import en V1.
 - [ ] **EG-8 Sécurité** : règles d'accès par ligne sur toutes les tables ; seuls les deux comptes lisent et écrivent ; la clé d'administration n'est jamais dans le code ni dans Git.
+- [ ] **EG-10 Bandeau du haut** (V1.1) : une seule ligne, discrète : nom de l'appli et prénom à gauche, « Rafraîchir » et « Se déconnecter » en boutons-icônes à droite (zone touchable 44 px, nom lisible par l'accessibilité et en bulle d'aide).
 - [ ] **EG-9 Coût** : 0 € par mois (offres gratuites de Supabase et GitHub Pages).
 
 ---
@@ -201,11 +214,15 @@ Ce qui n'est pas fixé ici ne sera pas testé. Le numéro `EG-n` d'un sujet ne c
 58. **Pas assez de ventes** : chaque statistique compte les ventes de sa période et de sa catégorie ; moins de 3, elle n'affiche que « Pas encore assez de ventes ». Le stock qui dort n'est pas concerné (tranche 7, à valider).
 59. **Où est « Exporter »** : troisième bouton en haut de l'onglet « Bilan », après « Mois » et « Statistiques ». Il montre cinq boutons, un par fichier : « Achats », « Articles », « Ventes », « Règlements », « Listes ». Un fichier par bouton, car un téléphone bloque souvent plusieurs téléchargements d'un coup. Nom du fichier : `reines-recup-achats-AAAA-MM-JJ.csv` (date du jour) (tranche 8, à valider).
 60. **Format des CSV** : UTF-8 avec la marque d'ordre (BOM) pour qu'Excel lise les accents, séparateur point-virgule, fins de ligne Windows, une ligne de titres ; montants « 12,50 » sans « € » (Excel les lit comme des nombres) ; dates JJ/MM/AAAA ; « oui » ou « non ». Un texte saisi qui commence par `=`, `+`, `-`, `@`, une tabulation ou un retour chariot est précédé d'une apostrophe, pour qu'Excel ne le prenne jamais pour une formule (tranche 8, à valider).
-61. **Contenu des fichiers** : achats (date, lieu, prix payé, payé par, nombre d'articles, détail, saisi par, saisi le) ; articles, tous, stock compris (date d'achat, lieu, catégorie, sous-catégorie, marque, détail, coût, état : en stock, vendu, donné, perdu ou gardé, date de sortie) ; ventes (date de vente, catégorie, sous-catégorie, marque, détail, prix, frais, coût, bénéfice, encaissé par, date d'achat, lieu d'achat) ; règlements (date, montant, de, à) ; listes (liste, nom, catégorie pour une sous-catégorie, masqué). Chaque ligne d'achat, d'article, de vente et de règlement finit par son identifiant, pour recouper les fichiers (tranche 8, à valider).
+61. **Contenu des fichiers** : achats (date, lieu, prix payé, payé par, nombre d'articles, consommables oui ou non (V1.1), détail, saisi par, saisi le) ; articles, tous, stock compris (date d'achat, lieu, catégorie, sous-catégorie, marque, détail, coût, état : en stock, vendu, donné, perdu ou gardé, date de sortie) ; ventes (date de vente, catégorie, sous-catégorie, marque, détail, prix, frais, coût, bénéfice, encaissé par, date d'achat, lieu d'achat) ; règlements (date, montant, de, à) ; listes (liste, nom, catégorie pour une sous-catégorie, masqué). Chaque ligne d'achat, d'article, de vente et de règlement finit par son identifiant, pour recouper les fichiers (tranche 8, à valider).
 62. **Sauvegarde** : `node outils/sauvegarde.js` sauvegarde le dev ; `node outils/sauvegarde.js --reel` sauvegarde l'instance réelle (adresse et clé secrète du réel dans `.env`, lignes `REEL_URL` et `REEL_CLE_SECRETE`). Un fichier JSON daté dans `sauvegardes/` (exclu de Git) avec toutes les tables, puis les chiffres clés à l'écran. Lecture seule : la sauvegarde n'écrit rien en base (tranche 8, à valider).
 63. **Restauration** : `node outils/restauration.js <sauvegarde.json>` écrit un fichier SQL qui **remplace** toutes les données (achats, articles, ventes, règlements, listes) par celles de la sauvegarde, en une seule fois : tout ou rien ; elle refuse si la base a des saisies plus récentes que la sauvegarde (option `--ecraser-recent` pour forcer, après une sauvegarde du moment). Une sauvegarde du réel ne se restaure jamais sur le dev. Les comptes ne sont pas restaurés : Lys et Léa sont retrouvées par leur prénom ; s'il manque un prénom, rien n'est touché. Sur le dev, `--appliquer-dev` l'applique ; sur le réel, le fichier se colle dans l'éditeur SQL de Supabase, avec l'administratrice (tranche 8, à valider).
 64. **Page « Comment installer »** : page à part (`installer.html`), ouverte par un lien sous le formulaire de connexion. En attendant les captures des vrais téléphones (le 2026-12-12), les images sont des schémas dessinés des boutons à toucher (tranche 8, à valider).
 65. **Brouillon et déconnexion** : « Se déconnecter » n'efface pas le brouillon en cours ; il reste rangé pour ce compte sur ce téléphone et revient à la prochaine connexion du même compte, jamais pour l'autre. Raison : chaque téléphone est personnel, et l'effacer ferait perdre une saisie non enregistrée (relecture de sécurité V1, S-3, à valider).
+66. **Prix par article** : facultatif, pour garder la saisie au pouce et les anciens articles (sans prix) ; le prix du lot reste la base des comptes 50/50 et du « dépensé » du Bilan, il devient la somme des articles dès qu'ils ont tous un prix (V1.1, à valider).
+67. **Prix du lot déjà saisi** : sur un lot « à trier » payé 30,00 €, ajouter des articles qui ont tous un prix (total 25,00 €) remplace le prix du lot par 25,00 € ; les comptes 50/50 suivent (V1.1, à valider).
+68. **Bandeau** : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnecter), sans texte, pour tenir sur une ligne à 360 px (V1.1, à valider).
+69. **Consommables** : une case dans « Nouvel achat » plutôt qu'un écran à part, car un consommable est un achat comme un autre (date, prix, payé par) : il entre ainsi tout seul dans les comptes, le Bilan, l'export et la sauvegarde. La case ne se change pas après l'enregistrement : un achat coché par erreur se supprime et se ressaisit (V1.1, à valider).
 26. **Compte des touchers (EG-5)** : un toucher = toucher un champ, un bouton ou un choix ; taper le prix au clavier compte pour un. Vente courante : toucher le champ prix, taper le prix, toucher « Enregistrer la vente », soit 3 touchers (tranche 2, à valider).
 
 ---

@@ -1796,3 +1796,130 @@ for (const nav of ['chromium', 'webkit']) {
 test('S-1 : aucun refus de la règle CSP pendant tous les parcours', { skip }, () => {
   assert.deepStrictEqual(refusCSP, []);
 });
+
+// ---------- V1.1 (demandes du 12/12/2026) ----------
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] EG-10 / choix 68 : bandeau du haut sur une ligne, boutons-icônes de 44 px nommés`, { skip }, async () => {
+    const { ctx, page: p } = await ouvrir(nav, lysCompte());
+    try {
+      const barre = await p.locator('#barre').boundingBox();
+      assert.ok(barre.height <= 60, `bandeau sur une ligne (hauteur ${barre.height})`);
+      for (const nom of ['Rafraîchir', 'Se déconnecter']) {
+        const b = p.getByRole('button', { name: nom, exact: true });
+        const r = await b.boundingBox();
+        assert.ok(r.width >= 44 && r.height >= 44, `${nom} : zone de 44 px (${r.width}×${r.height})`);
+        assert.strictEqual(await b.getAttribute('title'), nom, `${nom} : bulle d'aide`);
+        assert.strictEqual((await b.innerText()).trim().length <= 2, true, `${nom} : icône, pas de texte`);
+      }
+      assert.strictEqual(await p.locator('#prenom').innerText(), 'Lys');
+    } finally { await ctx.close(); }
+  });
+}
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-2.9 / US-2.10 / choix 66 : prix sur chaque ligne, prix payé calculé seul, prix d'un article modifiable`, { skip }, async () => {
+    const lieu = `Ressourcerie ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Quantité').fill('2');
+      assert.strictEqual(await l1.getByLabel('Prix de l\'article').getAttribute('inputmode'), 'decimal');
+      await l1.getByLabel('Prix de l\'article').fill('2,50');
+      const prix = p.getByLabel('Prix payé');
+      assert.strictEqual(net(await prix.inputValue()), '5,00', 'une ligne à prix : prix payé = 2 × 2,50');
+      assert.ok(await prix.evaluate((x) => x.readOnly), 'prix payé calculé : pas à taper');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l2 = p.locator('.ligne').nth(1);
+      await l2.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'une ligne sans prix : le prix payé se tape');
+      await l2.getByLabel('Prix de l\'article').fill('2');
+      assert.strictEqual(await prix.inputValue(), '7,00');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+
+      const ligne = p.locator('.achat', { hasText: lieu });
+      await ligne.waitFor();
+      assert.match(net(await ligne.innerText()), /7,00 €/);
+      await ligne.click();
+      await p.locator('.article .cout').first().waitFor();
+      assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['2,50 €', '2,50 €', '2,00 €']);
+
+      // US-2.10 : changer le prix du livre recalcule le lot.
+      await p.locator('.article', { hasText: 'Livres' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.strictEqual(await p.getByLabel('Prix de l\'article').inputValue(), '2,00');
+      await p.getByLabel('Prix de l\'article').fill('9');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), /coût 9,00 €/);
+      const [a] = (await appel(cfg, `/rest/v1/achats?select=prix_centimes&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' })).data;
+      assert.strictEqual(a.prix_centimes, 1400);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-2.10 / US-2.11 (CT-109 L2) : prix payé tapé avant les prix d'articles, repris dès qu'une ligne est sans prix ; dépassement refusé à l'écran`, { skip }, async () => {
+    const lieu = `Depassement ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      const prix = p.getByLabel('Prix payé');
+      await prix.fill('2');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Prix de l\'article').fill('3');
+      assert.strictEqual(net(await prix.inputValue()), '3,00', 'toutes les lignes à prix : somme');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.locator('.ligne').nth(1).getByLabel('Catégorie', { exact: true }).fill('Livres');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'une ligne sans prix : le prix payé se tape');
+      assert.strictEqual(await prix.inputValue(), '2', 'le prix tapé revient, pas la somme calculée');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByText('Les prix des articles dépassent le prix payé pour le lot').waitFor();
+      const r = await appel(cfg, `/rest/v1/achats?select=id&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' });
+      assert.deepStrictEqual(r.data, [], 'rien n\'est enregistré');
+    } finally { await ctx.close(); }
+  });
+}
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-14.1 / 14.3 / 14.5 / choix 69 : case « Consommables », lignes cachées et non envoyées, brouillon gardé, « consommables » dans la liste, pas d'ajout d'articles`, { skip }, async () => {
+    const lieu = `Action ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      const caseC = p.getByLabel('Consommables (scotch, cartons, stylos…)');
+      assert.strictEqual(await caseC.isChecked(), false, 'décochée au départ');
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('8,40');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      await p.getByLabel('Prix de l\'article').fill('3');
+      await caseC.check();
+      assert.strictEqual(await p.locator('.ligne').isVisible(), false, 'lignes cachées');
+      assert.strictEqual(await p.getByRole('button', { name: 'Ajouter une ligne' }).isVisible(), false);
+      const prix = p.getByLabel('Prix payé');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'prix payé à taper');
+      assert.strictEqual(await prix.inputValue(), '8,40', 'le prix tapé revient, pas la somme des lignes');
+      // US-14.5 : le brouillon garde la case.
+      await p.reload();
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      assert.strictEqual(await p.getByLabel('Consommables (scotch, cartons, stylos…)').isChecked(), true, 'case gardée');
+      assert.strictEqual(await p.locator('.ligne').isVisible(), false, 'lignes toujours cachées');
+      assert.strictEqual(await p.getByLabel('Prix payé').inputValue(), '8,40');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      const ligne = p.locator('.achat', { hasText: lieu });
+      await ligne.locator('.consommables').waitFor();
+      assert.strictEqual(await ligne.getByText('à trier').count(), 0);
+      const [a] = (await appel(cfg, `/rest/v1/achats_resume?select=consommable,nb_articles,prix_centimes&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' })).data;
+      assert.deepStrictEqual(a, { consommable: true, nb_articles: 0, prix_centimes: 840 }, 'lignes non envoyées');
+      await ligne.click();
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).waitFor();
+      assert.strictEqual(await p.getByRole('button', { name: 'Ajouter des articles' }).count(), 0, 'pas d\'ajout d\'articles');
+      assert.strictEqual(await p.getByText('à trier').count(), 0);
+    } finally { await ctx.close(); }
+  });
+}

@@ -58,6 +58,23 @@
     return lireCentimes(t, MESSAGES_PRIX);
   }
 
+  // Prix des lignes d'un achat (US-2.9, choix 66) : prix d'un article, facultatif (vide = null).
+  // total = somme prix × quantité quand toutes les lignes (au moins une) ont un prix et une quantité lisible, sinon null.
+  function prixDesLignes(lignes) {
+    const prix = [];
+    let total = lignes.length ? 0 : null;
+    for (const l of lignes) {
+      const t = String(l.prix == null ? '' : l.prix).trim();
+      if (t === '') { prix.push(null); total = null; continue; }
+      const lu = lireCentimes(t, MESSAGES_PRIX);
+      if (lu.erreur) return { erreur: `Prix de l'article : ${lu.erreur.charAt(0).toLowerCase()}${lu.erreur.slice(1)}` };
+      prix.push(lu.centimes);
+      const q = Number(String(l.quantite == null ? '' : l.quantite).trim() || NaN);
+      if (total !== null) total = Number.isInteger(q) && q >= 1 ? total + lu.centimes * q : null;
+    }
+    return { prix, total };
+  }
+
   // Frais d'une vente (DC-35) : vide = 0 €.
   function lireFrais(texte) {
     const t = String(texte == null ? '' : texte).trim();
@@ -524,8 +541,8 @@
   };
   function csvAchats(achats, profils) {
     const l = [...achats].sort(parCles('date_achat', 'cree_le', 'id')).map((a) => [dateCsv(a.date_achat), a.lieu, montantCsv(a.prix_centimes),
-      prenomDe(profils, a.paye_par), a.nb_articles, a.detail, prenomDe(profils, a.cree_par), dateCsv(jourLocal(a.cree_le)), a.id]);
-    return versCsv(['Date', 'Lieu', 'Prix payé', 'Payé par', "Nombre d'articles", 'Détail', 'Saisi par', 'Saisi le', 'Identifiant'], l);
+      prenomDe(profils, a.paye_par), a.nb_articles, a.consommable ? 'oui' : 'non', a.detail, prenomDe(profils, a.cree_par), dateCsv(jourLocal(a.cree_le)), a.id]);
+    return versCsv(['Date', 'Lieu', 'Prix payé', 'Payé par', "Nombre d'articles", 'Consommables', 'Détail', 'Saisi par', 'Saisi le', 'Identifiant'], l);
   }
   function csvArticles(articles, sorties, achats) {
     const sortie = new Map(sorties.map((s) => [s.article_id, s]));
@@ -566,7 +583,7 @@
     return versCsv(['Liste', 'Nom', 'Catégorie', 'Masqué'], l);
   }
 
-  const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
+  const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, prixDesLignes, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,

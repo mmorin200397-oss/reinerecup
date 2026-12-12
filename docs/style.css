@@ -45,18 +45,27 @@ button:disabled { opacity: 0.5; }
 input, select, textarea {
   width: 100%; padding: 8px 12px; border: 1px solid #c9b3bd; border-radius: 10px; background: #fff; color: var(--texte);
 }
+/* Prix payé calculé (somme des prix des articles, US-2.10) : lisible, mais visiblement pas à taper. */
+input[readonly] { background: #f4ecef; border-style: dashed; }
 .formulaire { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; text-align: left; }
 .formulaire label { display: flex; flex-direction: column; gap: 4px; font-size: 1rem; font-weight: 600; }
 .ligne { border: 1px solid #e3cfd8; border-radius: 12px; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
 .ligne legend { font-weight: 600; padding: 0 4px; }
 .erreur { color: #b00020; font-weight: 600; min-height: 1em; }
 .erreur:empty { display: none; }
-.barre {
-  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 16px; background: #fff; border-bottom: 1px solid #ecd9e1;
+/* Bandeau du haut (EG-10) : une ligne ; classe distincte des barres du Bilan (.barre). */
+.entete {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px;
+  padding: 2px 8px 2px 16px; background: #fff; border-bottom: 1px solid #ecd9e1;
 }
-.barre .titre { font-weight: 700; color: var(--accent); }
-.barre .prenom { flex: 1; font-size: 1rem; }
+.entete .titre { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.entete .prenom { flex: 1; min-width: 0; color: #7a6470; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entete .prenom:not(:empty)::before { content: "· "; }
+.entete button.icone {
+  background: none; border: none; color: var(--accent); padding: 0; width: 44px; height: 44px;
+  font-size: 1.4rem; line-height: 1; border-radius: 50%;
+}
+.entete button.icone:active { background: #fbe3ec; }
 .liste { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .achat {
   width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left;
@@ -65,6 +74,9 @@ input, select, textarea {
 .achat .haut, .achat .bas { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
 .achat .prix { font-weight: 700; }
 .a-trier { color: #8a5a00; font-weight: 700; }
+.consommables { color: #5a5a5a; font-style: italic; }
+.formulaire label.case { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+.formulaire label.case input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
 .article button {
   width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
   background: #fff; color: var(--texte); border: 1px solid #ecd9e1; border-radius: 10px; padding: 10px 12px; font-weight: 400;

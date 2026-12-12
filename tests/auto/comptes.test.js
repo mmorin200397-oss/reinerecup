@@ -244,8 +244,11 @@ test('RD-7 : même id avec un autre contenu refusé ; même id envoyé deux fois
 test('RD-1 : suppression et enregistrement en même temps ; si les deux passent, la dette finale est celle du règlement supprimé', { skip }, async () => {
   for (let essai = 0; essai < 20; essai += 1) {
     const { p: vieux } = await reglerLaDette(lys); // quittes
+    const tq = await totaux();
     await achatPayePar(lys, 2500);
     const t0 = await totaux();
+    // Un autre test a écrit entre le règlement et t0 (ex. prix d'un lot recalculé) : la dette attendue ne vaut plus.
+    if (dette(tq) || mouvements(t0) !== mouvements(tq.map((x) => (x.profil === lys.id ? { ...x, paye_centimes: x.paye_centimes + 2500 } : x)))) continue;
     const d = dette(t0);
     if (!d) continue;
     const q = { id: id(), de: d.de, a: d.a, montant_centimes: d.centimes };
