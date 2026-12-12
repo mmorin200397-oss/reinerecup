@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const L = require('../../outils/sauvegarde-lib.js');
-const { configDev } = require('../supabase-dev.js');
+const { configDev, appel } = require('../supabase-dev.js');
 
 const LYS = '00000000-0000-4000-8000-00000000000a', LEA = '00000000-0000-4000-8000-00000000000b';
 function jeu() {
@@ -98,6 +98,15 @@ test('US-13.2 / relecture M1 : le SQL vérifie la base où il tourne (dev seul p
   assert.match(reel, /if to_regproc\('public\.dev_executer_sql'\) is not null then raise exception 'Sauvegarde du réel : refusée sur le projet de dev'/);
 });
 
+test('US-13.2 / S-2 : le SQL exige d\'abord le marqueur de la base (table instance), avant toute autre garde', () => {
+  const avant = (sql) => sql.slice(sql.indexOf('\nbegin'), sql.indexOf('delete from'));
+  const dev = avant(L.sqlRestauration(jeu(), { alea: tirage(), ecraserRecent: true }));
+  const reel = avant(L.sqlRestauration({ ...jeu(), instance: 'reel' }, { alea: tirage(), ecraserRecent: true }));
+  assert.match(dev, /^\nbegin\n  if not exists \(select 1 from public\.instance where nature = 'dev'\) then raise exception 'Cette base n''est pas marquée « dev » : restauration refusée, rien n''a changé'; end if;/);
+  assert.match(reel, /^\nbegin\n  if not exists \(select 1 from public\.instance where nature = 'reel'\) then raise exception 'Cette base n''est pas marquée « reel » : restauration refusée, rien n''a changé'; end if;/);
+  assert.match(dev, /dev_executer_sql/, 'l\'ancienne garde reste en plus');
+});
+
 test('US-13.2 / relecture m1 : la garde voit aussi une liste ajoutée après la sauvegarde', () => {
   const garde = L.sqlRestauration(jeu(), { alea: tirage() });
   assert.ok(garde.includes('exists (select 1 from public.categories where id > 1)'));
@@ -186,4 +195,15 @@ test('US-13.2 / DC-94 / RD-6 : sauvegarde du dev lue en entier, chaque table au 
   assert.ok(s.tables.profils.some((p) => p.prenom === 'Lys'));
   assert.ok(s.tables.categories.length > 0);
   assert.doesNotThrow(() => L.sqlRestauration(s));
+});
+
+// S-2 (relecture de sécurité V1) : la base de dev porte le marqueur « dev » ; un SQL fait pour le réel s'y arrête dès sa
+// première ligne, sur le marqueur. Le bloc do lève avant toute écriture : rien ne change, même avec d'autres tests en cours.
+test('S-2 : la base de dev est marquée « dev » ; le SQL d\'une sauvegarde du réel y est refusé par le marqueur', { skip: cfg.raison ? `ignoré : ${cfg.raison}` : false }, async () => {
+  const exec = (requete) => appel(cfg, '/rest/v1/rpc/dev_executer_sql', { qui: 'secret', methode: 'POST', corps: { requete } });
+  const lu = await exec("do $m$ begin if not exists (select 1 from public.instance where nature = 'dev') then raise exception 'pas de marqueur dev'; end if; end $m$;");
+  assert.ok(lu.status < 300, `marqueur « dev » absent : ${lu.status} ${JSON.stringify(lu.data)}`);
+  const r = await exec(L.sqlRestauration({ ...jeu(), instance: 'reel' }, { ecraserRecent: true }));
+  assert.ok(r.status >= 300, 'le SQL du réel ne doit jamais passer sur le dev');
+  assert.match(JSON.stringify(r.data), /pas marquée « reel »/);
 });

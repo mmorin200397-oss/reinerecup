@@ -123,7 +123,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-12.6 | Saisonnalité : nombre de ventes et bénéfice par mo… | moyenne | CT-79 | 2 : calculs, parcours | complète |
 | US-12.7 | Une statistique sans assez de données (moins de 3… | moyenne | CT-80 | 2 : calculs, parcours | complète |
 | US-13.1 | Un bouton « Exporter » produit des fichiers CSV (a… | moyenne | CT-81, CT-82, CT-84, CT-85, CT-86 | 13 : calculs, parcours | complète |
-| US-13.2 | Un script lancé sur un PC fait une sauvegarde daté… | haute | CT-87, CT-88, CT-89 | 16 : sauvegarde | complète |
+| US-13.2 | Un script lancé sur un PC fait une sauvegarde daté… | haute | CT-87, CT-88, CT-89 | 17 : sauvegarde | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
 | EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 13 : calculs, comptes, listes, parcours, securite | complète |

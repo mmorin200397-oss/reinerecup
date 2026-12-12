@@ -799,3 +799,14 @@ test('US-5.1 : corriger un achat sans date ou sans prix donne un message clair, 
   }
   assert.strictEqual((await lire('secret', `achats?select=prix_centimes&id=eq.${a.id}`)).data[0].prix_centimes, 1000);
 });
+
+// S-2 : le marqueur de l'instance ne se lit ni ne s'écrit par l'API, pas même par un membre (seule la clé secrète le voit).
+test('S-2 : table instance : anonyme, intrus et membre lisent zéro ligne et ne peuvent rien y écrire', { skip }, async () => {
+  for (const [qui, jeton] of [['anonyme', 'anonyme'], ['intrus', intrus.jeton], ['membre', lys.jeton]]) {
+    zeroLigne(await lire(jeton, 'instance?select=*'), `${qui} lit instance`);
+    const w = await appel(cfg, '/rest/v1/instance', { qui: jeton, methode: 'POST', corps: { nature: 'reel' } });
+    assert.ok(refuse(w), `${qui} écrit dans instance : ${w.status}`);
+  }
+  const s = await lire('secret', 'instance?select=nature');
+  assert.deepStrictEqual(s.data, [{ nature: 'dev' }], 'le dev porte une seule ligne, « dev »');
+});

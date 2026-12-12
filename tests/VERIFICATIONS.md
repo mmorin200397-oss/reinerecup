@@ -112,4 +112,7 @@
   - S-2 : la garde « bonne base » de la restauration repose sur la présence de `dev_executer_sql` ; si ce fichier de dev était collé sur le réel, la garde s'inverserait.
   - S-3 : le brouillon en cours reste dans le téléphone après « Se déconnecter ».
 - Non couvert : réglages réels du tableau de bord Supabase, corps complet de chaque fonction SQL, `installer.html`, bibliothèque `vendor/`.
-- Traitement : en attente de décision.
+- Traitement (2026-12-12, réponses recommandées prises pendant la mission de nuit) :
+  - S-1 : règle CSP sur `index.html` et `installer.html`, sans exception « unsafe » ; largeur des barres du Bilan posée par le JS. Commits `44d9406` et `d1636e1`. Preuve : test S-1 (règle présente, script injecté bloqué, détecteur de refus vérifié) et zéro refus pendant tous les parcours, Chromium et WebKit.
+  - S-2 : marqueur `instance` (DC-96) exigé en tête du SQL de restauration ; posé sur le dev, la pose sur le réel est une étape de la mise en service. Preuve : `sauvegarde.test.js` (garde en tête ; SQL du réel refusé sur le dev par le marqueur) et `securite.test.js` (table illisible et non modifiable par anonyme, intrus et membre).
+  - S-3 : choix 65 de la spec, le brouillon survit à « Se déconnecter » (commit `861e83e`). Preuve : test CD-65, vu rouge en effaçant exprès le brouillon à la déconnexion (commit `46eba62`).

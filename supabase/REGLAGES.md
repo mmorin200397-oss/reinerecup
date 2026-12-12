@@ -16,3 +16,5 @@ Ordre pour un nouveau projet : couper inscription et anonymes, exécuter `001_sc
 Note : les projets récents ne donnent aucun droit par défaut sur les nouvelles tables ; `001_schema.sql` les donne explicitement (DC-25).
 **Avant `003_sorties.sql` sur un projet qui a déjà des achats** (DC-32) : lister les achats datés dans le futur, qui deviendraient invendables, et les corriger avec l'administratrice avant la migration :
 `select id, date_achat, lieu from public.achats where date_achat > current_date + 1;` (résultat attendu : aucune ligne).
+
+**Marqueur de l'instance (S-2, DC-96)** : `009_instance.sql` crée la table sans valeur. Dev : `supabase/dev/001_marqueur_dev_DEV_SEULEMENT.sql` (appliqué le 2026-12-12). Réel, à la mise en service seulement, après `009_instance.sql` : `insert into public.instance (nature) values ('reel');` puis `select nature from public.instance;` (attendu : une ligne, `reel`). Sans ce marqueur, toute restauration sur le réel est refusée.

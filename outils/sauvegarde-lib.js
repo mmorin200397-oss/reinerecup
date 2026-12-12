@@ -75,7 +75,9 @@ function sqlRestauration(s, { alea = aleaParDefaut, ecraserRecent = false } = {}
   l.push('  manque text;');
   l.push('  inconnues text;');
   l.push('begin');
-  // Bonne base (relecture M1) : seul le projet de dev porte dev_executer_sql ; le SQL collé ailleurs s'arrête avant tout.
+  // Bonne base (S-2, DC-96) : la base doit porter le marqueur de la sauvegarde ; sans marqueur, ou un autre, tout s'arrête.
+  l.push(`  if not exists (select 1 from public.instance where nature = '${s.instance}') then raise exception 'Cette base n''est pas marquée « ${s.instance} » : restauration refusée, rien n''a changé'; end if;`);
+  // Bonne base (relecture M1, gardée en plus) : seul le projet de dev porte dev_executer_sql ; le SQL collé ailleurs s'arrête avant tout.
   l.push(s.instance === 'dev'
     ? "  if to_regproc('public.dev_executer_sql') is null then raise exception 'Sauvegarde du dev : refusée hors du projet de dev'; end if;"
     : "  if to_regproc('public.dev_executer_sql') is not null then raise exception 'Sauvegarde du réel : refusée sur le projet de dev'; end if;");
