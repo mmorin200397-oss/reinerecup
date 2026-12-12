@@ -18,3 +18,8 @@ Quelques questions pour finir de régler l'appli « Les Reines de la Récup ». 
 11. Pour vendre : un seul champ « Frais » (commission de la plateforme et envoi additionnés). Préférez-vous deux champs séparés ?
 12. Un article donné, perdu ou gardé sort du stock sans demander « Tu es sûre ? » (on pourra annuler plus tard). Ça vous va ?
 13. Une date d'achat ou de vente ne peut pas être dans le futur. Vous arrive-t-il de saisir à l'avance ?
+
+## Consommables (V1.1, l'appli fait déjà comme indiqué ; dites si ça ne vous va pas)
+
+14. Une case « Consommables » dans « Nouvel achat » sert au scotch, aux cartons, aux stylos. Une fois l'achat enregistré, la case ne se change plus : un achat coché par erreur se supprime et se ressaisit. Ça vous va ?
+15. Le lieu d'un achat de consommables (par exemple « Action ») est proposé ensuite dans la liste des lieux, comme pour un lot. Ça vous va ?
