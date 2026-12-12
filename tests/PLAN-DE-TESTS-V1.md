@@ -107,6 +107,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-7.4 | Un écran « Listes » permet d'ajouter, renommer et… | haute | CT-48, CT-51 | 7 : listes, parcours | complète |
 | US-7.5 | Deux noms qui ne diffèrent que par les majuscules… | moyenne | CT-49, CT-50 | 5 : calculs, listes, securite | complète |
 | US-7.6 | Supprimer une catégorie (V1.2, demande du 12/12/20… | haute | CT-116 | 9 : parcours, supprimer-categorie | complète |
+| US-7.7 | Supprimer une sous-catégorie (V1.2, demande du 13/… | haute | CT-120 | 7 : parcours, supprimer-sous-categorie | complète |
 | US-8.1 | Solde d'une personne = ce qu'elle a payé (achats,… | haute | CT-54, CT-55 | 4 : calculs, comptes, parcours | complète |
 | US-8.2 | L'écran « Comptes entre nous » affiche une seule p… | haute | CT-54, CT-57 | 3 : calculs, parcours | complète |
 | US-8.3 | Le bouton « On a fait les comptes » enregistre un… | haute | CT-56, CT-59 | 3 : calculs, comptes, parcours | complète |
@@ -141,14 +142,20 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-15.5 | Supprimer un article, ou l'achat qui le contient,… | moyenne | CT-119 | 2 : parcours, photos | complète |
 | US-15.6 | Un envoi raté affiche « Photo non enregistrée, rée… | moyenne | CT-119 | 2 : parcours | complète |
 | US-15.7 | Les photos ne sont pas dans l'export CSV ni dans l… | basse | CT-119 |  | complète |
+| US-16.1 | Sur chaque écran de saisie (nouvel achat, ajout d'… | moyenne | CT-121 | 2 : parcours | complète |
+| US-16.2 | « Annuler » sur une saisie où rien n'a été tapé fe… | haute | CT-121 | 1 : parcours | complète |
+| US-16.3 | Pendant un nouvel achat, un ajout d'articles ou un… | haute | CT-122 | 1 : parcours | complète |
+| US-16.4 | « Reprendre » rouvre la saisie exactement comme el… | haute | CT-122 | 1 : parcours | complète |
+| US-16.5 | Pendant une correction (pas de brouillon, choix 31… | moyenne | CT-122 | 1 : parcours | complète |
+| US-16.6 | Une seule saisie en cours à la fois : tant qu'un b… | moyenne | CT-122 | 1 : parcours | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
-| EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 14 : calculs, comptes, listes, parcours, securite, supprimer-categorie | complète |
+| EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 15 : calculs, comptes, listes, parcours, securite, supprimer-categorie, supprimer-sous-categorie | complète |
 | EG-4 | Appareils : Chrome sur Redmi Note 13 Pro et Safari… | moyenne | CT-97, CT-98 | manuel : téléphones réels (Chrome Android, Safari iPhone) | partielle |
 | EG-5 | Ergonomie au pouce : zones touchables d'au moins 4… | moyenne | CT-99, CT-100 | 7 : parcours | partielle |
 | EG-6 | Accessibilité : pas d'exigence au-delà d'EG-5 et d… | basse | CT-101 | 5 : parcours | complète |
 | EG-7 | Échanges : export CSV (US-13). Pas d'import en V1. | basse | CT-82, CT-84, CT-102 | manuel : ouverture réelle dans Excel | complète |
-| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 12 : comptes, listes, photos, securite, supprimer-categorie | partielle |
+| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 13 : comptes, listes, photos, securite, supprimer-categorie, supprimer-sous-categorie | partielle |
 | EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | 1 : photos | partielle |
 | EG-10 | Bandeau du haut (V1.1) : une seule ligne, discrète… | basse | CT-111 | 1 : parcours | complète |
 | CD-1 | Appli web installable (PWA) : un seul code pour An… | moyenne | CT-1, CT-2 | manuel : installation sur téléphones réels | complète |
@@ -224,6 +231,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-71 | Suppression d'une catégorie : refusée tant qu'un a… | haute | CT-116 | 4 : parcours, supprimer-categorie | complète |
 | CD-72 | Photo ajoutée depuis la fiche : une photo par arti… | moyenne | CT-119 |  | complète |
 | CD-73 | Photos hors sauvegarde : la sauvegarde JSON et l'e… | basse | CT-119 |  | complète |
+| CD-74 | Suppression d'une sous-catégorie : même règle que… | haute | CT-120 | 5 : parcours, supprimer-sous-categorie | complète |
+| CD-75 | Place d'« Annuler » : en haut à gauche de l'écran… | moyenne | CT-121, CT-122 |  | complète |
 
 ## 6. Cas de test
 
@@ -286,3 +295,5 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-12 | V1.2 | Emplacement (US-2.12, choix 70 : CT-115). Suppression d'une catégorie (US-7.6, choix 71) et photo (US-15, choix 72 et 73) : lignes ajoutées sans cas, en attendant leur code. Dans la spec, la suppression est placée après la règle des doublons pour garder US-7.5. Choix 68 : icônes dessinées. |
 | 2026-12-12 | V1.2 | Suppression d'une catégorie (US-7.6, choix 71 : CT-116) ; CT-51 masque la catégorie par la base (l'écran ne le fait plus). |
 | 2026-12-12 | V1.2 | Photo d'un article (US-15, choix 72 et 73 : CT-117 à CT-119). |
+| 2026-12-13 | V1.2 | Suppression d'une sous-catégorie (US-7.7, choix 74 : CT-120) ; plus de liste « Masqués » pour les sous-catégories. |
+| 2026-12-13 | V1.2 | Quitter une saisie sans la perdre (US-16, choix 75 : CT-121, CT-122). |
