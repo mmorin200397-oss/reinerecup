@@ -145,7 +145,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-10 | Stock qui dort : seuil de 90 jours par défaut. | basse | CT-75 |  | complète |
 | CD-11 | Mot de passe : connexion par mail + mot de passe (… | moyenne | CT-6 |  | complète |
 | CD-12 | Quantité : 1 à 100 articles identiques par ligne d… | moyenne | CT-17 |  | complète |
-| CD-13 | Longueur des textes : 200 caractères pour un nom d… | moyenne | CT-14, CT-17, CT-53 | 1 : listes | complète |
+| CD-13 | Longueur des textes : 200 caractères pour un nom d… | moyenne | CT-14, CT-17, CT-53 | 3 : calculs, listes, parcours | complète |
 | CD-14 | Noms de liste et lieux : espaces en trop et apostr… | moyenne | CT-13, CT-22, CT-49, CT-52, CT-91 | 1 : listes | complète |
 | CD-15 | Liste des achats : les 50 plus récents, puis « Voi… | basse | CT-34 |  | complète |
 | CD-16 | Prix tapé : un prix de 0 € est accepté (objet donn… | haute | CT-14 |  | complète |

@@ -65,6 +65,18 @@
     return lireCentimes(t, MESSAGES_FRAIS);
   }
 
+  // Texte trop long : refusé avec un message, jamais coupé en silence (choix 13, ANO-2 de la recette V1).
+  // Compté en caractères comme char_length() de la base (un émoji vaut un), sur le texte sans espaces autour ;
+  // nom : espaces répétés comptés pour un, comme le nettoyage des noms de liste en base (DC-13).
+  function messageLongueur(libelle, texte, max, nom) {
+    let t = String(texte == null ? '' : texte).trim();
+    if (nom) t = t.replace(/\s+/g, ' ');
+    const n = [...t].length;
+    if (n <= max) return '';
+    const milliers = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return `${libelle} ne peut pas dépasser ${milliers(max)} caractères (il en a ${milliers(n)})`;
+  }
+
   function formatMontant(centimes) {
     if (centimes < 0) return '-' + formatMontant(-centimes);
     const euros = Math.floor(centimes / 100);
@@ -235,10 +247,16 @@
     const p = (profils || []).find((x) => x.id === id);
     return p ? p.prenom : '?';
   }
-  // « Saisi par Lys le 11/12/2026 · modifié par Léa le 12/12/2026 » (US-2.8, US-5.5).
+  // « le 11/12/2026 à 9 h 05 », à l'heure du téléphone (US-2.8, ANO-1 de la recette V1).
+  function dateHeure(horodatage) {
+    const d = new Date(horodatage);
+    if (!horodatage || Number.isNaN(d.getTime())) return '';
+    return `${formatDate(jourLocal(horodatage))} à ${d.getHours()} h ${deux(d.getMinutes())}`;
+  }
+  // « Saisi par Lys le 11/12/2026 à 11 h 00 · modifié par Léa le 12/12/2026 à 9 h 00 » (US-2.8, US-5.5).
   function texteQui(profils, l) {
-    let t = `Saisi par ${prenomDe(profils, l.cree_par)} le ${formatDate(jourLocal(l.cree_le))}`;
-    if (l.modifie_par && l.modifie_le) t += ` · modifié par ${prenomDe(profils, l.modifie_par)} le ${formatDate(jourLocal(l.modifie_le))}`;
+    let t = `Saisi par ${prenomDe(profils, l.cree_par)} le ${dateHeure(l.cree_le)}`;
+    if (l.modifie_par && l.modifie_le) t += ` · modifié par ${prenomDe(profils, l.modifie_par)} le ${dateHeure(l.modifie_le)}`;
     return t;
   }
   // Confirmations de suppression : elles disent ce qui sera supprimé (US-5.2, US-5.3).
@@ -261,12 +279,13 @@
     if (sortie.motif === 'vendu') return 'Annuler la vente de cet article ? Il revient en stock.';
     return `Annuler la sortie (${libelleMotif(sortie.motif)}) de cet article ? Il revient en stock.`;
   }
-  // État d'un article dans sa fiche.
-  function texteSortie(s, profils) {
+  // État d'un article dans sa fiche ; vendu, le bénéfice suit le coût actuel de l'article (US-3.3, CD-24, ANO-4 de la recette V1).
+  function texteSortie(s, profils, cout) {
     if (!s) return 'En stock';
     const quand = `le ${formatDate(s.date_sortie)}`;
     if (s.motif === 'vendu') {
-      return `Vendu ${quand} : ${formatMontant(s.prix_centimes)} − ${formatMontant(s.frais_centimes)} de frais, encaissé par ${prenomDe(profils, s.encaisse_par)}`;
+      const t = `Vendu ${quand} : ${formatMontant(s.prix_centimes)} − ${formatMontant(s.frais_centimes)} de frais, encaissé par ${prenomDe(profils, s.encaisse_par)}`;
+      return cout == null ? t : `${t} · bénéfice ${formatMontant(benefice(s.prix_centimes, s.frais_centimes, cout))}`;
     }
     const m = libelleMotif(s.motif);
     return `${m.charAt(0).toUpperCase()}${m.slice(1)} ${quand}`;
@@ -547,7 +566,7 @@
     return versCsv(['Liste', 'Nom', 'Catégorie', 'Masqué'], l);
   }
 
-  const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
+  const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
