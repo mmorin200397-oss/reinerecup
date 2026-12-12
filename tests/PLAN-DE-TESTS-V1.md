@@ -142,6 +142,12 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-15.5 | Supprimer un article, ou l'achat qui le contient,… | moyenne | CT-119 | 2 : parcours, photos | complète |
 | US-15.6 | Un envoi raté affiche « Photo non enregistrée, rée… | moyenne | CT-119 | 2 : parcours | complète |
 | US-15.7 | Les photos ne sont pas dans l'export CSV ni dans l… | basse | CT-119 |  | complète |
+| US-16.1 | Sur chaque écran de saisie (nouvel achat, ajout d'… | moyenne | CT-121 | 2 : parcours | complète |
+| US-16.2 | « Annuler » sur une saisie où rien n'a été tapé fe… | haute | CT-121 | 1 : parcours | complète |
+| US-16.3 | Pendant un nouvel achat, un ajout d'articles ou un… | haute | CT-122 | 1 : parcours | complète |
+| US-16.4 | « Reprendre » rouvre la saisie exactement comme el… | haute | CT-122 | 1 : parcours | complète |
+| US-16.5 | Pendant une correction (pas de brouillon, choix 31… | moyenne | CT-122 | 1 : parcours | complète |
+| US-16.6 | Une seule saisie en cours à la fois : tant qu'un b… | moyenne | CT-122 | 1 : parcours | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
 | EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 15 : calculs, comptes, listes, parcours, securite, supprimer-categorie, supprimer-sous-categorie | complète |
@@ -226,6 +232,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-72 | Photo ajoutée depuis la fiche : une photo par arti… | moyenne | CT-119 |  | complète |
 | CD-73 | Photos hors sauvegarde : la sauvegarde JSON et l'e… | basse | CT-119 |  | complète |
 | CD-74 | Suppression d'une sous-catégorie : même règle que… | haute | CT-120 | 5 : parcours, supprimer-sous-categorie | complète |
+| CD-75 | Place d'« Annuler » : en haut à gauche de l'écran… | moyenne | CT-121, CT-122 |  | complète |
 
 ## 6. Cas de test
 
@@ -289,3 +296,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-12 | V1.2 | Suppression d'une catégorie (US-7.6, choix 71 : CT-116) ; CT-51 masque la catégorie par la base (l'écran ne le fait plus). |
 | 2026-12-12 | V1.2 | Photo d'un article (US-15, choix 72 et 73 : CT-117 à CT-119). |
 | 2026-12-13 | V1.2 | Suppression d'une sous-catégorie (US-7.7, choix 74 : CT-120) ; plus de liste « Masqués » pour les sous-catégories. |
+| 2026-12-13 | V1.2 | Quitter une saisie sans la perdre (US-16, choix 75 : CT-121, CT-122). |

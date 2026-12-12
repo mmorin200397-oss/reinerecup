@@ -34,6 +34,7 @@
   function montrerBarre(oui) {
     barre.hidden = !oui;
     onglets.hidden = !oui;
+    if (!oui) bandeauSaisie.hidden = true;
   }
   function majOnglets() {
     onglets.querySelectorAll('button').forEach((b) => {
@@ -43,7 +44,14 @@
   }
   // Chaque changement d'écran incrémente gen : un chargement qui revient après ne réaffiche rien (DC-19).
   let gen = 0;
-  function changerVue(v) { etat.vue = v; return ++gen; }
+  // Saisie en cours (US-16, DC-108) : changée si l'utilisatrice a tapé ou choisi quelque chose ; avec brouillon si l'écran en écrit un.
+  function changerVue(v) {
+    etat.vue = v;
+    etat.saisieModifiee = false;
+    etat.saisieAvecBrouillon = false;
+    majBandeauSaisie();
+    return ++gen;
+  }
 
   // ---------- Messages d'erreur ----------
   function estReseau(err) {
@@ -151,9 +159,54 @@
     });
   }
 
+  // ---------- Saisie en cours : bandeau « Reprendre », « Annuler » confirmé, une seule saisie à la fois (US-16, DC-108) ----------
+  const bandeauSaisie = document.getElementById('bandeau-saisie');
+  function majBandeauSaisie() {
+    const b = etat.vue !== 'saisie' && !onglets.hidden ? brouillonEnAttente() : null;
+    bandeauSaisie.hidden = !b;
+    if (!b) { bandeauSaisie.innerHTML = ''; return; }
+    bandeauSaisie.innerHTML = '<span>Saisie en cours</span><button type="button" class="principal" id="btn-reprendre">Reprendre</button>';
+    document.getElementById('btn-reprendre').addEventListener('click', () => {
+      const x = brouillonEnAttente();
+      if (x) reprendreBrouillon(x).catch((err) => afficherMessage(messageErreur(err))); else majBandeauSaisie();
+    });
+  }
+  const saisieModifiee = () => etat.vue === 'saisie' && (etat.saisieModifiee || (etat.saisieAvecBrouillon && Boolean(brouillonEnAttente())));
+  const noterModif = () => { if (etat.vue === 'saisie') etat.saisieModifiee = true; };
+  ecran.addEventListener('input', noterModif);
+  ecran.addEventListener('change', noterModif);
+  // « Annuler » d'une saisie : question seulement si quelque chose a été tapé ; « Abandonner » rejoue le clic (efface brouillon et écran).
+  let annulerConfirme = false;
+  ecran.addEventListener('click', (ev) => {
+    const b = ev.target.closest('#btn-annuler');
+    if (!b || etat.vue !== 'saisie') return;
+    if (annulerConfirme) { annulerConfirme = false; return; }
+    if (!saisieModifiee()) return;
+    ev.stopImmediatePropagation();
+    confirmer('Abandonner la saisie ?', 'Abandonner', () => {
+      document.getElementById('confirmation').remove();
+      annulerConfirme = true;
+      b.click();
+    });
+  }, true);
+  // Nouvelle saisie alors qu'un brouillon attend : le reprendre, ou l'effacer et commencer (suite).
+  function proposerReprise(b, suite) {
+    confirmer('Une saisie est déjà en cours : la reprendre ?', 'Reprendre', () => {
+      document.getElementById('confirmation').remove();
+      return reprendreBrouillon(b).catch((err) => afficherMessage(messageErreur(err)));
+    }, { non: 'Abandonner et commencer', classe: 'principal', siNon: () => {
+      if (etat.moi) C.effacerBrouillon(stockage, etat.moi.id);
+      majBandeauSaisie();
+      suite();
+    } });
+  }
+  // En-tête d'un écran de saisie : « Annuler » en haut à gauche, à côté du titre (choix 75).
+  const enteteSaisie = (titre) => `<div class="entete-saisie"><button type="button" id="btn-annuler" class="secondaire">Annuler</button><h2>${e(titre)}</h2></div>`;
+
   // ---------- Confirmation dans la page, jamais window.confirm (DC-42) ----------
   // action() rend un message à afficher si elle échoue ; sinon elle a déjà changé d'écran.
-  function confirmer(texte, oui, action) {
+  // options : non (texte du second bouton, « Non » par défaut), siNon (action du second bouton), classe (du premier).
+  function confirmer(texte, oui, action, options = {}) {
     const ancienne = document.getElementById('confirmation');
     if (ancienne) ancienne.remove();
     const zone = document.createElement('div');
@@ -162,13 +215,13 @@
     zone.setAttribute('role', 'alertdialog');
     zone.setAttribute('aria-labelledby', 'conf-texte');
     zone.innerHTML = `<p id="conf-texte">${e(texte)}</p>
-      <div class="actions"><button type="button" class="danger" id="conf-oui">${e(oui)}</button>
-      <button type="button" class="secondaire" id="conf-non">Non</button></div>`;
+      <div class="actions"><button type="button" class="${e(options.classe || 'danger')}" id="conf-oui">${e(oui)}</button>
+      <button type="button" class="secondaire" id="conf-non">${e(options.non || 'Non')}</button></div>`;
     ecran.prepend(zone);
     const zoneMsg = () => document.getElementById('msg') || document.getElementById('stock-msg');
     if (zoneMsg()) zoneMsg().textContent = '';
     const boutons = zone.querySelectorAll('button');
-    zone.querySelector('#conf-non').addEventListener('click', () => zone.remove());
+    zone.querySelector('#conf-non').addEventListener('click', () => { zone.remove(); if (options.siNon) options.siNon(); });
     zone.querySelector('#conf-oui').addEventListener('click', async () => {
       boutons.forEach((b) => { b.disabled = true; });
       const erreur = await action();
@@ -338,10 +391,28 @@
 
   // ---------- Onglets (DC-34) ----------
   function changerOnglet(nom) {
-    if (etat.vue === 'saisie') {
+    if (etat.vue === 'saisie' && etat.gestion.renomme) { // renommage ouvert dans « Listes » : onglet bloqué comme avant (DC-19)
       const msg = document.getElementById('msg');
       if (msg) msg.textContent = 'Enregistre ou annule d\'abord';
       return;
+    }
+    if (etat.vue === 'saisie') {
+      const annuler = document.getElementById('btn-annuler');
+      if (annuler && annuler.disabled) { // enregistrement en cours : sa réponse changera d'écran
+        const msg = document.getElementById('msg');
+        if (msg) msg.textContent = 'Enregistrement en cours, patiente';
+        return;
+      }
+      // Correction changée : pas de brouillon, on demande (US-16.5). Sinon le brouillon reste et le bandeau s'affiche.
+      if (!etat.saisieAvecBrouillon && saisieModifiee()) {
+        confirmer('Abandonner la correction ?', 'Abandonner', () => {
+          document.getElementById('confirmation').remove();
+          etat.saisieModifiee = false;
+          changerOnglet(nom);
+        });
+        return;
+      }
+      changerVue('quitte');
     }
     etat.onglet = nom;
     etat.stock.bandeau = ''; // le bandeau se vide au changement d'onglet
@@ -704,7 +775,7 @@
       if (x.id === g.renomme) {
         return `<li class="element"><form id="f-renommer" class="formulaire" novalidate>
           <label>Renommer en<input name="nom" autocomplete="off" value="${e(x.nom)}"></label>
-          <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
+          <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler-renommer">Annuler</button></div>
         </form></li>`;
       }
       // Catégorie et sous-catégorie : « Supprimer » à la place de « Masquer » (US-7.6, US-7.7) ; les marques gardent « Masquer ».
@@ -797,7 +868,7 @@
         if (long) { msg.textContent = long; return; }
         agir('renommer_element', { p_liste: g.liste, p_id: g.renomme, p_nom: fr.nom.value });
       });
-      document.getElementById('btn-annuler').addEventListener('click', () => { g.renomme = null; etat.vue = 'listes'; dessinerListes(); });
+      document.getElementById('btn-annuler-renommer').addEventListener('click', () => { g.renomme = null; etat.vue = 'listes'; dessinerListes(); });
     }
   }
 
@@ -910,8 +981,9 @@
   // sortie : la vente ou sortie à corriger, depuis la fiche (tranche 3) ; absente, nouvelle vente depuis le stock.
   // brouillon : vente reprise à l'ouverture de l'appli (DC-44), même id.
   function afficherVente(a, sortie, brouillon) {
-    if (!sortie && !brouillon) { const ex = brouillonEnAttente(); if (ex) return void reprendreBrouillon(ex).catch((x) => afficherMessage(messageErreur(x))); } // RD-2
+    if (!sortie && !brouillon) { const ex = brouillonEnAttente(); if (ex) return void proposerReprise(ex, () => afficherVente(a)); } // RD-2, US-16.6
     changerVue('saisie'); // même garde que la saisie d'achat : ni rechargement ni « Rafraîchir » n'effacent la saisie
+    etat.saisieAvecBrouillon = !sortie;
     if (!sortie) { etat.stock.bandeau = ''; etat.stock.derniereSortie = null; }
     // tiré à l'ouverture, gardé jusqu'au succès, même si le motif change (DC-30)
     const idEnvoi = sortie ? sortie.id : brouillon ? brouillon.id : C.nouvelId();
@@ -924,7 +996,7 @@
     const encaisse = sortie && sortie.encaisse_par ? sortie.encaisse_par : etat.moi.id;
     ecran.innerHTML = `
       <form id="f-vente" class="formulaire" novalidate>
-        <h2>${sortie ? 'Modifier la vente' : 'Vendre ou sortir'}</h2>
+        ${enteteSaisie(sortie ? 'Modifier la vente' : 'Vendre ou sortir')}
         <div class="rappel">
           <p><strong>${e(nomArticle(a))}</strong></p>
           ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
@@ -944,7 +1016,6 @@
         <p class="erreur" role="alert" id="msg"></p>
         <button type="button" id="btn-retour-stock" class="secondaire" hidden>Retour au stock</button>
         <button type="submit" class="principal">${texteBouton()}</button>
-        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
       </form>`;
     const f = document.getElementById('f-vente');
     const bouton = f.querySelector('[type=submit]');
@@ -1340,11 +1411,10 @@
     changerVue('saisie');
     ecran.innerHTML = `
       <form id="f-saisie" class="formulaire" novalidate>
-        <h2>Modifier l'achat</h2>
+        ${enteteSaisie('Modifier l\'achat')}
         ${htmlChampsAchat(a)}
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
-        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
       </form>`;
     const f = document.getElementById('f-saisie');
     f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
@@ -1369,7 +1439,7 @@
     changerVue('saisie');
     ecran.innerHTML = `
       <form id="f-saisie" class="formulaire" novalidate>
-        <h2>Modifier l'article</h2>
+        ${enteteSaisie('Modifier l\'article')}
         <datalist id="dl-cat">${options(etat.listes.categories.map((c) => c.nom))}</datalist>
         <label>Catégorie<input name="categorie" list="dl-cat" autocomplete="off" value="${e(a.categorie_nom || '')}"></label>
         <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-m" autocomplete="off" value="${e(a.sous_categorie_nom || '')}"></label>
@@ -1382,7 +1452,6 @@
         <datalist id="dl-empl-m">${options(etat.listes.emplacements)}</datalist>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
-        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
       </form>`;
     const f = document.getElementById('f-saisie');
     f.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
@@ -1495,14 +1564,15 @@
 
   // brouillon : saisie reprise à l'ouverture de l'appli (DC-44), même id.
   function afficherSaisie(achat, brouillon) {
-    if (!brouillon) { const ex = brouillonEnAttente(); if (ex) return void reprendreBrouillon(ex).catch((x) => afficherMessage(messageErreur(x))); } // RD-2
+    if (!brouillon) { const ex = brouillonEnAttente(); if (ex) return void proposerReprise(ex, () => afficherSaisie(achat)); } // RD-2, US-16.6
     changerVue('saisie');
+    etat.saisieAvecBrouillon = true;
     const idEnvoi = brouillon ? brouillon.id : C.nouvelId(); // tiré à l'ouverture, gardé jusqu'au succès (DC-16)
     const compte = etat.moi.id;
     const entete = achat ? `
-      <h2>Ajouter des articles</h2>
+      ${enteteSaisie('Ajouter des articles')}
       <p>Achat du ${e(C.formatDate(achat.date_achat))} · ${e(achat.lieu || 'Lieu non indiqué')}</p>` : `
-      <h2>Nouvel achat</h2>
+      ${enteteSaisie('Nouvel achat')}
       ${htmlChampsAchat(null)}
       <label class="case"><input type="checkbox" name="consommable">Consommables (scotch, cartons, stylos…)</label>`;
     ecran.innerHTML = `
@@ -1513,7 +1583,6 @@
         <button type="button" id="btn-ligne" class="secondaire">Ajouter une ligne</button>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
-        <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
       </form>`;
     const f = document.getElementById('f-saisie');
     // Entrée dans un champ (ex. valider une suggestion) n'envoie pas l'achat : seul le bouton Enregistrer envoie.

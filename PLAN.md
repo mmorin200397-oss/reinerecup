@@ -19,5 +19,6 @@ Règle : chaque tranche donne une appli **qui marche**, se teste (tests auto + v
 | 12 | V1.2 (retours des essais du 12/12/2026) : a) icônes du bandeau dessinées ; b) emplacement d'un article ; c) **à risque** supprimer une catégorie ; d) **à risque** photo d'un article | EG-10, choix 68, US-2.12, US-7.6, US-15, choix 70 à 73 | Demandes de Lys et Léa après leurs premiers essais | 🟡 en service le 12/12/2026 (`MISES-EN-SERVICE.md`) : migrations 012 à 014 sur la vraie base, site publié (PR n° 2) ; reste : vrais téléphones |
 | 13 | Ménage des photos orphelines : `outils/menage-photos.js` (clé secrète, sur le PC) liste les fichiers du bucket « photos » sans article qui les désigne et les efface après accord | US-15.5, DC-106 | Effacement « au mieux » par l'écran (ancien téléphone, coupure) | ⏳ à faire |
 | 14 | V1.2 : supprimer une sous-catégorie (US-7.7, choix 74, DC-107, migration 015) | 🟢 codée et testée le 13/12/2026 ; reste : mise en service (sauvegarde, 015 sur la vraie base, site) et vrais téléphones |
+| 15 | V1.2 : quitter une saisie sans la perdre (US-16, choix 75, DC-108) : « Annuler » en haut, onglet libre avec brouillon et bandeau « Reprendre » | 🟢 codée et testée le 13/12/2026 ; reste : vrais téléphones, mise en ligne du site |
 
 Les choix techniques (décisions `DC-n`) sont dans `CONCEPTION.md`.

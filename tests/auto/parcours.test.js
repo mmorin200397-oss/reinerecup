@@ -581,6 +581,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.waitForTimeout(1500);
       assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '4');
       await p.getByRole('button', { name: 'Annuler' }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner' }).click(); // saisie tapée : « Abandonner la saisie ? » (US-16.2)
       await p.locator('.stock-article', { hasText: m }).waitFor();
       assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
     } finally { await ctx.close(); }
@@ -991,6 +992,7 @@ for (const nav of ['chromium', 'webkit']) {
       assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '7,30');
       assert.strictEqual(await p.getByLabel('Frais').inputValue(), '1');
       await p.getByRole('button', { name: 'Annuler' }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner' }).click(); // saisie tapée : « Abandonner la saisie ? » (US-16.2)
       await p.locator('#stock-resume').waitFor();
       await p.reload();
       await p.locator('#stock-resume').waitFor();
@@ -1019,6 +1021,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
       assert.strictEqual(await p.getByLabel('Prix de vente').inputValue(), '6,40');
       await p.getByRole('button', { name: 'Annuler' }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner' }).click(); // saisie tapée : « Abandonner la saisie ? » (US-16.2)
       await p.locator('#stock-resume').waitFor();
       assert.strictEqual((await sortiesDuMarqueur(m)).length, 0);
     } finally { await ctx.close(); }
@@ -2201,6 +2204,113 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByRole('button', { name: 'Modifier l\'achat' }).waitFor();
       assert.strictEqual(await p.getByRole('button', { name: 'Ajouter des articles' }).count(), 0, 'pas d\'ajout d\'articles');
       assert.strictEqual(await p.getByText('à trier').count(), 0);
+    } finally { await ctx.close(); }
+  });
+}
+
+// ---------- V1.2 : quitter une saisie sans la perdre (US-16, choix 75, DC-108) ----------
+const bandeauSaisie = (p) => p.locator('#bandeau-saisie');
+async function enHaut(p, form) {
+  const a = await p.locator('#btn-annuler').boundingBox();
+  const premier = await p.locator(`${form} input, ${form} select`).first().boundingBox();
+  const enr = await p.locator(`${form} [type=submit]`).boundingBox();
+  return a.y < premier.y && a.y < enr.y;
+}
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-16.1 / US-16.2 : « Annuler » en haut ; sans rien tapé il ferme, sinon « Abandonner la saisie ? »`, { skip }, async () => {
+    const lieu = `Annuler ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').waitFor();
+      assert.ok(await enHaut(p, '#f-saisie'), '« Annuler » au-dessus des champs et d\'« Enregistrer »');
+      assert.strictEqual(await p.getByRole('button', { name: 'Annuler', exact: true }).count(), 1, 'un seul « Annuler »');
+      await p.getByRole('button', { name: 'Annuler', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+      assert.strictEqual(await dialogue(p).count(), 0, 'rien tapé : pas de question');
+
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByRole('button', { name: 'Annuler', exact: true }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Abandonner la saisie ?');
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu, '« Non » garde la saisie');
+      await p.getByRole('button', { name: 'Annuler', exact: true }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner' }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+      assert.strictEqual(await bandeauSaisie(p).isVisible(), false, 'pas de bandeau après abandon');
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), '', 'brouillon effacé');
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-16.3 / US-16.4 / US-16.6 : changer d'onglet garde la saisie ; « Reprendre » ; une seule saisie à la fois`, { skip }, async () => {
+    const lieu = `Onglet ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('4');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Puzzles');
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.locator('#stock-resume').waitFor();
+      await bandeauSaisie(p).getByText('Saisie en cours').waitFor();
+      await p.getByRole('button', { name: 'Listes', exact: true }).click();
+      await bandeauSaisie(p).getByRole('button', { name: 'Reprendre' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu, 'saisie reprise telle quelle');
+      assert.strictEqual(await p.getByLabel('Catégorie', { exact: true }).inputValue(), 'Puzzles');
+      assert.strictEqual(await bandeauSaisie(p).isVisible(), false, 'pas de bandeau pendant la saisie');
+
+      await p.getByRole('button', { name: 'Achats', exact: true }).click(); // on quitte la saisie par l'onglet
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Une saisie est déjà en cours : la reprendre ?');
+      await dialogue(p).getByRole('button', { name: 'Reprendre' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+      assert.strictEqual(await bandeauSaisie(p).isVisible(), false, 'bandeau parti après l\'enregistrement');
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1, 'enregistré une seule fois');
+
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(`${lieu} bis`);
+      await p.getByRole('button', { name: 'Comptes', exact: true }).click();
+      await bandeauSaisie(p).getByText('Saisie en cours').waitFor();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner et commencer' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), '', 'nouvelle saisie vide');
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await bandeauSaisie(p).isVisible(), false, 'rien tapé : pas de bandeau');
+      assert.strictEqual((await achatsDuLieu(`${lieu} bis`)).length, 0);
+    } finally { await ctx.close(); }
+  });
+
+  test(`[${nav}] US-16.1 / US-16.5 : correction, « Annuler » en haut ; un onglet demande « Abandonner la correction ? »`, { skip }, async () => {
+    const lieu = `Correction onglet ${nav} ${S}`;
+    await enregistrerParApi({ lieu, prix_centimes: 300, articles: [{ categorie: 'Livres', quantite: 1 }] });
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
+      await p.getByLabel('Lieu').waitFor();
+      assert.ok(await enHaut(p, '#f-saisie'), '« Annuler » en haut aussi en correction');
+      await p.getByRole('button', { name: 'Stock', exact: true }).click(); // rien changé : l'onglet s'ouvre
+      await p.locator('#stock-resume').waitFor();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
+      await p.getByLabel('Lieu').fill(`${lieu} changé`);
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      assert.strictEqual(await dialogue(p).locator('p').innerText(), 'Abandonner la correction ?');
+      await dialogue(p).getByRole('button', { name: 'Non' }).click();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), `${lieu} changé`, '« Non » reste sur la correction');
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await dialogue(p).getByRole('button', { name: 'Abandonner' }).click();
+      await p.locator('#stock-resume').waitFor();
+      assert.strictEqual(await bandeauSaisie(p).isVisible(), false, 'pas de brouillon pour une correction');
+      assert.strictEqual((await achatsDuLieu(lieu)).length, 1, 'rien enregistré');
     } finally { await ctx.close(); }
   });
 }
