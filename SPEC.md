@@ -80,8 +80,8 @@
 - [ ] À la saisie, on choisit dans la liste en tapant les premières lettres ; si le nom n'existe pas, on peut l'écrire et il est ajouté à la liste.
 - [ ] La liste des marques proposées dépend de la catégorie choisie (les marques de l'annexe pour cette catégorie d'abord, puis toutes les autres).
 - [ ] Un écran « Listes » permet d'ajouter, renommer et masquer un élément. Renommer met à jour tous les articles qui l'utilisent ; masquer le retire des choix sans toucher les articles existants.
-- [ ] **Supprimer une catégorie** (V1.2, demande du 12/12/2026) : dans « Listes », une catégorie n'a plus « Masquer » mais « Supprimer ». Après confirmation (« Supprimer la catégorie X ? »), elle disparaît pour de bon, avec ses sous-catégories et ses liens aux marques. Si au moins un article l'utilise (en stock, vendu ou sorti), rien n'est supprimé et le message dit « N articles utilisent cette catégorie : change d'abord leur catégorie ». Une catégorie déjà masquée se supprime pareil. Les sous-catégories et les marques gardent « Masquer » (choix 71).
 - [ ] Deux noms qui ne diffèrent que par les majuscules ou les accents ne peuvent pas coexister dans une même liste.
+- [ ] **Supprimer une catégorie** (V1.2, demande du 12/12/2026) : dans « Listes », une catégorie n'a plus « Masquer » mais « Supprimer ». Après confirmation (« Supprimer la catégorie X ? »), elle disparaît pour de bon, avec ses sous-catégories et ses liens aux marques. Si au moins un article l'utilise (en stock, vendu ou sorti), rien n'est supprimé et le message dit « N articles utilisent cette catégorie : change d'abord leur catégorie ». Une catégorie déjà masquée se supprime pareil. Les sous-catégories et les marques gardent « Masquer » (choix 71).
 
 ## US-8 : Compter qui doit combien (partage 50/50)
 **En tant que** Lys ou Léa, **je veux** savoir qui doit de l'argent à l'autre, **afin de** partager moitié-moitié sans calcul.

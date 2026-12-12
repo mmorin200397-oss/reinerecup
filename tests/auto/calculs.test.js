@@ -131,9 +131,14 @@ const STOCK = [
   { id: 'a3', achat_id: 'L2', date_achat: '2026-10-15', rang: 1, cree_le: '2026-10-15T09:00:00Z', categorie_id: 'cD', categorie_nom: 'Déguisements', sous_categorie_id: 'sF', sous_categorie_nom: 'Fée', marque_id: null, marque_nom: null, detail: 'Robe de fée (rose) taille 6 ans', cout_centimes: 500 },
   { id: 'a4', achat_id: 'L3', date_achat: '2026-12-01', rang: 1, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sB', sous_categorie_nom: 'Boîtes', marque_id: 'mH', marque_nom: 'Hasbro', detail: 'Monopoly', cout_centimes: 125 },
   { id: 'a5', achat_id: 'L3', date_achat: '2026-12-01', rang: 2, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: null, sous_categorie_nom: null, marque_id: 'mA', marque_nom: 'Asmodee', detail: 'Dobble', cout_centimes: 125 },
-  { id: 'a6', achat_id: 'L3', date_achat: '2026-12-01', rang: 3, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sB', sous_categorie_nom: 'Boîtes', marque_id: 'mA', marque_nom: 'Asmodee', detail: 'Dixit', cout_centimes: 125 },
+  { id: 'a6', achat_id: 'L3', date_achat: '2026-12-01', rang: 3, cree_le: '2026-12-01T09:00:00Z', categorie_id: 'cJ', categorie_nom: 'Jeux', sous_categorie_id: 'sB', sous_categorie_nom: 'Boîtes', marque_id: 'mA', marque_nom: 'Asmodee', detail: 'Dixit', emplacement: 'Garage, carton 3', cout_centimes: 125 },
 ];
 const ids = (l) => l.map((a) => a.id);
+
+test('US-2.12 : le filtre texte du stock cherche aussi dans l\'emplacement', () => {
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'garage' })), ['a6']);
+  assert.deepStrictEqual(ids(C.filtrerStock(STOCK, { texte: 'carton 3 dixit' })), ['a6']);
+});
 
 test('US-4.2 : filtres par catégorie, sous-catégorie et marque, seuls ou combinés', () => {
   assert.deepStrictEqual(ids(C.filtrerStock(STOCK, {})), ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']);
@@ -611,7 +616,7 @@ test('US-13.1 / choix 61 : fichier des articles, tous, avec leur état', () => {
   const achats = [{ id: 'a1', lieu: 'Vertou' }];
   const articles = [
     { id: 'r2', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Livres', sous_categorie_nom: null, marque_nom: null, detail: null, cout_centimes: 417, en_stock: true },
-    { id: 'r1', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Puzzles', sous_categorie_nom: 'Cadre', marque_nom: 'Djeco', detail: '=SOMME(A1)', cout_centimes: 417, en_stock: false },
+    { id: 'r1', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Puzzles', sous_categorie_nom: 'Cadre', marque_nom: 'Djeco', detail: '=SOMME(A1)', emplacement: 'Carton 3', cout_centimes: 417, en_stock: false },
     { id: 'r3', achat_id: 'a1', date_achat: '2026-03-02', categorie_nom: 'Livres', sous_categorie_nom: 'BD', marque_nom: null, detail: null, cout_centimes: 416, en_stock: false },
   ];
   const sorties = [
@@ -619,11 +624,11 @@ test('US-13.1 / choix 61 : fichier des articles, tous, avec leur état', () => {
     { id: 's3', article_id: 'r3', motif: 'donne', date_sortie: '2026-04-02' },
   ];
   const l = lignesCsv(C.csvArticles(articles, sorties, achats));
-  assert.strictEqual(l[0], "Date d'achat;Lieu;Catégorie;Sous-catégorie;Marque;Détail;Coût;État;Date de sortie;Identifiant de l'achat;Identifiant");
+  assert.strictEqual(l[0], "Date d'achat;Lieu;Catégorie;Sous-catégorie;Marque;Détail;Emplacement;Coût;État;Date de sortie;Identifiant de l'achat;Identifiant");
   assert.deepStrictEqual(l.slice(1, 4), [
-    "02/03/2026;Vertou;Puzzles;Cadre;Djeco;'=SOMME(A1);4,17;vendu;01/04/2026;a1;r1",
-    '02/03/2026;Vertou;Livres;;;;4,17;en stock;;a1;r2',
-    '02/03/2026;Vertou;Livres;BD;;;4,16;donné;02/04/2026;a1;r3',
+    "02/03/2026;Vertou;Puzzles;Cadre;Djeco;'=SOMME(A1);Carton 3;4,17;vendu;01/04/2026;a1;r1",
+    '02/03/2026;Vertou;Livres;;;;;4,17;en stock;;a1;r2',
+    '02/03/2026;Vertou;Livres;BD;;;;4,16;donné;02/04/2026;a1;r3',
   ]);
 });
 

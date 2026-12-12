@@ -14,7 +14,7 @@
   const etat = {
     moi: null, // { id, prenom }
     profils: [],
-    listes: { categories: [], sous: [], marques: [], liens: [], lieux: [] },
+    listes: { categories: [], sous: [], marques: [], liens: [], lieux: [], emplacements: [] },
     achats: [], nbAffiches: PAGE, finDeListe: false,
     vue: 'aucune', // connexion | interdit | message | stock | achats | detail | fiche | listes | saisie (achat, vente, correction ou renommage)
     achatOuvert: null,
@@ -98,7 +98,7 @@
   // ---------- Brouillon (US-9.2, DC-44, RD-2, RD-3, RD-9) ----------
   const stockage = (() => { try { return window.localStorage; } catch { return null; } })();
   const CHAMPS_ACHAT = ['date_achat', 'lieu', 'prix', 'paye_par', 'detail'];
-  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'prix', 'detail'];
+  const CHAMPS_LIGNE = ['categorie', 'sous_categorie', 'marque', 'quantite', 'prix', 'detail', 'emplacement'];
   const CHAMPS_VENTE = ['date_sortie', 'prix', 'frais', 'encaisse_par'];
   const BROUILLON_RETROUVE = 'Brouillon retrouvé : vérifie puis enregistre';
   // Brouillon de la personne connectée, s'il a la bonne forme ; sinon effacé (RD-9).
@@ -262,16 +262,18 @@
 
   // ---------- Chargement ----------
   async function chargerListes() {
-    const [cat, sous, mar, liens, lieux] = await Promise.all([
+    const [cat, sous, mar, liens, lieux, empl] = await Promise.all([
       db.from('categories').select('id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
       db.from('sous_categories').select('id, categorie_id, nom, ordre').eq('masque', false).order('ordre').order('nom'),
       db.from('marques').select('id, nom').eq('masque', false).order('nom'),
       db.from('marques_categories').select('marque_id, categorie_id, ordre').order('ordre'),
       db.from('lieux').select('lieu'),
+      db.from('emplacements').select('emplacement'),
     ]);
-    const err = [cat, sous, mar, liens, lieux].find((r) => r.error);
+    const err = [cat, sous, mar, liens, lieux, empl].find((r) => r.error);
     if (err) throw avecStatut(err).error;
-    etat.listes = { categories: cat.data, sous: sous.data, marques: mar.data, liens: liens.data, lieux: lieux.data.map((l) => l.lieu) };
+    etat.listes = { categories: cat.data, sous: sous.data, marques: mar.data, liens: liens.data, lieux: lieux.data.map((l) => l.lieu),
+      emplacements: empl.data.map((l) => l.emplacement) };
   }
 
   async function chargerAchats() {
@@ -290,7 +292,7 @@
     let dernier = null;
     for (;;) {
       let q = db.from('articles_etat')
-        .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, cout_centimes')
+        .select('id, achat_id, date_achat, rang, cree_le, categorie_id, categorie_nom, sous_categorie_id, sous_categorie_nom, marque_id, marque_nom, detail, emplacement, cout_centimes')
         .eq('en_stock', true).order('id').limit(1000);
       if (dernier) q = q.gt('id', dernier);
       const { data, error } = avecStatut(await q);
@@ -560,7 +562,7 @@
   // Tout est lu avant de fabriquer le fichier : une coupure ne télécharge rien à moitié (DC-91).
   async function texteExport(quoi) {
     const lieux = () => toutLire('achats_resume', 'id, lieu');
-    const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes');
+    const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, emplacement, cout_centimes');
     switch (quoi) {
       case 'achats':
         return C.csvAchats(await toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes, paye_par, nb_articles, consommable, detail, cree_par, cree_le'), etat.profils);
@@ -860,6 +862,7 @@
         <li><button type="button" class="stock-article" data-id="${e(a.id)}">
           <span class="nom">${e(nomArticle(a))}</span>
           ${a.detail ? `<span class="detail">${e(a.detail)}</span>` : ''}
+          ${a.emplacement ? `<span class="info discret emplacement">${e(`Emplacement : ${a.emplacement}`)}</span>` : ''}
           <span class="info discret">${e(infoArticle(a))}</span>
         </button></li>`).join('')}</ul>`;
     }
@@ -903,6 +906,7 @@
         <div class="rappel">
           <p><strong>${e(nomArticle(a))}</strong></p>
           ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+          ${a.emplacement ? `<p>${e(`Emplacement : ${a.emplacement}`)}</p>` : ''}
           <p class="discret">${e(infoArticle(a))}</p>
         </div>
         <div class="motifs" role="group" aria-label="Motif">
@@ -1111,7 +1115,7 @@
   async function ouvrirArticle(id, alerte) {
     const g = changerVue('fiche');
     const [ra, rs] = await Promise.all([
-      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, prix_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
+      db.from('articles_etat').select('id, achat_id, date_achat, categorie_nom, sous_categorie_nom, marque_nom, detail, emplacement, cout_centimes, prix_centimes, en_stock, cree_le, cree_par, modifie_par, modifie_le')
         .eq('id', id).maybeSingle(),
       db.from('sorties').select('id, motif, date_sortie, prix_centimes, frais_centimes, encaisse_par, cree_par, cree_le, modifie_par, modifie_le')
         .eq('article_id', id).maybeSingle(),
@@ -1131,6 +1135,7 @@
       <div class="rappel">
         <p><strong>${e(nomArticle(a))}</strong></p>
         ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
+        ${a.emplacement ? `<p>${e(`Emplacement : ${a.emplacement}`)}</p>` : ''}
         <p class="discret">${e(`Acheté le ${C.formatDate(a.date_achat)} · coût ${C.formatMontant(a.cout_centimes)}`)}</p>
       </div>
       <p id="etat-article">${e(C.texteSortie(s, etat.profils, a.cout_centimes))}</p>
@@ -1211,6 +1216,8 @@
         <datalist id="dl-marque-m">${options(marquesPour(a.categorie_nom || ''))}</datalist>
         <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif" value="${e(C.montantSaisie(a.prix_centimes))}"></label>
         <label>Détail de l'article<input name="detail" value="${e(a.detail || '')}"></label>
+        <label>Emplacement<input name="emplacement" list="dl-empl-m" autocomplete="off" placeholder="facultatif, ex. carton 3" value="${e(a.emplacement || '')}"></label>
+        <datalist id="dl-empl-m">${options(etat.listes.emplacements)}</datalist>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
         <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
@@ -1236,7 +1243,7 @@
       const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true; annuler.disabled = true;
       const { error } = await rpc('modifier_article', { p: { id: a.id, categorie: v('categorie'),
-        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, prix_centimes: lu.prix[0], detail: v('detail') || null } });
+        sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, prix_centimes: lu.prix[0], detail: v('detail') || null, emplacement: v('emplacement') || null } });
       bouton.disabled = false; annuler.disabled = false;
       if (error && estSupprimee(error)) return retourListe(SUPPRIMEE);
       if (error) { msg.textContent = messageErreur(error, true); bouton.textContent = 'Réessayer'; return; } // DC-43
@@ -1280,7 +1287,8 @@
   // Textes d'un article (saisie, ajout, modification) : 200 caractères au plus, sinon un message (ANO-2).
   function longueurArticle(v) {
     return C.messageLongueur('La catégorie', v('categorie'), 200, true) || C.messageLongueur('La sous-catégorie', v('sous_categorie'), 200, true)
-      || C.messageLongueur('La marque', v('marque'), 200, true) || C.messageLongueur('Le détail de l\'article', v('detail'), 200);
+      || C.messageLongueur('La marque', v('marque'), 200, true) || C.messageLongueur('Le détail de l\'article', v('detail'), 200)
+      || C.messageLongueur('L\'emplacement', v('emplacement'), 200);
   }
   // Contrôles d'un achat (saisie et correction) : { erreur } ou { valeurs } prêtes pour la base.
   function lireChampsAchat(f) {
@@ -1309,6 +1317,8 @@
         <label>Quantité<input name="quantite" type="number" inputmode="numeric" min="1" max="100" value="1"></label>
         <label>Prix de l'article<input name="prix" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
         <label>Détail de l'article<input name="detail"></label>
+        <label>Emplacement<input name="emplacement" list="dl-empl-${n}" autocomplete="off" placeholder="facultatif, ex. carton 3"></label>
+        <datalist id="dl-empl-${n}">${options(etat.listes.emplacements)}</datalist>
         <button type="button" class="secondaire retirer">Retirer cette ligne</button>
       </fieldset>`;
   }
@@ -1420,7 +1430,7 @@
         if (!Number.isInteger(q) || q < 1 || q > 100) { msg.textContent = 'Quantité : de 1 à 100'; return; }
         const long = longueurArticle(v);
         if (long) { msg.textContent = long; return; }
-        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, prix_centimes: lus.prix[articles.length], detail: v('detail') || null });
+        articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, prix_centimes: lus.prix[articles.length], detail: v('detail') || null, emplacement: v('emplacement') || null });
       }
       let appelBase;
       if (achat) {

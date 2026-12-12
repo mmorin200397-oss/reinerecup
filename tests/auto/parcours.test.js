@@ -1820,6 +1820,62 @@ for (const nav of ['chromium', 'webkit']) {
 }
 
 for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-2.12 / choix 70 : emplacement saisi sur la ligne, vu dans le stock et la fiche, proposé ensuite, corrigé`, { skip }, async () => {
+    const lieu = `Grange emplacement ${nav} ${S}`;
+    const detail = `Pull rayé ${nav} ${S}`;
+    const place = `Carton 7 ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('4');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const l1 = p.locator('.ligne').nth(0);
+      await l1.getByLabel('Catégorie', { exact: true }).fill('Vêtements');
+      await l1.getByLabel('Détail de l\'article').fill(detail);
+      const champ = l1.getByLabel('Emplacement');
+      assert.ok(await champ.getAttribute('list'), 'propose les emplacements déjà saisis');
+      await champ.fill(place);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('.achat', { hasText: lieu }).waitFor();
+
+      await p.getByRole('button', { name: 'Stock', exact: true }).click();
+      await p.getByLabel('Rechercher').fill(place);
+      const ligne = p.locator('.stock-article', { hasText: detail });
+      await ligne.waitFor();
+      assert.match(net(await ligne.innerText()), new RegExp(`Emplacement : ${place}`));
+      await ligne.click();
+      await p.getByRole('button', { name: 'Enregistrer la vente' }).waitFor();
+      assert.match(net(await p.locator('.rappel').innerText()), new RegExp(`Emplacement : ${place}`), 'vu au moment de vendre');
+      await p.getByRole('button', { name: 'Annuler' }).click();
+      await p.locator('#stock-resume').waitFor();
+
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await ouvrirLot(p, lieu);
+      await p.locator('.article', { hasText: detail }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), new RegExp(`Emplacement : ${place}`), 'fiche');
+
+      await p.getByRole('button', { name: 'Modifier l\'article' }).click();
+      assert.strictEqual(await p.getByLabel('Emplacement').inputValue(), place);
+      await p.getByLabel('Emplacement').fill(`Cave ${nav} ${S}`);
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Modifier l\'article' }).waitFor();
+      assert.match(net(await p.locator('#ecran').innerText()), new RegExp(`Emplacement : Cave ${nav} ${S}`));
+
+      // Proposé à la saisie suivante (après Rafraîchir, les listes sont relues).
+      await p.getByRole('button', { name: 'Rafraîchir' }).click();
+      await p.getByRole('button', { name: 'Achats', exact: true }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      const dl = await p.locator('.ligne').nth(0).getByLabel('Emplacement').getAttribute('list');
+      const proposes = await p.locator(`#${dl} option`).evaluateAll((o) => o.map((x) => x.value));
+      assert.ok(proposes.includes(`Cave ${nav} ${S}`), 'emplacement proposé');
+    } finally { await ctx.close(); }
+  });
+}
+
+for (const nav of ['chromium', 'webkit']) {
   test(`[${nav}] US-2.9 / US-2.10 / choix 66 : prix sur chaque ligne, prix payé calculé seul, prix d'un article modifiable`, { skip }, async () => {
     const lieu = `Ressourcerie ${nav} ${S}`;
     const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
