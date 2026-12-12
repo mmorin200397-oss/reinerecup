@@ -1,0 +1,43 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+Vendu 12,50 € − 0,00 € de frais − 10,00 € de coût = 2,50 € de bénéfice
+
+Annuler cette vente
+
+4 articles en stock, valeur 19,98 €
+
+Catégorie
+Toutes
+Éveil bébé (1)
+Livres (2)
+Puzzles (1)
+Sous-catégorie
+Toutes
+Albums / histoires (1)
+BD (1)
+Marque
+Toutes
+Djeco (1)
+Dupuis (1)
+Haba (1)
+Nathan (1)
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+
+0 affiché, valeur 0,00 €
+
+Effacer les filtres
+
+Aucun article ne correspond

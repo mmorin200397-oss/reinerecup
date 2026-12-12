@@ -1,0 +1,205 @@
+{
+  "ct": "CT-26, CT-25 L6, requêtes forgées",
+  "jrf0": true,
+  "L6_double_clic": {
+    "ecritures": 1,
+    "banniere": [
+      "Vendu 100 000,00 € − 0,00 € de frais − 3,33 € de coût = 99 996,67 € de bénéfice"
+    ],
+    "base": [
+      "vendu 2026-12-12 10000000/0"
+    ]
+  },
+  "L6_erreurs": [],
+  "jrf1": true,
+  "T1_Lea_vend_P4b": {
+    "ecritures": 1,
+    "messages": [
+      "Vendu 12,00 € − 0,00 € de frais − 10,00 € de coût = 2,00 € de bénéfice",
+      "Annuler cette vente",
+      "Le petit ours brun"
+    ],
+    "base": [
+      "vendu 2026-12-12 1200/0 Léa"
+    ]
+  },
+  "T2_Lys_liste_perimee_vend_P4b": {
+    "ecritures": 0,
+    "messages": [
+      "Cet article n'est plus en stock : il a été vendu ou sorti sur l'autre téléphone",
+      "Retour au stock"
+    ],
+    "base": []
+  },
+  "T2_apres_rafraichir": {
+    "lucky_dans_stock": false,
+    "compte": "4 articles en stock, valeur 19,98 €"
+  },
+  "T3_Lys_sort_P4b_donne_liste_perimee": {
+    "ecritures": 0,
+    "messages": [
+      "Cet article n'est plus en stock : il a été vendu ou sorti sur l'autre téléphone",
+      "Retour au stock"
+    ],
+    "base": []
+  },
+  "T4_Lys_sort_P4d_donne": {
+    "ecritures": 1,
+    "messages": [
+      "Sorti du stock (donné), coût 10,00 €",
+      "Remettre en stock",
+      "Le petit ours brun"
+    ],
+    "base": [
+      "donne 2026-12-12 null/null null"
+    ]
+  },
+  "T5_Lea_vend_P4d": {
+    "ecritures": 0,
+    "messages": [
+      "Cet article n'est plus en stock : il a été vendu ou sorti sur l'autre téléphone",
+      "Retour au stock"
+    ],
+    "base": []
+  },
+  "T6_Lea_sort_P4d_perdu": {
+    "erreurScript": "article absent de la liste : /Hochets/"
+  },
+  "T7_apres_annulation": {
+    "texte": [
+      "Annuler la vente de cet article ? Il revient en stock.",
+      "Oui, remettre en stock",
+      "Non",
+      "Retour",
+      "Article",
+      "Lucky Luke n° 3",
+      "Vendu le 12/12/2026 : 12,00 € − 0,00 € de frais, encaissé par Léa",
+      "Saisi par Léa le 12/12/2026",
+      "Vente : saisi par Léa le 12/12/2026",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "sorties_P4b": 10
+  },
+  "T7_stock_apres_annulation": {
+    "lucky_dans_stock": false
+  },
+  "T7_refaire_la_vente": {
+    "erreurScript": "article absent de la liste : /Lucky/"
+  },
+  "T8_deuxieme_vente_P4b_API": null,
+  "forge": {
+    "T8_deuxieme_vente_P4b": {
+      "status": 409,
+      "msg": "Cet article n'est plus en stock"
+    },
+    "F1_article_inexistant": {
+      "status": 400,
+      "msg": "Article inconnu"
+    },
+    "F2_encaisse_par_inconnu": {
+      "status": 409,
+      "msg": "Encaissé par : personne inconnue"
+    },
+    "F3_encaisse_par_intrus": {
+      "status": 409,
+      "msg": "Encaissé par : personne inconnue"
+    },
+    "F4_intrus_vend": {
+      "status": 403,
+      "msg": "Accès refusé"
+    },
+    "F15_intrus_annule_vente_P4b": {
+      "status": 403,
+      "msg": "Accès refusé"
+    },
+    "F16a_intrus_lit_sorties": {
+      "status": 200,
+      "msg": "0 ligne(s)"
+    },
+    "F5_sans_jeton": {
+      "status": 401,
+      "msg": "permission denied for function enregistrer_sortie"
+    },
+    "F16b_anonyme_lit_sorties": {
+      "status": 401,
+      "msg": "permission denied for table sorties"
+    },
+    "F6_insert_direct_table": {
+      "status": 403,
+      "msg": "permission denied for table sorties"
+    },
+    "F13_patch_direct_table": {
+      "status": 403,
+      "msg": "permission denied for table sorties"
+    },
+    "F14_delete_direct_table": {
+      "status": 403,
+      "msg": "permission denied for table sorties"
+    },
+    "F7_motif_xyz": {
+      "status": 400,
+      "msg": "Motif inconnu"
+    },
+    "F8_prix_negatif": {
+      "status": 400,
+      "msg": "Le prix : entre 0 et 100 000 €"
+    },
+    "F9_prix_10000001": {
+      "status": 400,
+      "msg": "Le prix : entre 0 et 100 000 €"
+    },
+    "F10_frais_negatif": {
+      "status": 400,
+      "msg": "Les frais : entre 0 et 100 000 €"
+    },
+    "F11_date_J+2": {
+      "status": 400,
+      "msg": "La date ne peut pas être dans le futur"
+    },
+    "F12_date_avant_achat": {
+      "status": 400,
+      "msg": "La date ne peut pas être avant l'achat"
+    },
+    "F17_vente_sans_prix": {
+      "status": 400,
+      "msg": "Indique le prix de vente"
+    },
+    "F18_texte_dans_prix": {
+      "status": 400,
+      "msg": "Montant invalide"
+    },
+    "F19_id_deja_utilise_rejeu": {
+      "status": 400,
+      "msg": "Identifiant déjà utilisé"
+    }
+  },
+  "fin": {
+    "sorties_avant_forge": 10,
+    "sorties_apres_forge": 10,
+    "ventes_P4b": [
+      "vendu 1200"
+    ],
+    "sorties_P4d": [
+      "donne"
+    ],
+    "P4b_inchangee": 1200
+  },
+  "erreurs": {
+    "A": [
+      "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_sortie",
+      "console: Failed to load resource: the server responded with a status of 409 ()"
+    ],
+    "A2": [
+      "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_sortie",
+      "console: Failed to load resource: the server responded with a status of 409 ()"
+    ],
+    "B": [
+      "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_sortie",
+      "console: Failed to load resource: the server responded with a status of 409 ()"
+    ]
+  },
+  "jrfFinal": true
+}

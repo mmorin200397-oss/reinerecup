@@ -1,0 +1,30 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Article
+
+Livres › Albums / histoires · Nathan
+
+Le petit ours brun
+
+Acheté le 15/06/2026 · coût 2,50 €
+
+Vendu le 12/12/2026 : 10,00 € − 0,00 € de frais, encaissé par Lys
+
+Saisi par Lys le 12/12/2026
+
+Vente : saisi par Lys le 12/12/2026
+
+Modifier l'article
+Supprimer l'article
+Modifier la vente
+Annuler la vente

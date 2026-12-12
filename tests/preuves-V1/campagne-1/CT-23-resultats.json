@@ -1,0 +1,227 @@
+{
+  "ct": "CT-23",
+  "jrf_ok": true,
+  "navigateur": "chromium 160.0.8195.19",
+  "etape1": {
+    "avant": "5 articles en stock, valeur 29,98 €",
+    "apresFiltres": [
+      "5 articles en stock, valeur 29,98 €",
+      "Dupuis (2)",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 267 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 180 jours · coût 3,33 €"
+    ],
+    "apresMot": [
+      "5 articles en stock, valeur 29,98 €",
+      "Dupuis (2)",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 267 jours · coût 10,00 €"
+    ]
+  },
+  "preuveStock": [
+    "tests/preuves-V1/campagne-1/CT-23-stock-filtre.txt",
+    "tests/preuves-V1/campagne-1/CT-23-stock-filtre.png"
+  ],
+  "etape3_formulaire_avant_saisie": {
+    "date": {
+      "valeur": "2026-12-12",
+      "placeholder": null,
+      "inputmode": null,
+      "invalide": null,
+      "max": "2026-12-12",
+      "min": "2026-03-20"
+    },
+    "prix": {
+      "valeur": "",
+      "placeholder": "12,50",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "frais": {
+      "valeur": "",
+      "placeholder": "0",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "encaisse_par": "Lys",
+    "focus": "BODY",
+    "motifs": [
+      "Vendu (choisi)",
+      "Donné",
+      "Perdu",
+      "Gardé"
+    ],
+    "champsVisibles": [
+      "date_sortie",
+      "prix",
+      "frais",
+      "encaisse_par"
+    ]
+  },
+  "preuveForm": [
+    "tests/preuves-V1/campagne-1/CT-23-formulaire.txt",
+    "tests/preuves-V1/campagne-1/CT-23-formulaire.png"
+  ],
+  "etape5_haut_du_stock": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "Vendu 12,50 € − 0,00 € de frais − 10,00 € de coût = 2,50 € de bénéfice",
+    "Annuler cette vente",
+    "4 articles en stock, valeur 19,98 €",
+    "Catégorie",
+    "Toutes"
+  ],
+  "nouveauxTextes": [
+    "Vendu 12,50 € − 0,00 € de frais − 10,00 € de coût = 2,50 € de bénéfice",
+    "Annuler cette vente",
+    "4 articles en stock, valeur 19,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)",
+    "Livres (2)",
+    "Puzzles (1)",
+    "Sous-catégorie",
+    "Toutes",
+    "Albums / histoires (1)",
+    "BD (1)",
+    "Marque",
+    "Toutes",
+    "Djeco (1)",
+    "Dupuis (1)",
+    "Haba (1)",
+    "Nathan (1)",
+    "Trier",
+    "Plus ancien d'abord",
+    "Par catégorie",
+    "Rechercher",
+    "0 affiché, valeur 0,00 €",
+    "Effacer les filtres",
+    "Aucun article ne correspond"
+  ],
+  "etape6_compte_stock": "4 articles en stock, valeur 19,98 €",
+  "liste_apres": [],
+  "sorties": [
+    {
+      "motif": "vendu",
+      "date": "2026-01-20",
+      "prix": 1200,
+      "frais": 200,
+      "encaisse": "ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-03-10",
+      "prix": 2500,
+      "frais": 0,
+      "encaisse": "1780b453-4eef-4770-bf96-ecb3b77bf940"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-03-25",
+      "prix": 1800,
+      "frais": 150,
+      "encaisse": "ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-03-28",
+      "prix": 1400,
+      "frais": 0,
+      "encaisse": "1780b453-4eef-4770-bf96-ecb3b77bf940"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-04-05",
+      "prix": 900,
+      "frais": 0,
+      "encaisse": "1780b453-4eef-4770-bf96-ecb3b77bf940"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-04-10",
+      "prix": 2000,
+      "frais": 300,
+      "encaisse": "ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-05-05",
+      "prix": 1100,
+      "frais": 0,
+      "encaisse": "ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    },
+    {
+      "motif": "donne",
+      "date": "2026-05-02",
+      "prix": null,
+      "frais": null,
+      "encaisse": null
+    },
+    {
+      "motif": "vendu",
+      "date": "2026-12-12",
+      "prix": 1250,
+      "frais": 0,
+      "encaisse": "ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    }
+  ],
+  "sorties_cout": [
+    {
+      "cout_centimes": 1000,
+      "detail": "Lucky Luke n° 3",
+      "en_stock": false
+    }
+  ],
+  "preuveApres": [
+    "tests/preuves-V1/campagne-1/CT-23-apres-vente.txt",
+    "tests/preuves-V1/campagne-1/CT-23-apres-vente.png"
+  ],
+  "achats_texte": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "Nouvel achat",
+    "Achats",
+    "15/06/2026",
+    "9,98 €",
+    "Brocante Annecy",
+    "3 articles",
+    "20/03/2026",
+    "40,00 €",
+    "Brocante Annecy",
+    "4 articles",
+    "05/03/2026",
+    "15,00 €",
+    "Lieu non indiqué",
+    "1 article",
+    "12/01/2026",
+    "20,01 €",
+    "vide-greniers lyon",
+    "2 articles",
+    "10/11/2025",
+    "30,00 €",
+    "Vide-greniers Lyon",
+    "3 articles"
+  ],
+  "erreurs": []
+}

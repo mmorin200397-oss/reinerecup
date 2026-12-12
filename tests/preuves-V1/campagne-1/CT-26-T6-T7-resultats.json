@@ -1,0 +1,56 @@
+{
+  "ct": "CT-26 T6 (API) et T7 (écran)",
+  "jrf0": true,
+  "pre_Lea_vend_P4b": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "pre_Lys_donne_P4d": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "T3bis_API_sortie_donne_P4b_deja_vendu": {
+    "status": 409,
+    "msg": "Cet article n'est plus en stock"
+  },
+  "T5bis_API_vente_P4d_deja_sorti": {
+    "status": 409,
+    "msg": "Cet article n'est plus en stock"
+  },
+  "T6_API_sortie_perdu_P4d_deja_sorti": {
+    "status": 409,
+    "msg": "Cet article n'est plus en stock"
+  },
+  "ecritures_refus": 0,
+  "T7_confirmation": [
+    "Annuler la vente de cet article ? Il revient en stock.",
+    "Oui, remettre en stock",
+    "Non"
+  ],
+  "T7_apres_annulation": {
+    "ventesP4b": 0,
+    "en_stock": true
+  },
+  "T7_stock": {
+    "lucky_dans_stock": true,
+    "compte": "4 articles en stock, valeur 19,98 €"
+  },
+  "T7_nouvelle_vente": {
+    "ecritures": 1,
+    "banniere": [
+      "Vendu 12,00 € − 0,00 € de frais − 10,00 € de coût = 2,00 € de bénéfice"
+    ]
+  },
+  "fin": {
+    "total_sorties": 10,
+    "ventes_P4b": [
+      "vendu"
+    ],
+    "sorties_P4d": [
+      "donne"
+    ],
+    "attendu": "8 de JR-F + 1 vente P4b + 1 sortie P4d = 10"
+  },
+  "erreurs": [],
+  "jrfFinal": true
+}

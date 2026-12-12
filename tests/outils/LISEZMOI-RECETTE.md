@@ -8,3 +8,6 @@
 - `lot1-us1.js` : modèle d'un lot (CT-3, 4, 6, 7, 8, 9, 10, 11 et bords de US-1, Chromium puis WebKit) ; sortie brute dans `tests/preuves-V1/campagne-1/lot1-sortie.txt`.
 - `cahier.js` : comptage des verdicts (`node tests/outils/cahier.js`).
 - Pièges : la page de connexion a des champs `required` mais envoie quand même la requête (voir OBS-2) ; la console WebKit affiche un refus de feuille de style (CSP) seulement après une capture Playwright : artefact de l'outil, pas un défaut ; ne jamais saisir de date postérieure à aujourd'hui en base.
+- `monter-jrf.js` : monte JR-F (cahier §4.2) depuis `S-B0` (5 achats, 13 articles, 7 ventes, 1 « donné », dettes) par les fonctions de la base, puis vérifie 39 contrôles contre le tableau (`JRF-verification.json`) ; `--verifier [nom]` compare seulement l'état courant.
+- `S-JRF.json` (dossier `sauvegardes/`) = JR-F vérifié ; restaurer avant chaque cas qui écrit : `node outils/restauration.js sauvegardes/S-JRF.json --ecraser-recent --appliquer-dev`, puis `node tests/outils/monter-jrf.js --verifier` (restauration vérifiée : `JRF-restauration-verification.json`). Les lots suivants partent de S-JRF.
+- Vente forgée : `rpc/enregistrer_sortie` avec `{p:{id, article_id, motif:'vendu'|'donne'…, date_sortie, prix_centimes, frais_centimes, encaisse_par}}` (jeton d'un compte connecté). Sondes de lot 3 dans `tests/donnees-test/`.
