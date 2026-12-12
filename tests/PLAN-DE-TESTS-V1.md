@@ -134,13 +134,13 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-14.3 | Dans la liste des achats, il est marqué « consomma… | basse | CT-112 | 2 : consommables, parcours | complète |
 | US-14.4 | Il compte comme tout achat dans ce qu'a payé la pe… | haute | CT-114 | 2 : calculs, consommables | complète |
 | US-14.5 | Il se corrige et se supprime comme un achat (US-5)… | haute | CT-114 | 3 : calculs, consommables, parcours | complète |
-| US-15.1 | Dans la fiche d'un article, un bouton « Ajouter un… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.2 | Dans le stock, chaque article qui a une photo la m… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.3 | La photo est réduite sur le téléphone avant l'envo… | basse | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.4 | Seules Lys et Léa voient les photos : un inconnu,… | haute | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.5 | Supprimer un article, ou l'achat qui le contient,… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.6 | Un envoi raté affiche « Photo non enregistrée, rée… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| US-15.7 | Les photos ne sont pas dans l'export CSV ni dans l… | basse | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
+| US-15.1 | Dans la fiche d'un article, un bouton « Ajouter un… | moyenne | CT-117 | 4 : parcours, photos | complète |
+| US-15.2 | Dans le stock, chaque article qui a une photo la m… | moyenne | CT-117 | 1 : parcours | complète |
+| US-15.3 | La photo est réduite sur le téléphone avant l'envo… | basse | CT-117 | 3 : calculs, parcours, photos | complète |
+| US-15.4 | Seules Lys et Léa voient les photos : un inconnu,… | haute | CT-118 | 1 : photos | complète |
+| US-15.5 | Supprimer un article, ou l'achat qui le contient,… | moyenne | CT-119 | 2 : parcours, photos | complète |
+| US-15.6 | Un envoi raté affiche « Photo non enregistrée, rée… | moyenne | CT-119 | 2 : parcours | complète |
+| US-15.7 | Les photos ne sont pas dans l'export CSV ni dans l… | basse | CT-119 |  | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
 | EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 14 : calculs, comptes, listes, parcours, securite, supprimer-categorie | complète |
@@ -148,8 +148,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | EG-5 | Ergonomie au pouce : zones touchables d'au moins 4… | moyenne | CT-99, CT-100 | 7 : parcours | partielle |
 | EG-6 | Accessibilité : pas d'exigence au-delà d'EG-5 et d… | basse | CT-101 | 5 : parcours | complète |
 | EG-7 | Échanges : export CSV (US-13). Pas d'import en V1. | basse | CT-82, CT-84, CT-102 | manuel : ouverture réelle dans Excel | complète |
-| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 10 : comptes, listes, securite, supprimer-categorie | partielle |
-| EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | manuel : consoles Supabase et GitHub, lues par l'administratrice | partielle |
+| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 12 : comptes, listes, photos, securite, supprimer-categorie | partielle |
+| EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | 1 : photos | partielle |
 | EG-10 | Bandeau du haut (V1.1) : une seule ligne, discrète… | basse | CT-111 | 1 : parcours | complète |
 | CD-1 | Appli web installable (PWA) : un seul code pour An… | moyenne | CT-1, CT-2 | manuel : installation sur téléphones réels | complète |
 | CD-2 | Supabase (offre gratuite, région Europe) pour les… | basse | CT-105 | manuel : région et hébergement lus dans les consoles | partielle |
@@ -222,8 +222,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-69 | Consommables : une case dans « Nouvel achat » plut… | moyenne | CT-112 | 2 : consommables, parcours | complète |
 | CD-70 | Emplacement : texte libre sur l'article (pas sur l… | moyenne | CT-115 | 2 : emplacement, parcours | complète |
 | CD-71 | Suppression d'une catégorie : refusée tant qu'un a… | haute | CT-116 | 4 : parcours, supprimer-categorie | complète |
-| CD-72 | Photo ajoutée depuis la fiche : une photo par arti… | moyenne | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
-| CD-73 | Photos hors sauvegarde : la sauvegarde JSON et l'e… | basse | — |  | aucune : pas encore codé (tranche 12 d, V1.2) |
+| CD-72 | Photo ajoutée depuis la fiche : une photo par arti… | moyenne | CT-119 |  | complète |
+| CD-73 | Photos hors sauvegarde : la sauvegarde JSON et l'e… | basse | CT-119 |  | complète |
 
 ## 6. Cas de test
 
@@ -285,3 +285,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-12 | V1.1 | Achats de consommables (US-14, choix 69 : CT-112 à CT-114) ; US-8.1, US-10.1 et choix 61 précisés (consommables compris). |
 | 2026-12-12 | V1.2 | Emplacement (US-2.12, choix 70 : CT-115). Suppression d'une catégorie (US-7.6, choix 71) et photo (US-15, choix 72 et 73) : lignes ajoutées sans cas, en attendant leur code. Dans la spec, la suppression est placée après la règle des doublons pour garder US-7.5. Choix 68 : icônes dessinées. |
 | 2026-12-12 | V1.2 | Suppression d'une catégorie (US-7.6, choix 71 : CT-116) ; CT-51 masque la catégorie par la base (l'écran ne le fait plus). |
+| 2026-12-12 | V1.2 | Photo d'un article (US-15, choix 72 et 73 : CT-117 à CT-119). |

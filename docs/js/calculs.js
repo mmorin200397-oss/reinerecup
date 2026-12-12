@@ -583,13 +583,19 @@
     return versCsv(['Liste', 'Nom', 'Catégorie', 'Masqué'], l);
   }
 
+  // Photo (US-15.3, DC-106) : dimensions ramenées à un grand côté de « max » px au plus, jamais agrandies.
+  function tailleReduite(largeur, hauteur, max) {
+    const r = Math.min(1, max / Math.max(largeur, hauteur));
+    return { largeur: Math.max(1, Math.round(largeur * r)), hauteur: Math.max(1, Math.round(hauteur * r)) };
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, prixDesLignes, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
     anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie,
     ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort,
-    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes };
+    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes, tailleReduite };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);

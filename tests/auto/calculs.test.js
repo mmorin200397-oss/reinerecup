@@ -708,3 +708,12 @@ test('US-14.4 / US-10.1 : un achat de consommables compte dans le « dépensé �
   assert.strictEqual(b.mois[3].depense, 1840);
   assert.strictEqual(b.total.depense, 1840);
 });
+
+test('US-15.3 : une photo est réduite à son grand côté, sans jamais être agrandie', () => {
+  assert.deepStrictEqual(C.tailleReduite(4000, 3000, 1200), { largeur: 1200, hauteur: 900 });
+  assert.deepStrictEqual(C.tailleReduite(3000, 4000, 1200), { largeur: 900, hauteur: 1200 });
+  assert.deepStrictEqual(C.tailleReduite(4032, 3024, 200), { largeur: 200, hauteur: 150 });
+  assert.deepStrictEqual(C.tailleReduite(800, 600, 1200), { largeur: 800, hauteur: 600 }, 'déjà petite : inchangée');
+  assert.deepStrictEqual(C.tailleReduite(1000, 333, 200), { largeur: 200, hauteur: 67 }, 'arrondi');
+  assert.deepStrictEqual(C.tailleReduite(10000, 10, 200), { largeur: 200, hauteur: 1 }, 'au moins 1 px');
+});
