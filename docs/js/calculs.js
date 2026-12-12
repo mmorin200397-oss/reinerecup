@@ -541,8 +541,8 @@
   };
   function csvAchats(achats, profils) {
     const l = [...achats].sort(parCles('date_achat', 'cree_le', 'id')).map((a) => [dateCsv(a.date_achat), a.lieu, montantCsv(a.prix_centimes),
-      prenomDe(profils, a.paye_par), a.nb_articles, a.detail, prenomDe(profils, a.cree_par), dateCsv(jourLocal(a.cree_le)), a.id]);
-    return versCsv(['Date', 'Lieu', 'Prix payé', 'Payé par', "Nombre d'articles", 'Détail', 'Saisi par', 'Saisi le', 'Identifiant'], l);
+      prenomDe(profils, a.paye_par), a.nb_articles, a.consommable ? 'oui' : 'non', a.detail, prenomDe(profils, a.cree_par), dateCsv(jourLocal(a.cree_le)), a.id]);
+    return versCsv(['Date', 'Lieu', 'Prix payé', 'Payé par', "Nombre d'articles", 'Consommables', 'Détail', 'Saisi par', 'Saisi le', 'Identifiant'], l);
   }
   function csvArticles(articles, sorties, achats) {
     const sortie = new Map(sorties.map((s) => [s.article_id, s]));

@@ -105,14 +105,14 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-7.3 | La liste des marques proposées dépend de la catégo… | basse | CT-47 | 1 : securite | complète |
 | US-7.4 | Un écran « Listes » permet d'ajouter, renommer et… | haute | CT-48, CT-51 | 7 : listes, parcours | complète |
 | US-7.5 | Deux noms qui ne diffèrent que par les majuscules… | moyenne | CT-49, CT-50 | 5 : calculs, listes, securite | complète |
-| US-8.1 | Solde d'une personne = ce qu'elle a payé (achats)… | haute | CT-54, CT-55 | 4 : calculs, comptes, parcours | complète |
+| US-8.1 | Solde d'une personne = ce qu'elle a payé (achats,… | haute | CT-54, CT-55 | 4 : calculs, comptes, parcours | complète |
 | US-8.2 | L'écran « Comptes entre nous » affiche une seule p… | haute | CT-54, CT-57 | 3 : calculs, parcours | complète |
 | US-8.3 | Le bouton « On a fait les comptes » enregistre un… | haute | CT-56, CT-59 | 3 : calculs, comptes, parcours | complète |
 | US-9.1 | Si l'enregistrement échoue (pas de réseau, serveur… | haute | CT-60, CT-92 | 1 : parcours | partielle |
 | US-9.2 | Si l'appli est fermée avant que l'enregistrement r… | haute | CT-62 | 5 : calculs, parcours | complète |
 | US-9.3 | Une saisie n'est jamais enregistrée deux fois, mêm… | haute | CT-60, CT-61 | 3 : parcours | complète |
 | US-9.4 | Si la base en ligne est en pause (inactivité), l'a… | moyenne | CT-63 | 2 : calculs, parcours | partielle |
-| US-10.1 | Pour chaque mois : dépensé (somme des achats du mo… | haute | CT-64, CT-67 | 2 : calculs, parcours | complète |
+| US-10.1 | Pour chaque mois : dépensé (somme des achats du mo… | haute | CT-64, CT-67 | 3 : calculs, parcours | complète |
 | US-10.2 | Un sélecteur d'année ; les mois sans mouvement aff… | moyenne | CT-64, CT-65, CT-66, CT-68 | 2 : calculs, parcours | complète |
 | US-10.3 | Le total de l'année est affiché sous les mois. | haute | CT-64, CT-67, CT-68 | 2 : calculs, parcours | complète |
 | US-11.1 | « Ce qu'on vend le plus » : barres par catégorie,… | moyenne | CT-69 | 2 : calculs, parcours | complète |
@@ -127,6 +127,11 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-12.7 | Une statistique sans assez de données (moins de 3… | moyenne | CT-80 | 2 : calculs, parcours | complète |
 | US-13.1 | Un bouton « Exporter » produit des fichiers CSV (a… | moyenne | CT-81, CT-82, CT-84, CT-85, CT-86 | 13 : calculs, parcours | complète |
 | US-13.2 | Un script lancé sur un PC fait une sauvegarde daté… | haute | CT-87, CT-88, CT-89 | 17 : sauvegarde | complète |
+| US-14.1 | Dans « Nouvel achat », une case « Consommables (sc… | moyenne | CT-112 | 3 : consommables, parcours | complète |
+| US-14.2 | Un achat de consommables n'a jamais d'article : la… | haute | CT-113 | 2 : consommables | complète |
+| US-14.3 | Dans la liste des achats, il est marqué « consomma… | basse | CT-112 | 2 : consommables, parcours | complète |
+| US-14.4 | Il compte comme tout achat dans ce qu'a payé la pe… | haute | CT-114 | 2 : calculs, consommables | complète |
+| US-14.5 | Il se corrige et se supprime comme un achat (US-5)… | haute | CT-114 | 3 : calculs, consommables, parcours | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
 | EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 13 : calculs, comptes, listes, parcours, securite | complète |
@@ -205,6 +210,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-66 | Prix par article : facultatif, pour garder la sais… | moyenne | CT-108 | 3 : calculs, parcours, prix-articles | complète |
 | CD-67 | Prix du lot déjà saisi : sur un lot « à trier » pa… | haute | CT-110 | 1 : prix-articles | complète |
 | CD-68 | Bandeau : icônes ⟳ (Rafraîchir) et ⏻ (Se déconnect… | basse | CT-111 | 1 : parcours | complète |
+| CD-69 | Consommables : une case dans « Nouvel achat » plut… | moyenne | CT-112 | 2 : consommables, parcours | complète |
 
 ## 6. Cas de test
 
@@ -263,3 +269,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-11 | commit `6cdc713` | Création du cahier V1 : tous les cas (CT-1 et suivants) sont nouveaux ; matrice des critères d'US, des EG et des CD ; premier relevé de la colonne Auto. |
 | 2026-12-11 | commit `6cdc713` | Relecture indépendante : RC-1 à RC-8 corrigées (CT-19, CT-25, CT-37, CT-39, CT-48, CT-59, CT-81, nouveau CT-106) ; RC-9 à RC-16 traitées par hypothèses H-29 à H-35 ou corrections ; questions Q-29 à Q-40 ajoutées. Restent ouvertes : RC-17 à RC-22 (seuil de saisonnalité en CT-80, limites de saisie du prix, règlement entre 0 h et 2 h, cas de Léa connectée, criticité des statistiques, clarté de noms). |
 | 2026-12-12 | V1.1 | Prix par article (US-2.9 à US-2.11, choix 66 et 67 : CT-108 à CT-110) et bandeau du haut (EG-10, choix 68 : CT-111). Les critères V1.1 sont placés après US-2.8 pour ne pas renuméroter. |
+| 2026-12-12 | V1.1 | Achats de consommables (US-14, choix 69 : CT-112 à CT-114) ; US-8.1, US-10.1 et choix 61 précisés (consommables compris). |

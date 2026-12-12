@@ -276,7 +276,7 @@
 
   async function chargerAchats() {
     const { data, error } = avecStatut(await db.from('achats_resume')
-      .select('id, date_achat, lieu, prix_centimes, paye_par_prenom, detail, nb_articles')
+      .select('id, date_achat, lieu, prix_centimes, paye_par_prenom, detail, nb_articles, consommable')
       .order('date_achat', { ascending: false }).order('cree_le', { ascending: false })
       .range(0, etat.nbAffiches)); // un de plus pour savoir s'il en reste
     if (error) throw error;
@@ -563,7 +563,7 @@
     const articles = () => toutLire('articles_etat', 'id, achat_id, date_achat, rang, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes');
     switch (quoi) {
       case 'achats':
-        return C.csvAchats(await toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes, paye_par, nb_articles, detail, cree_par, cree_le'), etat.profils);
+        return C.csvAchats(await toutLire('achats_resume', 'id, date_achat, lieu, prix_centimes, paye_par, nb_articles, consommable, detail, cree_par, cree_le'), etat.profils);
       case 'articles': {
         const [arts, sorties, achats] = await Promise.all([articles(), toutLire('sorties', 'id, article_id, motif, date_sortie'), lieux()]);
         return C.csvArticles(arts, sorties, achats);
@@ -1015,7 +1015,9 @@
   }
 
   // ---------- Liste des achats ----------
-  function texteArticles(n) {
+  // Un achat de consommables n'a jamais d'article : marqué « consommables », jamais « à trier » (US-14.3).
+  function texteArticles(n, consommable) {
+    if (consommable) return '<span class="consommables">consommables</span>';
     if (n === 0) return '<span class="a-trier">à trier</span>';
     return n === 1 ? '1 article' : `${n} articles`;
   }
@@ -1027,7 +1029,7 @@
     const lignes = etat.achats.map((a) => `
       <li><button type="button" class="achat" data-id="${e(a.id)}">
         <span class="haut"><span>${e(C.formatDate(a.date_achat))}</span><span class="prix">${e(C.formatMontant(a.prix_centimes))}</span></span>
-        <span class="bas"><span>${e(a.lieu || 'Lieu non indiqué')}</span><span>${texteArticles(a.nb_articles)}</span></span>
+        <span class="bas"><span>${e(a.lieu || 'Lieu non indiqué')}</span><span>${texteArticles(a.nb_articles, a.consommable)}</span></span>
       </button></li>`).join('');
     ecran.innerHTML = `
       <button type="button" id="btn-nouvel" class="principal">Nouvel achat</button>
@@ -1050,7 +1052,7 @@
   async function ouvrirDetail(id, alerte) {
     const g = changerVue('detail');
     const [ra, rart] = await Promise.all([
-      db.from('achats_resume').select('id, date_achat, lieu, prix_centimes, paye_par, paye_par_prenom, detail, nb_articles, nb_sorties, cree_par, cree_le, modifie_par, modifie_le')
+      db.from('achats_resume').select('id, date_achat, lieu, prix_centimes, paye_par, paye_par_prenom, detail, nb_articles, nb_sorties, cree_par, cree_le, modifie_par, modifie_le, consommable')
         .eq('id', id).maybeSingle(),
       db.from('articles_etat').select('id, rang, cree_le, categorie_nom, sous_categorie_nom, marque_nom, detail, cout_centimes, en_stock')
         .eq('achat_id', id).order('rang').order('cree_le').order('id'),
@@ -1078,12 +1080,12 @@
         <button type="button" id="btn-modifier" class="secondaire">Modifier l'achat</button>
         <button type="button" id="btn-supprimer" class="danger">Supprimer l'achat</button>
       </div>
-      <h3>${rart.data.length ? texteArticles(a.nb_articles) : 'Articles : à trier'}</h3>
+      <h3>${a.consommable ? 'Consommables : pas d\'articles' : rart.data.length ? texteArticles(a.nb_articles) : 'Articles : à trier'}</h3>
       ${rart.data.length < a.nb_articles ? `<p class="erreur">Seuls ${rart.data.length} articles sur ${a.nb_articles} sont affichés.</p>` : ''}
       <ul class="liste">${articles}</ul>
-      <button type="button" id="btn-ajouter" class="principal">Ajouter des articles</button>`;
+      ${a.consommable ? '' : '<button type="button" id="btn-ajouter" class="principal">Ajouter des articles</button>'}`;
     document.getElementById('btn-retour').addEventListener('click', () => { afficherAchats(); recharger(); });
-    document.getElementById('btn-ajouter').addEventListener('click', () => afficherSaisie(a));
+    if (!a.consommable) document.getElementById('btn-ajouter').addEventListener('click', () => afficherSaisie(a));
     document.getElementById('btn-modifier').addEventListener('click', () => afficherModifAchat(a));
     document.getElementById('btn-supprimer').addEventListener('click', () => confirmer(
       C.texteConfirmationAchat(a.date_achat, a.nb_articles, a.nb_sorties), 'Oui, supprimer', async () => {
@@ -1329,7 +1331,8 @@
       <h2>Ajouter des articles</h2>
       <p>Achat du ${e(C.formatDate(achat.date_achat))} · ${e(achat.lieu || 'Lieu non indiqué')}</p>` : `
       <h2>Nouvel achat</h2>
-      ${htmlChampsAchat(null)}`;
+      ${htmlChampsAchat(null)}
+      <label class="case"><input type="checkbox" name="consommable">Consommables (scotch, cartons, stylos…)</label>`;
     ecran.innerHTML = `
       <form id="f-saisie" class="formulaire" novalidate>
         ${entete}
@@ -1351,6 +1354,7 @@
       const champs = {};
       if (!achat) for (const n of CHAMPS_ACHAT) champs[n] = champAchat(n).value;
       if (!achat && champAchat('prix').readOnly) champs.prix = prixTape; // le brouillon garde le prix tapé, pas la somme
+      if (!achat) champs.consommable = estConsommable() ? 'oui' : ''; // texte : un brouillon n'a que des textes (RD-9)
       champs.lignes = [...lignes.querySelectorAll('.ligne')].map((fs) =>
         Object.fromEntries(CHAMPS_LIGNE.map((n) => [n, fs.querySelector(`[name=${n}]`).value])));
       C.ecrireBrouillon(stockage, compte, achat ? { type: 'articles', id: idEnvoi, cible: achat.id, champs } : { type: 'achat', id: idEnvoi, champs });
@@ -1360,12 +1364,16 @@
     // Nouvel achat dont toutes les lignes ont un prix : le prix payé est leur somme, pas à taper (US-2.10).
     // Dès qu'une ligne est sans prix, le prix tapé avant le calcul revient, jamais la somme.
     let prixTape = '';
+    // Consommables (US-14) : ni lignes ni « Ajouter une ligne », et le prix payé se tape toujours.
+    const estConsommable = () => !achat && champAchat('consommable').checked;
     const recalculer = () => {
       if (achat) return;
       const champ = champAchat('prix');
       if (!champ.readOnly) prixTape = champ.value;
+      lignes.hidden = estConsommable();
+      document.getElementById('btn-ligne').hidden = estConsommable();
       const r = C.prixDesLignes(valeursLignes());
-      const auto = !r.erreur && r.total !== null;
+      const auto = !estConsommable() && !r.erreur && r.total !== null;
       if (auto) champ.value = C.montantSaisie(r.total);
       else if (champ.readOnly) champ.value = prixTape;
       champ.readOnly = auto;
@@ -1380,6 +1388,7 @@
     document.getElementById('btn-ligne').addEventListener('click', () => { ajouterLigne(); noter(); });
     if (brouillon) {
       if (!achat) for (const n of CHAMPS_ACHAT) remplir(champAchat(n), brouillon.champs[n]);
+      if (!achat) champAchat('consommable').checked = brouillon.champs.consommable === 'oui';
       for (const l of brouillon.champs.lignes || []) {
         const fs = ajouterLigne();
         for (const n of CHAMPS_LIGNE) remplir(fs.querySelector(`[name=${n}]`), l[n]);
@@ -1402,9 +1411,9 @@
       const msg = document.getElementById('msg');
       msg.textContent = '';
       const articles = [];
-      const lus = C.prixDesLignes(valeursLignes());
+      const lus = estConsommable() ? { prix: [] } : C.prixDesLignes(valeursLignes()); // lignes cachées : ni lues ni envoyées
       if (lus.erreur) { msg.textContent = lus.erreur; return; }
-      for (const fs of lignes.querySelectorAll('.ligne')) {
+      for (const fs of estConsommable() ? [] : lignes.querySelectorAll('.ligne')) {
         const v = (nom) => fs.querySelector(`[name=${nom}]`).value.trim();
         const q = Number(v('quantite'));
         if (!v('categorie')) { msg.textContent = 'Chaque ligne a besoin d\'une catégorie'; return; }
@@ -1420,7 +1429,7 @@
       } else {
         const lu = lireChampsAchat(f);
         if (lu.erreur) { msg.textContent = lu.erreur; return; }
-        const p = { id: idEnvoi, ...lu.valeurs, articles };
+        const p = { id: idEnvoi, ...lu.valeurs, articles, consommable: estConsommable() };
         appelBase = () => rpc('enregistrer_achat', { p });
       }
       const bouton = f.querySelector('[type=submit]');

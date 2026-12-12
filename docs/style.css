@@ -74,6 +74,9 @@ input[readonly] { background: #f4ecef; border-style: dashed; }
 .achat .haut, .achat .bas { display: flex; justify-content: space-between; gap: 8px; width: 100%; }
 .achat .prix { font-weight: 700; }
 .a-trier { color: #8a5a00; font-weight: 700; }
+.consommables { color: #5a5a5a; font-style: italic; }
+.formulaire label.case { flex-direction: row; align-items: center; gap: 12px; min-height: 44px; }
+.formulaire label.case input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
 .article button {
   width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
   background: #fff; color: var(--texte); border: 1px solid #ecd9e1; border-radius: 10px; padding: 10px 12px; font-weight: 400;

@@ -1884,3 +1884,42 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 }
+
+for (const nav of ['chromium', 'webkit']) {
+  test(`[${nav}] US-14.1 / 14.3 / 14.5 / choix 69 : case « Consommables », lignes cachées et non envoyées, brouillon gardé, « consommables » dans la liste, pas d'ajout d'articles`, { skip }, async () => {
+    const lieu = `Action ${nav} ${S}`;
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      const caseC = p.getByLabel('Consommables (scotch, cartons, stylos…)');
+      assert.strictEqual(await caseC.isChecked(), false, 'décochée au départ');
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('8,40');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Livres');
+      await p.getByLabel('Prix de l\'article').fill('3');
+      await caseC.check();
+      assert.strictEqual(await p.locator('.ligne').isVisible(), false, 'lignes cachées');
+      assert.strictEqual(await p.getByRole('button', { name: 'Ajouter une ligne' }).isVisible(), false);
+      const prix = p.getByLabel('Prix payé');
+      assert.ok(!(await prix.evaluate((x) => x.readOnly)), 'prix payé à taper');
+      assert.strictEqual(await prix.inputValue(), '8,40', 'le prix tapé revient, pas la somme des lignes');
+      // US-14.5 : le brouillon garde la case.
+      await p.reload();
+      await p.getByText('Brouillon retrouvé : vérifie puis enregistre').waitFor();
+      assert.strictEqual(await p.getByLabel('Consommables (scotch, cartons, stylos…)').isChecked(), true, 'case gardée');
+      assert.strictEqual(await p.locator('.ligne').isVisible(), false, 'lignes toujours cachées');
+      assert.strictEqual(await p.getByLabel('Prix payé').inputValue(), '8,40');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      const ligne = p.locator('.achat', { hasText: lieu });
+      await ligne.locator('.consommables').waitFor();
+      assert.strictEqual(await ligne.getByText('à trier').count(), 0);
+      const [a] = (await appel(cfg, `/rest/v1/achats_resume?select=consommable,nb_articles,prix_centimes&lieu=eq.${encodeURIComponent(lieu)}`, { qui: 'secret' })).data;
+      assert.deepStrictEqual(a, { consommable: true, nb_articles: 0, prix_centimes: 840 }, 'lignes non envoyées');
+      await ligne.click();
+      await p.getByRole('button', { name: 'Modifier l\'achat' }).waitFor();
+      assert.strictEqual(await p.getByRole('button', { name: 'Ajouter des articles' }).count(), 0, 'pas d\'ajout d\'articles');
+      assert.strictEqual(await p.getByText('à trier').count(), 0);
+    } finally { await ctx.close(); }
+  });
+}

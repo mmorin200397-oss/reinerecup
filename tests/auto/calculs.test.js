@@ -595,15 +595,15 @@ test('US-13.1 / choix 59 : nom du fichier avec la date locale du jour', () => {
   assert.strictEqual(C.nomFichierCsv('achats', new Date(2026, 0, 5, 0, 30)), 'reines-recup-achats-2026-01-05.csv');
 });
 
-test('US-13.1 / choix 61 : fichier des achats', () => {
+test('US-13.1 / choix 61 / US-14.5 : fichier des achats, consommables dits « oui »', () => {
   const t = C.csvAchats([
     { id: 'a1', date_achat: '2026-03-02', lieu: 'Brocante de Vertou', prix_centimes: 1250, paye_par: 'p-lea', nb_articles: 3, detail: 'lot "jouets"', cree_par: 'p-lys', cree_le: '2026-03-02T10:00:00Z' },
-    { id: 'a2', date_achat: '2026-03-01', lieu: null, prix_centimes: 0, paye_par: 'p-lys', nb_articles: 0, detail: null, cree_par: 'p-lys', cree_le: '2026-03-01T10:00:00Z' },
+    { id: 'a2', date_achat: '2026-03-01', lieu: null, prix_centimes: 0, paye_par: 'p-lys', nb_articles: 0, consommable: true, detail: null, cree_par: 'p-lys', cree_le: '2026-03-01T10:00:00Z' },
   ], PROFILS8);
   const l = lignesCsv(t);
-  assert.strictEqual(l[0], "Date;Lieu;Prix payé;Payé par;Nombre d'articles;Détail;Saisi par;Saisi le;Identifiant");
-  assert.strictEqual(l[1], '01/03/2026;;0,00;Lys;0;;Lys;01/03/2026;a2'); // du plus ancien au plus récent
-  assert.strictEqual(l[2], '02/03/2026;Brocante de Vertou;12,50;Léa;3;"lot ""jouets""";Lys;02/03/2026;a1');
+  assert.strictEqual(l[0], "Date;Lieu;Prix payé;Payé par;Nombre d'articles;Consommables;Détail;Saisi par;Saisi le;Identifiant");
+  assert.strictEqual(l[1], '01/03/2026;;0,00;Lys;0;oui;;Lys;01/03/2026;a2'); // du plus ancien au plus récent
+  assert.strictEqual(l[2], '02/03/2026;Brocante de Vertou;12,50;Léa;3;non;"lot ""jouets""";Lys;02/03/2026;a1');
   assert.strictEqual(l[3], '');
 });
 
@@ -693,4 +693,13 @@ test('US-2.9 / US-2.10 / choix 66 : prix des lignes d\'un achat et prix payé ca
   assert.match(C.prixDesLignes([{ prix: '1,234', quantite: '1' }]).erreur, /^Prix de l'article/);
   // Quantité illisible pendant la frappe : pas de total (le contrôle de la quantité se fait à l'envoi).
   assert.strictEqual(C.prixDesLignes([{ prix: '2', quantite: '' }]).total, null);
+});
+
+test('US-14.4 / US-10.1 : un achat de consommables compte dans le « dépensé » de son mois', () => {
+  const b = C.bilanMensuel(2026, [
+    { date_achat: '2026-04-03', prix_centimes: 1000 },
+    { date_achat: '2026-04-20', prix_centimes: 840, consommable: true },
+  ], [], {});
+  assert.strictEqual(b.mois[3].depense, 1840);
+  assert.strictEqual(b.total.depense, 1840);
 });
