@@ -167,3 +167,10 @@ button.danger { background: #fff; color: #b00020; border: 2px solid #b00020; }
 .installer ol { padding-left: 1.5em; }
 .installer li { font-size: 1.125rem; margin: 12px 0; }
 .installer svg { display: block; margin: 8px 0; max-width: 100%; height: auto; }
+/* Saisie (US-16, choix 75) : « Annuler » en haut à gauche ; bandeau « Saisie en cours » sous les onglets. */
+.entete-saisie { display: flex; align-items: center; gap: 12px; }
+.entete-saisie h2 { margin: 16px 0 8px; }
+.entete-saisie #btn-annuler { width: auto; flex: none; }
+.bandeau-saisie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; background: #fff7e0; border-bottom: 2px solid var(--accent); font-weight: 600; }
+.bandeau-saisie[hidden] { display: none; }
+.bandeau-saisie button { width: auto; }
