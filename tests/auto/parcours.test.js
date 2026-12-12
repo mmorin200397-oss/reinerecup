@@ -362,6 +362,32 @@ for (const nav of ['chromium', 'webkit']) {
     } finally { await ctx.close(); }
   });
 
+  test(`[${nav}] ANO-2 / choix 13 : texte trop long refusé avec un message, jamais coupé ; 200 caractères acceptés`, { skip }, async () => {
+    const debut = `Trop long ${nav} ${S} `;
+    const lieu = debut + 'x'.repeat(201 - debut.length);
+    const { ctx, page: p } = await ouvrirAchats(nav, lysCompte());
+    try {
+      await p.getByRole('button', { name: 'Nouvel achat' }).click();
+      await p.getByLabel('Lieu').fill(lieu);
+      await p.getByLabel('Prix payé').fill('2');
+      await p.getByRole('button', { name: 'Ajouter une ligne' }).click();
+      await p.getByLabel('Catégorie', { exact: true }).fill('Puzzles');
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('#msg', { hasText: 'Le lieu ne peut pas dépasser 200 caractères (il en a 201)' }).waitFor();
+      assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu, 'lieu coupé en silence');
+      await p.getByLabel('Lieu').fill(lieu.slice(0, 200));
+      await p.getByLabel('Détail de l\'article').fill('d'.repeat(201));
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.locator('#msg', { hasText: 'Le détail de l\'article ne peut pas dépasser 200 caractères (il en a 201)' }).waitFor();
+      await p.waitForTimeout(1000);
+      assert.strictEqual((await achatsDuLieu(lieu.slice(0, 200))).length, 0, 'achat envoyé malgré le refus');
+      await p.getByLabel('Détail de l\'article').fill('d'.repeat(200));
+      await p.getByRole('button', { name: 'Enregistrer' }).click();
+      await p.getByRole('button', { name: 'Nouvel achat' }).waitFor();
+      assert.strictEqual((await achatsDuLieu(lieu.slice(0, 200))).length, 1);
+    } finally { await ctx.close(); }
+  });
+
   test(`[${nav}] DC-19 : « Voir plus » affiche les 50 achats suivants`, { skip }, async () => {
     const lys = await lysApi();
     const marque = `Pagination ${nav} ${S}`;
@@ -616,7 +642,7 @@ for (const nav of ['chromium', 'webkit']) {
     const { ctx, page: p } = await ouvrirAchats(nav, cfg.comptes.lea);
     try {
       await ouvrirLot(p, lieu);
-      assert.strictEqual(net(await p.locator('#qui').innerText()), `Saisi par Lys le ${d}`);
+      assert.match(net(await p.locator('#qui').innerText()), new RegExp(`^Saisi par Lys le ${d} à \\d{1,2} h \\d{2}$`));
       await p.getByRole('button', { name: 'Modifier l\'achat' }).click();
       assert.strictEqual(await p.getByLabel('Prix payé').inputValue(), '10,00');
       assert.strictEqual(await p.getByLabel('Lieu').inputValue(), lieu);
@@ -624,7 +650,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.getByLabel('Prix payé').fill('9');
       await p.getByRole('button', { name: 'Enregistrer' }).click();
       await p.locator('#qui', { hasText: 'modifié par Léa' }).waitFor();
-      assert.strictEqual(net(await p.locator('#qui').innerText()), `Saisi par Lys le ${d} · modifié par Léa le ${d}`);
+      assert.match(net(await p.locator('#qui').innerText()), new RegExp(`^Saisi par Lys le ${d} à \\d{1,2} h \\d{2} · modifié par Léa le ${d} à \\d{1,2} h \\d{2}$`));
       assert.deepStrictEqual(await textes(p.locator('.article .cout')), ['4,50 €', '4,50 €']);
     } finally { await ctx.close(); }
   });
@@ -640,7 +666,7 @@ for (const nav of ['chromium', 'webkit']) {
       await p.locator('.article button', { hasText: m }).click();
       const etatArt = p.locator('#etat-article');
       await etatArt.waitFor();
-      assert.strictEqual(net(await etatArt.innerText()), `Vendu le ${d} : 12,50 € − 2,00 € de frais, encaissé par Lys`);
+      assert.strictEqual(net(await etatArt.innerText()), `Vendu le ${d} : 12,50 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,50 €`); // ANO-4
       assert.match(await p.locator('#ecran').innerText(), /<b>x<\/b>/);
       assert.strictEqual(await p.locator('#ecran b').count(), 0, 'balise interprétée');
       // Modifier la vente : formulaire prérempli.

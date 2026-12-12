@@ -237,10 +237,12 @@ test('US-2.8 / US-5.5 : qui a saisi, qui a modifié et quand', () => {
   const tz = process.env.TZ;
   process.env.TZ = 'Europe/Paris';
   try {
-    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par Lys le 11/12/2026');
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par Lys le 11/12/2026 à 11 h 00');
     assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-11T10:00:00Z', modifie_par: 'u-lea', modifie_le: '2026-12-12T08:00:00Z' }),
-      'Saisi par Lys le 11/12/2026 · modifié par Léa le 12/12/2026');
-    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-x', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par ? le 11/12/2026');
+      'Saisi par Lys le 11/12/2026 à 11 h 00 · modifié par Léa le 12/12/2026 à 9 h 00');
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-x', cree_le: '2026-12-11T10:00:00Z' }), 'Saisi par ? le 11/12/2026 à 11 h 00');
+    // ANO-1 (recette V1) : minutes sur deux chiffres, minuit écrit 0 h
+    assert.strictEqual(C.texteQui(PROFILS, { cree_par: 'u-lys', cree_le: '2026-12-10T23:07:00Z' }), 'Saisi par Lys le 11/12/2026 à 0 h 07');
   } finally { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; }
 });
 
@@ -262,6 +264,12 @@ test('US-5 : état d\'un article dans sa fiche', () => {
   assert.strictEqual(C.texteSortie({ motif: 'vendu', date_sortie: '2026-12-12', prix_centimes: 1250, frais_centimes: 200, encaisse_par: 'u-lea' }, PROFILS),
     'Vendu le 12/12/2026 : 12,50\u00a0€ − 2,00\u00a0€ de frais, encaissé par Léa');
   assert.strictEqual(C.texteSortie({ motif: 'garde', date_sortie: '2026-12-12' }, PROFILS), 'Gardé le 12/12/2026');
+  // ANO-4 (recette V1, US-3.3, CD-24) : le bénéfice se lit sur la fiche, avec le coût du moment
+  assert.strictEqual(C.texteSortie({ motif: 'vendu', date_sortie: '2026-12-12', prix_centimes: 1000, frais_centimes: 0, encaisse_par: 'u-lys' }, PROFILS, 250),
+    'Vendu le 12/12/2026 : 10,00\u00a0€ − 0,00\u00a0€ de frais, encaissé par Lys · bénéfice 7,50\u00a0€');
+  assert.strictEqual(C.texteSortie({ motif: 'vendu', date_sortie: '2026-12-12', prix_centimes: 500, frais_centimes: 800, encaisse_par: 'u-lys' }, PROFILS, 500),
+    'Vendu le 12/12/2026 : 5,00\u00a0€ − 8,00\u00a0€ de frais, encaissé par Lys · bénéfice ' + C.formatMontant(-800));
+  assert.strictEqual(C.texteSortie({ motif: 'garde', date_sortie: '2026-12-12' }, PROFILS, 250), 'Gardé le 12/12/2026');
 });
 
 test('US-9.4 : une base en pause (HTTP 540) est reconnue, et le message nomme l\'administratrice', () => {
@@ -655,4 +663,18 @@ test('US-13.1 / choix 61 : fichier des listes, masqués compris', () => {
     'Marque;Djeco;;non',
     '',
   ]);
+});
+
+test('ANO-2 (recette V1, choix 13) : un texte trop long est refusé avec un message, jamais coupé', () => {
+  assert.strictEqual(C.messageLongueur('Le lieu', 'a'.repeat(200), 200), '');
+  assert.strictEqual(C.messageLongueur('Le lieu', 'a'.repeat(201), 200), 'Le lieu ne peut pas dépasser 200 caractères (il en a 201)');
+  assert.strictEqual(C.messageLongueur('Le détail de l\'achat', 'é'.repeat(1001), 1000), 'Le détail de l\'achat ne peut pas dépasser 1 000 caractères (il en a 1 001)');
+  // compté comme la base (char_length) : un émoji vaut un caractère
+  assert.strictEqual(C.messageLongueur('Le lieu', '😀'.repeat(200), 200), '');
+  assert.strictEqual(C.messageLongueur('Le lieu', null, 200), '');
+  assert.strictEqual(C.messageLongueur('Le lieu', '  ' + 'a'.repeat(200) + '  ', 200), '');
+  // un nom de liste est resserré par la base (espaces répétés = un seul) : compté de même
+  const nom = 'a'.repeat(100) + '     ' + 'b'.repeat(99);
+  assert.strictEqual(C.messageLongueur('Le nom', nom, 200, true), '');
+  assert.strictEqual(C.messageLongueur('Le détail', nom, 200), 'Le détail ne peut pas dépasser 200 caractères (il en a 204)');
 });

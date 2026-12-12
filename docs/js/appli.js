@@ -699,7 +699,7 @@
     const ligne = (x) => {
       if (x.id === g.renomme) {
         return `<li class="element"><form id="f-renommer" class="formulaire" novalidate>
-          <label>Renommer en<input name="nom" maxlength="200" autocomplete="off" value="${e(x.nom)}"></label>
+          <label>Renommer en<input name="nom" autocomplete="off" value="${e(x.nom)}"></label>
           <div class="actions"><button type="submit">Enregistrer</button><button type="button" class="secondaire" id="btn-annuler">Annuler</button></div>
         </form></li>`;
       }
@@ -719,7 +719,7 @@
       ${g.liste === 'sous_categorie' ? `<label class="champ-liste">Catégorie<select id="l-cat"${occupe}>${cats.map((c) =>
         `<option value="${e(c.id)}"${c.id === g.categorie ? ' selected' : ''}>${e(c.nom)}${c.masque ? ' (masquée)' : ''}</option>`).join('')}</select></label>` : ''}
       <form id="f-ajout" class="ajout" novalidate>
-        <label>Nouveau nom<input name="nom" maxlength="200" autocomplete="off" value="${e(g.nouveau)}"${occupe}></label>
+        <label>Nouveau nom<input name="nom" autocomplete="off" value="${e(g.nouveau)}"${occupe}></label>
         <button type="submit"${occupe}>Ajouter</button>
       </form>
       <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
@@ -758,6 +758,8 @@
     fa.addEventListener('submit', (ev) => {
       ev.preventDefault();
       if (!fa.nom.value.trim()) { msg.textContent = 'Indique un nom'; return; }
+      const long = C.messageLongueur('Le nom', fa.nom.value, 200, true);
+      if (long) { msg.textContent = long; return; }
       agir('ajouter_element', { p_liste: g.liste, p_nom: fa.nom.value, p_categorie: g.liste === 'sous_categorie' ? g.categorie : null },
         (d) => (d && d.deja ? 'Déjà dans la liste' : ''));
     });
@@ -771,6 +773,8 @@
       fr.addEventListener('submit', (ev) => {
         ev.preventDefault();
         if (!fr.nom.value.trim()) { msg.textContent = 'Indique un nom'; return; }
+        const long = C.messageLongueur('Le nom', fr.nom.value, 200, true);
+        if (long) { msg.textContent = long; return; }
         agir('renommer_element', { p_liste: g.liste, p_id: g.renomme, p_nom: fr.nom.value });
       });
       document.getElementById('btn-annuler').addEventListener('click', () => { g.renomme = null; etat.vue = 'listes'; dessinerListes(); });
@@ -1127,7 +1131,7 @@
         ${a.detail ? `<p>${e(a.detail)}</p>` : ''}
         <p class="discret">${e(`Acheté le ${C.formatDate(a.date_achat)} · coût ${C.formatMontant(a.cout_centimes)}`)}</p>
       </div>
-      <p id="etat-article">${e(C.texteSortie(s, etat.profils))}</p>
+      <p id="etat-article">${e(C.texteSortie(s, etat.profils, a.cout_centimes))}</p>
       <p class="discret" id="qui">${e(C.texteQui(etat.profils, a))}</p>
       ${s ? `<p class="discret" id="qui-sortie">${e(`${vendu ? 'Vente' : 'Sortie'} : ${quiSortie.charAt(0).toLowerCase()}${quiSortie.slice(1)}`)}</p>` : ''}
       <p class="erreur" role="alert" id="msg">${e(alerte || '')}</p>
@@ -1198,12 +1202,12 @@
       <form id="f-saisie" class="formulaire" novalidate>
         <h2>Modifier l'article</h2>
         <datalist id="dl-cat">${options(etat.listes.categories.map((c) => c.nom))}</datalist>
-        <label>Catégorie<input name="categorie" list="dl-cat" maxlength="200" autocomplete="off" value="${e(a.categorie_nom || '')}"></label>
-        <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-m" maxlength="200" autocomplete="off" value="${e(a.sous_categorie_nom || '')}"></label>
+        <label>Catégorie<input name="categorie" list="dl-cat" autocomplete="off" value="${e(a.categorie_nom || '')}"></label>
+        <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-m" autocomplete="off" value="${e(a.sous_categorie_nom || '')}"></label>
         <datalist id="dl-sous-m">${options(sousPour(a.categorie_nom || ''))}</datalist>
-        <label>Marque<input name="marque" list="dl-marque-m" maxlength="200" autocomplete="off" value="${e(a.marque_nom || '')}"></label>
+        <label>Marque<input name="marque" list="dl-marque-m" autocomplete="off" value="${e(a.marque_nom || '')}"></label>
         <datalist id="dl-marque-m">${options(marquesPour(a.categorie_nom || ''))}</datalist>
-        <label>Détail de l'article<input name="detail" maxlength="200" value="${e(a.detail || '')}"></label>
+        <label>Détail de l'article<input name="detail" value="${e(a.detail || '')}"></label>
         <p class="erreur" role="alert" id="msg"></p>
         <button type="submit" class="principal">Enregistrer</button>
         <button type="button" id="btn-annuler" class="secondaire">Annuler</button>
@@ -1221,6 +1225,8 @@
       msg.textContent = '';
       const v = (nom) => f.querySelector(`[name=${nom}]`).value.trim();
       if (!v('categorie')) { msg.textContent = 'Indique la catégorie'; return; }
+      const long = longueurArticle(v);
+      if (long) { msg.textContent = long; return; }
       const bouton = f.querySelector('[type=submit]');
       const annuler = document.getElementById('btn-annuler');
       bouton.disabled = true; annuler.disabled = true;
@@ -1259,12 +1265,17 @@
     const paye = a ? a.paye_par : etat.moi.id;
     return `
       <label>Date<input type="date" name="date_achat" value="${e(a ? a.date_achat : C.dateDuJour())}" max="${e(C.dateDuJour())}" required></label>
-      <label>Lieu<input name="lieu" list="dl-lieux" maxlength="200" autocomplete="off" value="${e(a && a.lieu ? a.lieu : '')}"></label>
+      <label>Lieu<input name="lieu" list="dl-lieux" autocomplete="off" value="${e(a && a.lieu ? a.lieu : '')}"></label>
       <datalist id="dl-lieux">${options(etat.listes.lieux)}</datalist>
       <label>Prix payé<input name="prix" inputmode="decimal" autocomplete="off" placeholder="12,50" value="${e(a ? C.montantSaisie(a.prix_centimes) : '')}"></label>
       <label>Payé par<select name="paye_par">${etat.profils.map((p) =>
         `<option value="${e(p.id)}"${p.id === paye ? ' selected' : ''}>${e(p.prenom)}</option>`).join('')}</select></label>
-      <label>Détail<textarea name="detail" maxlength="1000" rows="2">${e(a && a.detail ? a.detail : '')}</textarea></label>`;
+      <label>Détail<textarea name="detail" rows="2">${e(a && a.detail ? a.detail : '')}</textarea></label>`;
+  }
+  // Textes d'un article (saisie, ajout, modification) : 200 caractères au plus, sinon un message (ANO-2).
+  function longueurArticle(v) {
+    return C.messageLongueur('La catégorie', v('categorie'), 200, true) || C.messageLongueur('La sous-catégorie', v('sous_categorie'), 200, true)
+      || C.messageLongueur('La marque', v('marque'), 200, true) || C.messageLongueur('Le détail de l\'article', v('detail'), 200);
   }
   // Contrôles d'un achat (saisie et correction) : { erreur } ou { valeurs } prêtes pour la base.
   function lireChampsAchat(f) {
@@ -1272,6 +1283,9 @@
     if (prix.erreur) return { erreur: prix.erreur };
     if (!f.date_achat.value) return { erreur: 'Indique la date' };
     if (f.date_achat.value > C.dateDuJour()) return { erreur: 'La date d\'achat ne peut pas être dans le futur' };
+    const long = C.messageLongueur('Le lieu', f.lieu.value, 200)
+      || C.messageLongueur('Le détail de l\'achat', f.querySelector('textarea[name=detail]').value, 1000);
+    if (long) return { erreur: long };
     return { valeurs: { date_achat: f.date_achat.value, lieu: f.lieu.value.trim() || null, prix_centimes: prix.centimes,
       paye_par: f.paye_par.value, detail: f.querySelector('textarea[name=detail]').value.trim() || null } };
   }
@@ -1282,13 +1296,13 @@
     return `
       <fieldset class="ligne" data-n="${n}">
         <legend>Article</legend>
-        <label>Catégorie<input name="categorie" list="dl-cat" maxlength="200" autocomplete="off"></label>
-        <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-${n}" maxlength="200" autocomplete="off"></label>
+        <label>Catégorie<input name="categorie" list="dl-cat" autocomplete="off"></label>
+        <label>Sous-catégorie<input name="sous_categorie" list="dl-sous-${n}" autocomplete="off"></label>
         <datalist id="dl-sous-${n}"></datalist>
-        <label>Marque<input name="marque" list="dl-marque-${n}" maxlength="200" autocomplete="off"></label>
+        <label>Marque<input name="marque" list="dl-marque-${n}" autocomplete="off"></label>
         <datalist id="dl-marque-${n}">${options(marquesPour(''))}</datalist>
         <label>Quantité<input name="quantite" type="number" inputmode="numeric" min="1" max="100" value="1"></label>
-        <label>Détail de l'article<input name="detail" maxlength="200"></label>
+        <label>Détail de l'article<input name="detail"></label>
         <button type="button" class="secondaire retirer">Retirer cette ligne</button>
       </fieldset>`;
   }
@@ -1371,6 +1385,8 @@
         const q = Number(v('quantite'));
         if (!v('categorie')) { msg.textContent = 'Chaque ligne a besoin d\'une catégorie'; return; }
         if (!Number.isInteger(q) || q < 1 || q > 100) { msg.textContent = 'Quantité : de 1 à 100'; return; }
+        const long = longueurArticle(v);
+        if (long) { msg.textContent = long; return; }
         articles.push({ categorie: v('categorie'), sous_categorie: v('sous_categorie') || null, marque: v('marque') || null, quantite: q, detail: v('detail') || null });
       }
       let appelBase;
