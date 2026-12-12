@@ -14,6 +14,7 @@ Note pour chaque ligne : **OK**, ou **KO + ce que tu vois** (une capture d'écra
 |---|---|---|---|---|
 | 1 | Xiaomi | Chrome, ouvrir l'adresse de dev, menu, « Installer l'application », ouvrir depuis l'icône | Nom « Les Reines de la Récup », vraie icône (pas une lettre), pas de barre d'adresse, aucun store ni compte | |
 | 2 | iPhone | Safari, ouvrir l'adresse, « Partager », « Sur l'écran d'accueil », ouvrir depuis l'icône | Pareil, sans compte Apple | |
+| 2 bis | Les deux | Lire le nom sous l'icône | Aujourd'hui l'appli y met « Reines Récup » (nom court), car le nom complet serait coupé. La spec demande « Les Reines de la Récup ». Dis-moi lequel tu préfères voir | |
 | 3 | Les deux | Ouvrir la page « Comment installer » | Les images ressemblent aux vrais écrans ; les étapes écrites suffisent sans aide | |
 
 ## 2. Saisie au pouce (CT-15) — 5 min
