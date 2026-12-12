@@ -1,0 +1,159 @@
+{
+  "ct": "CT-33",
+  "L1": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 5,
+    "articles": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Éveil bébé › Hochets · Haba",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Livres › BD · Dupuis",
+      "Puzzles › Cadre · Djeco"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ]
+  },
+  "L2": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 5,
+    "articles": [
+      "Éveil bébé › Hochets · Haba",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › BD · Dupuis",
+      "Puzzles › Cadre · Djeco"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Par catégorie",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ]
+  },
+  "L3": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 5,
+    "articles": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Éveil bébé › Hochets · Haba",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Livres › BD · Dupuis",
+      "Puzzles › Cadre · Djeco"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ]
+  }
+}

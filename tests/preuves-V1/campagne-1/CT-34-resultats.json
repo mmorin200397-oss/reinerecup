@@ -1,0 +1,208 @@
+{
+  "ct": "CT-34",
+  "etats": {
+    "L1 49": {
+      "stock_ouverture_entete": [
+        "49 articles en stock, valeur 49,00 €"
+      ],
+      "achats": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 49,
+            "premier": "Lieu-049",
+            "dernier": "Lieu-001",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 49,
+        "uniques": 49,
+        "doublons": 0,
+        "entete": [],
+        "libelle_bouton": []
+      },
+      "stock": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 49,
+            "premier": "ART-001",
+            "dernier": "ART-049",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 49,
+        "uniques": 49,
+        "doublons": 0,
+        "entete": [
+          "49 articles en stock, valeur 49,00 €"
+        ],
+        "libelle_bouton": []
+      },
+      "erreurs": []
+    },
+    "L2 50": {
+      "stock_ouverture_entete": [
+        "50 articles en stock, valeur 50,00 €"
+      ],
+      "achats": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "Lieu-050",
+            "dernier": "Lieu-001",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 50,
+        "uniques": 50,
+        "doublons": 0,
+        "entete": [],
+        "libelle_bouton": []
+      },
+      "stock": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "ART-001",
+            "dernier": "ART-050",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 50,
+        "uniques": 50,
+        "doublons": 0,
+        "entete": [
+          "50 articles en stock, valeur 50,00 €"
+        ],
+        "libelle_bouton": []
+      },
+      "erreurs": []
+    },
+    "L3 51": {
+      "stock_ouverture_entete": [
+        "51 articles en stock, valeur 51,00 €"
+      ],
+      "achats": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "Lieu-051",
+            "dernier": "Lieu-002",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 1",
+            "n": 51,
+            "premier": "Lieu-051",
+            "dernier": "Lieu-001",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 51,
+        "uniques": 51,
+        "doublons": 0,
+        "entete": [],
+        "libelle_bouton": []
+      },
+      "stock": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "ART-001",
+            "dernier": "ART-050",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 1",
+            "n": 51,
+            "premier": "ART-001",
+            "dernier": "ART-051",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 51,
+        "uniques": 51,
+        "doublons": 0,
+        "entete": [
+          "51 articles en stock, valeur 51,00 €"
+        ],
+        "libelle_bouton": []
+      },
+      "erreurs": []
+    },
+    "L4 101": {
+      "stock_ouverture_entete": [
+        "101 articles en stock, valeur 101,00 €"
+      ],
+      "achats": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "Lieu-101",
+            "dernier": "Lieu-052",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 1",
+            "n": 100,
+            "premier": "Lieu-101",
+            "dernier": "Lieu-002",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 2",
+            "n": 101,
+            "premier": "Lieu-101",
+            "dernier": "Lieu-001",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 101,
+        "uniques": 101,
+        "doublons": 0,
+        "entete": [],
+        "libelle_bouton": []
+      },
+      "stock": {
+        "etapes": [
+          {
+            "apres": "ouverture",
+            "n": 50,
+            "premier": "ART-001",
+            "dernier": "ART-050",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 1",
+            "n": 100,
+            "premier": "ART-001",
+            "dernier": "ART-100",
+            "voirPlus": 1
+          },
+          {
+            "apres": "voir plus 2",
+            "n": 101,
+            "premier": "ART-001",
+            "dernier": "ART-101",
+            "voirPlus": 0
+          }
+        ],
+        "total_final": 101,
+        "uniques": 101,
+        "doublons": 0,
+        "entete": [
+          "101 articles en stock, valeur 101,00 €"
+        ],
+        "libelle_bouton": []
+      },
+      "achats_liste_ids": null,
+      "erreurs": []
+    }
+  }
+}

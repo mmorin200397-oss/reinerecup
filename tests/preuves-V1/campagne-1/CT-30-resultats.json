@@ -1,0 +1,422 @@
+{
+  "ct": "CT-30",
+  "navigateur": "chromium 160.0.8195.19",
+  "depart": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 5,
+    "articles": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Éveil bébé › Hochets · Haba",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Livres › BD · Dupuis",
+      "Puzzles › Cadre · Djeco"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ]
+  },
+  "L1": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 3,
+    "articles": [
+      "3 affichés, valeur 16,66 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Livres › BD · Dupuis"
+    ],
+    "valeurs": {
+      "f-categorie": "Livres (3)",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes",
+      "Albums / histoires (1)",
+      "BD (2)"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "3 affichés, valeur 16,66 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €"
+    ]
+  },
+  "L2": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 2,
+    "articles": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › BD · Dupuis"
+    ],
+    "valeurs": {
+      "f-categorie": "Livres (3)",
+      "f-sous": "BD (2)",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes",
+      "Albums / histoires (1)",
+      "BD (2)"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €"
+    ]
+  },
+  "L3": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 2,
+    "articles": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › BD · Dupuis"
+    ],
+    "valeurs": {
+      "f-categorie": "Livres (3)",
+      "f-sous": "BD (2)",
+      "f-marque": "Dupuis (2)",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes",
+      "Albums / histoires (1)",
+      "BD (2)"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €"
+    ]
+  },
+  "L4": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 2,
+    "articles": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › BD · Dupuis"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": "dupuis"
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €"
+    ]
+  },
+  "L5": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 1,
+    "articles": [
+      "1 affiché, valeur 10,00 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": "lucky"
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "1 affiché, valeur 10,00 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €"
+    ]
+  },
+  "L6": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 1,
+    "articles": [
+      "1 affiché, valeur 10,00 €",
+      "Effacer les filtres",
+      "Éveil bébé › Hochets · Haba"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": "EVEIL"
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "1 affiché, valeur 10,00 €",
+      "Effacer les filtres",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €"
+    ]
+  },
+  "L7": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 2,
+    "articles": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Livres › BD · Dupuis"
+    ],
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": "livres bd"
+    },
+    "optionsSous": [
+      "Toutes"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €"
+    ]
+  },
+  "L8": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 1,
+    "articles": [
+      "1 affiché, valeur 3,32 €",
+      "Effacer les filtres",
+      "Puzzles › Cadre · Djeco"
+    ],
+    "valeurs": {
+      "f-categorie": "Puzzles (1)",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    },
+    "optionsSous": [
+      "Toutes",
+      "Cadre (1)"
+    ],
+    "optionsMarque": [
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "optionsCat": [
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)"
+    ],
+    "listeBrute": [
+      "1 affiché, valeur 3,32 €",
+      "Effacer les filtres",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ]
+  },
+  "cat_change_vide_sous": {
+    "f-categorie": "Puzzles (1)",
+    "f-sous": "Toutes",
+    "f-marque": "Toutes",
+    "f-tri": "Plus ancien d'abord",
+    "f-texte": ""
+  }
+}

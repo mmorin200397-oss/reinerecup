@@ -1,0 +1,96 @@
+{
+  "fiche_boutons": [
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "Vendu",
+    "Donné",
+    "Perdu",
+    "Gardé",
+    "Enregistrer la vente",
+    "Annuler"
+  ],
+  "fiche_texte": [
+    "Vendre ou sortir",
+    "Livres › BD · Dupuis",
+    "Lucky Luke n° 3",
+    "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+    "Vendu",
+    "Donné",
+    "Perdu",
+    "Gardé",
+    "Date",
+    "Prix de vente",
+    "Frais",
+    "Encaissé par",
+    "Léa",
+    "Lys",
+    "Enregistrer la vente",
+    "Annuler"
+  ],
+  "nb_annuler": 1,
+  "apres_sortie_fiche": {
+    "valeurs": {
+      "f-categorie": "Livres (3)",
+      "f-sous": "BD (2)",
+      "f-marque": "Toutes",
+      "f-tri": "Par catégorie",
+      "f-texte": ""
+    },
+    "lignes": 2,
+    "haut": [
+      "2 affichés, valeur 13,33 €",
+      "Effacer les filtres",
+      "Livres › BD · Dupuis"
+    ]
+  },
+  "onglets": {
+    "Achats": [
+      "Nouvel achat",
+      "Achats",
+      "15/06/2026",
+      "9,98 €",
+      "Brocante Annecy",
+      "3 articles"
+    ],
+    "Listes": [
+      "Listes",
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Nouveau nom",
+      "Ajouter"
+    ],
+    "Comptes": [
+      "Comptes entre nous",
+      "Lys doit 5,76 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "Bilan": [
+      "Bilan",
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026"
+    ]
+  },
+  "retour_stock": {
+    "valeurs": {
+      "f-categorie": "Livres (3)",
+      "f-sous": "BD (2)",
+      "f-marque": "Toutes",
+      "f-tri": "Par catégorie",
+      "f-texte": ""
+    },
+    "lignes": 2
+  },
+  "erreurs": [],
+  "jrf_ok_fin": true
+}

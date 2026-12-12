@@ -1,0 +1,60 @@
+{
+  "navigateur": "webkit 27.2",
+  "CT28": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "liste": [
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Livres › BD · Dupuis",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+      "Puzzles › Cadre · Djeco",
+      "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+    ],
+    "date": "Tue Jun 30 2026 10:00:00 GMT+0200 (heure d’été d’Europe centrale)"
+  },
+  "filtre_EVEIL": {
+    "lignes": 1,
+    "haut": [
+      "1 affiché, valeur 10,00 €",
+      "Effacer les filtres",
+      "Éveil bébé › Hochets · Haba"
+    ]
+  },
+  "filtre_Livres": {
+    "haut": [
+      "3 affichés, valeur 16,66 €",
+      "Effacer les filtres"
+    ]
+  },
+  "tri_categorie": [
+    "Éveil bébé › Hochets · Haba",
+    "Livres › Albums / histoires · Nathan",
+    "Le petit ours brun",
+    "Livres › BD · Dupuis",
+    "Lucky Luke n° 3",
+    "Livres › BD · Dupuis",
+    "Puzzles › Cadre · Djeco"
+  ],
+  "erreurs": [
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+  ],
+  "CT29_L3": {
+    "date": "Sat Oct 31 2026 10:00:00 GMT+0100 (heure normale d’Europe centrale)",
+    "articles": [
+      "Acheté le 20/03/2026 · 225 jours · coût 10,00 €",
+      "Acheté le 20/03/2026 · 225 jours · coût 10,00 €",
+      "Acheté le 15/06/2026 · 138 jours · coût 3,33 €",
+      "Acheté le 15/06/2026 · 138 jours · coût 3,33 €",
+      "Acheté le 15/06/2026 · 138 jours · coût 3,32 €"
+    ]
+  },
+  "erreurs2": []
+}

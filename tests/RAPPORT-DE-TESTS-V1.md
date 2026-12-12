@@ -1,7 +1,7 @@
 # Les Reines de la Récup : rapport de tests V1
 
 ## 1. En-tête
-- **Commit testé** : `a8d7a3c` au lot 3 (JR-F, bloc US-3) ; `0ae50ec` au lot 1 (bloc US-1), `9203b21` au lot 2 (bloc US-2 et CC-1) ; branche `recette`, campagne 1. **Date** : 12/12/2026.
+- **Commit testé** : `204d7d4` au lot 4 (bloc US-4) ; `a8d7a3c` au lot 3 (JR-F, bloc US-3) ; `0ae50ec` au lot 1 (bloc US-1), `9203b21` au lot 2 (bloc US-2 et CC-1) ; branche `recette`, campagne 1. **Date** : 12/12/2026.
 - **Système** : Windows 11 Enterprise LTSC 2024 (10.0.26100) ; **Node** v26.15.0.
 - **Navigateurs** (Playwright, mobile 390 x 844, puis 360 x 780) : Chromium 160.0.8195.19 ; WebKit 27.2.
 - **Ports** : pages de recette 3225 ; base = instance Supabase de dev (données inventées, état B0, sauvegarde `S-B0`). Jamais le réel.
@@ -27,6 +27,12 @@ Chromium 160 seulement (mobile 390 x 844), Lys et Léa, état de départ **JR-F*
 - Bords joués : prix vide, 400 chiffres, `<script>`/guillemets/accents/émoji, frais « abc » et « -1 » (tous refusés par un message clair, aucune ligne écrite) ; double clic sur « Enregistrer la vente » (une seule vente, prix 100 000,00 €, bénéfice 99 996,67 €) ; rechargement pendant la saisie (le formulaire revient avec le prix saisi, rien d'écrit) ; trois onglets (Lys x2, Léa) sur le même article (refus « Cet article n'est plus en stock… », rien d'écrit) ; requêtes forgées (article inconnu, encaissé par un inconnu ou par le compte intrus, compte intrus : 403, sans jeton : 401, écriture directe, modification et suppression dans la table : 403, motif inconnu, prix et frais négatifs ou > 100 000 €, date J+2 ou avant l'achat, prix vide, texte dans le prix, rejeu d'identifiant : tous refusés, 10 sorties avant et après). Preuve : `CT-26-resultats.json`. Aucun n'a cassé.
 - Console : seulement les 409 attendus des ventes refusées.
 
+### Lot 4 (bloc US-4 : CT-28 à CT-35)
+Chromium 160 (mobile 390 x 844) ; WebKit 27.2 rejoué pour CT-28, CT-29 L3, CT-33 et le filtre accentué. Dates simulées par `page.clock.setFixedTime` (jamais en base). Départ **JR-F** (restauré, 39 contrôles OK) ; CT-35 et CT-34 sur B0 (restauré), puis volume de 49 à 101 achats d'un article (données inventées, jetables) ; base remise à JR-F en fin de lot (restauration vérifiée par les 39 contrôles). Après le lot : Verdicts : OK 26 ; KO 4 ; non joué 5 ; à jouer 72
+- **OK** : CT-28, 29, 30, 31, 32, 33, 34, 35. **KO** : aucun. Aucune anomalie nouvelle.
+- Bords joués : filtres combinés sans résultat (Puzzles + Dupuis ; Livres + BD + Dupuis + « puzzle ») avec « Effacer les filtres » qui remet les 5 articles ; texte `<script>alert(1)</script>`, `<img src=x onerror=alert(2)>`, guillemets, émoji, 5 000 caractères (0 article, aucune alerte, aucune balise injectée) ; « bébé », « bebe », « HOCHETS », « éveil », « ÉVEIL » trouvent tous l'article Éveil bébé ; rechargement (filtres remis à zéro, 5 articles) ; double clic sur « Rafraîchir » (rien de cassé) ; tri par catégorie sur 101 articles avec « Voir plus » (101 uniques, ordre conservé) ; texte « ART-101 » sur un article pas encore chargé (le filtre porte sur tout le stock : 1 article) et « art-0 » (99 affichés, page de 50 puis « Voir plus » jusqu'à 99, sans doublon) ; fiche d'un article ouverte avec filtres posés puis « Annuler » (filtres et tri conservés).
+- Console : aucune erreur de l'appli ni requête en erreur, sauf, sous WebKit, le refus de feuille de style (CSP) connu après une capture Playwright (artefact de l'outil, voir lot 1).
+
 ## 3. Anomalies
 - **ANO-1 (mineure) : l'heure de saisie n'est pas affichée** (CT-12, CT-21 ; US-2.8). Étapes : Léa saisit un achat avec 1 article ; Lys ouvre l'achat puis l'article. Attendu : « saisi par Léa » avec la date **et l'heure** (heure de Paris). Obtenu : « Saisi par Léa le 12/12/2026 », sans heure, sur l'achat et sur l'article. La base garde l'heure (`cree_le` 09:18 UTC), donc seul l'affichage manque. Preuves : `CT-21-resultats.json`, `CT-12-ecran-achat.txt`. État : ouverte.
 - **ANO-2 (mineure) : un texte trop long est coupé en silence au lieu d'être refusé** (CT-17 L2, L4, L6 ; bord « très long »). Étapes : taper ou coller 201 caractères dans le lieu ou le détail d'un article, ou 1 001 dans le détail de l'achat, puis Enregistrer. Attendu : refus avec un message compréhensible (CD-13, H-3). Obtenu : les champs sont limités (maxlength 200 / 1 000), le texte est coupé sans message, l'achat est enregistré avec le texte raccourci (200 et 1 000 caractères en base ; 5 000 collés idem). La base, elle, refuse bien 201 et 1 001 (appel forgé : 400). Preuves : `CT-17-frappe-201.json`, `CT-17-resultats.json`, `CT-16-CC-1-CT-17-forge-ids-neufs.json`. État : ouverte.
@@ -44,6 +50,8 @@ Chromium 160 seulement (mobile 390 x 844), Lys et Léa, état de départ **JR-F*
 
 - (Lot 3, une ligne chacune, sans numéro.) Au premier affichage de l'onglet Stock, « 0 article en stock, valeur 0,00 € / Rien en stock » reste visible environ une seconde avant les 5 vrais articles : faux état vide transitoire. Les montants négatifs s'écrivent avec un trait d'union (« -13,00 € ») alors que le reste de la ligne utilise le signe « − » : à trancher (H-12). Après un refus « n'est plus en stock », le bouton « Retour au stock » recharge la liste : on ne peut pas enchaîner un second geste sur la liste périmée (T6 jouée par appel direct). Le bandeau « Vendu … » disparaît dès que l'on quitte l'écran ; il porte « Annuler cette vente » (utile). L'annulation d'une vente passe par la fiche de l'article, avec confirmation « Oui, remettre en stock ».
 
+- (Lot 4, une ligne chacune, sans numéro.) 1) La seconde ligne du stock filtré dit « 3 affichés, valeur 16,66 € » là où le cahier écrit « 3 articles » (CT-30, CT-31) : même information, autre mot ; à garder ou à aligner. 2) Le retour arrière du navigateur ne revient pas d'un onglet à l'autre : il quitte l'appli (la page précédente, ici about:blank) ; sur le téléphone, le bouton retour d'Android pourrait fermer l'appli au lieu de revenir au Stock ; à trancher. 3) Le choix « Marque » ne se réduit pas à la catégorie choisie (Puzzles + Dupuis est possible et donne 0 article avec « Aucun article ne correspond » et « Effacer les filtres ») : CD-21 demande seulement des choix présents dans le stock ; à garder ou à affiner. 4) Les onglets Achats et Stock donnent 50 lignes au premier affichage puis « Voir plus » : le libellé exact du bouton n'est pas prescrit par le cahier.
+
 ## 5. Non joué et pourquoi
 - CT-1, CT-2, CT-5 : vrai téléphone, joués par l'utilisateur.
 - CT-9 : le verdict ne dépend que de l'étape 6 (réglage de durée de session du projet de dev, visible dans la console Supabase, lue par l'administratrice). Observation seule : connectée sans saisie à +29, +30 et +31 jours (date simulée).
@@ -51,5 +59,7 @@ Chromium 160 seulement (mobile 390 x 844), Lys et Léa, état de départ **JR-F*
 - CT-8 étape 4 : « fermer le navigateur » est simulé par un nouveau navigateur reprenant le stockage sauvegardé ; pas de vrai redémarrage de téléphone.
 
 - Lot 3 : WebKit non rejoué (budget) ; CT-25 L3 « date demain par le téléphone » jouée par la date maximale de l'écran (message « La date ne peut pas être dans le futur ») sur Chromium émulé, pas sur un vrai téléphone ; CT-26 T6 jouée par appel direct (voir ci-dessus).
+
+- Lot 4 : CT-32 étape 4 (« fermer l'appli puis la rouvrir ») jouée par un rechargement de la page, pas par un vrai redémarrage de l'appli installée sur téléphone ; CT-34 joué avec un article par achat (101 achats = 101 articles), pas avec un seul gros achat ; WebKit rejoué seulement sur CT-28, CT-29 L3, CT-33 et le filtre accentué (pas CT-34).
 
 ## 6. Vérifications transverses

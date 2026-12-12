@@ -1,0 +1,183 @@
+{
+  "ct": "CT-28",
+  "jrf_ok": true,
+  "navigateur": "chromium 160.0.8195.19",
+  "date_navigateur": "Tue Jun 30 2026 10:00:00 GMT+0200 (heure d’été d’Europe centrale)",
+  "ecran_ouverture": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)",
+    "Livres (3)",
+    "Puzzles (1)",
+    "Sous-catégorie",
+    "Toutes",
+    "Marque",
+    "Toutes",
+    "Djeco (1)",
+    "Dupuis (2)",
+    "Haba (1)",
+    "Nathan (1)",
+    "Trier",
+    "Plus ancien d'abord",
+    "Par catégorie",
+    "Rechercher",
+    "Livres › BD · Dupuis",
+    "Lucky Luke n° 3",
+    "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+    "Éveil bébé › Hochets · Haba",
+    "Acheté le 20/03/2026 · 102 jours · coût 10,00 €",
+    "Livres › Albums / histoires · Nathan",
+    "Le petit ours brun",
+    "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+    "Livres › BD · Dupuis",
+    "Acheté le 15/06/2026 · 15 jours · coût 3,33 €",
+    "Puzzles › Cadre · Djeco",
+    "Acheté le 15/06/2026 · 15 jours · coût 3,32 €"
+  ],
+  "onglet_actif": [
+    "Stockpage",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan"
+  ],
+  "commandes": [
+    {
+      "tag": "BUTTON",
+      "id": "btn-rafraichir",
+      "name": "",
+      "texte": "Rafraîchir"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "btn-deconnexion",
+      "name": "",
+      "texte": "Se déconnecter"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Stock"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Achats"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Listes"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Comptes"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Bilan"
+    },
+    {
+      "tag": "SELECT",
+      "id": "f-categorie",
+      "name": "",
+      "texte": "Toutes\nÉveil bébé (1)\nLivres (3)\nPuzzles",
+      "options": [
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (3)",
+        "Puzzles (1)"
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "id": "f-sous",
+      "name": "",
+      "texte": "Toutes",
+      "options": [
+        "Toutes"
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "id": "f-marque",
+      "name": "",
+      "texte": "Toutes\nDjeco (1)\nDupuis (2)\nHaba (1)\nNat",
+      "options": [
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ]
+    },
+    {
+      "tag": "SELECT",
+      "id": "f-tri",
+      "name": "",
+      "texte": "Plus ancien d'abord\nPar catégorie",
+      "options": [
+        "Plus ancien d'abord",
+        "Par catégorie"
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "id": "f-texte",
+      "name": "",
+      "texte": ""
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Livres › BD · Dupuis\nLucky Luke n° 3\nAch"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Éveil bébé › Hochets · Haba\nAcheté le 20"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Livres › Albums / histoires · Nathan\nLe "
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Livres › BD · Dupuis\nAcheté le 15/06/202"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "texte": "Puzzles › Cadre · Djeco\nAcheté le 15/06/"
+    }
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-28-stock-30-06.txt",
+    "tests/preuves-V1/campagne-1/CT-28-stock-30-06.png"
+  ],
+  "erreurs": []
+}

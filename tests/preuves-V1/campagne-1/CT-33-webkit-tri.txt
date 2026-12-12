@@ -1,0 +1,31 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+5 articles en stock, valeur 29,98 €
+
+Catégorie
+Sous-catégorie
+Marque
+Trier
+Rechercher
+Éveil bébé › Hochets · Haba
+Acheté le 20/03/2026 · 102 jours · coût 10,00 €
+Livres › Albums / histoires · Nathan
+Le petit ours brun
+Acheté le 15/06/2026 · 15 jours · coût 3,33 €
+Livres › BD · Dupuis
+Lucky Luke n° 3
+Acheté le 20/03/2026 · 102 jours · coût 10,00 €
+Livres › BD · Dupuis
+Acheté le 15/06/2026 · 15 jours · coût 3,33 €
+Puzzles › Cadre · Djeco
+Acheté le 15/06/2026 · 15 jours · coût 3,32 €
