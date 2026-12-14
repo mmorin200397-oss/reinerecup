@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tests/serveur.js", "3222"],
       "port": 3222
+    },
+    {
+      "name": "reines-recup-recette",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tests/serveur.js", "3225"],
+      "port": 3225
     }
   ]
 }
