@@ -1,0 +1,84 @@
+{
+  "accueil": 200,
+  "balises": [
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">",
+    "<link rel=\"manifest\" href=\"manifest.webmanifest\">",
+    "<meta name=\"theme-color\" content=\"#c2185b\">",
+    "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">",
+    "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"default\">",
+    "<meta name=\"apple-mobile-web-app-title\" content=\"Reines Récup\">",
+    "<link rel=\"apple-touch-icon\" href=\"icones/icone-180.png\">"
+  ],
+  "hrefManifeste": "manifest.webmanifest",
+  "manifeste": {
+    "status": 200,
+    "type": "application/manifest+json; charset=utf-8",
+    "json": {
+      "name": "Les Reines de la Récup",
+      "short_name": "Reines Récup",
+      "description": "Achats, stock, ventes et comptes de Lys et Léa.",
+      "lang": "fr",
+      "start_url": "./",
+      "scope": "./",
+      "display": "standalone",
+      "orientation": "portrait",
+      "background_color": "#fff6f0",
+      "theme_color": "#c2185b",
+      "icons": [
+        {
+          "src": "icones/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "icones/icone-512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "icones/icone-512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "maskable"
+        }
+      ]
+    }
+  },
+  "pageDepart": {
+    "start_url": "./",
+    "status": 200
+  },
+  "icones": [
+    {
+      "src": "icones/icone-192.png",
+      "tailleAnnoncee": "192x192",
+      "purpose": "any",
+      "status": 200,
+      "type": "image/png",
+      "tailleReelle": "192x192"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "tailleAnnoncee": "512x512",
+      "purpose": "any",
+      "status": 200,
+      "type": "image/png",
+      "tailleReelle": "512x512"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "tailleAnnoncee": "512x512",
+      "purpose": "maskable",
+      "status": 200,
+      "type": "image/png",
+      "tailleReelle": "512x512"
+    }
+  ],
+  "appleTouchIcon": {
+    "href": "icones/icone-180.png",
+    "status": 200,
+    "tailleReelle": "180x180"
+  }
+}

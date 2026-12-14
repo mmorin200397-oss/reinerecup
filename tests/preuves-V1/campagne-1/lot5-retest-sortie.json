@@ -1,0 +1,253 @@
+{
+  "lot": "lot 5 re-test",
+  "date": "Sat Dec 12 2026 12:20:56 GMT+0100 (heure normale d’Europe centrale)",
+  "jrf_depart": true,
+  "navigateur": "chromium 160.0.8195.19",
+  "CT12": {
+    "enregistre": true,
+    "articles": 3,
+    "cree_le_base": "2026-12-12T11:20:50.839573+00:00",
+    "heure_paris_attendue": "12/12/2026 12:20",
+    "ecran_achat": [
+      "Reines Récup",
+      "Retour",
+      "Achat du 12/12/2026",
+      "Vide-greniers Lyon · 12,50 € · payé par Lys",
+      "lot test",
+      "Saisi par Lys le 12/12/2026 à 12 h 20",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres",
+      "4,17 €",
+      "Puzzles",
+      "4,17 €",
+      "Puzzles",
+      "4,16 €",
+      "Ajouter des articles"
+    ],
+    "ligne_saisi_achat": [
+      "Saisi par Lys le 12/12/2026 à 12 h 20"
+    ],
+    "ecran_article": [
+      "Reines Récup",
+      "Retour",
+      "Article",
+      "Livres",
+      "Acheté le 12/12/2026 · coût 4,17 €",
+      "En stock",
+      "Saisi par Lys le 12/12/2026 à 12 h 20",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "ligne_saisi_article": [
+      "Saisi par Lys le 12/12/2026 à 12 h 20"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-12-retest-article.txt",
+      "tests/preuves-V1/campagne-1/CT-12-retest-article.png"
+    ]
+  },
+  "CT21": {
+    "enregistre": true,
+    "cree_le_base": "2026-12-12T11:20:56.434442+00:00",
+    "heure_paris_attendue": "12/12/2026 12:20",
+    "ligne_saisi_achat": [
+      "Saisi par Léa le 12/12/2026 à 12 h 20"
+    ],
+    "ligne_saisi_article": [
+      "Saisi par Léa le 12/12/2026 à 12 h 20"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-21-retest-article-vu-par-lys.txt",
+      "tests/preuves-V1/campagne-1/CT-21-retest-article-vu-par-lys.png"
+    ]
+  },
+  "ANO2": {
+    "L2_detail_article_201_clavier": {
+      "mode": "clavier",
+      "longueur_tapee": 201,
+      "longueur_restante_dans_le_champ": 201,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L4_lieu_201_clavier": {
+      "mode": "clavier",
+      "longueur_tapee": 201,
+      "longueur_restante_dans_le_champ": 201,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L6_detail_achat_1001_clavier": {
+      "mode": "clavier",
+      "longueur_tapee": 1001,
+      "longueur_restante_dans_le_champ": 1001,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 1 001)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L2_detail_article_201_collage": {
+      "mode": "collage",
+      "longueur_tapee": 201,
+      "longueur_restante_dans_le_champ": 201,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L4_lieu_201_collage": {
+      "mode": "collage",
+      "longueur_tapee": 201,
+      "longueur_restante_dans_le_champ": 201,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L6_detail_achat_1001_collage": {
+      "mode": "collage",
+      "longueur_tapee": 1001,
+      "longueur_restante_dans_le_champ": 1001,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 1 001)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "bord_collage_5000_lieu": {
+      "mode": "collage",
+      "longueur_tapee": 5000,
+      "longueur_restante_dans_le_champ": 5000,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le lieu ne peut pas dépasser 200 caractères (il en a 5 000)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "bord_collage_5000_detail_achat": {
+      "mode": "collage",
+      "longueur_tapee": 5000,
+      "longueur_restante_dans_le_champ": 5000,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 5 000)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "bord_collage_5000_detail_article": {
+      "mode": "collage",
+      "longueur_tapee": 5000,
+      "longueur_restante_dans_le_champ": 5000,
+      "texte_intact": true,
+      "formulaire_toujours_ouvert": true,
+      "message": [
+        "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 5 000)"
+      ],
+      "achats_crees": 0,
+      "articles_crees": 0
+    },
+    "L1_detail_article_200": {
+      "enregistre": true,
+      "message": [
+        "12/12/2026",
+        "10,00 €",
+        "Lieu non indiqué"
+      ]
+    },
+    "L3_lieu_200": {
+      "enregistre": true,
+      "lieu_longueur_base": 200
+    },
+    "L5_detail_achat_1000": {
+      "enregistre": true,
+      "detail_longueur_base": 1000
+    },
+    "bord_199_plus_emoji": {
+      "enregistre": true,
+      "lieu_longueur_base": 201,
+      "message": [
+        "12/12/2026",
+        "10,00 €",
+        "ÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔ😀"
+      ]
+    }
+  },
+  "erreurs_lys": [],
+  "jrf_avant_ANO4": true,
+  "ANO4": {
+    "banniere": [
+      "Vendu 10,00 € − 0,00 € de frais − 3,33 € de coût = 6,67 € de bénéfice"
+    ],
+    "couts": [
+      {
+        "rang": 1,
+        "detail": "Le petit ours brun",
+        "cout_centimes": 250,
+        "en_stock": false
+      },
+      {
+        "rang": 2,
+        "detail": null,
+        "cout_centimes": 250,
+        "en_stock": true
+      },
+      {
+        "rang": 3,
+        "detail": null,
+        "cout_centimes": 249,
+        "en_stock": true
+      },
+      {
+        "rang": 4,
+        "detail": null,
+        "cout_centimes": 249,
+        "en_stock": true
+      }
+    ],
+    "fiche_depuis_achat": [
+      "Reines Récup",
+      "Retour",
+      "Article",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · coût 2,50 €",
+      "Vendu le 12/12/2026 : 10,00 € − 0,00 € de frais, encaissé par Lys · bénéfice 7,50 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Vente : saisi par Lys le 12/12/2026 à 12 h 21",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "preuve1": [
+      "tests/preuves-V1/campagne-1/CT-24-retest-fiche-P5a-depuis-achat.txt",
+      "tests/preuves-V1/campagne-1/CT-24-retest-fiche-P5a-depuis-achat.png"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "ct": "CT-24",
+  "jrf_ok": true,
+  "navigateur": "chromium 160.0.8195.19",
+  "lignes": {
+    "L1 P5b prix 20,00 frais 3,50 par Léa": {
+      "banniere": [
+        "Vendu 20,00 € − 3,50 € de frais − 3,33 € de coût = 13,17 € de bénéfice"
+      ],
+      "messages": [
+        "Vendu 20,00 € − 3,50 € de frais − 3,33 € de coût = 13,17 € de bénéfice",
+        "Annuler cette vente",
+        "4 articles en stock, valeur 26,65 €",
+        "Lucky Luke n° 3",
+        "Acheté le 20/03/2026 · 267 jours · coût 10,00 €",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "base": [
+        {
+          "motif": "vendu",
+          "date": "2026-12-12",
+          "prix": 2000,
+          "frais": 350,
+          "encaisse": "Léa"
+        }
+      ],
+      "sortiesAvantApres": [
+        8,
+        9
+      ]
+    },
+    "L2 P4d prix 5,00 frais 8,00": {
+      "banniere": [
+        "Vendu 5,00 € − 8,00 € de frais − 10,00 € de coût = -13,00 € de bénéfice"
+      ],
+      "messages": [
+        "Vendu 5,00 € − 8,00 € de frais − 10,00 € de coût = -13,00 € de bénéfice",
+        "Annuler cette vente",
+        "3 articles en stock, valeur 16,65 €",
+        "Livres › BD · Dupuis",
+        "Lucky Luke n° 3",
+        "Livres › Albums / histoires · Nathan"
+      ],
+      "base": [
+        {
+          "motif": "vendu",
+          "date": "2026-12-12",
+          "prix": 500,
+          "frais": 800,
+          "encaisse": "Lys"
+        }
+      ],
+      "sortiesAvantApres": [
+        9,
+        10
+      ]
+    },
+    "L3 P5c prix 0,00 frais vide": {
+      "banniere": [
+        "Vendu 0,00 € − 0,00 € de frais − 3,32 € de coût = -3,32 € de bénéfice"
+      ],
+      "messages": [
+        "Vendu 0,00 € − 0,00 € de frais − 3,32 € de coût = -3,32 € de bénéfice",
+        "Annuler cette vente",
+        "2 articles en stock, valeur 13,33 €",
+        "Livres › BD · Dupuis",
+        "Lucky Luke n° 3",
+        "Acheté le 20/03/2026 · 267 jours · coût 10,00 €"
+      ],
+      "base": [
+        {
+          "motif": "vendu",
+          "date": "2026-12-12",
+          "prix": 0,
+          "frais": 0,
+          "encaisse": "Lys"
+        }
+      ],
+      "sortiesAvantApres": [
+        10,
+        11
+      ]
+    },
+    "L4 P5a prix 10,00 frais vide": {
+      "banniere": [
+        "Vendu 10,00 € − 0,00 € de frais − 3,33 € de coût = 6,67 € de bénéfice"
+      ],
+      "messages": [
+        "Vendu 10,00 € − 0,00 € de frais − 3,33 € de coût = 6,67 € de bénéfice",
+        "Annuler cette vente",
+        "1 article en stock, valeur 10,00 €",
+        "Livres › BD · Dupuis",
+        "Lucky Luke n° 3",
+        "Acheté le 20/03/2026 · 267 jours · coût 10,00 €"
+      ],
+      "base": [
+        {
+          "motif": "vendu",
+          "date": "2026-12-12",
+          "prix": 1000,
+          "frais": 0,
+          "encaisse": "Lys"
+        }
+      ],
+      "sortiesAvantApres": [
+        11,
+        12
+      ]
+    }
+  },
+  "preuveApresL4": [
+    "tests/preuves-V1/campagne-1/CT-24-apres-L4.txt",
+    "tests/preuves-V1/campagne-1/CT-24-apres-L4.png"
+  ],
+  "ecran_achat_P5": [
+    "Retour",
+    "Achat du 15/06/2026",
+    "Brocante Annecy · 9,98 € · payé par Lys",
+    "Saisi par Lys le 12/12/2026",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Livres › Albums / histoires · Nathan",
+    "Le petit ours brun",
+    "Sorti du stock",
+    "3,33 €",
+    "Livres › BD · Dupuis",
+    "Sorti du stock",
+    "3,33 €",
+    "Puzzles › Cadre · Djeco",
+    "Sorti du stock",
+    "3,32 €",
+    "Ajouter des articles"
+  ],
+  "boutons_achat_P5": [
+    "btn-rafraichir:Rafraîchir",
+    "btn-deconnexion:Se déconnecter",
+    ":Stock",
+    ":Achats",
+    ":Listes",
+    ":Comptes",
+    ":Bilan",
+    "btn-retour:Retour",
+    "btn-modifier:Modifier l'achat",
+    "btn-supprimer:Supprimer l'achat",
+    ":Livres › Albums / histoires · Nathan\nLe ",
+    ":Livres › BD · Dupuis\nSorti du stock\n3,33",
+    ":Puzzles › Cadre · Djeco\nSorti du stock\n3",
+    "btn-ajouter:Ajouter des articles"
+  ],
+  "preuveAchatP5": [
+    "tests/preuves-V1/campagne-1/CT-24-achat-P5.txt",
+    "tests/preuves-V1/campagne-1/CT-24-achat-P5.png"
+  ],
+  "erreurs": []
+}

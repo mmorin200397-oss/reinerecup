@@ -1,0 +1,24 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Vendre ou sortir
+
+Éveil bébé › Hochets · Haba
+
+Acheté le 20/03/2026 · 267 jours · coût 10,00 €
+
+Vendu
+Donné
+Perdu
+Gardé
+Date
+Sortir du stock
+Annuler

@@ -1,0 +1,77 @@
+{
+  "L1 (12,50 ; 3)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "4,17€",
+      "4,17€",
+      "4,16€"
+    ],
+    "nb": 3,
+    "somme_centimes": 1250
+  },
+  "L2 (10,00 ; 3)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "3,34€",
+      "3,33€",
+      "3,33€"
+    ],
+    "nb": 3,
+    "somme_centimes": 1000
+  },
+  "L3 (10,00 ; 4)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "2,50€",
+      "2,50€",
+      "2,50€",
+      "2,50€"
+    ],
+    "nb": 4,
+    "somme_centimes": 1000
+  },
+  "L4 (0,01 ; 3)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "0,01€",
+      "0,00€",
+      "0,00€"
+    ],
+    "nb": 3,
+    "somme_centimes": 1
+  },
+  "L5 (0,00 ; 2)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "0,00€",
+      "0,00€"
+    ],
+    "nb": 2,
+    "somme_centimes": 0
+  },
+  "L6 (99,99 ; 100)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": {
+      "1,00€": 99,
+      "0,99€": 1
+    },
+    "nb": 100,
+    "somme_centimes": 9999
+  },
+  "L7 (100000,00 ; 100)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": {
+      "1000,00€": 100
+    },
+    "nb": 100,
+    "somme_centimes": 10000000
+  },
+  "L8 (10,00 ; 1)": {
+    "enregistre": true,
+    "couts_dans_l_ordre": [
+      "10,00€"
+    ],
+    "nb": 1,
+    "somme_centimes": 1000
+  }
+}

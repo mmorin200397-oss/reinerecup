@@ -1,0 +1,88 @@
+{
+  "base-valide": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "date-J+1": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "date-J+2": {
+    "status": 400,
+    "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "date-J+3": {
+    "status": 400,
+    "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "date-J+10": {
+    "status": 400,
+    "msg": "La date d'achat ne peut pas être dans le futur"
+  },
+  "lieu-200": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "lieu-201": {
+    "status": 400,
+    "msg": "new row for relation \"achats\" violates check constraint \"achats_lieu_check\""
+  },
+  "detail-achat-1000": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "detail-achat-1001": {
+    "status": 400,
+    "msg": "new row for relation \"achats\" violates check constraint \"achats_detail_check\""
+  },
+  "detail-article-200": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "detail-article-201": {
+    "status": 400,
+    "msg": "new row for relation \"articles\" violates check constraint \"articles_detail_check\""
+  },
+  "quantite-100": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "quantite-0": {
+    "status": 400,
+    "msg": "Quantité entre 1 et 100"
+  },
+  "quantite-101": {
+    "status": 400,
+    "msg": "Quantité entre 1 et 100"
+  },
+  "prix-0": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "prix-10000000": {
+    "status": 200,
+    "msg": "accepté"
+  },
+  "prix-10000001": {
+    "status": 400,
+    "msg": "new row for relation \"achats\" violates check constraint \"achats_prix_centimes_check\""
+  },
+  "prix-negatif": {
+    "status": 400,
+    "msg": "new row for relation \"achats\" violates check constraint \"achats_prix_centimes_check\""
+  },
+  "sans-categorie": {
+    "status": 400,
+    "msg": "Catégorie obligatoire"
+  },
+  "relus": [
+    "FORGE-base-valide | date 2026-12-12 | lieu 17 | detail 0",
+    "FORGE-date-J+1 | date 2026-12-13 | lieu 14 | detail 0",
+    "Lééééééééééééééééééééééé | date 2026-12-12 | lieu 200 | detail 0",
+    "FORGE-detail-achat-1000 | date 2026-12-12 | lieu 23 | detail 1000",
+    "FORGE-detail-article-200 | date 2026-12-12 | lieu 24 | detail 0",
+    "FORGE-quantite-100 | date 2026-12-12 | lieu 18 | detail 0",
+    "FORGE-prix-0 | date 2026-12-12 | lieu 12 | detail 0",
+    "FORGE-prix-10000000 | date 2026-12-12 | lieu 19 | detail 0"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "L2_detail_article_201_clavier": {
+    "mode": "clavier",
+    "longueur_tapee": 201,
+    "longueur_restante_dans_le_champ": 201,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L4_lieu_201_clavier": {
+    "mode": "clavier",
+    "longueur_tapee": 201,
+    "longueur_restante_dans_le_champ": 201,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L6_detail_achat_1001_clavier": {
+    "mode": "clavier",
+    "longueur_tapee": 1001,
+    "longueur_restante_dans_le_champ": 1001,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 1 001)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L2_detail_article_201_collage": {
+    "mode": "collage",
+    "longueur_tapee": 201,
+    "longueur_restante_dans_le_champ": 201,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L4_lieu_201_collage": {
+    "mode": "collage",
+    "longueur_tapee": 201,
+    "longueur_restante_dans_le_champ": 201,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L6_detail_achat_1001_collage": {
+    "mode": "collage",
+    "longueur_tapee": 1001,
+    "longueur_restante_dans_le_champ": 1001,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 1 001)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "bord_collage_5000_lieu": {
+    "mode": "collage",
+    "longueur_tapee": 5000,
+    "longueur_restante_dans_le_champ": 5000,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le lieu ne peut pas dépasser 200 caractères (il en a 5 000)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "bord_collage_5000_detail_achat": {
+    "mode": "collage",
+    "longueur_tapee": 5000,
+    "longueur_restante_dans_le_champ": 5000,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'achat ne peut pas dépasser 1 000 caractères (il en a 5 000)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "bord_collage_5000_detail_article": {
+    "mode": "collage",
+    "longueur_tapee": 5000,
+    "longueur_restante_dans_le_champ": 5000,
+    "texte_intact": true,
+    "formulaire_toujours_ouvert": true,
+    "message": [
+      "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 5 000)"
+    ],
+    "achats_crees": 0,
+    "articles_crees": 0
+  },
+  "L1_detail_article_200": {
+    "enregistre": true,
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué"
+    ]
+  },
+  "L3_lieu_200": {
+    "enregistre": true,
+    "lieu_longueur_base": 200
+  },
+  "L5_detail_achat_1000": {
+    "enregistre": true,
+    "detail_longueur_base": 1000
+  },
+  "bord_199_plus_emoji": {
+    "enregistre": true,
+    "lieu_longueur_base": 201,
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "ÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔéÔ😀"
+    ]
+  }
+}

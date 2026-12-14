@@ -1,0 +1,148 @@
+{
+  "L1_detail_article_200": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "1 article",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L2_detail_article_201": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "1 article",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L3_lieu_200": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééçààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààà",
+      "à trier",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L4_lieu_201": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééçààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààààà",
+      "à trier",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L5_detail_achat_1000": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "à trier",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L6_detail_achat_1001": {
+    "enregistre": true,
+    "articles": 0,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "à trier",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L7_qte_1": {
+    "enregistre": true,
+    "articles": 1,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "1 article",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L8_qte_100": {
+    "enregistre": true,
+    "articles": 100,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "100 articles",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  },
+  "L9_qte_0": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+      "Quantité : de 1 à 100"
+    ],
+    "natif": ": "
+  },
+  "L10_qte_101": {
+    "enregistre": false,
+    "articles": 0,
+    "prix_base": null,
+    "date_base": null,
+    "message": [
+      "Quantité : de 1 à 100"
+    ],
+    "natif": ": "
+  },
+  "L11_150": {
+    "enregistre": true,
+    "articles": 150,
+    "date_base": "2026-12-12",
+    "message": [
+      "12/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "150 articles",
+      "12/12/2026",
+      "10,00 €"
+    ],
+    "natif": null
+  }
+}

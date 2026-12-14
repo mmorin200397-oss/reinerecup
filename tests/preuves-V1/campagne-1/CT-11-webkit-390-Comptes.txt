@@ -1,0 +1,18 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Comptes entre nous
+
+Vous êtes quittes
+
+Règlements
+
+Aucun règlement pour l'instant.

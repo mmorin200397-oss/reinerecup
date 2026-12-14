@@ -1,0 +1,31 @@
+{
+  "double_clic": {
+    "achats_crees": 1,
+    "articles_crees": 1
+  },
+  "tres_long_5000": {
+    "enregistre": true,
+    "lieu_stocke": 200,
+    "detail_stocke": 1000,
+    "message": [
+      "12/12/2026",
+      "9,00 €",
+      "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    ]
+  },
+  "tout_vide": {
+    "enregistre": false,
+    "message": [
+      "Chaque ligne a besoin d'une catégorie"
+    ]
+  },
+  "script": {
+    "enregistre": true
+  },
+  "rechargement": {
+    "formulaire_visible": true,
+    "valeurs": "CT-bord-reload",
+    "connecte": true,
+    "texte": "Nouvel achat | Date | Lieu | Prix payé | Payé par | Détail | Ajouter une ligne | Brouillon retrouvé : vérifie puis enregistre | Enregistrer | Annuler"
+  }
+}

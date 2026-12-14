@@ -1,0 +1,347 @@
+{
+  "ct": "CT-25 et CT-27 + bords",
+  "jrf0": true,
+  "navigateur": "chromium 160.0.8195.19",
+  "L1_P5a_date_14-06": {
+    "champs": {
+      "date": "2026-06-14",
+      "prix": "5"
+    },
+    "invalideNatif": [
+      "date: Value must be 06/15/2026 or later."
+    ],
+    "messages": [
+      "La date ne peut pas être avant l'achat"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L2_P5a_date_15-06": {
+    "champs": {
+      "date": "2026-06-15",
+      "prix": "5"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Vendu 5,00 € − 0,00 € de frais − 3,33 € de coût = 1,67 € de bénéfice",
+      "Annuler cette vente",
+      "Lucky Luke n° 3"
+    ],
+    "base": [
+      {
+        "motif": "vendu",
+        "date": "2026-06-15",
+        "prix": 500,
+        "frais": 0,
+        "encaisse": "Lys"
+      }
+    ],
+    "ecritures": 1
+  },
+  "L3_P5b_date_demain": {
+    "champs": {
+      "date": "2026-12-13",
+      "prix": "5"
+    },
+    "invalideNatif": [
+      "date: Value must be 12/12/2026 or earlier."
+    ],
+    "messages": [
+      "La date ne peut pas être dans le futur"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L7_P5c_prix_100000,01": {
+    "champs": {
+      "prix": "100000,01"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Le prix ne peut pas dépasser 100 000 €"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L8_P5c_frais_100000,01": {
+    "champs": {
+      "prix": "5",
+      "frais": "100000,01"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Les frais ne peuvent pas dépasser 100 000 €"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L9_P5c_prix_vide": {
+    "champs": {},
+    "invalideNatif": [],
+    "messages": [
+      "Indique un prix"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L10_P5c_frais_-1": {
+    "champs": {
+      "prix": "5",
+      "frais": "-1"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Les frais ne peuvent pas être négatifs"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "L11_P5c_sortie_donne_14-06": {
+    "champs": {
+      "motif": "Donné",
+      "date": "2026-06-14"
+    },
+    "invalideNatif": [
+      "date: Value must be 06/15/2026 or later."
+    ],
+    "messages": [
+      "La date ne peut pas être avant l'achat"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "B_prix_400_chiffres": {
+    "champs": {
+      "prix": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Le prix ne peut pas dépasser 100 000 €"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "B_prix_script_accents": {
+    "champs": {
+      "prix": "<script>alert(1)</script>é\"'😀"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Prix illisible : tape par exemple 12,50"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "B_frais_texte": {
+    "champs": {
+      "prix": "5",
+      "frais": "abc"
+    },
+    "invalideNatif": [],
+    "messages": [
+      "Frais illisibles : tape par exemple 2,50"
+    ],
+    "base": [],
+    "ecritures": 0
+  },
+  "B_rechargement": {
+    "texte": [
+      "Reines Récup",
+      "Lys",
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Vendre ou sortir",
+      "Vendu",
+      "Donné",
+      "Perdu",
+      "Gardé"
+    ],
+    "formulaireOuvert": 1,
+    "prixRestitue": "7,25",
+    "sorties": 9
+  },
+  "apresA": {
+    "sorties": 9,
+    "attendu": 9
+  },
+  "L4_API_J1": {
+    "date": "2026-12-13",
+    "status": 200,
+    "msg": "accepté"
+  },
+  "L5_API_J2": {
+    "date": "2026-12-14",
+    "status": 400,
+    "msg": "La date ne peut pas être dans le futur",
+    "sorties": 8
+  },
+  "L6_P5b_prix_100000,00_double_clic": {
+    "erreurScript": "article absent de la liste : /BD · Dupuis[\\s\\S]*15\\/06\\/2026/"
+  },
+  "L6_haut": [],
+  "CT27_choix_motifs": {
+    "date": {
+      "valeur": "2026-12-12",
+      "placeholder": null,
+      "inputmode": null,
+      "invalide": null,
+      "max": "2026-12-12",
+      "min": "2026-03-20"
+    },
+    "prix": {
+      "valeur": "",
+      "placeholder": "12,50",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "frais": {
+      "valeur": "",
+      "placeholder": "0",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "encaisse_par": "Lys",
+    "focus": "BODY",
+    "motifs": [
+      "Vendu (choisi)",
+      "Donné",
+      "Perdu",
+      "Gardé"
+    ],
+    "champsVisibles": [
+      "date_sortie",
+      "prix",
+      "frais",
+      "encaisse_par"
+    ]
+  },
+  "CT27_champs_Donne": {
+    "date": {
+      "valeur": "2026-12-12",
+      "placeholder": null,
+      "inputmode": null,
+      "invalide": null,
+      "max": "2026-12-12",
+      "min": "2026-03-20"
+    },
+    "prix": {
+      "valeur": "",
+      "placeholder": "12,50",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "frais": {
+      "valeur": "",
+      "placeholder": "0",
+      "inputmode": "decimal",
+      "invalide": null,
+      "max": null,
+      "min": null
+    },
+    "encaisse_par": "Lys",
+    "focus": "BUTTON",
+    "motifs": [
+      "Vendu",
+      "Donné (choisi)",
+      "Perdu",
+      "Gardé"
+    ],
+    "champsVisibles": [
+      "date_sortie"
+    ]
+  },
+  "CT27_preuve_Donne": [
+    "tests/preuves-V1/campagne-1/CT-27-formulaire-donne.txt",
+    "tests/preuves-V1/campagne-1/CT-27-formulaire-donne.png"
+  ],
+  "CT27_P4d_donne": {
+    "champs": [
+      "date_sortie"
+    ],
+    "date": "2026-12-12",
+    "confirmation": [],
+    "messages": [
+      "Sorti du stock (donné), coût 10,00 €",
+      "Remettre en stock",
+      "Lucky Luke n° 3",
+      "Le petit ours brun"
+    ],
+    "base": [
+      {
+        "motif": "donne",
+        "date": "2026-12-12",
+        "prix": null,
+        "frais": null
+      }
+    ],
+    "ecritures": 1
+  },
+  "CT27_P5a_perdu": {
+    "champs": [
+      "date_sortie"
+    ],
+    "date": "2026-12-12",
+    "confirmation": [],
+    "messages": [
+      "Sorti du stock (perdu), coût 3,33 €",
+      "Remettre en stock",
+      "Lucky Luke n° 3"
+    ],
+    "base": [
+      {
+        "motif": "perdu",
+        "date": "2026-12-12",
+        "prix": null,
+        "frais": null
+      }
+    ],
+    "ecritures": 1
+  },
+  "CT27_P5c_garde": {
+    "champs": [
+      "date_sortie"
+    ],
+    "date": "2026-12-12",
+    "confirmation": [],
+    "messages": [
+      "Sorti du stock (gardé), coût 3,32 €",
+      "Remettre en stock",
+      "Lucky Luke n° 3"
+    ],
+    "base": [
+      {
+        "motif": "garde",
+        "date": "2026-12-12",
+        "prix": null,
+        "frais": null
+      }
+    ],
+    "ecritures": 1
+  },
+  "CT27_fin_stock": [
+    "Sorti du stock (gardé), coût 3,32 €",
+    "2 articles en stock, valeur 13,33 €",
+    "Livres › BD · Dupuis",
+    "Lucky Luke n° 3",
+    "Acheté le 20/03/2026 · 267 jours · coût 10,00 €",
+    "Livres › BD · Dupuis",
+    "Acheté le 15/06/2026 · 180 jours · coût 3,33 €"
+  ],
+  "CT27_preuve_fin": [
+    "tests/preuves-V1/campagne-1/CT-27-fin.txt",
+    "tests/preuves-V1/campagne-1/CT-27-fin.png"
+  ],
+  "jrfFinal": true,
+  "erreurs": []
+}

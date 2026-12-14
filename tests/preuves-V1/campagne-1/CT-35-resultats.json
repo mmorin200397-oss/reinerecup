@@ -1,0 +1,32 @@
+{
+  "ct": "CT-35",
+  "navigateur": "chromium 160.0.8195.19",
+  "texte": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "0 article en stock, valeur 0,00 €",
+    "Catégorie",
+    "Toutes",
+    "Sous-catégorie",
+    "Toutes",
+    "Marque",
+    "Toutes",
+    "Trier",
+    "Plus ancien d'abord",
+    "Par catégorie",
+    "Rechercher",
+    "Rien en stock"
+  ],
+  "erreurs": [],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-35-stock-vide.txt",
+    "tests/preuves-V1/campagne-1/CT-35-stock-vide.png"
+  ]
+}

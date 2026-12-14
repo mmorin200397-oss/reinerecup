@@ -1,0 +1,53 @@
+{
+  "jrf": true,
+  "depart": {
+    "achats": 5,
+    "articles": 13,
+    "sorties": 8
+  },
+  "confirmation_avant": [
+    "Supprimer cet achat du 15/06/2026, ses 3 articles (aucune vente) ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "vente_lea": {
+    "sorties": [
+      8,
+      9
+    ]
+  },
+  "apres_confirmation": [
+    "Retour",
+    "Achat du 15/06/2026",
+    "Brocante Annecy · 9,98 € · payé par Lys",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Ce lot a changé sur l'autre téléphone : relis avant de supprimer",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles"
+  ],
+  "apres": {
+    "achats": 5,
+    "articles": 13,
+    "sorties": 9
+  },
+  "preuve_refus": [
+    "tests/preuves-V1/campagne-1/CT-42-refus.txt",
+    "tests/preuves-V1/campagne-1/CT-42-refus.png"
+  ],
+  "confirmation_apres_relecture": [
+    "Supprimer cet achat du 15/06/2026, ses 3 articles et 1 vente ou sortie ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "final": {
+    "achats": 5,
+    "articles": 13,
+    "sorties": 9
+  },
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_achat",
+    "console: Failed to load resource: the server responded with a status of 400 ()"
+  ],
+  "dialogues": []
+}

@@ -1,0 +1,465 @@
+{
+  "CT-37b": {
+    "jrf": true,
+    "form_article": [
+      "categorie=Livres",
+      "sous_categorie=Albums / histoires",
+      "marque=Disney",
+      "detail="
+    ],
+    "apres_article": [
+      "Retour",
+      "Article",
+      "Livres › BD · Disney",
+      "Acheté le 10/11/2025 · coût 10,00 €",
+      "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+      "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 29",
+      "Vente : saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la vente",
+      "Annuler la vente"
+    ],
+    "base": {
+      "id": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+      "achat_id": "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "date_achat": "2025-11-10",
+      "rang": 1,
+      "cree_le": "2026-12-12T09:24:44.893608+00:00",
+      "categorie_id": 1,
+      "categorie_nom": "Livres",
+      "sous_categorie_id": 6,
+      "sous_categorie_nom": "BD",
+      "marque_id": 2,
+      "marque_nom": "Disney",
+      "detail": null,
+      "cout_centimes": 1000,
+      "en_stock": false,
+      "cree_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "modifie_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "modifie_le": "2026-12-12T11:29:48.089435+00:00"
+    },
+    "preuve_article": [
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P1a-apres-article.txt",
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P1a-apres-article.png"
+    ],
+    "bord_detail_201": {
+      "ecran": [
+        "Le détail de l'article ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "detail_en_base": null
+    },
+    "form_sortie": [
+      "date_sortie=2026-05-02",
+      "prix=",
+      "frais=",
+      "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    ],
+    "fiche_P3a_apres_date": [
+      "Retour",
+      "Article",
+      "Jeux de construction › Briques · Lego",
+      "Acheté le 05/03/2026 · coût 15,00 €",
+      "Donné le 03/05/2026",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Sortie : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 29",
+      "Modifier l'article",
+      "Supprimer l'article",
+      "Modifier la sortie",
+      "Remettre en stock"
+    ],
+    "sortie_donne": [
+      {
+        "date": "2026-05-03",
+        "modifie_le": "2026-12-12T11:29:58.363846+00:00"
+      }
+    ],
+    "preuve_P3a": [
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P3a-date.txt",
+      "tests/preuves-V1/campagne-1/CT-37-fiche-P3a-date.png"
+    ],
+    "confirmation": [
+      "Annuler la sortie (donné) de cet article ? Il revient en stock.",
+      "Oui, remettre en stock",
+      "Non"
+    ],
+    "apres_remise": [
+      "Retour",
+      "Article",
+      "Jeux de construction › Briques · Lego",
+      "Acheté le 05/03/2026 · coût 15,00 €",
+      "En stock",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "P3a_en_stock": true,
+    "sorties": 7,
+    "erreurs": []
+  },
+  "CT-39": {
+    "jrf": true,
+    "depart": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8
+    },
+    "exception": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#btn-supprimer')\u001b[22m\n"
+  },
+  "CT-40": {
+    "jrf": true,
+    "depart": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8
+    },
+    "confirmation": [
+      "Supprimer cet achat du 10/11/2025, ses 3 articles et 3 ventes ou sorties ? C'est définitif.",
+      "Oui, supprimer",
+      "Non",
+      "Retour"
+    ],
+    "preuve_conf": [
+      "tests/preuves-V1/campagne-1/CT-40-confirmation.txt",
+      "tests/preuves-V1/campagne-1/CT-40-confirmation.png"
+    ],
+    "apres": {
+      "achats": 4,
+      "articles": 10,
+      "sorties": 5
+    },
+    "ecran_apres": [
+      "Nouvel achat",
+      "15/06/2026",
+      "9,98 €",
+      "Brocante Annecy",
+      "3 articles",
+      "20/03/2026"
+    ],
+    "stock": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie"
+    ],
+    "achats": [
+      "Nouvel achat",
+      "15/06/2026",
+      "9,98 €",
+      "Brocante Annecy",
+      "3 articles",
+      "20/03/2026",
+      "40,00 €",
+      "Brocante Annecy",
+      "4 articles",
+      "05/03/2026",
+      "15,00 €",
+      "Lieu non indiqué",
+      "1 article",
+      "12/01/2026"
+    ],
+    "bilan_boutons": [
+      "#btn-rafraichir:Rafraîchir",
+      "#btn-deconnexion:Se déconnecter",
+      "Mois",
+      "Statistiques",
+      "Exporter"
+    ],
+    "bilan_defaut": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 20,01 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -20,01 €",
+      "Février",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Mars",
+      "Dépensé 55,00 €",
+      "Encaissé 14,00 €",
+      "Bénéfice -41,00 €",
+      "Avril",
+      "Dépensé 0,00 €",
+      "Encaissé 26,00 €",
+      "Bénéfice 26,00 €",
+      "Mai",
+      "Dépensé 0,00 €",
+      "Encaissé 11,00 €",
+      "Bénéfice 11,00 €",
+      "dont sorti sans vente : 15,00 €",
+      "Juin",
+      "Dépensé 9,98 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -9,98 €",
+      "Juillet",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Août",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Septembre"
+    ],
+    "bilan_2025": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 20,01 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -20,01 €",
+      "Février",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Mars",
+      "Dépensé 55,00 €",
+      "Encaissé 14,00 €",
+      "Bénéfice -41,00 €",
+      "Avril",
+      "Dépensé 0,00 €",
+      "Encaissé 26,00 €",
+      "Bénéfice 26,00 €",
+      "Mai",
+      "Dépensé 0,00 €",
+      "Encaissé 11,00 €",
+      "Bénéfice 11,00 €",
+      "dont sorti sans vente : 15,00 €",
+      "Juin",
+      "Dépensé 9,98 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -9,98 €",
+      "Juillet",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Août",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Septembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Octobre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Novembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Décembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Total 2026",
+      "Dépensé 84,99 €",
+      "Encaissé 51,00 €",
+      "Bénéfice -33,99 €",
+      "dont sorti sans vente : 15,00 €"
+    ],
+    "preuve_bilan_2025": [
+      "tests/preuves-V1/campagne-1/CT-40-bilan-2025.txt",
+      "tests/preuves-V1/campagne-1/CT-40-bilan-2025.png"
+    ],
+    "bilan_2026": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 20,01 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -20,01 €",
+      "Février",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Mars",
+      "Dépensé 55,00 €",
+      "Encaissé 14,00 €",
+      "Bénéfice -41,00 €",
+      "Avril",
+      "Dépensé 0,00 €",
+      "Encaissé 26,00 €",
+      "Bénéfice 26,00 €",
+      "Mai",
+      "Dépensé 0,00 €",
+      "Encaissé 11,00 €",
+      "Bénéfice 11,00 €",
+      "dont sorti sans vente : 15,00 €",
+      "Juin",
+      "Dépensé 9,98 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -9,98 €",
+      "Juillet",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Août",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Septembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Octobre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Novembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Décembre",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Total 2026",
+      "Dépensé 84,99 €",
+      "Encaissé 51,00 €",
+      "Bénéfice -33,99 €",
+      "dont sorti sans vente : 15,00 €"
+    ],
+    "preuve_bilan_2026": [
+      "tests/preuves-V1/campagne-1/CT-40-bilan-2026.txt",
+      "tests/preuves-V1/campagne-1/CT-40-bilan-2026.png"
+    ],
+    "comptes": [
+      "Comptes entre nous",
+      "Lys doit 20,01 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "preuve_comptes": [
+      "tests/preuves-V1/campagne-1/CT-40-comptes.txt",
+      "tests/preuves-V1/campagne-1/CT-40-comptes.png"
+    ],
+    "erreurs": []
+  },
+  "CT-41": {
+    "jrf": true,
+    "depart": [
+      "Retour",
+      "Achat du 12/01/2026",
+      "vide-greniers lyon · 20,01 € · payé par Léa",
+      "Saisi par Léa le 12/12/2026 à 10 h 24"
+    ],
+    "bord_lieu_201": {
+      "message": [
+        "Le lieu ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "lieu_en_base": "vide-greniers lyon"
+    },
+    "lys_apres": [
+      "Retour",
+      "Achat du 12/01/2026",
+      "vide-greniers lyon · 25,00 € · payé par Léa",
+      "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Lys le 12/12/2026 à 12 h 31"
+    ],
+    "lea_apres": [
+      "Retour",
+      "Achat du 12/01/2026",
+      "vide-greniers lyon · 30,00 € · payé par Léa",
+      "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 31",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "2 articles",
+      "Puzzles › Cadre · Djeco",
+      "Sorti du stock",
+      "15,00 €"
+    ],
+    "relu_lys": [
+      "Retour",
+      "Achat du 12/01/2026",
+      "vide-greniers lyon · 30,00 € · payé par Léa",
+      "Saisi par Léa le 12/12/2026 à 10 h 24 · modifié par Léa le 12/12/2026 à 12 h 31",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "2 articles",
+      "Puzzles › Cadre · Djeco",
+      "Sorti du stock",
+      "15,00 €"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-41-relu.txt",
+      "tests/preuves-V1/campagne-1/CT-41-relu.png"
+    ],
+    "base": {
+      "prix": 3000,
+      "modifie_par_est_lea": false,
+      "lieu": "vide-greniers lyon"
+    },
+    "couts": [
+      1500,
+      1500
+    ],
+    "erreurs": []
+  },
+  "CT-42": {
+    "jrf": true,
+    "depart": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8
+    },
+    "confirmation_avant": [
+      "Supprimer cet achat du 15/06/2026, ses 3 articles (aucune vente) ? C'est définitif.",
+      "Oui, supprimer",
+      "Non"
+    ],
+    "vente_lea": {
+      "sorties": [
+        8,
+        9
+      ]
+    },
+    "apres_confirmation": [
+      "Retour",
+      "Achat du 15/06/2026",
+      "Brocante Annecy · 9,98 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Ce lot a changé sur l'autre téléphone : relis avant de supprimer",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles"
+    ],
+    "apres": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 9
+    },
+    "preuve_refus": [
+      "tests/preuves-V1/campagne-1/CT-42-refus.txt",
+      "tests/preuves-V1/campagne-1/CT-42-refus.png"
+    ],
+    "confirmation_apres_relecture": [
+      "Supprimer cet achat du 15/06/2026, ses 3 articles et 1 vente ou sortie ? C'est définitif.",
+      "Oui, supprimer",
+      "Non"
+    ],
+    "final": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 9
+    },
+    "erreurs": [
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_achat",
+      "console: Failed to load resource: the server responded with a status of 400 ()"
+    ],
+    "dialogues": []
+  }
+}

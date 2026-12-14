@@ -1,0 +1,64 @@
+{
+  "comptesAvant": {
+    "statut": 200,
+    "nb": 3
+  },
+  "inscription": {
+    "status": 422,
+    "corps": "{\"code\":422,\"error_code\":\"signup_disabled\",\"msg\":\"Signups not allowed for this instance\"}"
+  },
+  "connexionDuNouveau": {
+    "status": 400,
+    "code": "invalid_credentials"
+  },
+  "comptesApres": {
+    "statut": 200,
+    "nb": 3
+  },
+  "lecture-anonyme": {
+    "achats": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ac",
+    "articles": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ar",
+    "sorties": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.so",
+    "reglements": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.re",
+    "envois": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.en",
+    "profils": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.pr",
+    "categories": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ca",
+    "sous_categories": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.so",
+    "marques": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.ma",
+    "instance": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"
+  },
+  "lecture-intrus": {
+    "achats": "200 lignes=0",
+    "articles": "200 lignes=0",
+    "sorties": "200 lignes=0",
+    "reglements": "200 lignes=0",
+    "envois": "200 lignes=0",
+    "profils": "200 lignes=0",
+    "categories": "200 lignes=0",
+    "sous_categories": "200 lignes=0",
+    "marques": "200 lignes=0",
+    "instance": "403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"
+  },
+  "lecture-lys": {
+    "achats": "200 lignes=0",
+    "articles": "200 lignes=0",
+    "sorties": "200 lignes=0",
+    "reglements": "200 lignes=0",
+    "envois": "200 lignes=0",
+    "profils": "200 lignes=2",
+    "categories": "200 lignes=7",
+    "sous_categories": "200 lignes=51",
+    "marques": "200 lignes=72",
+    "instance": "403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.in"
+  },
+  "ecriture-anonyme": {
+    "categories": "401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.ca",
+    "achats": "400 {\"code\":\"PGRST204\",\"details\":null,\"hint\":null,\"message\":\"Could not find the 'prix' column of 'achats' in the schema cach"
+  },
+  "ecriture-intrus": {
+    "categories": "403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.ca",
+    "achats": "400 {\"code\":\"PGRST204\",\"details\":null,\"hint\":null,\"message\":\"Could not find the 'prix' column of 'achats' in the schema cach",
+    "profilsMiseAJour": "400 {\"code\":\"21000\",\"details\":null,\"hint\":null,\"message\":\"UPDATE requires a WHERE clause\"}"
+  },
+  "residuCategories": 0
+}

@@ -1,0 +1,179 @@
+{
+  "puzzles_et_dupuis": {
+    "lignes": 0,
+    "haut": [
+      "0 affiché, valeur 0,00 €",
+      "Effacer les filtres",
+      "Aucun article ne correspond"
+    ]
+  },
+  "apres_effacer": {
+    "lignes": 5,
+    "valeurs": {
+      "f-categorie": "Toutes",
+      "f-sous": "Toutes",
+      "f-marque": "Toutes",
+      "f-tri": "Plus ancien d'abord",
+      "f-texte": ""
+    }
+  },
+  "livres_bd_dupuis_et_texte_puzzle": {
+    "lignes": 0,
+    "haut": [
+      "0 affiché, valeur 0,00 €",
+      "Effacer les filtres",
+      "Aucun article ne correspond"
+    ],
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ]
+  },
+  "textes": {
+    "<script>alert(1)</script>": {
+      "lignes": 0,
+      "haut": [
+        "0 affiché, valeur 0,00 €",
+        "Effacer les filtres",
+        "Aucun article ne correspond"
+      ],
+      "champ": 25
+    },
+    "\"'`": {
+      "lignes": 0,
+      "haut": [
+        "0 affiché, valeur 0,00 €",
+        "Effacer les filtres",
+        "Aucun article ne correspond"
+      ],
+      "champ": 3
+    },
+    "<img src=x onerror=alert(2)>": {
+      "lignes": 0,
+      "haut": [
+        "0 affiché, valeur 0,00 €",
+        "Effacer les filtres",
+        "Aucun article ne correspond"
+      ],
+      "champ": 28
+    },
+    "😀": {
+      "lignes": 0,
+      "haut": [
+        "0 affiché, valeur 0,00 €",
+        "Effacer les filtres",
+        "Aucun article ne correspond"
+      ],
+      "champ": 2
+    },
+    "bébé": {
+      "lignes": 1,
+      "haut": [
+        "1 affiché, valeur 10,00 €",
+        "Effacer les filtres",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "champ": 4
+    },
+    "bebe": {
+      "lignes": 1,
+      "haut": [
+        "1 affiché, valeur 10,00 €",
+        "Effacer les filtres",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "champ": 4
+    },
+    "HOCHETS": {
+      "lignes": 1,
+      "haut": [
+        "1 affiché, valeur 10,00 €",
+        "Effacer les filtres",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "champ": 7
+    },
+    "éveil": {
+      "lignes": 1,
+      "haut": [
+        "1 affiché, valeur 10,00 €",
+        "Effacer les filtres",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "champ": 5
+    },
+    "ÉVEIL": {
+      "lignes": 1,
+      "haut": [
+        "1 affiché, valeur 10,00 €",
+        "Effacer les filtres",
+        "Éveil bébé › Hochets · Haba"
+      ],
+      "champ": 5
+    },
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": {
+      "lignes": 0,
+      "haut": [
+        "0 affiché, valeur 0,00 €",
+        "Effacer les filtres",
+        "Aucun article ne correspond"
+      ],
+      "champ": 5000
+    }
+  },
+  "dialogues": [],
+  "scripts_avant_apres": [
+    4,
+    4
+  ],
+  "balises_injectees": 0,
+  "fiche_ouverte": [
+    "Reines Récup",
+    "Lys",
+    "Rafraîchir",
+    "Se déconnecter",
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "Vendre ou sortir",
+    "Livres › BD · Dupuis",
+    "Lucky Luke n° 3"
+  ],
+  "bouton_retour": 0,
+  "apres_retour_fiche": {
+    "erreur": "page.evaluate: TypeError: Cannot read properties of null (reading 'options')\n   ",
+    "texte": [
+      "Reines Récup",
+      "Lys",
+      "Rafraîchir",
+      "Se déconnecter",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Vendre ou sortir",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 267 jours · coût 10,00 €",
+      "Vendu",
+      "Donné"
+    ]
+  },
+  "retour_arriere": {
+    "url_avant": "http://localhost:3225/",
+    "url_apres": "about:blank",
+    "history_length": 2,
+    "reponse": null,
+    "texte_apres": []
+  },
+  "erreurs": [],
+  "dblclic_rafraichir": {
+    "totaux": [
+      "5 articles en stock, valeur 29,98 €"
+    ],
+    "lignes": 5,
+    "erreurs": []
+  }
+}

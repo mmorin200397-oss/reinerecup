@@ -1,0 +1,28 @@
+{
+  "tri_categorie_apres_voir_plus": {
+    "n": 101,
+    "uniques": 101,
+    "ordreCroissant": true,
+    "premier": "ART-001",
+    "dernier": "ART-101"
+  },
+  "texte_sur_article_non_charge_ART101": {
+    "lignes": 1,
+    "secondeLigne": "1 affiché, valeur 1,00 €",
+    "voirPlus": 0
+  },
+  "texte_art0": {
+    "lignes": 50,
+    "secondeLigne": "99 affichés, valeur 99,00 €",
+    "voirPlus": 1,
+    "totaux": [
+      "101 articles en stock, valeur 101,00 €"
+    ]
+  },
+  "texte_art0_apres_voir_plus": {
+    "n": 99,
+    "uniques": 99,
+    "secondeLigne": "99 affichés, valeur 99,00 €"
+  },
+  "erreurs": []
+}

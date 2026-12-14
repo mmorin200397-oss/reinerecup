@@ -1,0 +1,62 @@
+{
+  "CT12": {
+    "enregistre": true,
+    "articles": 3,
+    "cree_le_base": "2026-12-12T11:20:50.839573+00:00",
+    "heure_paris_attendue": "12/12/2026 12:20",
+    "ecran_achat": [
+      "Reines Récup",
+      "Retour",
+      "Achat du 12/12/2026",
+      "Vide-greniers Lyon · 12,50 € · payé par Lys",
+      "lot test",
+      "Saisi par Lys le 12/12/2026 à 12 h 20",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres",
+      "4,17 €",
+      "Puzzles",
+      "4,17 €",
+      "Puzzles",
+      "4,16 €",
+      "Ajouter des articles"
+    ],
+    "ligne_saisi_achat": [
+      "Saisi par Lys le 12/12/2026 à 12 h 20"
+    ],
+    "ecran_article": [
+      "Reines Récup",
+      "Retour",
+      "Article",
+      "Livres",
+      "Acheté le 12/12/2026 · coût 4,17 €",
+      "En stock",
+      "Saisi par Lys le 12/12/2026 à 12 h 20",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "ligne_saisi_article": [
+      "Saisi par Lys le 12/12/2026 à 12 h 20"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-12-retest-article.txt",
+      "tests/preuves-V1/campagne-1/CT-12-retest-article.png"
+    ]
+  },
+  "CT21": {
+    "enregistre": true,
+    "cree_le_base": "2026-12-12T11:20:56.434442+00:00",
+    "heure_paris_attendue": "12/12/2026 12:20",
+    "ligne_saisi_achat": [
+      "Saisi par Léa le 12/12/2026 à 12 h 20"
+    ],
+    "ligne_saisi_article": [
+      "Saisi par Léa le 12/12/2026 à 12 h 20"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-21-retest-article-vu-par-lys.txt",
+      "tests/preuves-V1/campagne-1/CT-21-retest-article-vu-par-lys.png"
+    ]
+  }
+}

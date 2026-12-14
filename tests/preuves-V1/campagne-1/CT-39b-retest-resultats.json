@@ -1,0 +1,139 @@
+{
+  "jrf": true,
+  "depart": {
+    "achats": 5,
+    "articles": 13,
+    "sorties": 8
+  },
+  "L1_fiche": [
+    "Retour",
+    "Article",
+    "Puzzles › Cadre · Djeco",
+    "Acheté le 15/06/2026 · coût 3,32 €",
+    "En stock",
+    "Saisi par Lys le 12/12/2026 à 10 h 24"
+  ],
+  "L1_confirmation": [
+    "Supprimer cet article ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "L1": {
+    "apres": {
+      "achats": 5,
+      "articles": 12,
+      "sorties": 8
+    },
+    "couts_P5": [
+      499,
+      499
+    ],
+    "ecran": [
+      "Retour",
+      "Achat du 15/06/2026",
+      "Brocante Annecy · 9,98 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "2 articles",
+      "Livres › Albums / histoires · Nathan"
+    ]
+  },
+  "L2_confirmation": [
+    "Supprimer cet article et sa vente ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "L2": {
+    "apres": {
+      "achats": 5,
+      "articles": 11,
+      "sorties": 7
+    },
+    "ecran": [
+      "Retour",
+      "Achat du 10/11/2025",
+      "Vide-greniers Lyon · 30,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "2 articles",
+      "Livres › BD · Dupuis"
+    ]
+  },
+  "L3_confirmation": [
+    "Supprimer cet achat du 05/03/2026, son article et 1 vente ou sortie ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "L3": {
+    "apres": {
+      "achats": 5,
+      "articles": 11,
+      "sorties": 7
+    },
+    "ecran": [
+      "Retour",
+      "Achat du 05/03/2026",
+      "Lieu non indiqué · 15,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24",
+      "Modifier l'achat"
+    ]
+  },
+  "L4_confirmation": [
+    "Supprimer cet achat du 05/03/2026, son article et 1 vente ou sortie ? C'est définitif.",
+    "Oui, supprimer",
+    "Non"
+  ],
+  "L4": {
+    "apres": {
+      "achats": 4,
+      "articles": 10,
+      "sorties": 6
+    },
+    "ecran": [
+      "Nouvel achat",
+      "15/06/2026",
+      "9,98 €",
+      "Brocante Annecy",
+      "2 articles"
+    ]
+  },
+  "L5_fiche": [
+    "Retour",
+    "Article",
+    "Livres › Albums / histoires · Disney",
+    "Acheté le 20/03/2026 · coût 10,00 €",
+    "Vendu le 05/04/2026 : 9,00 € − 0,00 € de frais, encaissé par Léa · bénéfice -1,00 €",
+    "Saisi par Léa le 12/12/2026 à 10 h 24",
+    "Vente : saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'article"
+  ],
+  "L5_confirmation": [
+    "Annuler la vente de cet article ? Il revient en stock.",
+    "Oui, remettre en stock",
+    "Non"
+  ],
+  "L5": {
+    "apres": {
+      "achats": 4,
+      "articles": 10,
+      "sorties": 5
+    },
+    "P4a_en_stock": true,
+    "ecran": [
+      "Retour",
+      "Article",
+      "Livres › Albums / histoires · Disney",
+      "Acheté le 20/03/2026 · coût 10,00 €",
+      "En stock",
+      "Saisi par Léa le 12/12/2026 à 10 h 24"
+    ]
+  },
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-39-fin.txt",
+    "tests/preuves-V1/campagne-1/CT-39-fin.png"
+  ],
+  "erreurs": [],
+  "dialogues": []
+}

@@ -1,0 +1,35 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+Sorti du stock (gardé), coût 3,32 €
+
+Remettre en stock
+
+2 articles en stock, valeur 13,33 €
+
+Catégorie
+Toutes
+Livres (2)
+Sous-catégorie
+Toutes
+Marque
+Toutes
+Dupuis (2)
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+Livres › BD · Dupuis
+Lucky Luke n° 3
+Acheté le 20/03/2026 · 267 jours · coût 10,00 €
+Livres › BD · Dupuis
+Acheté le 15/06/2026 · 180 jours · coût 3,33 €

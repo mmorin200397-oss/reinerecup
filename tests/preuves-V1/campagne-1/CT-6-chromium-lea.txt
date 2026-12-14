@@ -1,0 +1,26 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Léa
+Rafraîchir
+Se déconnecter
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+0 article en stock, valeur 0,00 €
+
+Catégorie
+Toutes
+Sous-catégorie
+Toutes
+Marque
+Toutes
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+
+Rien en stock

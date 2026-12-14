@@ -1,0 +1,54 @@
+{
+  "J+1 (2026-12-13)": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "J+2 (2026-12-14)": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "J+3 (2026-12-15)": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "J+10 (2026-12-22)": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "lieu_201": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "detail_1001": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "prix_negatif": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "prix_10000001": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "sans_date": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "paye_par_inconnu": {
+    "status": 403,
+    "msg": "permission denied for table achats"
+  },
+  "article_detail_200": {
+    "status": 403,
+    "msg": "permission denied for table articles"
+  },
+  "article_detail_201": {
+    "status": 403,
+    "msg": "permission denied for table articles"
+  },
+  "anonyme_achat": {
+    "status": 401,
+    "msg": "permission denied for table achats"
+  }
+}
