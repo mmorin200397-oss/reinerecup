@@ -1,0 +1,125 @@
+{
+  "debut": "2026-12-14T17:45:21.883Z",
+  "verif_depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot6-ct54.json",
+  "totaux": [
+    {
+      "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "paye_centimes": 5498,
+      "encaisse_centimes": 5450,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    },
+    {
+      "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+      "paye_centimes": 6001,
+      "encaisse_centimes": 4800,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    }
+  ],
+  "lys": {
+    "onglets": [
+      "",
+      "",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan"
+    ],
+    "ordre_x": [
+      [
+        "Stock",
+        16
+      ],
+      [
+        "Achats",
+        83
+      ],
+      [
+        "Listes",
+        158
+      ],
+      [
+        "Comptes",
+        226
+      ],
+      [
+        "Bilan",
+        317
+      ]
+    ],
+    "ecran": [
+      "Comptes entre nous",
+      "Lys doit 5,76 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "phrase": "Lys doit 5,76 € à Léa",
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-regler:On a fait les comptes"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-54-lys.txt",
+      "tests/preuves-V1/campagne-1/CT-54-lys.png"
+    ],
+    "erreurs": [],
+    "navigateur": "chromium 160.0.8195.19"
+  },
+  "lea": {
+    "onglets": [
+      "",
+      "",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan"
+    ],
+    "ordre_x": [
+      [
+        "Stock",
+        16
+      ],
+      [
+        "Achats",
+        83
+      ],
+      [
+        "Listes",
+        158
+      ],
+      [
+        "Comptes",
+        226
+      ],
+      [
+        "Bilan",
+        317
+      ]
+    ],
+    "ecran": [
+      "Comptes entre nous",
+      "Lys doit 5,76 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "phrase": "Lys doit 5,76 € à Léa",
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-regler:On a fait les comptes"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-54-lea.txt",
+      "tests/preuves-V1/campagne-1/CT-54-lea.png"
+    ],
+    "erreurs": [],
+    "navigateur": "chromium 160.0.8195.19"
+  },
+  "fin": "2026-12-14T17:45:31.798Z"
+}

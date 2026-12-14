@@ -1,0 +1,85 @@
+{
+  "debut": "2026-12-14T17:50:25.276Z",
+  "verif_depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot6-webkit.json",
+  "navigateur": "webkit 27.2",
+  "ordre_onglets": [
+    [
+      "Stock",
+      16
+    ],
+    [
+      "Achats",
+      83
+    ],
+    [
+      "Listes",
+      158
+    ],
+    [
+      "Comptes",
+      226
+    ],
+    [
+      "Bilan",
+      317
+    ]
+  ],
+  "CT54_ecran": [
+    "Comptes entre nous",
+    "Lys doit 5,76 € à Léa",
+    "On a fait les comptes",
+    "Règlements",
+    "Aucun règlement pour l'instant."
+  ],
+  "CT54_preuve": [
+    "tests/preuves-V1/campagne-1/CT-54-webkit-lea.txt",
+    "tests/preuves-V1/campagne-1/CT-54-webkit-lea.png"
+  ],
+  "confirmation_non": {
+    "question": "Lys a donné 5,76 € à Léa ?",
+    "nb_reglements": 0
+  },
+  "oui_double_appui": {
+    "ecran": [
+      "Comptes entre nous",
+      "Vous êtes quittes",
+      "Règlements",
+      "14/12/2026",
+      "5,76 €",
+      "de Lys à Léa",
+      "Supprimer"
+    ],
+    "reglements": [
+      [
+        "2026-12-14",
+        576
+      ]
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-58-webkit-double-appui.txt",
+      "tests/preuves-V1/campagne-1/CT-58-webkit-double-appui.png"
+    ]
+  },
+  "suppression": {
+    "question": "Supprimer ce règlement de 5,76 € ?",
+    "ecran": [
+      "Comptes entre nous",
+      "Lys doit 5,76 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "reglements": 0,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-59-webkit-suppression.txt",
+      "tests/preuves-V1/campagne-1/CT-59-webkit-suppression.png"
+    ]
+  },
+  "erreurs": [
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+  ],
+  "verif_fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot6.json",
+  "fin": "2026-12-14T17:50:39.437Z"
+}

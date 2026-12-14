@@ -1,0 +1,17 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Léa
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Comptes entre nous
+
+Lys doit 5,76 € à Léa
+
+On a fait les comptes
+Règlements
+
+Aucun règlement pour l'instant.

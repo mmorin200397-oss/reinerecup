@@ -1,0 +1,186 @@
+{
+  "debut": "2026-12-14T17:47:33.908Z",
+  "CT57": {
+    "etats": [
+      {
+        "ligne": "L2",
+        "achats_0_01": 1,
+        "api": 200,
+        "phrase": "Vous êtes quittes"
+      },
+      {
+        "ligne": "L3",
+        "achats_0_01": 2,
+        "api": 200,
+        "phrase": "Léa doit 0,01 € à Lys"
+      },
+      {
+        "ligne": "L4",
+        "achats_0_01": 3,
+        "api": 200,
+        "phrase": "Léa doit 0,01 € à Lys"
+      },
+      {
+        "ligne": "L5",
+        "achats_0_01": 4,
+        "api": 200,
+        "phrase": "Léa doit 0,02 € à Lys"
+      }
+    ],
+    "L1": {
+      "ecran": [
+        "Comptes entre nous",
+        "Vous êtes quittes",
+        "Règlements",
+        "Aucun règlement pour l'instant."
+      ]
+    },
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-57-fin-L5.txt",
+      "tests/preuves-V1/campagne-1/CT-57-fin-L5.png"
+    ],
+    "erreurs": []
+  },
+  "CT58": {
+    "avant_A": [
+      "Comptes entre nous",
+      "Léa doit 2,50 € à Lys",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "conf_A": [
+      "Léa a donné 2,50 € à Lys ?",
+      "Oui",
+      "Non",
+      "Comptes entre nous",
+      "Léa doit 2,50 € à Lys",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "achat_B": 200,
+    "apres_oui_A": [
+      "Comptes entre nous",
+      "Léa doit 4,50 € à Lys",
+      "On a fait les comptes",
+      "Les comptes ont changé, regarde le nouveau montant",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "preuve_refus": [
+      "tests/preuves-V1/campagne-1/CT-58-refus.txt",
+      "tests/preuves-V1/campagne-1/CT-58-refus.png"
+    ],
+    "reglements_apres_refus": 0,
+    "relu_A": [
+      "Comptes entre nous",
+      "Léa doit 4,50 € à Lys",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "apres_double": [
+      "Comptes entre nous",
+      "Vous êtes quittes",
+      "Règlements",
+      "14/12/2026",
+      "4,50 €",
+      "de Léa à Lys",
+      "Supprimer"
+    ],
+    "reglements_apres_double": [
+      {
+        "id": "dea2059f-19bb-42a2-b0b4-4523237707b1",
+        "date_reglement": "2026-12-14",
+        "montant_centimes": 450,
+        "de": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "a": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_par": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "cree_le": "2026-12-14T17:47:49.980525+00:00"
+      }
+    ],
+    "preuve_double": [
+      "tests/preuves-V1/campagne-1/CT-58-double-appui.txt",
+      "tests/preuves-V1/campagne-1/CT-58-double-appui.png"
+    ],
+    "erreurs_A": [
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_reglement",
+      "console: Failed to load resource: the server responded with a status of 400 ()"
+    ]
+  },
+  "BORD_2_ONGLETS": {
+    "avant": {
+      "lys": [
+        "Léa a donné 4,00 € à Lys ?",
+        "Oui",
+        "Non",
+        "Comptes entre nous",
+        "Léa doit 4,00 € à Lys",
+        "On a fait les comptes",
+        "Règlements",
+        "Aucun règlement pour l'instant."
+      ],
+      "lea": [
+        "Léa a donné 4,00 € à Lys ?",
+        "Oui",
+        "Non",
+        "Comptes entre nous",
+        "Léa doit 4,00 € à Lys",
+        "On a fait les comptes",
+        "Règlements",
+        "Aucun règlement pour l'instant."
+      ]
+    },
+    "apres": {
+      "lys": [
+        "Comptes entre nous",
+        "Vous êtes quittes",
+        "Règlements",
+        "14/12/2026",
+        "4,00 €",
+        "de Léa à Lys",
+        "Supprimer"
+      ],
+      "lea": [
+        "Comptes entre nous",
+        "Vous êtes quittes",
+        "Les comptes ont changé, regarde le nouveau montant",
+        "Règlements",
+        "14/12/2026",
+        "4,00 €",
+        "de Léa à Lys",
+        "Supprimer"
+      ]
+    },
+    "reglements": [
+      {
+        "id": "d85015a4-20ca-4ce5-8f2c-4c9d3bfd639e",
+        "date_reglement": "2026-12-14",
+        "montant_centimes": 400,
+        "de": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "a": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_par": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_le": "2026-12-14T17:47:59.845961+00:00"
+      }
+    ],
+    "nb": 1,
+    "relu_lys": [
+      "Comptes entre nous",
+      "Vous êtes quittes",
+      "Règlements",
+      "14/12/2026",
+      "4,00 €",
+      "de Léa à Lys",
+      "Supprimer"
+    ],
+    "erreurs": {
+      "lys": [],
+      "lea": [
+        "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_reglement",
+        "console: Failed to load resource: the server responded with a status of 400 ()"
+      ]
+    }
+  },
+  "fin": "2026-12-14T17:48:13.210Z"
+}

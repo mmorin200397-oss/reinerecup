@@ -1,0 +1,180 @@
+{
+  "debut": "2026-12-14T17:46:54.901Z",
+  "jour_paris": "2026-12-14",
+  "depart": {
+    "reglements": 0,
+    "totaux": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 10000,
+        "encaisse_centimes": 4500,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 5000,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "avant": [
+    "Comptes entre nous",
+    "Léa doit 2,50 € à Lys",
+    "On a fait les comptes",
+    "Règlements",
+    "Aucun règlement pour l'instant."
+  ],
+  "L1_L2_confirmation": {
+    "ecran": [
+      "Léa a donné 2,50 € à Lys ?",
+      "Oui",
+      "Non",
+      "Comptes entre nous",
+      "Léa doit 2,50 € à Lys",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#conf-oui:Oui",
+      "#conf-non:Non",
+      "#btn-regler:On a fait les comptes"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-56-confirmation.txt",
+      "tests/preuves-V1/campagne-1/CT-56-confirmation.png"
+    ],
+    "champs_saisie": []
+  },
+  "L3_non": {
+    "ecran": [
+      "Comptes entre nous",
+      "Léa doit 2,50 € à Lys",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "reglements": 0
+  },
+  "L3_oui": {
+    "ecran": [
+      "Comptes entre nous",
+      "Vous êtes quittes",
+      "Règlements",
+      "14/12/2026",
+      "2,50 €",
+      "de Léa à Lys",
+      "Supprimer"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-56-apres-oui.txt",
+      "tests/preuves-V1/campagne-1/CT-56-apres-oui.png"
+    ],
+    "reglements": [
+      {
+        "id": "07055897-51b8-4fd1-94ca-b640b348cccb",
+        "date_reglement": "2026-12-14",
+        "montant_centimes": 250,
+        "de": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "a": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "cree_par": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "cree_le": "2026-12-14T17:46:51.504521+00:00"
+      }
+    ],
+    "qui": "1780b453-4eef-4770-bf96-ecb3b77bf940 = Léa ; ea2bae0b-479c-46c7-8684-04cb21625c0e = Lys"
+  },
+  "L4_reload": [
+    "Comptes entre nous",
+    "Vous êtes quittes",
+    "Règlements",
+    "14/12/2026",
+    "2,50 €",
+    "de Léa à Lys",
+    "Supprimer"
+  ],
+  "L5_achat_lea_1eur": {
+    "api": 200,
+    "ecran": [
+      "Comptes entre nous",
+      "Lys doit 0,50 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "14/12/2026",
+      "2,50 €",
+      "de Léa à Lys",
+      "Supprimer"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-56-etape5.txt",
+      "tests/preuves-V1/campagne-1/CT-56-etape5.png"
+    ]
+  },
+  "L6_correction": {
+    "trouve": 1,
+    "fiche": [
+      "Retour",
+      "Achat du 14/12/2026",
+      "Lieu non indiqué · 100,00 € · payé par Lys",
+      "Saisi par Lys le 14/12/2026 à 18 h 46",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "1 article",
+      "Livres",
+      "Sorti du stock",
+      "100,00 €",
+      "Ajouter des articles"
+    ],
+    "apres_enregistrement": [
+      "Retour",
+      "Achat du 14/12/2026",
+      "Lieu non indiqué · 90,00 € · payé par Lys",
+      "Saisi par Lys le 14/12/2026 à 18 h 46 · modifié par Léa le 14/12/2026 à 18 h 47",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "1 article",
+      "Livres",
+      "Sorti du stock",
+      "90,00 €",
+      "Ajouter des articles"
+    ],
+    "comptes": [
+      "Comptes entre nous",
+      "Lys doit 5,50 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "14/12/2026",
+      "2,50 €",
+      "de Léa à Lys",
+      "Supprimer"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-56-etape6.txt",
+      "tests/preuves-V1/campagne-1/CT-56-etape6.png"
+    ],
+    "reglements": 1,
+    "totaux": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 9000,
+        "encaisse_centimes": 4500,
+        "verse_centimes": 0,
+        "recu_centimes": 250
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 5100,
+        "encaisse_centimes": 0,
+        "verse_centimes": 250,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "dialogues": [],
+  "erreurs": [],
+  "fin": "2026-12-14T17:47:12.951Z"
+}

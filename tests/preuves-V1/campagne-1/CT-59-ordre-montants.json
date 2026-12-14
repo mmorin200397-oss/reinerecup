@@ -1,0 +1,20 @@
+{
+  "CT-59-historique-50": {
+    "nb": 50,
+    "premier": 52,
+    "dernier": 3,
+    "strictement_decroissant": true
+  },
+  "CT-59-voir-plus": {
+    "nb": 51,
+    "premier": 52,
+    "dernier": 2,
+    "strictement_decroissant": true
+  },
+  "CT-59-apres-suppression": {
+    "nb": 50,
+    "premier": 51,
+    "dernier": 2,
+    "strictement_decroissant": true
+  }
+}

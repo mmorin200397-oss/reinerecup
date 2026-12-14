@@ -1,0 +1,89 @@
+{
+  "debut": "2026-12-14T17:45:54.566Z",
+  "etats": [
+    {
+      "ligne": "L1 Lys achète 100,00 (X)",
+      "api": 200,
+      "ecran_lea": "Léa doit 50,00 € à Lys"
+    },
+    {
+      "ligne": "L2 Léa achète 40,00 (Y)",
+      "api": 200,
+      "ecran_lea": "Léa doit 30,00 € à Lys"
+    },
+    {
+      "ligne": "L3 vente X 30,00 frais 5,00 par Lys",
+      "api": 200,
+      "ecran_lea": "Léa doit 17,50 € à Lys"
+    },
+    {
+      "ligne": "L4 vente Y 20,00 frais 0 par Lys",
+      "api": 200,
+      "ecran_lea": "Léa doit 7,50 € à Lys"
+    },
+    {
+      "ligne": "L5 Léa achète 10,00 (Z)",
+      "api": 200,
+      "ecran_lea": "Léa doit 2,50 € à Lys"
+    },
+    {
+      "ligne": "L6 sortie de Z Donné",
+      "api": 200,
+      "ecran_lea": "Léa doit 2,50 € à Lys"
+    }
+  ],
+  "depart": {
+    "achats": 0,
+    "reglements": 0,
+    "totaux": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "encaisse_net_lys_apres_L3": 2500,
+  "totaux_fin": [
+    {
+      "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "paye_centimes": 10000,
+      "encaisse_centimes": 4500,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    },
+    {
+      "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+      "paye_centimes": 5000,
+      "encaisse_centimes": 0,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    }
+  ],
+  "ecran_fin_lea": [
+    "Comptes entre nous",
+    "Léa doit 2,50 € à Lys",
+    "On a fait les comptes",
+    "Règlements",
+    "Aucun règlement pour l'instant."
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CC-2-fin-ecran-lea.txt",
+    "tests/preuves-V1/campagne-1/CC-2-fin-ecran-lea.png"
+  ],
+  "ids": {
+    "X": "59c033ab-4191-4018-a244-1813a38a7559",
+    "Y": "a4fc45d6-4bea-4d29-8ddb-f6ea20084827",
+    "Z": "6280ece1-541e-4a94-beee-09a2385be58c"
+  },
+  "fin": "2026-12-14T17:46:12.493Z"
+}

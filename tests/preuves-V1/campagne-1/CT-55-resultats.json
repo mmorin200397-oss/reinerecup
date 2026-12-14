@@ -1,0 +1,89 @@
+{
+  "debut": "2026-12-14T17:46:12.494Z",
+  "etats": [
+    {
+      "ligne": "L1 Lys achète 100,00 (X)",
+      "api": 200,
+      "ecran_lea": "Léa doit 50,00 € à Lys"
+    },
+    {
+      "ligne": "L2 Léa achète 40,00 (Y)",
+      "api": 200,
+      "ecran_lea": "Léa doit 30,00 € à Lys"
+    },
+    {
+      "ligne": "L3 vente X 30,00 frais 5,00 par Lys",
+      "api": 200,
+      "ecran_lea": "Léa doit 17,50 € à Lys"
+    },
+    {
+      "ligne": "L4 vente Y 20,00 frais 0 par Lys",
+      "api": 200,
+      "ecran_lea": "Léa doit 7,50 € à Lys"
+    },
+    {
+      "ligne": "L5 Léa achète 10,00 (Z)",
+      "api": 200,
+      "ecran_lea": "Léa doit 2,50 € à Lys"
+    },
+    {
+      "ligne": "L6 sortie de Z Donné",
+      "api": 200,
+      "ecran_lea": "Léa doit 2,50 € à Lys"
+    }
+  ],
+  "depart": {
+    "achats": 0,
+    "reglements": 0,
+    "totaux": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "encaisse_net_lys_apres_L3": 2500,
+  "totaux_fin": [
+    {
+      "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "paye_centimes": 10000,
+      "encaisse_centimes": 4500,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    },
+    {
+      "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+      "paye_centimes": 5000,
+      "encaisse_centimes": 0,
+      "verse_centimes": 0,
+      "recu_centimes": 0
+    }
+  ],
+  "ecran_fin_lea": [
+    "Comptes entre nous",
+    "Léa doit 2,50 € à Lys",
+    "On a fait les comptes",
+    "Règlements",
+    "Aucun règlement pour l'instant."
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-55-fin-ecran-lea.txt",
+    "tests/preuves-V1/campagne-1/CT-55-fin-ecran-lea.png"
+  ],
+  "ids": {
+    "X": "0cc814eb-ed9b-4ca4-b7e6-d1408fc35608",
+    "Y": "5ab7c6d2-a697-4814-9a25-b94b994be5e3",
+    "Z": "a0975c70-248e-4e36-bbfb-b7def42bf0cb"
+  },
+  "fin": "2026-12-14T17:46:30.868Z"
+}

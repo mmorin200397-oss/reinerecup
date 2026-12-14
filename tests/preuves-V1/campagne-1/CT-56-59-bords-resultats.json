@@ -1,0 +1,237 @@
+{
+  "debut": "2026-12-14T17:49:51.790Z",
+  "ordre_ct59": {
+    "CT-59-historique-50": {
+      "nb": 50,
+      "premier": 52,
+      "dernier": 3,
+      "strictement_decroissant": true
+    },
+    "CT-59-voir-plus": {
+      "nb": 51,
+      "premier": 52,
+      "dernier": 2,
+      "strictement_decroissant": true
+    },
+    "CT-59-apres-suppression": {
+      "nb": 50,
+      "premier": 51,
+      "dernier": 2,
+      "strictement_decroissant": true
+    }
+  },
+  "base0": 50,
+  "forge": [
+    {
+      "nom": "mauvais montant 53 (dette 52)",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "mauvais montant 51",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "montant 1",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "mauvais sens (Lys à Léa, 52)",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "de = a",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "montant 0",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "montant négatif",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "montant texte",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "montant script",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "montant démesuré",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "montant décimal 0.52",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "identifiant manquant",
+      "status": 400,
+      "message": "Identifiant manquant"
+    },
+    {
+      "nom": "identifiant invalide",
+      "status": 400,
+      "message": "Demande invalide"
+    },
+    {
+      "nom": "profil inconnu",
+      "status": 400,
+      "message": "Les comptes ont changé, regarde le nouveau montant"
+    },
+    {
+      "nom": "sans jeton (anonyme)",
+      "status": 401,
+      "message": "permission denied for function enregistrer_reglement"
+    },
+    {
+      "nom": "compte intrus (sans profil), bon montant",
+      "status": 403,
+      "message": "Accès refusé"
+    }
+  ],
+  "base_apres_refus": 50,
+  "suppr": [
+    {
+      "nom": "sans jeton",
+      "status": 401,
+      "data": "permission denied for function supprimer_reglement"
+    },
+    {
+      "nom": "compte intrus",
+      "status": 403,
+      "data": "Accès refusé"
+    },
+    {
+      "nom": "id inventé par un membre (pas une erreur)",
+      "status": 200,
+      "data": {
+        "id": "a2275cfd-3379-4e1b-9b00-dae9697982e7",
+        "supprime": false
+      }
+    },
+    {
+      "nom": "id invalide",
+      "status": 400,
+      "data": "invalid input syntax for type uuid: \"abc\""
+    }
+  ],
+  "base_apres_suppr_refusees": 50,
+  "direct": [
+    {
+      "nom": "INSERT direct Lys",
+      "status": 403,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT INSERT ON public.re"
+    },
+    {
+      "nom": "DELETE direct Lys",
+      "status": 403,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT DELETE ON public.re"
+    },
+    {
+      "nom": "PATCH direct Léa",
+      "status": 403,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT UPDATE ON public.re"
+    },
+    {
+      "nom": "lecture règlements anonyme",
+      "status": 401,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.re"
+    },
+    {
+      "nom": "lecture règlements intrus",
+      "status": 200,
+      "extrait": "[]"
+    },
+    {
+      "nom": "lecture comptes_totaux anonyme",
+      "status": 401,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for view comptes_totaux\"}"
+    },
+    {
+      "nom": "lecture comptes_totaux intrus",
+      "status": 200,
+      "extrait": "[]"
+    },
+    {
+      "nom": "lecture règlements Lys (membre)",
+      "status": 200,
+      "extrait": "[{\"id\":\"28819a35-febc-40e9-a800-4bee6da13021\"},{\"id\":\"fb12ae97-d7f2-4316-b558-b1eb267370aa\"},{\"id\":\"8583d987-37b5-4fd5-9"
+    },
+    {
+      "nom": "rpc _dette par un membre",
+      "status": 403,
+      "extrait": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function _dette\"}"
+    }
+  ],
+  "base_apres_directs": 50,
+  "rejeu": {
+    "premier": 200,
+    "meme_corps_rejoue": 200,
+    "nb_apres_rejeu": 51,
+    "suppression": {
+      "id": "f075c327-dd1f-45c9-8f9c-fd40b7d56dbe",
+      "supprime": true
+    },
+    "rejeu_apres_suppression": {
+      "status": 500,
+      "message": "Ce règlement a été supprimé sur l'autre téléphone"
+    },
+    "nb_final": 50,
+    "suppression_id_inexistant_2e_fois": {
+      "id": "f075c327-dd1f-45c9-8f9c-fd40b7d56dbe",
+      "supprime": false
+    }
+  },
+  "ui": {
+    "double_clic_regler": {
+      "questions": 1,
+      "ecran": [
+        "Léa a donné 0,52 € à Lys ?",
+        "Oui",
+        "Non",
+        "Comptes entre nous",
+        "Léa doit 0,52 € à Lys",
+        "On a fait les comptes"
+      ],
+      "nb_boutons_oui": 1
+    },
+    "rechargement_pendant_confirmation": {
+      "ecran": [
+        "Comptes entre nous",
+        "Léa doit 0,52 € à Lys",
+        "On a fait les comptes",
+        "Règlements"
+      ],
+      "reglements": 50
+    },
+    "rechargement_juste_apres_Oui": {
+      "avant": 50,
+      "apres": 50,
+      "phrase": "Léa doit 0,52 € à Lys",
+      "montants_recents": [
+        50,
+        51
+      ]
+    },
+    "attendre_et_relire": {
+      "phrase": "Léa doit 0,52 € à Lys",
+      "nb_reglements": 50
+    },
+    "erreurs": []
+  },
+  "fin": "2026-12-14T17:50:08.780Z"
+}
