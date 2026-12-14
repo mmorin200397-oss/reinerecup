@@ -1,0 +1,387 @@
+{
+  "dialogues": [],
+  "bucket_avant": [],
+  "art": {
+    "id": "c6effa56-fdad-43c1-997f-f88836f12e01",
+    "achat_id": "89f4444b-3672-4155-b044-108b174e27c7"
+  },
+  "boutons_avant": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "#btn-retour:Retour",
+    "#btn-photo:Ajouter une photo",
+    "#btn-modifier:Modifier l'article",
+    "#btn-supprimer:Supprimer l'article"
+  ],
+  "input": {
+    "accept": "image/*",
+    "capture": null
+  },
+  "L1": {
+    "delai_ms": 1305,
+    "etat": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2-v.jpg": [
+          2568,
+          [
+            200,
+            150
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2.jpg": [
+          23055,
+          [
+            1200,
+            900
+          ]
+        ]
+      }
+    },
+    "envois": [
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2.jpg",
+        "poids": 0
+      },
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2-v.jpg",
+        "poids": 0
+      }
+    ],
+    "ecran": [
+      "Article",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · coût 10,00 €",
+      "Changer la photo",
+      "Retirer la photo",
+      "En stock",
+      "Saisi par Léa le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-retour:Retour",
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo",
+      "#btn-modifier:Modifier l'article",
+      "#btn-supprimer:Supprimer l'article"
+    ]
+  },
+  "L3": {
+    "imgs": [
+      {
+        "w": 1200,
+        "h": 900,
+        "ok": true,
+        "rect": [
+          16,
+          358,
+          269
+        ],
+        "src": "blob:http://localhost:3225/4c507638-6a34-45a6-87c2-02abbe3327ae"
+      }
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-117-L3-fiche.txt",
+      "tests/preuves-V1/campagne-1/CT-117-L3-fiche.png"
+    ]
+  },
+  "L5": {
+    "fichiers": {
+      "c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2-v.jpg": [
+        2568,
+        [
+          200,
+          150
+        ]
+      ],
+      "c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2.jpg": [
+        23055,
+        [
+          1200,
+          900
+        ]
+      ]
+    },
+    "envois": [
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2.jpg",
+        "poids": 0
+      },
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/53fa4ea3-88b3-4e3a-aa87-1f773bd7b2c2-v.jpg",
+        "poids": 0
+      }
+    ],
+    "somme_envois": 0,
+    "somme_fichiers": 25623,
+    "original": 170042
+  },
+  "L4": {
+    "imgs": [
+      {
+        "w": 200,
+        "h": 150,
+        "ok": true,
+        "rect": [
+          33,
+          48,
+          48
+        ],
+        "src": "blob:http://localhost:3225/d8d4066c-4dae-40bf-8daf-2d334ad37b89"
+      }
+    ],
+    "nbBoutons": 7,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-117-L4-stock.txt",
+      "tests/preuves-V1/campagne-1/CT-117-L4-stock.png"
+    ],
+    "lignes": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes",
+      "Marque",
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)",
+      "Trier",
+      "Plus ancien d'abord",
+      "Par catégorie",
+      "Rechercher",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · 269 jours · coût 10,00 €",
+      "Éveil bébé › Hochets · Haba",
+      "Acheté le 20/03/2026 · 269 jours · coût 10,00 €"
+    ]
+  },
+  "L6a": {
+    "bouton": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "delai_ms": 703,
+    "etat": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/87a72536-d852-4258-8c62-4412136e3380",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/87a72536-d852-4258-8c62-4412136e3380-v.jpg": [
+          3048,
+          [
+            150,
+            200
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/87a72536-d852-4258-8c62-4412136e3380.jpg": [
+          27757,
+          [
+            900,
+            1200
+          ]
+        ]
+      }
+    },
+    "envois": [
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/87a72536-d852-4258-8c62-4412136e3380.jpg",
+        "poids": 0
+      },
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/87a72536-d852-4258-8c62-4412136e3380-v.jpg",
+        "poids": 0
+      }
+    ],
+    "somme_envois": 0
+  },
+  "L6b": {
+    "bouton": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "delai_ms": 649,
+    "etat": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/dc103732-a05a-4c58-ba2b-b077f3773bfd",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/dc103732-a05a-4c58-ba2b-b077f3773bfd-v.jpg": [
+          2401,
+          [
+            200,
+            150
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/dc103732-a05a-4c58-ba2b-b077f3773bfd.jpg": [
+          21231,
+          [
+            1200,
+            900
+          ]
+        ]
+      }
+    },
+    "envois": [
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/dc103732-a05a-4c58-ba2b-b077f3773bfd.jpg",
+        "poids": 0
+      },
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/dc103732-a05a-4c58-ba2b-b077f3773bfd-v.jpg",
+        "poids": 0
+      }
+    ],
+    "somme_envois": 0
+  },
+  "L6c": {
+    "bouton": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "delai_ms": 666,
+    "etat": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a-v.jpg": [
+          2392,
+          [
+            200,
+            150
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a.jpg": [
+          12079,
+          [
+            800,
+            600
+          ]
+        ]
+      }
+    },
+    "envois": [
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a.jpg",
+        "poids": 0
+      },
+      {
+        "m": "POST",
+        "url": "photos/c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a-v.jpg",
+        "poids": 0
+      }
+    ],
+    "somme_envois": 0
+  },
+  "L7": {
+    "avant": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a-v.jpg": [
+          2392,
+          [
+            200,
+            150
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a.jpg": [
+          12079,
+          [
+            800,
+            600
+          ]
+        ]
+      }
+    },
+    "boutons": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "apres_clic": {
+      "dialogues": [],
+      "boutons": [
+        "#btn-rafraichir:",
+        "#btn-deconnexion:",
+        "#conf-oui:Retirer",
+        "#conf-non:Non",
+        "#btn-retour:Retour",
+        "#btn-photo:Changer la photo",
+        "#btn-retirer-photo:Retirer la photo",
+        "#btn-modifier:Modifier l'article",
+        "#btn-supprimer:Supprimer l'article"
+      ],
+      "ecran": [
+        "Retirer",
+        "Non",
+        "Retour",
+        "Article",
+        "Livres › BD · Dupuis",
+        "Lucky Luke n° 3",
+        "Acheté le 20/03/2026 · coût 10,00 €",
+        "Changer la photo",
+        "Retirer la photo",
+        "En stock",
+        "Saisi par Léa le 12/12/2026 à 10 h 24",
+        "Modifier l'article"
+      ]
+    },
+    "refus_bouton": "Non",
+    "apres_refus": {
+      "photo": "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a",
+      "fichiers": {
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a-v.jpg": [
+          2392,
+          [
+            200,
+            150
+          ]
+        ],
+        "c6effa56-fdad-43c1-997f-f88836f12e01/d6bee504-ed08-4dbd-88a4-a18c02ddfb3a.jpg": [
+          12079,
+          [
+            800,
+            600
+          ]
+        ]
+      }
+    },
+    "apres_refus_imgs": 1,
+    "oui_bouton": "Retirer",
+    "apres_confirmation": {
+      "photo": null,
+      "fichiers": {}
+    },
+    "imgs_fin": 0,
+    "ecran_fin": [
+      "Article",
+      "Livres › BD · Dupuis",
+      "Lucky Luke n° 3",
+      "Acheté le 20/03/2026 · coût 10,00 €",
+      "Ajouter une photo",
+      "En stock",
+      "Saisi par Léa le 12/12/2026 à 10 h 24",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-117-L7-apres-retrait.txt",
+      "tests/preuves-V1/campagne-1/CT-117-L7-apres-retrait.png"
+    ]
+  },
+  "dialogues_total": [],
+  "erreurs": [],
+  "bucket_apres": []
+}

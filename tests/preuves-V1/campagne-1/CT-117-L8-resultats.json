@@ -1,0 +1,202 @@
+{
+  "achat200": 200,
+  "achat200_data": null,
+  "nb_articles": 200,
+  "uploads": {
+    "200/200/200": 200
+  },
+  "affichage_liste_ms": 35,
+  "avant_defilement": {
+    "requetes": 0,
+    "imgs": 45,
+    "boutons": 53,
+    "entete": "205 articles en stock, valeur 229,98 €",
+    "hauteurPage": 5215
+  },
+  "defilement": [
+    {
+      "pas": 1,
+      "y": 1000,
+      "requetes": 11,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 2,
+      "y": 2000,
+      "requetes": 21,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 3,
+      "y": 2916,
+      "requetes": 32,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 4,
+      "y": 3811,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 5,
+      "y": 4161,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 6,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 7,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 8,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 9,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 10,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 11,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 12,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 13,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 14,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 15,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 16,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 17,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 18,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 19,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 20,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 21,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 22,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 23,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    },
+    {
+      "pas": 24,
+      "y": 4035,
+      "requetes": 42,
+      "imgs": 45,
+      "boutons": 53
+    }
+  ],
+  "fin_defilement": {
+    "requetes": 42,
+    "imgs": 45,
+    "boutons": 53
+  },
+  "erreurs": [
+    "http 429 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/23ac864e-c1fc-469c-9eda-1c6084ad3518/5764f54e-653f-450a-b2a8-d5b2152e4951-v.jpg",
+    "console: Failed to load resource: the server responded with a status of 429 ()",
+    "http 429 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/a373a75a-c0d7-4f87-9c0a-5e311a59483c/56d19718-3314-4506-8002-ce5431706ffc-v.jpg",
+    "console: Failed to load resource: the server responded with a status of 429 ()",
+    "http 429 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/71c45657-3985-468a-baaa-43ac8e509b3e/8112f287-aa4a-4487-abd7-52262828dc88-v.jpg"
+  ],
+  "vignettes_distinctes": 1,
+  "types": {
+    "photos/X/Y-v.jpg": 42
+  }
+}

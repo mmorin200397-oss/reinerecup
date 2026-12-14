@@ -1,0 +1,27 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Léa
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Article
+
+Livres › BD · Dupuis
+
+Lucky Luke n° 3
+
+Acheté le 20/03/2026 · coût 10,00 €
+
+Changer la photo
+Retirer la photo
+
+En stock
+
+Saisi par Léa le 12/12/2026 à 10 h 24
+
+Modifier l'article
+Supprimer l'article

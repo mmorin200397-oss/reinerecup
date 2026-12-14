@@ -1,0 +1,26 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Article
+
+Livres
+
+Acheté le 04/11/2026 · coût 10,00 €
+
+Ajouter une photo
+
+En stock
+
+Saisi par Lys le 14/12/2026 à 19 h 26
+
+Photo non enregistrée, réessaie
+
+Modifier l'article
+Supprimer l'article

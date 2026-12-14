@@ -1,0 +1,53 @@
+{
+  "nom": "sans-limite",
+  "avant_defilement": {
+    "requetes": 3,
+    "reponses": {
+      "200": 3
+    },
+    "lignes": 51,
+    "imgs": 45,
+    "chargees": 3,
+    "sansSrc": 42,
+    "entete": "205 articles en stock, valeur 229,98 €"
+  },
+  "pas": [
+    "1,1000,14,51,45,14,31",
+    "2,2000,24,51,45,24,21",
+    "3,3000,35,51,45,34,11",
+    "4,4000,45,51,45,45,0",
+    "5,4371,45,51,45,45,0",
+    "6,4371,45,51,45,45,0",
+    "7,4371,45,51,45,45,0",
+    "8,4371,45,51,45,45,0",
+    "9,4371,45,51,45,45,0",
+    "10,4371,45,51,45,45,0",
+    "11,4371,45,51,45,45,0",
+    "12,4371,45,51,45,45,0",
+    "13,4371,45,51,45,45,0",
+    "14,4371,45,51,45,45,0"
+  ],
+  "fin": {
+    "requetes": 45,
+    "reponses": {
+      "200": 45
+    },
+    "lignes": 51,
+    "imgs": 45,
+    "chargees": 45,
+    "sansSrc": 0
+  },
+  "dernieres_lignes": [
+    "Acheté le 14/12/2026 · 0 jour · coût 1,00 €",
+    "Livres",
+    "Acheté le 14/12/2026 · 0 jour · coût 1,00 €",
+    "Livres",
+    "Acheté le 14/12/2026 · 0 jour · coût 1,00 €",
+    "Voir plus"
+  ],
+  "boutons_fin": [
+    "Livres / Acheté le 14/12/2026 · 0 jour · coût 1,00",
+    "Livres / Acheté le 14/12/2026 · 0 jour · coût 1,00",
+    "#btn-stock-plus:Voir plus"
+  ]
+}

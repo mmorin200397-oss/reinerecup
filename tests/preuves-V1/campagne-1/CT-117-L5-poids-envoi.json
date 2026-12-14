@@ -1,0 +1,28 @@
+{
+  "L5": {
+    "envois": [
+      {
+        "url": "<uuid>.jpg",
+        "contentLength": 23332,
+        "type": "multipart/form-data; boundary=----WebKitFormBoundaryzEyOLTSekaWurKZ8"
+      },
+      {
+        "url": "<uuid>-v.jpg",
+        "contentLength": 2845,
+        "type": "multipart/form-data; boundary=----WebKitFormBoundaryHOXZKZJfXmxPY5UI"
+      }
+    ],
+    "fichiers": [
+      "c6effa56-fdad-43c1-997f-f88836f12e01/9f45e693-a130-4cb9-9fb1-50b92297587a-v.jpg|2568",
+      "c6effa56-fdad-43c1-997f-f88836f12e01/9f45e693-a130-4cb9-9fb1-50b92297587a.jpg|23055"
+    ],
+    "somme_fichiers": 25623,
+    "somme_envois": 26177
+  },
+  "L7_question": [
+    "Retirer la photo ?",
+    "Retirer",
+    "Non"
+  ],
+  "apres_retrait": []
+}

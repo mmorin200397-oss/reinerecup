@@ -1,0 +1,157 @@
+{
+  "dialogues": [],
+  "a4": "a6c89aed-84c0-4749-8328-6c7f0d9fb6a2",
+  "depart": {
+    "photo_a5": "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7/fe635b81-33dc-44a6-aceb-56d31650aed6",
+    "fichiers_a5": 2
+  },
+  "taille_20mo": 48343376,
+  "zero_octet": {
+    "photo_changee": false,
+    "photo_en_base": true,
+    "fichiers": 2,
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "messages": [
+      "Photo non enregistrée, réessaie"
+    ],
+    "blocage": false,
+    "ms": 3405
+  },
+  "texte_renomme": {
+    "photo_changee": false,
+    "photo_en_base": true,
+    "fichiers": 2,
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "messages": [
+      "Photo non enregistrée, réessaie"
+    ],
+    "blocage": false,
+    "ms": 3441
+  },
+  "image_20mo": {
+    "photo_changee": true,
+    "photo_en_base": true,
+    "fichiers": 2,
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "messages": [],
+    "blocage": false,
+    "ms": 9435,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-117-bord-20mo.txt",
+      "tests/preuves-V1/campagne-1/CT-117-bord-20mo.png"
+    ]
+  },
+  "double_appui": {
+    "selecteurs_ouverts": 2,
+    "apres": {
+      "photo_changee": true,
+      "photo_en_base": true,
+      "fichiers": 2,
+      "imgs": [
+        {
+          "w": 1200,
+          "ok": true
+        }
+      ],
+      "messages": [],
+      "blocage": false
+    },
+    "fichiers_dossier": [
+      "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7/1db390af-db71-43a7-801c-c74b54c913dd-v.jpg",
+      "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7/1db390af-db71-43a7-801c-c74b54c913dd.jpg"
+    ]
+  },
+  "rechargement": {
+    "photo_inchangee": true,
+    "fichiers_avant": 2,
+    "fichiers_apres": 2,
+    "orphelins": 0,
+    "ecran": [
+      "Reines Récup",
+      "Lys",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "7 articles en stock, valeur 49,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "bandeau": [],
+    "fichiers_apres_detail": [
+      "1db390af-v.jpg",
+      "1db390afdd.jpg"
+    ]
+  },
+  "vendu": {
+    "ecran": [
+      "Vendu le 05/04/2026 : 9,00 € − 0,00 € de frais, encaissé par Léa · bénéfice -1,00 €"
+    ],
+    "bouton_photo": [
+      "#btn-photo:Ajouter une photo"
+    ],
+    "apres_ajout_en_base": 1,
+    "imgs": [
+      {
+        "w": 800,
+        "ok": true
+      }
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-117-bord-article-vendu.txt",
+      "tests/preuves-V1/campagne-1/CT-117-bord-article-vendu.png"
+    ]
+  },
+  "erreurs_session": [],
+  "efface": 200,
+  "session_neuve": {
+    "photo_en_base": true,
+    "imgs": [
+      {
+        "w": 0,
+        "ok": false
+      }
+    ],
+    "boutons": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "erreurs_visibles": [],
+    "stock_imgs": [
+      {
+        "ok": false
+      },
+      {
+        "ok": true
+      }
+    ],
+    "stock_boutons": 9,
+    "erreurs_console": [
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/a6c89aed-84c0-4749-8328-6c7f0d9fb6a",
+      "console: Failed to load resource: the server responded with a status of 400 ()",
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/a6c89aed-84c0-4749-8328-6c7f0d9fb6a",
+      "console: Failed to load resource: the server responded with a status of 400 ()",
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/storage/v1/object/photos/a6c89aed-84c0-4749-8328-6c7f0d9fb6a"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L8-bis-session-neuve.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L8-bis-session-neuve.png"
+    ]
+  }
+}

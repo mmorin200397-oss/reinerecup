@@ -1,0 +1,554 @@
+{
+  "nettoyage_stockage": 200,
+  "restauration": "Restauration appliquée au dev.",
+  "jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot8b-ct118.json | comptes_totaux [{\"profil\":\"ea2bae0b-479c-46c7-8684-04cb21625c0e\",\"paye_centimes\":5498,\"encaisse_centimes\":5450,\"verse_centimes\":0,\"recu_centimes\":0},{\"profil\":\"1780b453-4eef-4770-bf96-ecb3b77bf940\",\"paye_centimes\":6001,\"encaisse_centimes\":4800,\"verse_centimes\":0,\"recu_centimes\":0}] | ",
+  "photo_posee": true,
+  "fichiers_avant": [
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0-v.jpg|2568",
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0.jpg|23055"
+  ],
+  "L1_L2": {
+    "grande": {
+      "public_sans_cle": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "public_cle_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "authenticated_sans_jeton": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_sans_rien": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 124,
+        "corps": "{\"statusCode\":\"400\",\"error\":\"Error\",\"message\":\"headers must have required property 'authorization'\",\"code\":\"InvalidRequest\"}"
+      },
+      "chemin_direct_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "sign_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "chemin_direct_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "public_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "sign_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      }
+    },
+    "vignette": {
+      "public_sans_cle": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "public_cle_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "authenticated_sans_jeton": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_sans_rien": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 124,
+        "corps": "{\"statusCode\":\"400\",\"error\":\"Error\",\"message\":\"headers must have required property 'authorization'\",\"code\":\"InvalidRequest\"}"
+      },
+      "chemin_direct_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "sign_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "chemin_direct_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "public_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "sign_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      }
+    }
+  },
+  "L3_lys": {
+    "grande": {
+      "status": 200,
+      "image": true,
+      "type": "image/jpeg",
+      "octets": 23055,
+      "corps": null
+    },
+    "vignette": {
+      "status": 200,
+      "image": true,
+      "type": "image/jpeg",
+      "octets": 2568,
+      "corps": null
+    }
+  },
+  "L3_signature_lys": {
+    "status": 200,
+    "a_une_adresse": true
+  },
+  "L3_apres": {
+    "grande": {
+      "public_sans_cle": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "public_cle_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "authenticated_sans_jeton": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_sans_rien": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 124,
+        "corps": "{\"statusCode\":\"400\",\"error\":\"Error\",\"message\":\"headers must have required property 'authorization'\",\"code\":\"InvalidRequest\"}"
+      },
+      "chemin_direct_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "sign_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "chemin_direct_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "public_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "sign_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      }
+    },
+    "vignette": {
+      "public_sans_cle": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "public_cle_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "authenticated_sans_jeton": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_sans_rien": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 124,
+        "corps": "{\"statusCode\":\"400\",\"error\":\"Error\",\"message\":\"headers must have required property 'authorization'\",\"code\":\"InvalidRequest\"}"
+      },
+      "chemin_direct_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "sign_anon": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "authenticated_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "chemin_direct_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      },
+      "public_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 98,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"Bucket not found\",\"message\":\"Bucket not found\",\"code\":\"NoSuchBucket\"}"
+      },
+      "sign_intrus": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 88,
+        "corps": "{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
+      }
+    }
+  },
+  "L4": {
+    "fiche": [
+      {
+        "w": 1200,
+        "h": 900,
+        "ok": true
+      }
+    ],
+    "boutons": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "preuve_fiche": [
+      "tests/preuves-V1/campagne-1/CT-118-L4-lea-fiche.txt",
+      "tests/preuves-V1/campagne-1/CT-118-L4-lea-fiche.png"
+    ],
+    "stock": [
+      {
+        "w": 200,
+        "h": 150,
+        "ok": true
+      }
+    ],
+    "preuve_stock": [
+      "tests/preuves-V1/campagne-1/CT-118-L4-lea-stock.txt",
+      "tests/preuves-V1/campagne-1/CT-118-L4-lea-stock.png"
+    ],
+    "erreurs": []
+  },
+  "L5": {
+    "anonyme": {
+      "ajout_dossier_photos": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "ajout_form": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "remplacer_put": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "remplacer_post_upsert": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "supprimer_un": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 91,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"Access denied\",\"code\":\"AccessDenied\"}"
+      },
+      "supprimer_lot": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "lister": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "lister_racine": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "poser_photo_rpc": {
+        "status": 401,
+        "image": false,
+        "type": null,
+        "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function poser_photo\"}"
+      },
+      "retirer_photo_rpc": {
+        "status": 401,
+        "image": false,
+        "type": null,
+        "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function poser_photo\"}"
+      },
+      "lire_colonne_photo": {
+        "status": 401,
+        "image": false,
+        "type": null,
+        "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for view articles_etat\"}"
+      }
+    },
+    "intrus": {
+      "ajout_dossier_photos": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "ajout_form": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "remplacer_put": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "remplacer_post_upsert": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 120,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"new row violates row-level security policy\",\"code\":\"AccessDenied\"}"
+      },
+      "supprimer_un": {
+        "status": 400,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 91,
+        "corps": "{\"statusCode\":\"403\",\"error\":\"Unauthorized\",\"message\":\"Access denied\",\"code\":\"AccessDenied\"}"
+      },
+      "supprimer_lot": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "lister": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "lister_racine": {
+        "status": 200,
+        "image": false,
+        "type": "application/json; charset=utf-8",
+        "octets": 2,
+        "corps": "[]"
+      },
+      "poser_photo_rpc": {
+        "status": 403,
+        "image": false,
+        "type": null,
+        "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Accès refusé\"}"
+      },
+      "retirer_photo_rpc": {
+        "status": 403,
+        "image": false,
+        "type": null,
+        "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"Accès refusé\"}"
+      },
+      "lire_colonne_photo": {
+        "status": 200,
+        "image": false,
+        "type": null,
+        "corps": "[]"
+      }
+    }
+  },
+  "fichiers_apres": [
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0-v.jpg|2568",
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0.jpg|23055"
+  ],
+  "L5_intact": true,
+  "photo_apres": true,
+  "L5_lys_mime_et_taille": {
+    "texte_en_jpeg": {
+      "status": 400,
+      "image": false,
+      "type": "application/json; charset=utf-8",
+      "octets": 123,
+      "corps": "{\"statusCode\":\"415\",\"error\":\"invalid_mime_type\",\"message\":\"mime type text/plain is not supported\",\"code\":\"InvalidMimeType\"}"
+    },
+    "trop_gros_2Mo": {
+      "status": 400,
+      "image": false,
+      "type": "application/json; charset=utf-8",
+      "octets": 129,
+      "corps": "{\"statusCode\":\"413\",\"error\":\"Payload too large\",\"message\":\"The object exceeded the maximum allowed size\",\"code\":\"EntityTooLarge\"}"
+    }
+  },
+  "bord_chemin_autre_article": {
+    "lys_envoie_dans_dossier_autre_article": {
+      "status": 200,
+      "image": false,
+      "type": "application/json; charset=utf-8",
+      "octets": 187,
+      "corps": "{\"Key\":\"photos/7c5c0416-3e4b-45d7-a71a-1cf6a6b89970/3949cfe6-d9d1-4d1e-b1e7-fe9b9d9c164e.jpg\",\"Id\":\"232e6670-624f-4680-8dea-e634d2c88d07\",\"v"
+    },
+    "poser_photo_chemin_autre_dossier": {
+      "status": 400,
+      "image": false,
+      "type": null,
+      "corps": "{\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"Photo illisible\"}"
+    },
+    "poser_photo_chemin_hors_forme": {
+      "status": 400,
+      "image": false,
+      "type": null,
+      "corps": "{\"code\":\"22023\",\"details\":null,\"hint\":null,\"message\":\"Photo illisible\"}"
+    },
+    "photo_apres": true
+  },
+  "nettoyage_fichiers_test_lys": 200,
+  "fichiers_fin": [
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0-v.jpg|2568",
+    "c6effa56-fdad-43c1-997f-f88836f12e01/aa683940-8b07-45e7-bbc6-fb2802a3dbd0.jpg|23055"
+  ]
+}

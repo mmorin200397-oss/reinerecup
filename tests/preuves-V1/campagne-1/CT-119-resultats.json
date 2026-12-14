@@ -1,0 +1,222 @@
+{
+  "dialogues": [],
+  "restauration": "Restauration appliquée au dev.",
+  "jrf": "39/39 contrôles OK ; preuve : tests/preu",
+  "articles": {
+    "A1": "9c272925-b34b-47c1-af46-99f492305d86",
+    "A2": "9efc1573-f567-40ac-b86c-f8613510bbe4",
+    "A3": "9acb78d8-2a81-4b14-8e42-a0dde176a68c",
+    "A4": "a6c89aed-84c0-4749-8328-6c7f0d9fb6a2",
+    "A5": "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7"
+  },
+  "preparation": {
+    "A1": "200/200/200",
+    "A2": "200/200/200",
+    "A3": "200/200/200",
+    "A4": "200/200/200"
+  },
+  "bucket_depart": [
+    "9acb78d8-2a81-4b14-8e42-a0dde176a68c/f1464fb0-7e11-4929-bc5d-f06929e72842-v.jpg",
+    "9acb78d8-2a81-4b14-8e42-a0dde176a68c/f1464fb0-7e11-4929-bc5d-f06929e72842.jpg",
+    "9c272925-b34b-47c1-af46-99f492305d86/87cc9053-975f-43df-b497-adee0c4a1d1d-v.jpg",
+    "9c272925-b34b-47c1-af46-99f492305d86/87cc9053-975f-43df-b497-adee0c4a1d1d.jpg",
+    "9efc1573-f567-40ac-b86c-f8613510bbe4/4b54f021-16fe-41ad-b76a-43b1fab31672-v.jpg",
+    "9efc1573-f567-40ac-b86c-f8613510bbe4/4b54f021-16fe-41ad-b76a-43b1fab31672.jpg",
+    "a6c89aed-84c0-4749-8328-6c7f0d9fb6a2/dc6674c0-1b26-4872-8589-109b03910349-v.jpg",
+    "a6c89aed-84c0-4749-8328-6c7f0d9fb6a2/dc6674c0-1b26-4872-8589-109b03910349.jpg"
+  ],
+  "L1": {
+    "message": [
+      "Ajouter une photo",
+      "Photo non enregistrée, réessaie"
+    ],
+    "photo_en_base": null,
+    "fichiers_A5": [],
+    "boutons": [
+      "#btn-photo:Ajouter une photo"
+    ],
+    "imgs": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L1-envoi-rate.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L1-envoi-rate.png"
+    ]
+  },
+  "L2": {
+    "cles_stockage_avant_fermeture": {
+      "local": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token"
+      ],
+      "session": []
+    },
+    "bandeau_saisie_en_cours": [],
+    "ecran": [
+      "Reines Récup",
+      "Lys",
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "10 articles en stock, valeur 69,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (8)"
+    ],
+    "photo_A5": null
+  },
+  "L3": {
+    "photo_en_base": true,
+    "fichiers_A5": [
+      "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7/fe635b81-33dc-44a6-aceb-56d31650aed6-v.jpg",
+      "1b53d263-c7a1-4cd8-be7a-2ec1e25c1ca7/fe635b81-33dc-44a6-aceb-56d31650aed6.jpg"
+    ],
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L3-apres-reseau.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L3-apres-reseau.png"
+    ]
+  },
+  "L4": {
+    "entrees_fichier": 0,
+    "mots_photo": [],
+    "boutons": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L4-nouvel-achat.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L4-nouvel-achat.png"
+    ]
+  },
+  "L5": {
+    "fichier": "reines-recup-articles-2026-12-14.csv",
+    "nbRecords": 19,
+    "entete": [
+      "Date d'achat",
+      "Lieu",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail",
+      "Emplacement",
+      "Coût",
+      "État",
+      "Date de sortie",
+      "Identifiant de l'achat",
+      "Identifiant"
+    ],
+    "mot_photo_dans_entete": false,
+    "jpg_ou_uuid_photo": false,
+    "chemin_photo_present": false,
+    "ids_articles_present": 5
+  },
+  "L6": {
+    "fichier": "dev-2026-12-14-192658.json",
+    "octets": 125515,
+    "cles": [
+      "format",
+      "instance",
+      "url",
+      "date",
+      "tables"
+    ],
+    "data_image": false,
+    "mot_jpg": 0,
+    "colonne_photo_articles": "5 articles avec une valeur photo sur 18",
+    "exemple_photo": "<uuid>/<uuid>",
+    "ligne_sortie": "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit) | Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-192658.json |   profils : 2 |   categories : 7"
+  },
+  "L7_restaure": "Restauration appliquée au dev.",
+  "L7": {
+    "photo_en_base": true,
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "boutons": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L7-A4-apres-restauration.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L7-A4-apres-restauration.png"
+    ]
+  },
+  "L8_effacement": 200,
+  "L8_restaure": "Restauration appliquée au dev.",
+  "L8": {
+    "photo_en_base": true,
+    "imgs": [
+      {
+        "w": 1200,
+        "ok": true
+      }
+    ],
+    "boutons": [
+      "#btn-photo:Changer la photo",
+      "#btn-retirer-photo:Retirer la photo"
+    ],
+    "ecran": [
+      "Retour",
+      "Article",
+      "Livres",
+      "Acheté le 03/11/2026 · coût 10,00 €",
+      "Changer la photo",
+      "Retirer la photo",
+      "En stock",
+      "Saisi par Lys le 14/12/2026 à 19 h 26",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ],
+    "nouvelles_erreurs_console": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-119-L8-A4-fichier-absent.txt",
+      "tests/preuves-V1/campagne-1/CT-119-L8-A4-fichier-absent.png"
+    ]
+  },
+  "L8_remise": [
+    200,
+    200
+  ],
+  "L9": {
+    "fichiers_A1_avant": 2,
+    "question": [
+      "Supprimer cet article ? C'est définitif.",
+      "Oui, supprimer",
+      "Non"
+    ],
+    "article_en_base": 0,
+    "fichiers_A1_apres": [],
+    "ecran": [
+      "Retour",
+      "Achat du 01/11/2026",
+      "Lieu non indiqué · 10,00 € · payé par Lys",
+      "Saisi par Lys le 14/12/2026 à 19 h 26",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "Articles : à trier",
+      "Ajouter des articles"
+    ]
+  },
+  "L10": {
+    "fichiers_A2_A3_avant": 4,
+    "question": [
+      "Supprimer cet achat du 02/11/2026, ses 2 articles (aucune vente) ? C'est définitif.",
+      "Oui, supprimer",
+      "Non"
+    ],
+    "achat_en_base": 0,
+    "fichiers_A2_A3_apres": [],
+    "fichiers_A4": 2,
+    "fichiers_A5": 2,
+    "bucket_fin": 4
+  },
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+}

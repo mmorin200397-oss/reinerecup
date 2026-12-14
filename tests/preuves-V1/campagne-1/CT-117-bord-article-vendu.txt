@@ -1,0 +1,29 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Article
+
+Livres › Albums / histoires · Disney
+
+Acheté le 20/03/2026 · coût 10,00 €
+
+Changer la photo
+Retirer la photo
+
+Vendu le 05/04/2026 : 9,00 € − 0,00 € de frais, encaissé par Léa · bénéfice -1,00 €
+
+Saisi par Léa le 12/12/2026 à 10 h 24
+
+Vente : saisi par Lys le 12/12/2026 à 10 h 24
+
+Modifier l'article
+Supprimer l'article
+Modifier la vente
+Annuler la vente
