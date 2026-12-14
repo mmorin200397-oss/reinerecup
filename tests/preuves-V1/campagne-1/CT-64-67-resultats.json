@@ -1,0 +1,303 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-bilan-depart.json",
+  "navigation": [
+    "Stock",
+    "Achats",
+    "Listes",
+    "Comptes",
+    "Bilan",
+    "Mois",
+    "Statistiques",
+    "Exporter"
+  ],
+  "selecteur2026": {
+    "select": [
+      "2026",
+      "2025"
+    ],
+    "valeur": "2026"
+  },
+  "ct64": {
+    "Janvier": [
+      "Dépensé 20,01 €",
+      "Encaissé 10,00 €",
+      "Bénéfice -10,01 €"
+    ],
+    "Février": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Mars": [
+      "Dépensé 55,00 €",
+      "Encaissé 55,50 €",
+      "Bénéfice 0,50 €"
+    ],
+    "Avril": [
+      "Dépensé 0,00 €",
+      "Encaissé 26,00 €",
+      "Bénéfice 26,00 €"
+    ],
+    "Mai": [
+      "Dépensé 0,00 €",
+      "Encaissé 11,00 €",
+      "Bénéfice 11,00 €",
+      "dont sorti sans vente : 15,00 €"
+    ],
+    "Juin": [
+      "Dépensé 9,98 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -9,98 €"
+    ],
+    "Juillet": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Août": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Septembre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Octobre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Novembre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Décembre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Total 2026": [
+      "Dépensé 84,99 €",
+      "Encaissé 102,50 €",
+      "Bénéfice 17,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "ct64_debut": [
+    "Mois",
+    "Statistiques",
+    "Exporter",
+    "Année",
+    "2026",
+    "2025",
+    "Mois par mois",
+    "Janvier",
+    "Dépensé 20,01 €",
+    "Encaissé 10,00 €",
+    "Bénéfice -10,01 €",
+    "Février"
+  ],
+  "ct65": {
+    "Janvier": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Février": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Mars": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Avril": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Mai": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Juin": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Juillet": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Août": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Septembre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Octobre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Novembre": [
+      "Dépensé 30,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -30,00 €"
+    ],
+    "Décembre": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "Total 2025": [
+      "Dépensé 30,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -30,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "ct65_debut": [
+    "Mois",
+    "Statistiques",
+    "Exporter",
+    "Année",
+    "2026",
+    "2025",
+    "Mois par mois",
+    "Janvier"
+  ],
+  "erreurs64": [],
+  "ct66_L1": {
+    "debut": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "2025",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 20,01 €",
+      "Encaissé 10,00 €"
+    ],
+    "selecteur": {
+      "select": [
+        "2026",
+        "2025"
+      ],
+      "valeur": "2026"
+    },
+    "total": [
+      "Dépensé 84,99 €",
+      "Encaissé 102,50 €",
+      "Bénéfice 17,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ],
+    "mois": 13,
+    "tousZero": false,
+    "texte": 83,
+    "erreurs": []
+  },
+  "ct66_L2": {
+    "debut": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2027",
+      "2026",
+      "2025",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 0,00 €"
+    ],
+    "selecteur": {
+      "select": [
+        "2027",
+        "2026",
+        "2025"
+      ],
+      "valeur": "2027"
+    },
+    "total": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Bénéfice sur l'année"
+    ],
+    "mois": 13,
+    "tousZero": false,
+    "texte": 79,
+    "erreurs": []
+  },
+  "A6": 200,
+  "A7": 200,
+  "A8": 200,
+  "a8articles": 2,
+  "W1": 200,
+  "W2": 200,
+  "ct67_2026": {
+    "Janvier": [
+      "Dépensé 27,01 €",
+      "Encaissé 18,00 €",
+      "Bénéfice -9,01 €"
+    ],
+    "total": [
+      "Dépensé 91,99 €",
+      "Encaissé 110,50 €",
+      "Bénéfice 18,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "ct67_2025": {
+    "Decembre": [
+      "Dépensé 17,00 €",
+      "Encaissé 10,00 €",
+      "Bénéfice -7,00 €"
+    ],
+    "total": [
+      "Dépensé 47,00 €",
+      "Encaissé 10,00 €",
+      "Bénéfice -37,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "erreurs67": [],
+  "b001": {
+    "status": 200,
+    "data": "e2e44169-fe07-42ee-b000-7206d93c94e4"
+  },
+  "bgros": {
+    "status": 200,
+    "data": "c1915639-f76c-4c47-93db-cc34d2f588ec"
+  },
+  "bords_fevrier": [
+    "Dépensé 100 000,00 €",
+    "Encaissé 0,00 €",
+    "Bénéfice -100 000,00 €"
+  ],
+  "bords_total": [
+    "Dépensé 100 091,99 €",
+    "Encaissé 110,50 €",
+    "Bénéfice -99 981,49 €",
+    "dont sorti sans vente : 15,00 €",
+    "Bénéfice sur l'année"
+  ],
+  "erreursBords": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-bilan-fin.json"
+}

@@ -1,0 +1,5 @@
+URL : http://localhost:3225/
+
+La base est en sommeil : demande à l'administratrice de la réveiller
+
+Réessayer

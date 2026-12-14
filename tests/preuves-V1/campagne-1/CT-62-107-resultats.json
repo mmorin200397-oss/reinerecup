@@ -1,0 +1,508 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-ct62-depart.json",
+  "L1": {
+    "horsLigneCharge": false,
+    "e1": "illisible",
+    "e2": {
+      "ecran": [
+        "Annuler",
+        "Nouvel achat",
+        "Date",
+        "Lieu",
+        "Prix payé",
+        "Payé par",
+        "Détail",
+        "Consommables (scotch, cartons, stylos…)",
+        "Article",
+        "Catégorie",
+        "Sous-catégorie",
+        "Marque",
+        "Quantité",
+        "Prix de l'article"
+      ],
+      "champs": [
+        "date_achat=2026-12-14",
+        "lieu=",
+        "prix=10",
+        "paye_par=ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "detail=",
+        "consommable=false",
+        "categorie=Livres",
+        "sous_categorie=",
+        "marque=",
+        "quantite=1",
+        "prix=",
+        "detail=",
+        "emplacement=",
+        "categorie=Puzzles",
+        "sous_categorie=",
+        "marque=",
+        "quantite=1",
+        "prix=",
+        "detail=",
+        "emplacement="
+      ],
+      "ls": [
+        "rr-brouillon<id>e (428 car. ; type,id,champs)",
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "apresAbandon": {
+      "ecran": [
+        "Nouvel achat",
+        "15/06/2026",
+        "9,98 €",
+        "Brocante Annecy",
+        "3 articles",
+        "20/03/2026",
+        "40,00 €",
+        "Brocante Annecy",
+        "4 articles",
+        "05/03/2026",
+        "15,00 €",
+        "Lieu non indiqué",
+        "1 article",
+        "12/01/2026"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    }
+  },
+  "L2": {
+    "horsLigneCharge": false,
+    "e1": "illisible",
+    "e2": {
+      "ecran": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres › Albums / histoires · Nathan",
+        "Le petit ours brun",
+        "Acheté le 15/06/2026 · 182 jours · coût 3,33 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente",
+        "Frais",
+        "Encaissé par",
+        "Brouillon retrouvé : vérifie puis enregistre"
+      ],
+      "champs": [
+        "date_sortie=2026-12-14",
+        "prix=4,00",
+        "frais=",
+        "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+      ],
+      "ls": [
+        "rr-brouillon<id>e (240 car. ; type,id,cible,champs)",
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    }
+  },
+  "L3": {
+    "horsLigneCharge": false,
+    "e1": "illisible",
+    "e2": {
+      "ecran": [
+        "Annuler",
+        "Ajouter des articles",
+        "Achat du 12/01/2026 · vide-greniers lyon",
+        "Article",
+        "Catégorie",
+        "Sous-catégorie",
+        "Marque",
+        "Quantité",
+        "Prix de l'article",
+        "Détail de l'article",
+        "Emplacement",
+        "Retirer cette ligne",
+        "Ajouter une ligne",
+        "Brouillon retrouvé : vérifie puis enregistre"
+      ],
+      "champs": [
+        "categorie=Livres",
+        "sous_categorie=",
+        "marque=",
+        "quantite=1",
+        "prix=",
+        "detail=",
+        "emplacement="
+      ],
+      "ls": [
+        "rr-brouillon<id>e (241 car. ; type,id,cible,champs)",
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    }
+  },
+  "L4_dialogue": [
+    "Saisie en cours",
+    "Reprendre",
+    "Une saisie est déjà en cours : la reprendre ?",
+    "Reprendre",
+    "Abandonner et commencer",
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie",
+    "Toutes"
+  ],
+  "L4": {
+    "horsLigneCharge": true,
+    "e1": {
+      "ecran": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres › Albums / histoires · Nathan",
+        "Le petit ours brun",
+        "Acheté le 15/06/2026 · 182 jours · coût 3,33 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente",
+        "Frais",
+        "Encaissé par",
+        "Brouillon retrouvé : vérifie puis enregistre"
+      ],
+      "champs": [
+        "date_sortie=2026-12-14",
+        "prix=4,50",
+        "frais=",
+        "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+      ],
+      "ls": [
+        "rr-brouillon<id>e (240 car. ; type,id,cible,champs)",
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "e2": {
+      "ecran": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres › Albums / histoires · Nathan",
+        "Le petit ours brun",
+        "Acheté le 15/06/2026 · 182 jours · coût 3,33 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente",
+        "Frais",
+        "Encaissé par",
+        "Brouillon retrouvé : vérifie puis enregistre"
+      ],
+      "champs": [
+        "date_sortie=2026-12-14",
+        "prix=4,50",
+        "frais=",
+        "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+      ],
+      "ls": [
+        "rr-brouillon<id>e (240 car. ; type,id,cible,champs)",
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    }
+  },
+  "L4_apres": {
+    "ecran": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes",
+      "Marque",
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "champs": [],
+    "ls": [
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+    ]
+  },
+  "L5": {
+    "horsLigneCharge": true,
+    "e1": {
+      "ecran": [
+        "5 articles en stock, valeur 29,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (3)",
+        "Puzzles (1)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "e2": {
+      "ecran": [
+        "5 articles en stock, valeur 29,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (3)",
+        "Puzzles (1)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "lsAvantFermeture": [
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+    ]
+  },
+  "L6": {
+    "horsLigneCharge": true,
+    "e1": {
+      "ecran": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "e2": {
+      "ecran": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "lsAvantEnregistrer": [
+      "rr-brouillon<id>e (427 car. ; type,id,champs)",
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+    ],
+    "achats": 6
+  },
+  "L7": {
+    "horsLigneCharge": true,
+    "e1": {
+      "ecran": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "e2": {
+      "ecran": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes",
+        "Marque",
+        "Toutes",
+        "Djeco (1)",
+        "Dupuis (2)",
+        "Haba (1)",
+        "Nathan (1)"
+      ],
+      "champs": [],
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "lsAvantAnnuler": [
+      "rr-brouillon<id>e (427 car. ; type,id,champs)",
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+    ]
+  },
+  "C107": {
+    "L1": [
+      "date_sortie=2026-12-14",
+      "prix=4,00",
+      "frais=",
+      "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    ],
+    "L2": [],
+    "L3": {
+      "saisieEnCours": false,
+      "prixVu": [],
+      "tete": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes"
+      ]
+    },
+    "L3_ls": [
+      "rr-brouillon<id>e (240 car. ; type,id,cible,champs)",
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1911 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+    ],
+    "L4": {
+      "saisieEnCours": false,
+      "prixVu": [],
+      "tete": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres › Albums / histoires · Nathan",
+        "Le petit ours brun",
+        "Acheté le 15/06/2026 · 182 jours · coût 3,33 €",
+        "Vendu",
+        "Donné",
+        "Perdu"
+      ],
+      "champs": [
+        "date_sortie=2026-12-14",
+        "prix=4,00",
+        "frais=",
+        "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+      ]
+    },
+    "L5": [
+      "Abandonner la saisie ?",
+      "Abandonner",
+      "Non",
+      "Annuler"
+    ],
+    "L6": {
+      "saisieEnCours": false,
+      "prixVu": [],
+      "tete": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes"
+      ],
+      "sorties": 8,
+      "ls": [
+        "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)"
+      ]
+    },
+    "L6_stock": [
+      "7 articles en stock, valeur 32,98 €",
+      "Le petit ours brun"
+    ],
+    "L7": [
+      "date_sortie=2026-12-14",
+      "prix=5,50",
+      "frais=",
+      "encaisse_par=1780b453-4eef-4770-bf96-ecb3b77bf940"
+    ],
+    "L8": {
+      "saisieEnCours": false,
+      "prixVu": [],
+      "tete": [
+        "7 articles en stock, valeur 32,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (4)",
+        "Puzzles (2)",
+        "Sous-catégorie",
+        "Toutes"
+      ]
+    },
+    "L8_ls": [
+      "sb-lpfahmedmotrgrfxqlnh-auth-token (1913 car. ; access_token,token_type,expires_in,expires_at,refresh_token,user,weak_password)",
+      "rr-brouillon<id>0 (240 car. ; type,id,cible,champs)"
+    ],
+    "L9": {
+      "saisieEnCours": false,
+      "prixVu": [],
+      "tete": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres › BD · Dupuis",
+        "Lucky Luke n° 3",
+        "Acheté le 20/03/2026 · 269 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu"
+      ],
+      "champs": [
+        "date_sortie=2026-12-14",
+        "prix=5,50",
+        "frais=",
+        "encaisse_par=1780b453-4eef-4770-bf96-ecb3b77bf940"
+      ]
+    }
+  },
+  "dialogues": [],
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-ct62-fin.json"
+}

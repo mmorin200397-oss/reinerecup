@@ -1,0 +1,33 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Annuler
+Vendre ou sortir
+
+Livres › Albums / histoires · Nathan
+
+Le petit ours brun
+
+Acheté le 15/06/2026 · 182 jours · coût 3,33 €
+
+Vendu
+Donné
+Perdu
+Gardé
+Date
+Prix de vente
+Frais
+Encaissé par
+Léa
+Lys
+
+Cet article n'est plus en stock : il a été vendu ou sorti sur l'autre téléphone
+
+Retour au stock
+Enregistrer la vente

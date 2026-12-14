@@ -1,0 +1,90 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+Mois par mois
+Janvier
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Février
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Mars
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Avril
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Mai
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Juin
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Juillet
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Août
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Septembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Octobre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Novembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Décembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Total 2026
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Ce qu'on vend le plus
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+
+Aucune vente sur cette période.
+
+Bénéfice sur l'année
+
+juin : 0,00 €

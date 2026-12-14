@@ -1,0 +1,94 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+2025
+Mois par mois
+Janvier
+Dépensé 27,01 €
+Encaissé 18,00 €
+Bénéfice -9,01 €
+Février
+Dépensé 100 000,00 €
+Encaissé 0,00 €
+Bénéfice -100 000,00 €
+Mars
+Dépensé 55,00 €
+Encaissé 55,50 €
+Bénéfice 0,50 €
+Avril
+Dépensé 0,00 €
+Encaissé 26,00 €
+Bénéfice 26,00 €
+Mai
+Dépensé 0,00 €
+Encaissé 11,00 €
+Bénéfice 11,00 €
+dont sorti sans vente : 15,00 €
+Juin
+Dépensé 9,98 €
+Encaissé 0,00 €
+Bénéfice -9,98 €
+Juillet
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Août
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Septembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Octobre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Novembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Décembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Total 2026
+Dépensé 100 091,99 €
+Encaissé 110,50 €
+Bénéfice -99 981,49 €
+dont sorti sans vente : 15,00 €
+Ce qu'on vend le plus
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Livres
+5
+Puzzles
+3
+Bénéfice sur l'année
+
+juin : -99 981,49 €

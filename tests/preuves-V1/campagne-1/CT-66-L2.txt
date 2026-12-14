@@ -1,0 +1,92 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2027
+2026
+2025
+Mois par mois
+Janvier
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Février
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Mars
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Avril
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Mai
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Juin
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Juillet
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Août
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Septembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Octobre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Novembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Décembre
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Total 2027
+Dépensé 0,00 €
+Encaissé 0,00 €
+Bénéfice 0,00 €
+Ce qu'on vend le plus
+Période
+Tout
+Année 2027
+Janvier 2027
+Février 2027
+Mars 2027
+Avril 2027
+Mai 2027
+Juin 2027
+Juillet 2027
+Août 2027
+Septembre 2027
+Octobre 2027
+Novembre 2027
+Décembre 2027
+
+Aucune vente sur cette période.
+
+Bénéfice sur l'année
+
+janvier : 0,00 €

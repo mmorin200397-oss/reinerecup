@@ -1,0 +1,126 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-ct60c-depart.json",
+  "L6": {
+    "phrase": [
+      "Lys doit 5,76 € à Léa"
+    ],
+    "question": [
+      "Lys a donné 5,76 € à Léa ?",
+      "Oui",
+      "Non",
+      "Comptes entre nous"
+    ],
+    "avant": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "msg1": [
+      "Pas de réseau, réessaie"
+    ],
+    "boutons1": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#conf-oui:Oui",
+      "#conf-non:Non",
+      "#btn-regler:On a fait les comptes"
+    ],
+    "msg3": [
+      "Pas de réseau, réessaie"
+    ],
+    "pendant": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "apres": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 1
+    },
+    "ecranFin": [
+      "Comptes entre nous",
+      "Vous êtes quittes",
+      "Règlements",
+      "14/12/2026",
+      "5,76 €",
+      "de Lys à Léa",
+      "Supprimer"
+    ],
+    "reglements": [
+      {
+        "montant_centimes": 576
+      }
+    ]
+  },
+  "erreursL6": [],
+  "deuxOnglets": {
+    "avant": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 1
+    },
+    "apres": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 9,
+      "reglements": 1
+    },
+    "ecran1": [
+      "Annuler",
+      "Vendre ou sortir",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Acheté le 15/06/2026 · 182 jours · coût 3,33 €",
+      "Vendu",
+      "Donné",
+      "Perdu",
+      "Gardé",
+      "Date"
+    ],
+    "ecran2": [
+      "Vendu 4,00 € − 0,00 € de frais − 3,33 € de coût = 0,67 € de bénéfice",
+      "Annuler cette vente",
+      "4 articles en stock, valeur 26,65 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (2)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes"
+    ],
+    "boutons1": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-annuler:Annuler",
+      "Vendu",
+      "Donné",
+      "Perdu",
+      "Gardé",
+      "#btn-retour-stock:Retour au stock",
+      "Enregistrer la vente"
+    ],
+    "boutons2": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-annuler-vente:Annuler cette vente",
+      "Livres › BD · Dupuis / Lucky Luke n° 3 / Acheté le",
+      "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+      "Livres › BD · Dupuis / Acheté le 15/06/2026 · 182 ",
+      "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+    ],
+    "err": [
+      [
+        "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_sortie",
+        "console: Failed to load resource: the server responded with a status of 409 ()"
+      ],
+      []
+    ]
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot10.json"
+}

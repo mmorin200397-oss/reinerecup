@@ -1,0 +1,206 @@
+{
+  "b0_1": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "CT68": {
+    "debut": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 0,00 €"
+    ],
+    "tout0": false,
+    "nbMois": 12,
+    "total": [
+      "Total 2026",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Ce qu'on vend le plus",
+      "Période",
+      "Tout",
+      "Année 2026",
+      "Janvier 2026",
+      "Février 2026",
+      "Mars 2026",
+      "Avril 2026",
+      "Mai 2026",
+      "Juin 2026",
+      "Juillet 2026",
+      "Août 2026",
+      "Septembre 2026",
+      "Octobre 2026",
+      "Novembre 2026",
+      "Décembre 2026",
+      "Aucune vente sur cette période.",
+      "Bénéfice sur l'année",
+      "juin : 0,00 €"
+    ],
+    "messages": [],
+    "erreurs": []
+  },
+  "CT61": {
+    "avant": {
+      "achats": 0,
+      "articles": 0,
+      "sorties": 0,
+      "reglements": 0
+    },
+    "achatMsg": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "achatBouton": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-annuler:Annuler",
+      "Retirer cette ligne",
+      "Retirer cette ligne",
+      "#btn-ligne:Ajouter une ligne",
+      "Réessayer"
+    ],
+    "achatServeurAReçu": {
+      "achats": 1,
+      "articles": 2,
+      "sorties": 0,
+      "reglements": 0
+    },
+    "achatChampsIntacts": true,
+    "achatApres": {
+      "achats": 1,
+      "articles": 2,
+      "sorties": 0,
+      "reglements": 0
+    },
+    "achatEcran": [
+      "Nouvel achat",
+      "14/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "2 articles"
+    ],
+    "venteMsg": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "venteServeurAReçu": {
+      "achats": 1,
+      "articles": 2,
+      "sorties": 1,
+      "reglements": 0
+    },
+    "venteChampsIntacts": true,
+    "venteApres": {
+      "achats": 1,
+      "articles": 2,
+      "sorties": 1,
+      "reglements": 0
+    },
+    "venteEcran": [
+      "Vendu 4,00 € − 0,00 € de frais − 5,00 € de coût = -1,00 € de bénéfice",
+      "Annuler cette vente",
+      "1 article en stock, valeur 5,00 €",
+      "Catégorie",
+      "Toutes",
+      "Puzzles (1)"
+    ],
+    "appels": {
+      "achat": 2,
+      "sortie": 2
+    },
+    "erreurs": [
+      "console: Failed to load resource: net::ERR_FAILED",
+      "console: Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  "b0_2": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "CT63": {
+    "L1": {
+      "ecran": [
+        "La base est en sommeil : demande à l'administratrice de la réveiller",
+        "Réessayer"
+      ]
+    },
+    "reouverture": [
+      "0 article en stock, valeur 0,00 €",
+      "Catégorie",
+      "Toutes",
+      "Sous-catégorie"
+    ],
+    "L2": {
+      "msg": [
+        "La base est en sommeil : demande à l'administratrice de la réveiller",
+        "Réessayer"
+      ],
+      "intacts": true,
+      "achats": 0
+    },
+    "L3": {
+      "compte": {
+        "achats": 1,
+        "articles": 1,
+        "sorties": 0,
+        "reglements": 0
+      },
+      "ecran": [
+        "Nouvel achat",
+        "14/12/2026",
+        "10,00 €",
+        "Lieu non indiqué"
+      ]
+    },
+    "erreurs": [
+      "http 540 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/profils",
+      "console: Failed to load resource: the server responded with a status of 540 (Unknown)",
+      "http 540 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_achat",
+      "console: Failed to load resource: the server responded with a status of 540 (Unknown)"
+    ]
+  },
+  "b0_3": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "BORDS": {
+    "doubleAppuiAchat": {
+      "achats": 1,
+      "articles": 2,
+      "sorties": 0,
+      "reglements": 0
+    },
+    "memeVente": {
+      "avant": {
+        "achats": 1,
+        "articles": 2,
+        "sorties": 0,
+        "reglements": 0
+      },
+      "apres": {
+        "achats": 1,
+        "articles": 2,
+        "sorties": 1,
+        "reglements": 0
+      },
+      "ecranP": [
+        "Annuler",
+        "Vendre ou sortir",
+        "Livres",
+        "Acheté le 14/12/2026 · 0 jour · coût 5,00 €",
+        "Vendu"
+      ],
+      "ecranQ": [
+        "Vendu 4,00 € − 0,00 € de frais − 5,00 € de coût = -1,00 € de bénéfice",
+        "Annuler cette vente",
+        "1 article en stock, valeur 5,00 €",
+        "Catégorie",
+        "Toutes"
+      ]
+    },
+    "erreurs": {
+      "o1": [
+        "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_sortie",
+        "console: Failed to load resource: the server responded with a status of 409 ()"
+      ],
+      "o2": []
+    }
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot10.json"
+}

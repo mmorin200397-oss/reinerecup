@@ -1,0 +1,290 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-ct60-depart.json",
+  "L1": {
+    "champsAvant": [
+      "date_achat=2026-12-14",
+      "lieu=",
+      "prix=10",
+      "paye_par=ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "detail=",
+      "consommable=false",
+      "categorie=Livres",
+      "sous_categorie=",
+      "marque=",
+      "quantite=1",
+      "prix=",
+      "detail=",
+      "emplacement=",
+      "categorie=Puzzles",
+      "sous_categorie=",
+      "marque=",
+      "quantite=1",
+      "prix=",
+      "detail=",
+      "emplacement="
+    ],
+    "avant": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "msgEchec1": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApresEchec": "Réessayer",
+    "champsApresEchec": [
+      "date_achat=2026-12-14",
+      "lieu=",
+      "prix=10",
+      "paye_par=ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "detail=",
+      "consommable=false",
+      "categorie=Livres",
+      "sous_categorie=",
+      "marque=",
+      "quantite=1",
+      "prix=",
+      "detail=",
+      "emplacement=",
+      "categorie=Puzzles",
+      "sous_categorie=",
+      "marque=",
+      "quantite=1",
+      "prix=",
+      "detail=",
+      "emplacement="
+    ],
+    "saisieIntacte": true,
+    "msgApres3": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApres3": "Réessayer",
+    "champsApres3": true,
+    "pendantCoupure": {
+      "achats": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "apres": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "ecranFin": [
+      "Nouvel achat",
+      "14/12/2026",
+      "10,00 €",
+      "Lieu non indiqué",
+      "2 articles",
+      "15/06/2026",
+      "9,98 €",
+      "Brocante Annecy",
+      "3 articles",
+      "20/03/2026",
+      "40,00 €",
+      "Brocante Annecy",
+      "4 articles",
+      "05/03/2026"
+    ]
+  },
+  "L2form": [],
+  "L2": {
+    "exception": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('form [name=categorie]').first()\u001b[22m\n",
+    "ecran": [
+      "Annuler",
+      "Ajouter des articles",
+      "Achat du 12/01/2026 · vide-greniers lyon",
+      "Ajouter une ligne",
+      "Enregistrer"
+    ]
+  },
+  "L3": {
+    "champsAvant": [
+      "date_sortie=2026-12-14",
+      "prix=4,00",
+      "frais=",
+      "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    ],
+    "avant": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "msgEchec1": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApresEchec": "Réessayer",
+    "champsApresEchec": [
+      "date_sortie=2026-12-14",
+      "prix=4,00",
+      "frais=",
+      "encaisse_par=ea2bae0b-479c-46c7-8684-04cb21625c0e"
+    ],
+    "saisieIntacte": true,
+    "msgApres3": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApres3": "Réessayer",
+    "champsApres3": true,
+    "pendantCoupure": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 8,
+      "reglements": 0
+    },
+    "apres": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 9,
+      "reglements": 0
+    },
+    "ecranFin": [
+      "Vendu 4,00 € − 0,00 € de frais − 3,33 € de coût = 0,67 € de bénéfice",
+      "Annuler cette vente",
+      "6 articles en stock, valeur 36,65 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (2)",
+      "Sous-catégorie",
+      "Toutes",
+      "Marque",
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)"
+    ]
+  },
+  "L4": {
+    "exception": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button').filter({ hasText: 'Livres › BD · Dupuis' }).filter({ hasText: '15 jours' }).first()\u001b[22m\n",
+    "ecran": [
+      "6 articles en stock, valeur 36,65 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (2)",
+      "Sous-catégorie",
+      "Toutes",
+      "Marque",
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Trier",
+      "Plus ancien d'abord"
+    ]
+  },
+  "L5": {
+    "champsAvant": [
+      "date_achat=2026-06-15",
+      "lieu=Brocante Annecy",
+      "prix=11",
+      "paye_par=ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "detail="
+    ],
+    "avant": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 9,
+      "reglements": 0
+    },
+    "msgEchec1": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApresEchec": "Réessayer",
+    "champsApresEchec": [
+      "date_achat=2026-06-15",
+      "lieu=Brocante Annecy",
+      "prix=11",
+      "paye_par=ea2bae0b-479c-46c7-8684-04cb21625c0e",
+      "detail="
+    ],
+    "saisieIntacte": true,
+    "msgApres3": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "boutonApres3": "Réessayer",
+    "champsApres3": true,
+    "pendantCoupure": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 9,
+      "reglements": 0
+    },
+    "apres": {
+      "achats": 6,
+      "articles": 15,
+      "sorties": 9,
+      "reglements": 0
+    },
+    "ecranFin": [
+      "Retour",
+      "Achat du 15/06/2026",
+      "Brocante Annecy · 11,00 € · payé par Lys",
+      "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 04",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "3 articles",
+      "Livres › Albums / histoires · Nathan",
+      "Le petit ours brun",
+      "Sorti du stock",
+      "3,67 €",
+      "Livres › BD · Dupuis",
+      "3,67 €",
+      "Puzzles › Cadre · Djeco"
+    ]
+  },
+  "L6form": [],
+  "L6boutons": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "#conf-oui:Oui",
+    "#conf-non:Non",
+    "#btn-regler:On a fait les comptes"
+  ],
+  "L6": {
+    "exception": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('form button[type=submit]').first()\u001b[22m\n",
+    "ecran": [
+      "Lys a donné 2,25 € à Léa ?",
+      "Oui",
+      "Non",
+      "Comptes entre nous",
+      "Lys doit 2,25 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ]
+  },
+  "graphiquesBilan": [
+    "26x26",
+    "26x26",
+    "358x180"
+  ],
+  "dialogues": [],
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot10-ct60-fin.json"
+}

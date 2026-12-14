@@ -1,0 +1,41 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+Vendu 4,00 € − 0,00 € de frais − 3,33 € de coût = 0,67 € de bénéfice
+
+Annuler cette vente
+
+4 articles en stock, valeur 26,65 €
+
+Catégorie
+Toutes
+Éveil bébé (1)
+Livres (2)
+Puzzles (1)
+Sous-catégorie
+Toutes
+Marque
+Toutes
+Djeco (1)
+Dupuis (2)
+Haba (1)
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+Livres › BD · Dupuis
+Lucky Luke n° 3
+Acheté le 20/03/2026 · 269 jours · coût 10,00 €
+Éveil bébé › Hochets · Haba
+Acheté le 20/03/2026 · 269 jours · coût 10,00 €
+Livres › BD · Dupuis
+Acheté le 15/06/2026 · 182 jours · coût 3,33 €
+Puzzles › Cadre · Djeco
+Acheté le 15/06/2026 · 182 jours · coût 3,32 €
