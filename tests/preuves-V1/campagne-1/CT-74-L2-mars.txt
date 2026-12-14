@@ -1,0 +1,107 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+2025
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Catégorie
+Toutes
+Éveil bébé
+Jeux de construction
+Livres
+Puzzles
+Catégories rentables
+Livres
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+Puzzles
+2 vendus · bénéfice 10,49 € · marge 5,25 €
+Sous-catégories rentables
+BD
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+100 à 500 pièces
+1 vendu · bénéfice 6,50 € · marge 6,50 €
+Cadre
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Marques rentables
+Dupuis
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+Ravensburger
+1 vendu · bénéfice 6,50 € · marge 6,50 €
+Djeco
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Délai de vente
+Puzzles
+2 ventes · 105 jours en moyenne
+Livres
+1 vente · 120 jours en moyenne
+Stock qui dort
+Stock qui dort depuis plus de (jours)
+
+2 articles · valeur 20,00 €
+
+Livres · BD · Dupuis · Lucky Luke n° 3
+102 jours
+Éveil bébé · Hochets · Haba
+102 jours
+Meilleurs lieux d'achat
+Vide-greniers Lyon
+0 acheté · 3 vendus · bénéfice 25,49 €
+Brocante Annecy
+4 achetés · 0 vendu · bénéfice 0,00 €
+Lieu non noté
+1 acheté · 0 vendu · bénéfice 0,00 €
+Prix de vente moyen
+Livres
+1 vente · 25,00 € en moyenne
+Puzzles
+2 ventes · 16,00 € en moyenne
+Saisonnalité (toutes années)
+Janvier
+1 vente · bénéfice 0,00 €
+Février
+0 vente · bénéfice 0,00 €
+Mars
+3 ventes · bénéfice 25,49 €
+Avril
+2 ventes · bénéfice 6,00 €
+Mai
+1 vente · bénéfice 1,00 €
+Juin
+0 vente · bénéfice 0,00 €
+Juillet
+0 vente · bénéfice 0,00 €
+Août
+0 vente · bénéfice 0,00 €
+Septembre
+0 vente · bénéfice 0,00 €
+Octobre
+0 vente · bénéfice 0,00 €
+Novembre
+0 vente · bénéfice 0,00 €
+Décembre
+0 vente · bénéfice 0,00 €

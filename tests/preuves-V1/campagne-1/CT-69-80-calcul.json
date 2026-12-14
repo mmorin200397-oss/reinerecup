@@ -1,0 +1,63 @@
+{
+  "delais_jours_par_vente": {
+    "V1": 71,
+    "V2": 120,
+    "V3": 135,
+    "V4": 75,
+    "V5": 16,
+    "V6": 21,
+    "V7": 113
+  },
+  "delai_Tout": {
+    "Puzzles": [
+      77.0,
+      3,
+      231
+    ],
+    "Livres": [
+      80.0,
+      4,
+      320
+    ]
+  },
+  "delai_mars": {
+    "Puzzles": [
+      105.0,
+      2,
+      210
+    ],
+    "Livres": [
+      120.0,
+      1,
+      120
+    ]
+  },
+  "delai_avec_vente_P5b_23_06_(8 j)": {
+    "Livres": [
+      65.6,
+      5,
+      328
+    ]
+  },
+  "remarque_CC-3": "75 jours est le seul délai de V4 (12/01 -> 28/03) ; la moyenne des trois ventes de Puzzles est (135+75+21)/3 = 77, comme CT-74",
+  "cumul_benefice_2026_janvier_a_juin": [
+    -10.01,
+    -10.01,
+    -9.51,
+    16.49,
+    27.49,
+    17.51
+  ],
+  "benefice_mensuel_2026": {
+    "1": -10.010000000000002,
+    "2": 0.0,
+    "3": 0.5,
+    "4": 26,
+    "5": 11.0,
+    "6": -9.98
+  },
+  "barres_2026": {
+    "Livres": 4,
+    "Puzzles": 3
+  }
+}

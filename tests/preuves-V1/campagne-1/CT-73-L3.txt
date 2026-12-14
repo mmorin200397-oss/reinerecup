@@ -1,0 +1,115 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+2025
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Catégorie
+Toutes
+Éveil bébé
+Jeux de construction
+Livres
+Puzzles
+Catégories rentables
+Livres
+5 vendus · bénéfice 23,68 € · marge 4,74 €
+Puzzles
+3 vendus · bénéfice 17,49 € · marge 5,83 €
+Sous-catégories rentables
+BD
+2 vendus · bénéfice 23,68 € · marge 11,84 €
+100 à 500 pièces
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Cadre
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Sans sous-catégorie
+1 vendu · bénéfice 1,00 € · marge 1,00 €
+Albums / histoires
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Marques rentables
+Dupuis
+2 vendus · bénéfice 23,68 € · marge 11,84 €
+Ravensburger
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Djeco
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Sans marque
+1 vendu · bénéfice 1,00 € · marge 1,00 €
+Disney
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Délai de vente
+Livres
+5 ventes · 65 jours en moyenne
+Puzzles
+3 ventes · 77 jours en moyenne
+Stock qui dort
+Stock qui dort depuis plus de (jours)
+
+2 articles · valeur 20,00 €
+
+Livres · BD · Dupuis · Lucky Luke n° 3
+102 jours
+Éveil bébé · Hochets · Haba
+102 jours
+Meilleurs lieux d'achat
+Vide-greniers Lyon
+5 achetés · 5 vendus · bénéfice 26,49 €
+Brocante Annecy
+7 achetés · 3 vendus · bénéfice 14,68 €
+Lieu non noté
+1 acheté · 0 vendu · bénéfice 0,00 €
+Prix de vente moyen
+Puzzles
+3 ventes · 17,33 € en moyenne
+Livres
+5 ventes · 13,80 € en moyenne
+Saisonnalité (toutes années)
+Janvier
+1 vente · bénéfice 0,00 €
+Février
+0 vente · bénéfice 0,00 €
+Mars
+3 ventes · bénéfice 25,49 €
+Avril
+2 ventes · bénéfice 6,00 €
+Mai
+1 vente · bénéfice 1,00 €
+Juin
+1 vente · bénéfice 8,68 €
+Juillet
+0 vente · bénéfice 0,00 €
+Août
+0 vente · bénéfice 0,00 €
+Septembre
+0 vente · bénéfice 0,00 €
+Octobre
+0 vente · bénéfice 0,00 €
+Novembre
+0 vente · bénéfice 0,00 €
+Décembre
+0 vente · bénéfice 0,00 €

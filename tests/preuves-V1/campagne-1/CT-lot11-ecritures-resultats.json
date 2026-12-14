@@ -1,0 +1,135 @@
+{
+  "depart71": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct71.json",
+  "ct71_vente": 200,
+  "ct71": {
+    "juin": [
+      "Dépensé 9,98 €",
+      "Encaissé 12,00 €",
+      "Bénéfice 2,02 €"
+    ],
+    "total2026": [
+      "Dépensé 84,99 €",
+      "Encaissé 114,50 €",
+      "Bénéfice 29,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ],
+    "barres": [
+      [
+        "Livres",
+        "5"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "courbe": {
+      "points": 6,
+      "etiquette": [
+        "juin : 29,51 €"
+      ]
+    },
+    "erreurs": []
+  },
+  "depart73": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct73.json",
+  "ct73_vente": 200,
+  "ct73": {
+    "cat": [
+      "Livres",
+      "5 vendus · bénéfice 23,68 € · marge 4,74 €",
+      "Puzzles",
+      "3 vendus · bénéfice 17,49 € · marge 5,83 €"
+    ],
+    "sous": [
+      "BD",
+      "2 vendus · bénéfice 23,68 € · marge 11,84 €",
+      "100 à 500 pièces",
+      "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+      "Cadre",
+      "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+      "Sans sous-catégorie",
+      "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+      "Albums / histoires",
+      "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+    ],
+    "marques": [
+      "Dupuis",
+      "2 vendus · bénéfice 23,68 € · marge 11,84 €",
+      "Ravensburger",
+      "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+      "Djeco",
+      "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+      "Sans marque",
+      "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+      "Disney",
+      "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+    ],
+    "erreurs": []
+  },
+  "depart74": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct74.json",
+  "ct74_vente": 200,
+  "ct74": {
+    "delai": [
+      "Livres",
+      "5 ventes · 66 jours en moyenne",
+      "Puzzles",
+      "3 ventes · 77 jours en moyenne"
+    ],
+    "erreurs": []
+  },
+  "depart79": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct79.json",
+  "ct79_A8": 200,
+  "ct79_W1": 200,
+  "ct79_W2": 200,
+  "ct79": {
+    "texte": "Janvier | 2 ventes · bénéfice 2,00 € | Février | 0 vente · bénéfice 0,00 € | Mars | 3 ventes · bénéfice 25,49 € | Avril | 2 ventes · bénéfice 6,00 € | Mai | 1 vente · bénéfice 1,00 € | Juin | 0 vente · bénéfice 0,00 € | Juillet | 0 vente · bénéfice 0,00 € | Août | 0 vente · bénéfice 0,00 € | Septembre | 0 vente · bénéfice 0,00 € | Octobre | 0 vente · bénéfice 0,00 € | Novembre | 0 vente · bénéfice 0,00 € | Décembre | 1 vente · bénéfice 4,00 €",
+    "lignes": 24,
+    "erreurs": []
+  },
+  "depart76": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct76.json",
+  "ct76_achat62": 200,
+  "ct76": {
+    "champ": "90",
+    "resume": [
+      "64 articles · valeur 82,00 €"
+    ],
+    "nbLignes": 102,
+    "fin": [
+      "Livres",
+      "121 jours",
+      "… et 14 autres"
+    ],
+    "plusAnciens": [
+      "Livres",
+      "121 jours",
+      "Livres"
+    ],
+    "erreurs": []
+  },
+  "depart69": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct69.json",
+  "ct69": {
+    "listeApres": "Supprimer la catégorie Puzzles ? Ses sous-catégories seront supprimées aussi. | Supprimer | Non | Catégories | Sous-catégories | Marques | Nouveau nom | Ajouter | Éveil bébé | Renommer | Supprimer | Gros jouets | Renommer | Supprimer | Jeux de cartes et de société | Renommer | Supprimer | Jeux de construction | Renommer | Supprimer | Jeux éducatifs | Renommer | Supprimer | Livres | Renommer",
+    "barres": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "categories": [
+      "Toutes",
+      "Éveil bébé",
+      "Jeux de construction",
+      "Livres",
+      "Puzzles"
+    ],
+    "catStats": "Puzzles | 3 vendus · bénéfice 17,49 € · marge 5,83 € | Livres | 4 vendus · bénéfice 15,00 € · marge 3,75 €",
+    "erreurs": []
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot11.json",
+  "erreursGlobales": []
+}

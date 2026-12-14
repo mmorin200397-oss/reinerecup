@@ -1,0 +1,133 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+2025
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Catégorie
+Toutes
+<b>Zz</b> <script>alert(1)</script> "é" 🎲
+Cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+Éveil bébé
+Jeux de construction
+Livres
+Puzzles
+Catégories rentables
+Puzzles
+3 vendus · bénéfice 17,49 € · marge 5,83 €
+Livres
+4 vendus · bénéfice 15,00 € · marge 3,75 €
+<b>Zz</b> <script>alert(1)</script> "é" 🎲
+1 vendu · bénéfice 5,00 € · marge 5,00 €
+Cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+1 vendu · bénéfice 5,00 € · marge 5,00 €
+Sous-catégories rentables
+BD
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+100 à 500 pièces
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Sans sous-catégorie
+3 vendus · bénéfice 11,00 € · marge 3,67 €
+Cadre
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Albums / histoires
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Marques rentables
+Dupuis
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+Ravensburger
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Sans marque
+3 vendus · bénéfice 11,00 € · marge 3,67 €
+Djeco
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Disney
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Délai de vente
+<b>Zz</b> <script>alert(1)</script> "é" 🎲
+1 vente · 12 jours en moyenne
+Cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+1 vente · 12 jours en moyenne
+Puzzles
+3 ventes · 77 jours en moyenne
+Livres
+4 ventes · 80 jours en moyenne
+Stock qui dort
+Stock qui dort depuis plus de (jours)
+
+2 articles · valeur 20,00 €
+
+Livres · BD · Dupuis · Lucky Luke n° 3
+102 jours
+Éveil bébé · Hochets · Haba
+102 jours
+Meilleurs lieux d'achat
+Vide-greniers Lyon
+5 achetés · 5 vendus · bénéfice 26,49 €
+Brocante Annecy
+7 achetés · 2 vendus · bénéfice 6,00 €
+<script>alert('lieu')</script>
+1 acheté · 1 vendu · bénéfice 5,00 €
+Lééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+1 acheté · 1 vendu · bénéfice 5,00 €
+Lieu non noté
+1 acheté · 0 vendu · bénéfice 0,00 €
+Prix de vente moyen
+Puzzles
+3 ventes · 17,33 € en moyenne
+Livres
+4 ventes · 14,25 € en moyenne
+<b>Zz</b> <script>alert(1)</script> "é" 🎲
+1 vente · 10,00 € en moyenne
+Cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé
+1 vente · 10,00 € en moyenne
+Saisonnalité (toutes années)
+Janvier
+1 vente · bénéfice 0,00 €
+Février
+0 vente · bénéfice 0,00 €
+Mars
+3 ventes · bénéfice 25,49 €
+Avril
+2 ventes · bénéfice 6,00 €
+Mai
+1 vente · bénéfice 1,00 €
+Juin
+2 ventes · bénéfice 10,00 €
+Juillet
+0 vente · bénéfice 0,00 €
+Août
+0 vente · bénéfice 0,00 €
+Septembre
+0 vente · bénéfice 0,00 €
+Octobre
+0 vente · bénéfice 0,00 €
+Novembre
+0 vente · bénéfice 0,00 €
+Décembre
+0 vente · bénéfice 0,00 €

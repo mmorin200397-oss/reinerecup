@@ -1,0 +1,330 @@
+{
+  "navigateur": "chromium 160.0.8195.19",
+  "ct70": {
+    "L1": {
+      "points": 6,
+      "etiquette": [
+        "juin : 17,51 €"
+      ]
+    },
+    "L2": [
+      "mars : -9,51 €"
+    ],
+    "L3": [
+      "mai : 27,49 €"
+    ],
+    "tous": {
+      "1": [
+        "janvier : -10,01 €"
+      ],
+      "2": [
+        "février : -10,01 €"
+      ],
+      "3": [
+        "mars : -9,51 €"
+      ],
+      "4": [
+        "avril : 16,49 €"
+      ],
+      "5": [
+        "mai : 27,49 €"
+      ],
+      "6": [
+        "juin : 17,51 €"
+      ]
+    },
+    "pointsEtDernier": 6,
+    "L4": {
+      "points": 12,
+      "etiquette": [
+        "décembre : -30,00 €"
+      ]
+    },
+    "L4_nov": [
+      "novembre : -30,00 €"
+    ],
+    "L4_jan": [
+      "janvier : 0,00 €"
+    ],
+    "L4_dec": [
+      "décembre : -30,00 €"
+    ]
+  },
+  "ct71": {
+    "benefices2026": {
+      "Janvier": "Bénéfice -10,01 €",
+      "Février": "Bénéfice 0,00 €",
+      "Mars": "Bénéfice 0,50 €",
+      "Avril": "Bénéfice 26,00 €",
+      "Mai": "Bénéfice 11,00 €",
+      "Juin": "Bénéfice -9,98 €",
+      "Juillet": "Bénéfice 0,00 €",
+      "Août": "Bénéfice 0,00 €",
+      "Septembre": "Bénéfice 0,00 €",
+      "Octobre": "Bénéfice 0,00 €",
+      "Novembre": "Bénéfice 0,00 €",
+      "Décembre": "Bénéfice 0,00 €",
+      "Total 2026": "Bénéfice 17,51 €"
+    },
+    "total2026": [
+      "Dépensé 84,99 €",
+      "Encaissé 102,50 €",
+      "Bénéfice 17,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ],
+    "barresAnnee": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "total2025": [
+      "Dépensé 30,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -30,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "tout": {
+    "lieux": [
+      "Vide-greniers Lyon",
+      "5 achetés · 5 vendus · bénéfice 26,49 €",
+      "Brocante Annecy",
+      "7 achetés · 2 vendus · bénéfice 6,00 €",
+      "Lieu non noté",
+      "1 acheté · 0 vendu · bénéfice 0,00 €"
+    ],
+    "saison": 24,
+    "saisonTexte": "Janvier | 1 vente · bénéfice 0,00 € | Février | 0 vente · bénéfice 0,00 € | Mars | 3 ventes · bénéfice 25,49 € | Avril | 2 ventes · bénéfice 6,00 € | Mai | 1 vente · bénéfice 1,00 € | Juin | 0 vente · bénéfice 0,00 € | Juillet | 0 vente · bénéfice 0,00 € | Août | 0 vente · bénéfice 0,00 € | Septembre | 0 vente · bénéfice 0,00 € | Octobre | 0 vente · bénéfice 0,00 € | Novembre | 0 vente · bénéfice 0,00 € | Décembre | 0 vente · bénéfice 0,00 €",
+    "prix": [
+      "Puzzles",
+      "3 ventes · 17,33 € en moyenne",
+      "Livres",
+      "4 ventes · 14,25 € en moyenne"
+    ]
+  },
+  "ct75": {
+    "L3_N90": [
+      "1 article · valeur 10,00 €"
+    ],
+    "L3": {
+      "saisi": "14",
+      "mode": "enter",
+      "avantValidation": [
+        "1 article · valeur 10,00 €"
+      ],
+      "champ": "14",
+      "resume": [
+        "3 articles · valeur 16,66 €"
+      ],
+      "nbLignes": 7,
+      "autres": []
+    },
+    "L3_liste": [
+      "3 articles · valeur 16,66 €",
+      "Livres · BD · Dupuis · Lucky Luke n° 3",
+      "102 jours",
+      "Livres · Albums / histoires · Nathan · Le petit ours brun",
+      "15 jours",
+      "Livres · BD · Dupuis",
+      "15 jours"
+    ]
+  },
+  "ct76": {
+    "apresChangementCat": [
+      "5 articles · valeur 29,98 €"
+    ],
+    "champ": "14",
+    "methodes": {
+      "sans": {
+        "saisi": "101",
+        "mode": "rien",
+        "avantValidation": [
+          "5 articles · valeur 29,98 €"
+        ],
+        "champ": "101",
+        "resume": [
+          "5 articles · valeur 29,98 €"
+        ],
+        "nbLignes": 11,
+        "autres": []
+      },
+      "tab": {
+        "saisi": "101",
+        "mode": "tab",
+        "avantValidation": [
+          "5 articles · valeur 29,98 €"
+        ],
+        "champ": "101",
+        "resume": [
+          "2 articles · valeur 20,00 €"
+        ],
+        "nbLignes": 5,
+        "autres": []
+      },
+      "enter": {
+        "saisi": "101",
+        "mode": "enter",
+        "avantValidation": [
+          "2 articles · valeur 20,00 €"
+        ],
+        "champ": "101",
+        "resume": [
+          "2 articles · valeur 20,00 €"
+        ],
+        "nbLignes": 5,
+        "autres": []
+      }
+    },
+    "L1": {
+      "saisi": "101",
+      "mode": "enter",
+      "avantValidation": [
+        "2 articles · valeur 20,00 €"
+      ],
+      "champ": "101",
+      "resume": [
+        "2 articles · valeur 20,00 €"
+      ],
+      "nbLignes": 5,
+      "autres": []
+    },
+    "L2": {
+      "saisi": "102",
+      "mode": "enter",
+      "avantValidation": [
+        "2 articles · valeur 20,00 €"
+      ],
+      "champ": "102",
+      "resume": [
+        "0 article · valeur 0,00 €"
+      ],
+      "nbLignes": 1,
+      "autres": []
+    },
+    "L3": {
+      "saisi": "14",
+      "mode": "enter",
+      "avantValidation": [
+        "0 article · valeur 0,00 €"
+      ],
+      "champ": "14",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "nbLignes": 11,
+      "autres": []
+    },
+    "L4": {
+      "saisi": "15",
+      "mode": "enter",
+      "avantValidation": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "champ": "15",
+      "resume": [
+        "2 articles · valeur 20,00 €"
+      ],
+      "nbLignes": 5,
+      "autres": []
+    },
+    "L5": {
+      "saisi": "1",
+      "mode": "enter",
+      "avantValidation": [
+        "2 articles · valeur 20,00 €"
+      ],
+      "champ": "1",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "nbLignes": 11,
+      "autres": []
+    },
+    "L6": {
+      "saisi": "3650",
+      "mode": "enter",
+      "avantValidation": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "champ": "3650",
+      "resume": [
+        "0 article · valeur 0,00 €"
+      ],
+      "nbLignes": 1,
+      "autres": []
+    },
+    "L7": {
+      "saisi": "0",
+      "mode": "enter",
+      "avantValidation": [
+        "0 article · valeur 0,00 €"
+      ],
+      "champ": "0",
+      "resume": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "nbLignes": 2,
+      "autres": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ]
+    },
+    "L8": {
+      "saisi": "3651",
+      "mode": "enter",
+      "avantValidation": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "champ": "3651",
+      "resume": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "nbLignes": 2,
+      "autres": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ]
+    },
+    "L9": {
+      "saisi": "",
+      "mode": "enter",
+      "avantValidation": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "champ": "",
+      "resume": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "nbLignes": 2,
+      "autres": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ]
+    },
+    "L10": {
+      "saisi": "abc",
+      "mode": "enter",
+      "avantValidation": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "champ": "abc",
+      "resume": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ],
+      "nbLignes": 2,
+      "autres": [
+        "Indique un nombre de jours entre 1 et 3 650"
+      ]
+    },
+    "L12": {
+      "champ": "14",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ]
+    }
+  },
+  "erreurs": []
+}

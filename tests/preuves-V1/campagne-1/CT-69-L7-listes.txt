@@ -1,0 +1,39 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Listes
+Catégories
+Sous-catégories
+Marques
+Nouveau nom
+Ajouter
+
+4 articles utilisent cette catégorie : change d'abord leur catégorie
+
+Éveil bébé
+Renommer
+Supprimer
+Gros jouets
+Renommer
+Supprimer
+Jeux de cartes et de société
+Renommer
+Supprimer
+Jeux de construction
+Renommer
+Supprimer
+Jeux éducatifs
+Renommer
+Supprimer
+Livres
+Renommer
+Supprimer
+Puzzles
+Renommer
+Supprimer

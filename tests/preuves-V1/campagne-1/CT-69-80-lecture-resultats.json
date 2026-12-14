@@ -1,0 +1,1055 @@
+{
+  "navigateur": "chromium 160.0.8195.19",
+  "ct69": {
+    "L1": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "selects": [
+      "bilan-annee",
+      "bilan-periode"
+    ],
+    "selecteurPeriode": "bilan-periode",
+    "L2": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "L3": [
+      [
+        "Puzzles",
+        "2"
+      ],
+      [
+        "Livres",
+        "1"
+      ]
+    ],
+    "L4": [
+      [
+        "Livres",
+        "1"
+      ],
+      [
+        "Puzzles",
+        "1"
+      ]
+    ],
+    "L5": [
+      [
+        "Livres",
+        "1"
+      ]
+    ],
+    "L6": [],
+    "L8_options": [
+      "Tout",
+      "Année 2025",
+      "Janvier 2025",
+      "Février 2025",
+      "Mars 2025",
+      "Avril 2025",
+      "Mai 2025",
+      "Juin 2025",
+      "Juillet 2025",
+      "Août 2025",
+      "Septembre 2025",
+      "Octobre 2025",
+      "Novembre 2025",
+      "Décembre 2025"
+    ],
+    "L8_val": "annee",
+    "L8": []
+  },
+  "ct70": {
+    "L1": {
+      "points": 12,
+      "etiquette": [
+        "décembre : -30,00 €"
+      ]
+    },
+    "L2": {
+      "points": 12,
+      "etiquette": [
+        "janvier : 0,00 €"
+      ]
+    },
+    "L3": {
+      "points": 12,
+      "etiquette": [
+        "janvier : 0,00 €"
+      ]
+    },
+    "tous": {
+      "1": [
+        "janvier : 0,00 €"
+      ],
+      "2": [
+        "janvier : 0,00 €"
+      ],
+      "3": [
+        "janvier : 0,00 €"
+      ],
+      "4": [
+        "janvier : 0,00 €"
+      ],
+      "5": [
+        "janvier : 0,00 €"
+      ],
+      "6": [
+        "janvier : 0,00 €"
+      ]
+    },
+    "L4": {
+      "points": 12,
+      "etiquette": [
+        "décembre : -30,00 €"
+      ]
+    },
+    "L4_nov": {
+      "points": 12,
+      "etiquette": [
+        "janvier : 0,00 €"
+      ]
+    },
+    "L4_jan": {
+      "points": 12,
+      "etiquette": [
+        "janvier : 0,00 €"
+      ]
+    },
+    "L4_dec": {
+      "points": 12,
+      "etiquette": [
+        "janvier : 0,00 €"
+      ]
+    }
+  },
+  "ct71": {
+    "mois2026": {
+      "Janvier": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Février": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Mars": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Avril": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Mai": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Juin": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Juillet": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Août": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Septembre": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Octobre": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Novembre": [
+        "Dépensé 30,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice -30,00 €"
+      ],
+      "Décembre": [
+        "Dépensé 0,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice 0,00 €"
+      ],
+      "Total 2025": [
+        "Dépensé 30,00 €",
+        "Encaissé 0,00 €",
+        "Bénéfice -30,00 €",
+        "Bénéfice sur l'année"
+      ]
+    },
+    "total2025": [
+      "Dépensé 30,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -30,00 €",
+      "Bénéfice sur l'année"
+    ]
+  },
+  "ct72": {
+    "boutons": [
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan",
+      "Mois",
+      "Statistiques",
+      "Exporter"
+    ],
+    "stat": {
+      "periode": [
+        "Tout",
+        "Année 2026",
+        "Janvier 2026",
+        "Février 2026",
+        "Mars 2026",
+        "Avril 2026",
+        "Mai 2026",
+        "Juin 2026",
+        "Juillet 2026",
+        "Août 2026",
+        "Septembre 2026",
+        "Octobre 2026",
+        "Novembre 2026",
+        "Décembre 2026"
+      ],
+      "pval": "Tout",
+      "cat": [
+        "Toutes",
+        "Éveil bébé",
+        "Jeux de construction",
+        "Livres",
+        "Puzzles"
+      ],
+      "cval": "Toutes",
+      "annee": [
+        "2026",
+        "2025"
+      ]
+    },
+    "periodes2025": [
+      "Tout",
+      "Année 2025",
+      "Janvier 2025",
+      "Février 2025",
+      "Mars 2025",
+      "Avril 2025",
+      "Mai 2025",
+      "Juin 2025",
+      "Juillet 2025",
+      "Août 2025",
+      "Septembre 2025",
+      "Octobre 2025",
+      "Novembre 2025",
+      "Décembre 2025"
+    ],
+    "retour": {
+      "vues": [
+        "mois=false",
+        "stats=true",
+        "export=false"
+      ],
+      "pval": "Mars 2026",
+      "cval": "Livres"
+    },
+    "onglets": [
+      "Stock",
+      "Achats",
+      "Listes",
+      "Comptes",
+      "Bilan"
+    ],
+    "apresRechargement": {
+      "vues": [
+        "mois=true",
+        "stats=false",
+        "export=false"
+      ],
+      "stat": [
+        "Tout",
+        "Toutes"
+      ]
+    }
+  },
+  "erreurs72": [],
+  "stat": {
+    "anneeAvant": "2025",
+    "L1": {
+      "Catégories rentables": [
+        "Puzzles",
+        "3 vendus · bénéfice 17,49 € · marge 5,83 €",
+        "Livres",
+        "4 vendus · bénéfice 15,00 € · marge 3,75 €"
+      ],
+      "Sous-catégories rentables": [
+        "BD",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "100 à 500 pièces",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Cadre",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+        "Sans sous-catégorie",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Albums / histoires",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Marques rentables": [
+        "Dupuis",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Ravensburger",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Djeco",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+        "Sans marque",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Disney",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Délai de vente": [
+        "Puzzles",
+        "3 ventes · 77 jours en moyenne",
+        "Livres",
+        "4 ventes · 80 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "2 articles · valeur 20,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "5 achetés · 5 vendus · bénéfice 26,49 €",
+        "Brocante Annecy",
+        "7 achetés · 2 vendus · bénéfice 6,00 €",
+        "Lieu non noté",
+        "1 acheté · 0 vendu · bénéfice 0,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Puzzles",
+        "3 ventes · 17,33 € en moyenne",
+        "Livres",
+        "4 ventes · 14,25 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "3 ventes · bénéfice 25,49 €",
+        "Avril",
+        "2 ventes · bénéfice 6,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "annee2026": {
+      "Catégories rentables": [
+        "Puzzles",
+        "3 vendus · bénéfice 17,49 € · marge 5,83 €",
+        "Livres",
+        "4 vendus · bénéfice 15,00 € · marge 3,75 €"
+      ],
+      "Sous-catégories rentables": [
+        "BD",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "100 à 500 pièces",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Cadre",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+        "Sans sous-catégorie",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Albums / histoires",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Marques rentables": [
+        "Dupuis",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Ravensburger",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Djeco",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €",
+        "Sans marque",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Disney",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Délai de vente": [
+        "Puzzles",
+        "3 ventes · 77 jours en moyenne",
+        "Livres",
+        "4 ventes · 80 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "2 articles · valeur 20,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "2 achetés · 5 vendus · bénéfice 26,49 €",
+        "Brocante Annecy",
+        "7 achetés · 2 vendus · bénéfice 6,00 €",
+        "Lieu non noté",
+        "1 acheté · 0 vendu · bénéfice 0,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Puzzles",
+        "3 ventes · 17,33 € en moyenne",
+        "Livres",
+        "4 ventes · 14,25 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "3 ventes · bénéfice 25,49 €",
+        "Avril",
+        "2 ventes · bénéfice 6,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "mars": {
+      "Catégories rentables": [
+        "Livres",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Puzzles",
+        "2 vendus · bénéfice 10,49 € · marge 5,25 €"
+      ],
+      "Sous-catégories rentables": [
+        "BD",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "100 à 500 pièces",
+        "1 vendu · bénéfice 6,50 € · marge 6,50 €",
+        "Cadre",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Marques rentables": [
+        "Dupuis",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Ravensburger",
+        "1 vendu · bénéfice 6,50 € · marge 6,50 €",
+        "Djeco",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Délai de vente": [
+        "Puzzles",
+        "2 ventes · 105 jours en moyenne",
+        "Livres",
+        "1 vente · 120 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "2 articles · valeur 20,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "0 acheté · 3 vendus · bénéfice 25,49 €",
+        "Brocante Annecy",
+        "4 achetés · 0 vendu · bénéfice 0,00 €",
+        "Lieu non noté",
+        "1 acheté · 0 vendu · bénéfice 0,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Livres",
+        "1 vente · 25,00 € en moyenne",
+        "Puzzles",
+        "2 ventes · 16,00 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "3 ventes · bénéfice 25,49 €",
+        "Avril",
+        "2 ventes · bénéfice 6,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "avril": {
+      "Catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Sous-catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Marques rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Délai de vente": [
+        "Pas encore assez de ventes"
+      ],
+      "Stock qui dort": [
+        "2 articles · valeur 20,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Pas encore assez de ventes"
+      ],
+      "Prix de vente moyen": [
+        "Pas encore assez de ventes"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "3 ventes · bénéfice 25,49 €",
+        "Avril",
+        "2 ventes · bénéfice 6,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "mai": {
+      "Catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Sous-catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Marques rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Délai de vente": [
+        "Pas encore assez de ventes"
+      ],
+      "Stock qui dort": [
+        "2 articles · valeur 20,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Pas encore assez de ventes"
+      ],
+      "Prix de vente moyen": [
+        "Pas encore assez de ventes"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "3 ventes · bénéfice 25,49 €",
+        "Avril",
+        "2 ventes · bénéfice 6,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "livres": {
+      "Catégories rentables": [
+        "Livres",
+        "4 vendus · bénéfice 15,00 € · marge 3,75 €"
+      ],
+      "Sous-catégories rentables": [
+        "BD",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Sans sous-catégorie",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Albums / histoires",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Marques rentables": [
+        "Dupuis",
+        "1 vendu · bénéfice 15,00 € · marge 15,00 €",
+        "Sans marque",
+        "1 vendu · bénéfice 1,00 € · marge 1,00 €",
+        "Disney",
+        "2 vendus · bénéfice -1,00 € · marge -0,50 €"
+      ],
+      "Délai de vente": [
+        "Livres",
+        "4 ventes · 80 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "1 article · valeur 10,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "3 achetés · 3 vendus · bénéfice 16,00 €",
+        "Brocante Annecy",
+        "4 achetés · 1 vendu · bénéfice -1,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Livres",
+        "4 ventes · 14,25 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "1 vente · bénéfice 15,00 €",
+        "Avril",
+        "1 vente · bénéfice -1,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "puzzles": {
+      "Catégories rentables": [
+        "Puzzles",
+        "3 vendus · bénéfice 17,49 € · marge 5,83 €"
+      ],
+      "Sous-catégories rentables": [
+        "100 à 500 pièces",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Cadre",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Marques rentables": [
+        "Ravensburger",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Djeco",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Délai de vente": [
+        "Puzzles",
+        "3 ventes · 77 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "0 article · valeur 0,00 €"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "2 achetés · 2 vendus · bénéfice 10,49 €",
+        "Brocante Annecy",
+        "2 achetés · 1 vendu · bénéfice 7,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Puzzles",
+        "3 ventes · 17,33 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "0 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "2 ventes · bénéfice 10,49 €",
+        "Avril",
+        "1 vente · bénéfice 7,00 €",
+        "Mai",
+        "0 vente · bénéfice 0,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "eveil": {
+      "Catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Sous-catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Marques rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Délai de vente": [
+        "Pas encore assez de ventes"
+      ],
+      "Stock qui dort": [
+        "1 article · valeur 10,00 €",
+        "Éveil bébé · Hochets · Haba",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Pas encore assez de ventes"
+      ],
+      "Prix de vente moyen": [
+        "Pas encore assez de ventes"
+      ],
+      "Saisonnalité": [
+        "Pas encore assez de ventes"
+      ]
+    },
+    "jeux": {
+      "Catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Sous-catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Marques rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Délai de vente": [
+        "Pas encore assez de ventes"
+      ],
+      "Stock qui dort": [
+        "0 article · valeur 0,00 €"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Pas encore assez de ventes"
+      ],
+      "Prix de vente moyen": [
+        "Pas encore assez de ventes"
+      ],
+      "Saisonnalité": [
+        "Pas encore assez de ventes"
+      ]
+    },
+    "livresMars": {
+      "Catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Sous-catégories rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Marques rentables": [
+        "Pas encore assez de ventes"
+      ],
+      "Délai de vente": [
+        "Pas encore assez de ventes"
+      ],
+      "Stock qui dort": [
+        "1 article · valeur 10,00 €",
+        "Livres · BD · Dupuis · Lucky Luke n° 3",
+        "102 jours"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Pas encore assez de ventes"
+      ],
+      "Prix de vente moyen": [
+        "Pas encore assez de ventes"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "1 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "1 vente · bénéfice 15,00 €",
+        "Avril",
+        "1 vente · bénéfice -1,00 €",
+        "Mai",
+        "1 vente · bénéfice 1,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "puzzlesAnnee": {
+      "Catégories rentables": [
+        "Puzzles",
+        "3 vendus · bénéfice 17,49 € · marge 5,83 €"
+      ],
+      "Sous-catégories rentables": [
+        "100 à 500 pièces",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Cadre",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Marques rentables": [
+        "Ravensburger",
+        "2 vendus · bénéfice 13,50 € · marge 6,75 €",
+        "Djeco",
+        "1 vendu · bénéfice 3,99 € · marge 3,99 €"
+      ],
+      "Délai de vente": [
+        "Puzzles",
+        "3 ventes · 77 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "0 article · valeur 0,00 €"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Vide-greniers Lyon",
+        "1 acheté · 2 vendus · bénéfice 10,49 €",
+        "Brocante Annecy",
+        "2 achetés · 1 vendu · bénéfice 7,00 €"
+      ],
+      "Prix de vente moyen": [
+        "Puzzles",
+        "3 ventes · 17,33 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "0 vente · bénéfice 0,00 €",
+        "Février",
+        "0 vente · bénéfice 0,00 €",
+        "Mars",
+        "2 ventes · bénéfice 10,49 €",
+        "Avril",
+        "1 vente · bénéfice 7,00 €",
+        "Mai",
+        "0 vente · bénéfice 0,00 €",
+        "Juin",
+        "0 vente · bénéfice 0,00 €",
+        "Juillet",
+        "0 vente · bénéfice 0,00 €",
+        "Août",
+        "0 vente · bénéfice 0,00 €",
+        "Septembre",
+        "0 vente · bénéfice 0,00 €",
+        "Octobre",
+        "0 vente · bénéfice 0,00 €",
+        "Novembre",
+        "0 vente · bénéfice 0,00 €",
+        "Décembre",
+        "0 vente · bénéfice 0,00 €"
+      ]
+    },
+    "mars_dort": [
+      "2 articles · valeur 20,00 €",
+      "Livres · BD · Dupuis · Lucky Luke n° 3",
+      "102 jours",
+      "Éveil bébé · Hochets · Haba",
+      "102 jours"
+    ],
+    "livres14": [
+      "1 article · valeur 10,00 €",
+      "Livres · BD · Dupuis · Lucky Luke n° 3",
+      "102 jours"
+    ],
+    "eveil90": [
+      "1 article · valeur 10,00 €",
+      "Éveil bébé · Hochets · Haba",
+      "102 jours"
+    ]
+  },
+  "ct76": {
+    "L1": {
+      "saisi": "101",
+      "champ": "101",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L2": {
+      "saisi": "102",
+      "champ": "102",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L3": {
+      "saisi": "14",
+      "champ": "14",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L4": {
+      "saisi": "15",
+      "champ": "15",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L5": {
+      "saisi": "1",
+      "champ": "1",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L6": {
+      "saisi": "3650",
+      "champ": "3650",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L7": {
+      "saisi": "0",
+      "champ": "0",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L8": {
+      "saisi": "3651",
+      "champ": "3651",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L9": {
+      "saisi": "",
+      "champ": "",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L10": {
+      "saisi": "abc",
+      "champ": "abc",
+      "resume": [
+        "5 articles · valeur 29,98 €"
+      ],
+      "msgs": []
+    },
+    "L12": {
+      "champ": "14"
+    }
+  },
+  "erreurs": []
+}

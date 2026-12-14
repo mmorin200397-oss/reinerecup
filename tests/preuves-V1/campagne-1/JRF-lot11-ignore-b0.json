@@ -1,0 +1,582 @@
+{
+  "date": "2026-12-14T19:28:17.697Z",
+  "tout_ok": false,
+  "nb_controles": 26,
+  "ko": [
+    {
+      "controle": "nombre d'achats",
+      "attendu": 5,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre d'articles",
+      "attendu": 13,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre de sorties",
+      "attendu": 8,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre de ventes",
+      "attendu": 7,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P1 : prix, payeur, lieu",
+      "attendu": [
+        3000,
+        "lys",
+        "Vide-greniers Lyon"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P1 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P2 : prix, payeur, lieu",
+      "attendu": [
+        2001,
+        "lea",
+        "vide-greniers lyon"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P2 : nombre d'articles",
+      "attendu": 2,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P3 : prix, payeur, lieu",
+      "attendu": [
+        1500,
+        "lys",
+        null
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P3 : nombre d'articles",
+      "attendu": 1,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P4 : prix, payeur, lieu",
+      "attendu": [
+        4000,
+        "lea",
+        "Brocante Annecy"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P4 : nombre d'articles",
+      "attendu": 4,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P5 : prix, payeur, lieu",
+      "attendu": [
+        998,
+        "lys",
+        "Brocante Annecy"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P5 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "V1 (P1a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-01-20",
+        1200,
+        200,
+        "lys",
+        0
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V2 (P1b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-10",
+        2500,
+        0,
+        "lea",
+        1500
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V3 (P1c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-25",
+        1800,
+        150,
+        "lys",
+        650
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V4 (P2a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-28",
+        1400,
+        0,
+        "lea",
+        399
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V5 (P4a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-05",
+        900,
+        0,
+        "lea",
+        -100
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V6 (P4c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-10",
+        2000,
+        300,
+        "lys",
+        700
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V7 (P2b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-05-05",
+        1100,
+        0,
+        "lys",
+        100
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "P3a : donné le 02/05/2026",
+      "attendu": [
+        "donne",
+        "2026-05-02"
+      ],
+      "obtenu": [
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "stock restant (articles)",
+      "attendu": [
+        "P4b",
+        "P4d",
+        "P5a",
+        "P5b",
+        "P5c"
+      ],
+      "obtenu": [],
+      "ok": false
+    },
+    {
+      "controle": "stock restant : total des coûts",
+      "attendu": 2998,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "dette recalculée à part (soldes nets, centimes)",
+      "attendu": "Lys doit 5,76 € à Léa (576)",
+      "obtenu": {
+        "net": {
+          "lys": 0,
+          "lea": 0
+        },
+        "ecart_moitie": 0
+      },
+      "ok": false
+    }
+  ],
+  "comptes_totaux_vue": {
+    "status": 200,
+    "data": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 0,
+        "encaisse_centimes": 0,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "profils": [
+    "Lys",
+    "Léa"
+  ],
+  "controles": [
+    {
+      "controle": "nombre d'achats",
+      "attendu": 5,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre d'articles",
+      "attendu": 13,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre de sorties",
+      "attendu": 8,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "nombre de ventes",
+      "attendu": 7,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "règlements",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "P1 : prix, payeur, lieu",
+      "attendu": [
+        3000,
+        "lys",
+        "Vide-greniers Lyon"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P1 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P2 : prix, payeur, lieu",
+      "attendu": [
+        2001,
+        "lea",
+        "vide-greniers lyon"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P2 : nombre d'articles",
+      "attendu": 2,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P3 : prix, payeur, lieu",
+      "attendu": [
+        1500,
+        "lys",
+        null
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P3 : nombre d'articles",
+      "attendu": 1,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P4 : prix, payeur, lieu",
+      "attendu": [
+        4000,
+        "lea",
+        "Brocante Annecy"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P4 : nombre d'articles",
+      "attendu": 4,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "P5 : prix, payeur, lieu",
+      "attendu": [
+        998,
+        "lys",
+        "Brocante Annecy"
+      ],
+      "obtenu": null,
+      "ok": false
+    },
+    {
+      "controle": "P5 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "V1 (P1a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-01-20",
+        1200,
+        200,
+        "lys",
+        0
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V2 (P1b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-10",
+        2500,
+        0,
+        "lea",
+        1500
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V3 (P1c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-25",
+        1800,
+        150,
+        "lys",
+        650
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V4 (P2a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-28",
+        1400,
+        0,
+        "lea",
+        399
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V5 (P4a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-05",
+        900,
+        0,
+        "lea",
+        -100
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V6 (P4c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-10",
+        2000,
+        300,
+        "lys",
+        700
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "V7 (P2b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-05-05",
+        1100,
+        0,
+        "lys",
+        100
+      ],
+      "obtenu": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "P3a : donné le 02/05/2026",
+      "attendu": [
+        "donne",
+        "2026-05-02"
+      ],
+      "obtenu": [
+        null,
+        null
+      ],
+      "ok": false
+    },
+    {
+      "controle": "stock restant (articles)",
+      "attendu": [
+        "P4b",
+        "P4d",
+        "P5a",
+        "P5b",
+        "P5c"
+      ],
+      "obtenu": [],
+      "ok": false
+    },
+    {
+      "controle": "stock restant : total des coûts",
+      "attendu": 2998,
+      "obtenu": 0,
+      "ok": false
+    },
+    {
+      "controle": "dette recalculée à part (soldes nets, centimes)",
+      "attendu": "Lys doit 5,76 € à Léa (576)",
+      "obtenu": {
+        "net": {
+          "lys": 0,
+          "lea": 0
+        },
+        "ecart_moitie": 0
+      },
+      "ok": false
+    }
+  ]
+}

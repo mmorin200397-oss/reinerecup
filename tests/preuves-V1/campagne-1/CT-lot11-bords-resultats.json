@@ -1,0 +1,262 @@
+{
+  "depart69": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ct69b.json",
+  "ct69": {
+    "listeApres": "Catégories | Sous-catégories | Marques | Nouveau nom | Ajouter | 4 articles utilisent cette catégorie : change d'abord leur catégorie | Éveil bébé | Renommer | Supprimer | Gros jouets | Renommer | Supprimer | Jeux de cartes et de société | Renommer",
+    "barres": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "categories": [
+      "Toutes",
+      "Éveil bébé",
+      "Jeux de construction",
+      "Livres",
+      "Puzzles"
+    ],
+    "catStats": "Puzzles | 3 vendus · bénéfice 17,49 € · marge 5,83 € | Livres | 4 vendus · bénéfice 15,00 € · marge 3,75 €",
+    "erreurs": [
+      "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+      "console: Failed to load resource: the server responded with a status of 400 ()"
+    ]
+  },
+  "depart_b2": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-bords2.json",
+  "b2_zero": 200,
+  "b2_frais": {
+    "status": 200,
+    "data": "{\"id\":\"95a160de-7e02-40e2-87fd-9ac0c12cd91a\",\"motif\":\"vendu\",\"cree_le\":\"2026-12-14T19:27:27.617838+00:00\",\"cree_par\":\"ea2bae0b-479c-46c7-8684-04cb21625c0e\",\"article_id\":\"5a3f602f-983f-4a1c-b06b-afab11"
+  },
+  "b2": {
+    "juin": [
+      "Dépensé 9,98 €",
+      "Encaissé -3,00 €",
+      "Bénéfice -12,98 €"
+    ],
+    "total": [
+      "Dépensé 84,99 €",
+      "Encaissé 99,50 €",
+      "Bénéfice 14,51 €",
+      "dont sorti sans vente : 15,00 €",
+      "Bénéfice sur l'année"
+    ],
+    "barres": [
+      [
+        "Livres",
+        "5"
+      ],
+      [
+        "Puzzles",
+        "4"
+      ]
+    ],
+    "courbe": {
+      "points": 6,
+      "etiquette": [
+        "juin : 14,51 €"
+      ]
+    },
+    "stats": {
+      "cat": [
+        "Livres",
+        "5 vendus · bénéfice 11,67 € · marge 2,33 €",
+        "Puzzles",
+        "4 vendus · bénéfice 11,17 € · marge 2,79 €"
+      ],
+      "prix": [
+        "Puzzles",
+        "4 ventes · 14,25 € en moyenne",
+        "Livres",
+        "5 ventes · 11,40 € en moyenne"
+      ],
+      "delai": [
+        "Puzzles",
+        "4 ventes · 60 jours en moyenne",
+        "Livres",
+        "5 ventes · 65 jours en moyenne"
+      ]
+    },
+    "erreurs": []
+  },
+  "depart_b3": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-bords3.json",
+  "b3": {
+    "ajouts": {
+      "piege": {
+        "present": true,
+        "erreur": []
+      },
+      "long200": {
+        "present": true,
+        "erreur": []
+      }
+    },
+    "achats": [
+      {
+        "lieu": "<script>aler",
+        "cat": "<b>Zz</b> <s",
+        "status": 200,
+        "data": null
+      },
+      {
+        "lieu": "Lééééééééééé",
+        "cat": "Cééééééééééé",
+        "status": 200,
+        "data": null
+      }
+    ],
+    "vente": [
+      200,
+      200
+    ],
+    "barres": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ],
+      [
+        "<b>Zz</b> <script>alert(1)</script> \"é\" ",
+        "1"
+      ],
+      [
+        "Cééééééééééééééééééééééééééééééééééééééé",
+        "1"
+      ]
+    ],
+    "lieux": [
+      "Vide-greniers Lyon",
+      "5 achetés · 5 vendus · bénéfice 26,49 €",
+      "Brocante Annecy",
+      "7 achetés · 2 vendus · bénéfice 6,00 €",
+      "<script>alert('lieu')</script>",
+      "1 acheté · 1 vendu · bénéfice 5,00 €",
+      "Lééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "1 acheté · 1 vendu · bénéfice 5,00 €",
+      "Lieu non noté",
+      "1 acheté · 0 vendu · bénéfice 0,00 €"
+    ],
+    "cat": [
+      "Puzzles",
+      "3 vendus · bénéfice 17,49 € · marge 5,83 €",
+      "Livres",
+      "4 vendus · bénéfice 15,00 € · marge 3,75 €",
+      "<b>Zz</b> <script>alert(1)</script> \"é\" 🎲",
+      "1 vendu · bénéfice 5,00 € · marge 5,00 €",
+      "Cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "1 vendu · bénéfice 5,00 € · marge 5,00 €"
+    ],
+    "injection": {
+      "scripts": 0,
+      "b": 0,
+      "debordeHorizontal": false
+    },
+    "dialogues": [],
+    "erreurs": []
+  },
+  "depart_b4": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-bords4.json",
+  "b4": {
+    "mois": {
+      "val": "1",
+      "barres": [
+        [
+          "Livres",
+          "1"
+        ]
+      ]
+    },
+    "doubleClicPoint": [
+      "mars : -9,51 €"
+    ],
+    "statsApresDouble": {
+      "select": "tout",
+      "nbCatLignes": 4
+    },
+    "stats": {
+      "val": "annee",
+      "cat": [
+        "Puzzles",
+        "3 vendus · bénéfice 17,49 € · marge 5,83 €",
+        "Livres",
+        "4 vendus · bénéfice 15,00 € · marge 3,75 €"
+      ]
+    },
+    "apresRechargement": {
+      "periode": "tout",
+      "cat": "",
+      "erreursAffichees": []
+    },
+    "erreurs": []
+  },
+  "webkit": {
+    "navigateur": "webkit 27.2",
+    "barres": [
+      [
+        "Livres",
+        "4"
+      ],
+      [
+        "Puzzles",
+        "3"
+      ]
+    ],
+    "courbe": [
+      "juin : 17,51 €"
+    ],
+    "point3": [
+      "mars : -9,51 €"
+    ],
+    "cat": [
+      "Puzzles",
+      "3 vendus · bénéfice 17,49 € · marge 5,83 €",
+      "Livres",
+      "4 vendus · bénéfice 15,00 € · marge 3,75 €"
+    ],
+    "dort": [
+      "2 articles · valeur 20,00 €"
+    ],
+    "delai": [
+      "Puzzles",
+      "3 ventes · 77 jours en moyenne",
+      "Livres",
+      "4 ventes · 80 jours en moyenne"
+    ],
+    "dort101": [
+      "2 articles · valeur 20,00 €"
+    ],
+    "erreurs": [
+      "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+    ]
+  },
+  "depart_b0": "ECHEC 1/26 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot11-ignore-b0.json\nKO {\"controle\":\"nombre d'achats\",\"attendu\":5,\"obtenu\":0,\"ok\":false}\nKO {\"controle\":\"nombre d'articles\",\"attendu\":13,\"o",
+  "b0": {
+    "barres": [],
+    "courbe": {
+      "points": 6,
+      "etiquette": [
+        "juin : 0,00 €"
+      ]
+    },
+    "stats": {
+      "Catégories rentables": "Pas encore assez de ventes",
+      "Sous-catégories rentables": "Pas encore assez de ventes",
+      "Marques rentables": "Pas encore assez de ventes",
+      "Délai de vente": "Pas encore assez de ventes",
+      "Stock qui dort": "0 article · valeur 0,00 €",
+      "Meilleurs lieux d'achat": "Pas encore assez de ventes",
+      "Prix de vente moyen": "Pas encore assez de ventes",
+      "Saisonnalité": "Pas encore assez de ventes"
+    },
+    "categories": [
+      "Toutes"
+    ],
+    "erreurs": []
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot11.json"
+}
