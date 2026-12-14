@@ -4,6 +4,7 @@
   'use strict';
   const C = window.Calculs;
   const e = C.echapper;
+  if (C.verreDemande(location.search)) document.documentElement.classList.add('verre'); // US-17 : essai du look « verre »
   const db = window.supabase.createClient(window.CONFIG.supabaseUrl, window.CONFIG.clePublique, {
     auth: { persistSession: true, autoRefreshToken: true },
   });

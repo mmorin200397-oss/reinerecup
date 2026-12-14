@@ -148,6 +148,11 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-16.4 | « Reprendre » rouvre la saisie exactement comme el… | haute | CT-122 | 1 : parcours | complète |
 | US-16.5 | Pendant une correction (pas de brouillon, choix 31… | moyenne | CT-122 | 1 : parcours | complète |
 | US-16.6 | Une seule saisie en cours à la fois : tant qu'un b… | moyenne | CT-122 | 1 : parcours | complète |
+| US-17.1 | Sans rien dans l'adresse, l'appli garde exactement… | haute | CT-123 | 1 : verre | complète |
+| US-17.2 | Avec ?verre dans l'adresse (ex. …/?v=15&verre), le… | basse | CT-123 | 3 : verre | complète |
+| US-17.3 | Les textes posés sur le verre restent lisibles : l… | moyenne | CT-123 | 1 : verre | complète |
+| US-17.4 | Les listes, les montants et les formulaires ne pas… | moyenne | CT-123 | 1 : verre | complète |
+| US-17.5 | Rien ne change dans les données ni dans la base. | haute | CT-123 | 1 : verre | complète |
 | EG-1 | Volume : l'appli reste utilisable avec 5 000 artic… | moyenne | CT-93 | manuel : mesure au volume par script de recette, hors suite | partielle |
 | EG-2 | Temps de réponse : avec ce volume, en 4G, l'écran… | moyenne | CT-94, CT-95 | manuel : mesure de temps réseau émulé et téléphone, hors suite | partielle |
 | EG-3 | Fiabilité : voir US-9 ; aucune saisie confirmée n'… | haute | CT-60, CT-61, CT-96 | 15 : calculs, comptes, listes, parcours, securite, supprimer-categorie, supprimer-sous-categorie | complète |
@@ -297,3 +302,4 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 | 2026-12-12 | V1.2 | Photo d'un article (US-15, choix 72 et 73 : CT-117 à CT-119). |
 | 2026-12-13 | V1.2 | Suppression d'une sous-catégorie (US-7.7, choix 74 : CT-120) ; plus de liste « Masqués » pour les sous-catégories. |
 | 2026-12-13 | V1.2 | Quitter une saisie sans la perdre (US-16, choix 75 : CT-121, CT-122). |
+| 2026-12-14 | V1.2 | Essai du look « verre » (US-17 : CT-123). |

@@ -589,13 +589,19 @@
     return { largeur: Math.max(1, Math.round(largeur * r)), hauteur: Math.max(1, Math.round(hauteur * r)) };
   }
 
+  // US-17 : le look « verre » ne s'active que par ?verre dans l'adresse (?verre=0 le laisse éteint).
+  function verreDemande(recherche) {
+    const v = new URLSearchParams(recherche || '').get('verre');
+    return v !== null && v !== '0';
+  }
+
   const Calculs = { repartirCout, coutsDesArticles, lireMontant, lireFrais, prixDesLignes, messageLongueur, formatMontant, formatDate, dateDuJour, cleNom, echapper, nouvelId, PLAFOND_CENTIMES,
     joursEnStock, texteJours, benefice, filtreActif, filtrerStock, trierStock, resumeStock, choixFiltres, ajusterFiltres, libelleMotif, texteBandeau,
     jourLocal, texteQui, texteConfirmationAchat, texteConfirmationArticle, texteConfirmationAnnulation, texteSortie, estSommeil, messageSommeil,
     lireBrouillon, ecrireBrouillon, effacerBrouillon, brouillonValide, montantSaisie, dette, phraseDette,
     anneesBilan, bilanMensuel, beneficeCumule, ventesParCategorie,
     ASSEZ_DE_VENTES, ventesDetaillees, filtrerVentes, rentables, delaisDeVente, prixMoyens, saisonnalite, meilleursLieux, stockQuiDort, lireJours, texteStat, nomArticleDort,
-    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes, tailleReduite };
+    montantCsv, champCsv, versCsv, nomFichierCsv, csvAchats, csvArticles, csvVentes, csvReglements, csvListes, tailleReduite, verreDemande };
   if (typeof module !== 'undefined' && module.exports) module.exports = Calculs;
   else racine.Calculs = Calculs;
 })(typeof window !== 'undefined' ? window : globalThis);
