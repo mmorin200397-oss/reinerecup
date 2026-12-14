@@ -161,6 +161,15 @@ Toutes les statistiques portent sur une période choisie (mois, année, tout) et
 - [ ] Pendant une correction (pas de brouillon, choix 31), toucher un autre onglet demande « Abandonner la correction ? » : « Abandonner » ouvre l'onglet sans rien enregistrer, « Non » reste sur la correction. Sans changement tapé, l'onglet s'ouvre directement.
 - [ ] Une seule saisie en cours à la fois : tant qu'un bandeau « Saisie en cours » est affiché, « Nouvel achat », « Ajouter des articles » et « Vendre » commencent par la question « Une saisie est déjà en cours : la reprendre ? » avec « Reprendre » et « Abandonner et commencer ».
 
+## US-17 : Essai d'un look « verre » (essai, demande du 14/12/2026)
+**En tant que** l'administratrice, **je veux** essayer un style « verre » proche du Liquid Glass d'iOS 26 sans changer l'appli de Lys et Léa, **afin de** comparer avant de décider.
+
+- [ ] Sans rien dans l'adresse, l'appli garde exactement son look actuel.
+- [ ] Avec `?verre` dans l'adresse (ex. `…/?v=15&verre`), le bandeau du haut et les onglets restent collés en haut, translucides, et le contenu qui défile passe dessous, flouté. Les boutons d'onglet ont des coins arrondis en pilule.
+- [ ] Les textes posés sur le verre restent lisibles : le verre reste blanc à 70 % au moins, et un navigateur qui ne sait pas flouter affiche un fond blanc plein.
+- [ ] Les listes, les montants et les formulaires ne passent jamais en verre (lisibilité en plein soleil).
+- [ ] Rien ne change dans les données ni dans la base.
+
 ---
 
 ## Exigences générales

@@ -20,5 +20,6 @@ Règle : chaque tranche donne une appli **qui marche**, se teste (tests auto + v
 | 13 | Ménage des photos orphelines : `outils/menage-photos.js` (clé secrète, sur le PC) liste les fichiers du bucket « photos » sans article qui les désigne et les efface après accord | US-15.5, DC-106 | Effacement « au mieux » par l'écran (ancien téléphone, coupure) | ⏳ à faire |
 | 14 | V1.2 : supprimer une sous-catégorie (US-7.7, choix 74, DC-107, migration 015) | 🟡 en service le 13/12/2026 (`MISES-EN-SERVICE.md`) : migration 015 sur la vraie base, site publié (PR n° 3) ; reste : vrais téléphones |
 | 15 | V1.2 : quitter une saisie sans la perdre (US-16, choix 75, DC-108) : « Annuler » en haut, onglet libre avec brouillon et bandeau « Reprendre » | 🟡 en service le 13/12/2026 (site publié, PR n° 3) ; reste : vrais téléphones |
+| 16 | Essai : look « verre » façon Liquid Glass, seulement avec `?verre` dans l'adresse (US-17) : bandeau et onglets en pilule translucides et collés en haut | 🟡 codé sur le dev le 14/12/2026 ; reste : vrais téléphones, puis décision (garder, ajuster ou retirer) |
 
 Les choix techniques (décisions `DC-n`) sont dans `CONCEPTION.md`.
