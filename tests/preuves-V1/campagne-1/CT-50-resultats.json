@@ -1,0 +1,47 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot9-avant-CT-50.json",
+  "haba": [
+    true
+  ],
+  "L1": [
+    "Ce nom existe déjà dans la liste"
+  ],
+  "L2": [
+    "Ce nom existe déjà dans la liste"
+  ],
+  "L3": [
+    "Ce nom existe déjà parmi les masqués : réaffiche-le plutôt",
+    "Réafficher"
+  ],
+  "L4": [],
+  "L4_base": [
+    "LIVRES"
+  ],
+  "L5": [
+    "Ce nom existe déjà dans la liste"
+  ],
+  "categories": [
+    7,
+    7
+  ],
+  "articles_inchanges": true,
+  "dupuis_existe": 1,
+  "cadre_existe": 1,
+  "haba_existe": [
+    true
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-50-apres.txt",
+    "tests/preuves-V1/campagne-1/CT-50-apres.png"
+  ],
+  "erreurs": [
+    "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/renommer_element",
+    "console: Failed to load resource: the server responded with a status of 409 ()",
+    "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/renommer_element",
+    "console: Failed to load resource: the server responded with a status of 409 ()",
+    "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/renommer_element",
+    "console: Failed to load resource: the server responded with a status of 409 ()",
+    "http 409 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/renommer_element",
+    "console: Failed to load resource: the server responded with a status of 409 ()"
+  ]
+}

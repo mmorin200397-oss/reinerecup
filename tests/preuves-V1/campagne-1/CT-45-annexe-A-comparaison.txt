@@ -1,0 +1,4 @@
+Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)
+Base     : 7 / 51 / 72 ; masquées : 0
+Hors annexe : {"c":[],"s":[],"m":[]}
+Manquantes  : {"categories":[],"sous":[],"marques":[]}

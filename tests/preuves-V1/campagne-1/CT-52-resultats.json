@@ -1,0 +1,51 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot9-avant-CT-52.json",
+  "masquees": [
+    "Dupuis",
+    "Haba"
+  ],
+  "P4b_base_avant": [
+    "2:Dupuis:Lucky Luke n° 3"
+  ],
+  "L1_champs": [
+    "categorie=Livres",
+    "sous_categorie=BD",
+    "marque=Dupuis",
+    "prix=",
+    "detail=Lucky Luke n° 3",
+    "emplacement="
+  ],
+  "L1_base": [
+    "Dupuis"
+  ],
+  "L1_dupuis_masque": [
+    true
+  ],
+  "L1_ecran": [
+    "Retour",
+    "Article",
+    "Livres › BD · Dupuis",
+    "Détail corrigé L1",
+    "Acheté le 20/03/2026 · coût 10,00 €",
+    "Ajouter une photo"
+  ],
+  "L2_base": [
+    "Haba"
+  ],
+  "L2_haba_masque": [
+    false
+  ],
+  "L3_masques_section": [
+    "Masqués",
+    "Dupuis",
+    "Réafficher"
+  ],
+  "L3_dupuis_masque": [
+    true
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-52-L3.txt",
+    "tests/preuves-V1/campagne-1/CT-52-L3.png"
+  ],
+  "erreurs": []
+}

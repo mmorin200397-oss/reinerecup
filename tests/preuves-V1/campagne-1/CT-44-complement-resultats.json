@@ -1,0 +1,13 @@
+{
+  "visiteur": {
+    "categories": "401 permission denied for table categories",
+    "marques": "401 permission denied for table marques",
+    "sous_categories": "401 permission denied for table sous_categories"
+  },
+  "intrus": {
+    "categories": "403 permission denied for table categories",
+    "marques": "403 permission denied for table marques",
+    "sous_categories": "403 permission denied for table sous_categories"
+  },
+  "cat_apres": 7
+}

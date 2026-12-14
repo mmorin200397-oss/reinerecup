@@ -1,0 +1,309 @@
+{
+  "avant": {
+    "articles_etat": {
+      "n": 13,
+      "h": "3dc5ee6354"
+    },
+    "marques_categories": {
+      "n": 94,
+      "h": "d41752f8cb"
+    },
+    "ids_supprimes": {
+      "n": 863,
+      "h": "0420a19157"
+    },
+    "envois": {
+      "n": 5,
+      "h": "c854091836"
+    },
+    "sous_categories": {
+      "n": 51,
+      "h": "badbc4b576"
+    },
+    "achats_resume": {
+      "n": 5,
+      "h": "b186c067eb"
+    },
+    "achats": {
+      "n": 5,
+      "h": "520974f8db"
+    },
+    "articles": {
+      "n": 13,
+      "h": "5c115c67bf"
+    },
+    "lieux": {
+      "n": 2,
+      "h": "63b3182f21"
+    },
+    "reglements": {
+      "n": 0,
+      "h": "97d170e155"
+    },
+    "profils": {
+      "n": 2,
+      "h": "1d48f7775e"
+    },
+    "instance": {
+      "n": 1,
+      "h": "d7adfc2f16"
+    },
+    "categories": {
+      "n": 7,
+      "h": "c83b1abbe7"
+    },
+    "comptes_totaux": {
+      "n": 2,
+      "h": "01143ad76f"
+    },
+    "marques": {
+      "n": 72,
+      "h": "dfe5e506fa"
+    },
+    "sorties": {
+      "n": 8,
+      "h": "e4fbf21387"
+    },
+    "emplacements": {
+      "n": 0,
+      "h": "97d170e155"
+    }
+  },
+  "visiteur": {
+    "tables": {
+      "marques_categories": {
+        "ajout": "401 permission denied for table marques_categories",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "ids_supprimes": {
+        "ajout": "401 permission denied for table ids_supprimes"
+      },
+      "envois": {
+        "ajout": "401 permission denied for table envois",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "sous_categories": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "achats": {
+        "ajout": "401 permission denied for table achats",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "articles": {
+        "ajout": "401 permission denied for table articles",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "reglements": {
+        "ajout": "401 permission denied for table reglements"
+      },
+      "profils": {
+        "ajout": "401 permission denied for table profils",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "instance": {
+        "ajout": "401 permission denied for table instance",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "categories": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "marques": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      },
+      "sorties": {
+        "ajout": "401 permission denied for table sorties",
+        "modif": "401 lignes=-",
+        "suppr": "401 lignes=-"
+      }
+    },
+    "rpc": {
+      "masquer_element": "401 permission denied for function masquer_element",
+      "ajouter_element": "401 permission denied for function ajouter_element",
+      "renommer_element": "401 permission denied for function renommer_element",
+      "supprimer_categorie": "401 permission denied for function supprimer_categorie",
+      "supprimer_sous_categorie": "401 permission denied for function supprimer_sous_categorie",
+      "supprimer_achat": "401 permission denied for function supprimer_achat",
+      "supprimer_article": "401 permission denied for function supprimer_article",
+      "annuler_sortie": "401 permission denied for function annuler_sortie",
+      "ajouter_articles": "401 permission denied for function ajouter_articles",
+      "supprimer_reglement": "401 permission denied for function supprimer_reglement",
+      "poser_photo": "401 permission denied for function poser_photo",
+      "enregistrer_achat": "401 permission denied for function enregistrer_achat",
+      "modifier_achat": "401 permission denied for function modifier_achat",
+      "modifier_article": "401 permission denied for function modifier_article",
+      "enregistrer_sortie": "401 permission denied for function enregistrer_sortie",
+      "modifier_sortie": "401 permission denied for function modifier_sortie",
+      "enregistrer_reglement": "401 permission denied for function enregistrer_reglement",
+      "cle_nom": "401 permission denied for function cle_nom",
+      "est_membre": "401 permission denied for function est_membre",
+      "dev_executer_sql": "401 permission denied for function dev_executer_sql",
+      "rls_auto_enable": "400 cannot display a value of type event_trigger"
+    }
+  },
+  "intrus": {
+    "tables": {
+      "marques_categories": {
+        "ajout": "403 permission denied for table marques_categories",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "ids_supprimes": {
+        "ajout": "403 permission denied for table ids_supprimes"
+      },
+      "envois": {
+        "ajout": "403 permission denied for table envois",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "sous_categories": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "achats": {
+        "ajout": "403 permission denied for table achats",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "articles": {
+        "ajout": "403 permission denied for table articles",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "reglements": {
+        "ajout": "403 permission denied for table reglements"
+      },
+      "profils": {
+        "ajout": "403 permission denied for table profils",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "instance": {
+        "ajout": "403 permission denied for table instance",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "categories": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "marques": {
+        "ajout": "400 cannot insert a non-DEFAULT value into column \"id\"",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      },
+      "sorties": {
+        "ajout": "403 permission denied for table sorties",
+        "modif": "403 lignes=-",
+        "suppr": "403 lignes=-"
+      }
+    },
+    "rpc": {
+      "masquer_element": "403 Accès refusé",
+      "ajouter_element": "403 Accès refusé",
+      "renommer_element": "403 Accès refusé",
+      "supprimer_categorie": "403 Accès refusé",
+      "supprimer_sous_categorie": "403 Accès refusé",
+      "supprimer_achat": "403 Accès refusé",
+      "supprimer_article": "403 Accès refusé",
+      "annuler_sortie": "403 Accès refusé",
+      "ajouter_articles": "403 Accès refusé",
+      "supprimer_reglement": "403 Accès refusé",
+      "poser_photo": "403 Accès refusé",
+      "enregistrer_achat": "403 Accès refusé",
+      "modifier_achat": "403 Accès refusé",
+      "modifier_article": "403 Accès refusé",
+      "enregistrer_sortie": "403 Accès refusé",
+      "modifier_sortie": "403 Accès refusé",
+      "enregistrer_reglement": "403 Accès refusé",
+      "cle_nom": "200 x",
+      "est_membre": "200 false",
+      "dev_executer_sql": "403 permission denied for function dev_executer_sql",
+      "rls_auto_enable": "400 cannot display a value of type event_trigger"
+    }
+  },
+  "apres": {
+    "articles_etat": {
+      "n": 13,
+      "h": "3dc5ee6354"
+    },
+    "marques_categories": {
+      "n": 94,
+      "h": "d41752f8cb"
+    },
+    "ids_supprimes": {
+      "n": 863,
+      "h": "0420a19157"
+    },
+    "envois": {
+      "n": 5,
+      "h": "c854091836"
+    },
+    "sous_categories": {
+      "n": 51,
+      "h": "badbc4b576"
+    },
+    "achats_resume": {
+      "n": 5,
+      "h": "b186c067eb"
+    },
+    "achats": {
+      "n": 5,
+      "h": "520974f8db"
+    },
+    "articles": {
+      "n": 13,
+      "h": "5c115c67bf"
+    },
+    "lieux": {
+      "n": 2,
+      "h": "63b3182f21"
+    },
+    "reglements": {
+      "n": 0,
+      "h": "97d170e155"
+    },
+    "profils": {
+      "n": 2,
+      "h": "1d48f7775e"
+    },
+    "instance": {
+      "n": 1,
+      "h": "d7adfc2f16"
+    },
+    "categories": {
+      "n": 7,
+      "h": "c83b1abbe7"
+    },
+    "comptes_totaux": {
+      "n": 2,
+      "h": "01143ad76f"
+    },
+    "marques": {
+      "n": 72,
+      "h": "dfe5e506fa"
+    },
+    "sorties": {
+      "n": 8,
+      "h": "e4fbf21387"
+    },
+    "emplacements": {
+      "n": 0,
+      "h": "97d170e155"
+    }
+  },
+  "tables_changees": []
+}

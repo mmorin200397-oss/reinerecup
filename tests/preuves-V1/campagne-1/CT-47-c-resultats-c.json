@@ -1,0 +1,103 @@
+{
+  "ajout": true,
+  "L1": {
+    "categorie": "Puzzles",
+    "nb_options": 73,
+    "nb_liees_base": 13,
+    "premieres": [
+      "Djeco",
+      "Janod",
+      "Nathan",
+      "Ravensburger",
+      "Clementoni",
+      "Educa",
+      "Schmidt",
+      "Trefl",
+      "Haba",
+      "Melissa & Doug",
+      "Hape",
+      "Vilac",
+      "Orchard Toys"
+    ],
+    "debut_egal_liees": true,
+    "rang_marque_libre": 54
+  },
+  "L2": {
+    "categorie": "Livres",
+    "nb_options": 73,
+    "nb_liees_base": 19,
+    "premieres": [
+      "L'École des loisirs",
+      "Disney",
+      "Gallimard Jeunesse",
+      "Hachette Jeunesse",
+      "Nathan",
+      "Bayard Jeunesse",
+      "Milan",
+      "Flammarion Jeunesse / Père Castor",
+      "Usborne",
+      "Larousse",
+      "Fleurus",
+      "Casterman",
+      "Auzou",
+      "Gründ",
+      "Rageot",
+      "Pocket Jeunesse",
+      "Dupuis",
+      "Dargaud",
+      "Glénat"
+    ],
+    "debut_egal_liees": true,
+    "rang_marque_libre": 52
+  },
+  "L3": {
+    "categorie": "Gros jouets",
+    "nb_options": 73,
+    "nb_liees_base": 11,
+    "premieres": [
+      "Smoby",
+      "Little Tikes",
+      "VTech",
+      "Chicco",
+      "Fisher-Price",
+      "Janod",
+      "Vilac",
+      "Écoiffier",
+      "Hape",
+      "Berchet",
+      "Kinderkraft"
+    ],
+    "debut_egal_liees": true,
+    "rang_marque_libre": 50
+  },
+  "L4": {
+    "categorie": "Éveil bébé",
+    "nb_options": 73,
+    "nb_liees_base": 13,
+    "premieres": [
+      "Fisher-Price",
+      "VTech Baby",
+      "Vulli (Sophie la girafe)",
+      "Lilliputiens",
+      "Jellycat",
+      "Doudou et Compagnie",
+      "Kaloo",
+      "Moulin Roty",
+      "Chicco",
+      "Infantino",
+      "Tiny Love",
+      "Djeco",
+      "Haba"
+    ],
+    "debut_egal_liees": true,
+    "rang_marque_libre": 51
+  },
+  "L1_13_ok": true,
+  "L5_apres_retour_puzzles": [
+    "Marque Libre"
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-47-saisie.txt",
+    "tests/preuves-V1/campagne-1/CT-47-saisie.png"
+  ]
+}

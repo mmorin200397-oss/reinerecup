@@ -1,0 +1,65 @@
+{
+  "haba_masquee_base": [
+    true
+  ],
+  "precond_ecran": [
+    "Zébulon Test",
+    "Renommer",
+    "Masquer",
+    "Masqués",
+    "Haba",
+    "Réafficher"
+  ],
+  "nb_categories_avant": 7,
+  "L1": {
+    "messages": [
+      "Déjà dans la liste"
+    ],
+    "nouveau": false
+  },
+  "L2": {
+    "messages": [],
+    "nouveau": false
+  },
+  "L3": {
+    "messages": [],
+    "nouveau": false
+  },
+  "L4": {
+    "messages": [],
+    "nouveau": false
+  },
+  "nb_categories_apres_L1_L4": 7,
+  "L5": {
+    "messages": [
+      "Déjà dans la liste"
+    ],
+    "nouveau": false
+  },
+  "L6": {
+    "messages": [],
+    "nouveau": false
+  },
+  "L7": {
+    "messages": [],
+    "nouveau": false
+  },
+  "base_ecole": [
+    "L'École des loisirs"
+  ],
+  "nb_marques_delta": 0,
+  "L7_haba": [
+    {
+      "nom": "Haba",
+      "masque": false
+    }
+  ],
+  "L8": {
+    "messages": [
+      "Cadre"
+    ],
+    "nouveau": true
+  },
+  "L8_base": 2,
+  "exception": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#btn-ligne')\u001b[22m\n\n    at Object.ligne (C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\tests\\outils\\lot9-lib.js:15:189)\n    at async C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\tests\\outils\\lot9-b.js:61:5\n    at async pas (C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\tests\\outils\\lot9-b.js:5:78)\n    at async C:\\Users\\adm_mmo\\IA\\R"
+}

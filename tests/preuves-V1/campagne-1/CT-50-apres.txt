@@ -1,0 +1,47 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Listes
+Catégories
+Sous-catégories
+Marques
+Catégorie
+Éveil bébé
+Gros jouets
+Jeux de cartes et de société
+Jeux de construction
+Jeux éducatifs
+LIVRES
+Puzzles
+Nouveau nom
+Ajouter
+
+Ce nom existe déjà dans la liste
+
+100 à 500 pièces
+Renommer
+Supprimer
+Renommer en
+Enregistrer
+Annuler
+Encastrement / bois
+Renommer
+Supprimer
+Moins de 100 pièces
+Renommer
+Supprimer
+Plus de 500 pièces
+Renommer
+Supprimer
+Puzzle 3D
+Renommer
+Supprimer
+Puzzle géant / de sol
+Renommer
+Supprimer

@@ -1,0 +1,1139 @@
+{
+  "tables": [
+    "/articles_etat",
+    "/marques_categories",
+    "/ids_supprimes",
+    "/envois",
+    "/sous_categories",
+    "/achats_resume",
+    "/achats",
+    "/articles",
+    "/lieux",
+    "/reglements",
+    "/profils",
+    "/instance",
+    "/categories",
+    "/comptes_totaux",
+    "/marques",
+    "/sorties",
+    "/emplacements"
+  ],
+  "rpcs": [
+    "/rpc/modifier_article",
+    "/rpc/supprimer_achat",
+    "/rpc/_reponse_reglement",
+    "/rpc/modifier_sortie",
+    "/rpc/_lire_id",
+    "/rpc/enregistrer_sortie",
+    "/rpc/_dette",
+    "/rpc/cle_nom",
+    "/rpc/_reponse_sortie",
+    "/rpc/_valeurs_sortie",
+    "/rpc/supprimer_article",
+    "/rpc/_trouver_categorie",
+    "/rpc/_inserer_articles",
+    "/rpc/masquer_element",
+    "/rpc/rls_auto_enable",
+    "/rpc/_lire_centimes",
+    "/rpc/ajouter_element",
+    "/rpc/modifier_achat",
+    "/rpc/_prix_article",
+    "/rpc/_trouver_sous_categorie",
+    "/rpc/dev_executer_sql",
+    "/rpc/supprimer_sous_categorie",
+    "/rpc/_trouver_marque",
+    "/rpc/_nom_element",
+    "/rpc/annuler_sortie",
+    "/rpc/est_membre",
+    "/rpc/enregistrer_achat",
+    "/rpc/ajouter_articles",
+    "/rpc/_reponse_element",
+    "/rpc/supprimer_reglement",
+    "/rpc/renommer_element",
+    "/rpc/_liste_connue",
+    "/rpc/_recaler_lot",
+    "/rpc/poser_photo",
+    "/rpc/enregistrer_reglement",
+    "/rpc/supprimer_categorie",
+    "/rpc/_prix_lot"
+  ],
+  "avant": {
+    "/articles_etat": {
+      "n": 13,
+      "empreinte": "a792b60a19"
+    },
+    "/marques_categories": {
+      "n": 94,
+      "empreinte": "d74c8180a9"
+    },
+    "/ids_supprimes": {
+      "n": 863,
+      "empreinte": "89f49ef00e"
+    },
+    "/envois": {
+      "n": 5,
+      "empreinte": "142282d67f"
+    },
+    "/sous_categories": {
+      "n": 51,
+      "empreinte": "3d274880a2"
+    },
+    "/achats_resume": {
+      "n": 5,
+      "empreinte": "9878a0f08f"
+    },
+    "/achats": {
+      "n": 5,
+      "empreinte": "4938d9adac"
+    },
+    "/articles": {
+      "n": 13,
+      "empreinte": "b8c77ccc3a"
+    },
+    "/lieux": {
+      "n": 2,
+      "empreinte": "42a27e00b8"
+    },
+    "/reglements": {
+      "n": 0,
+      "empreinte": "97d170e155"
+    },
+    "/profils": {
+      "n": 2,
+      "empreinte": "7c63c5de2d"
+    },
+    "/instance": {
+      "n": 1,
+      "empreinte": "7777854931"
+    },
+    "/categories": {
+      "n": 7,
+      "empreinte": "62d0364320"
+    },
+    "/comptes_totaux": {
+      "n": 2,
+      "empreinte": "3f27028641"
+    },
+    "/marques": {
+      "n": 72,
+      "empreinte": "d845cea573"
+    },
+    "/sorties": {
+      "n": 8,
+      "empreinte": "6af9d12933"
+    },
+    "/emplacements": {
+      "n": 0,
+      "empreinte": "97d170e155"
+    }
+  },
+  "L1_visiteur_lecture": {
+    "/articles_etat": {
+      "status": 401,
+      "lignes": null
+    },
+    "/marques_categories": {
+      "status": 401,
+      "lignes": null
+    },
+    "/ids_supprimes": {
+      "status": 401,
+      "lignes": null
+    },
+    "/envois": {
+      "status": 401,
+      "lignes": null
+    },
+    "/sous_categories": {
+      "status": 401,
+      "lignes": null
+    },
+    "/achats_resume": {
+      "status": 401,
+      "lignes": null
+    },
+    "/achats": {
+      "status": 401,
+      "lignes": null
+    },
+    "/articles": {
+      "status": 401,
+      "lignes": null
+    },
+    "/lieux": {
+      "status": 401,
+      "lignes": null
+    },
+    "/reglements": {
+      "status": 401,
+      "lignes": null
+    },
+    "/profils": {
+      "status": 401,
+      "lignes": null
+    },
+    "/instance": {
+      "status": 401,
+      "lignes": null
+    },
+    "/categories": {
+      "status": 401,
+      "lignes": null
+    },
+    "/comptes_totaux": {
+      "status": 401,
+      "lignes": null
+    },
+    "/marques": {
+      "status": 401,
+      "lignes": null
+    },
+    "/sorties": {
+      "status": 401,
+      "lignes": null
+    },
+    "/emplacements": {
+      "status": 401,
+      "lignes": null
+    }
+  },
+  "L4_intrus_lecture": {
+    "/articles_etat": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/marques_categories": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/ids_supprimes": {
+      "status": 403,
+      "lignes": null
+    },
+    "/envois": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/sous_categories": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/achats_resume": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/achats": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/articles": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/lieux": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/reglements": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/profils": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/instance": {
+      "status": 403,
+      "lignes": null
+    },
+    "/categories": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/comptes_totaux": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/marques": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/sorties": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/emplacements": {
+      "status": 200,
+      "lignes": 0
+    }
+  },
+  "L6_lys_lecture": {
+    "/articles_etat": {
+      "status": 200,
+      "lignes": 13
+    },
+    "/marques_categories": {
+      "status": 200,
+      "lignes": 94
+    },
+    "/ids_supprimes": {
+      "status": 403,
+      "lignes": null
+    },
+    "/envois": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/sous_categories": {
+      "status": 200,
+      "lignes": 51
+    },
+    "/achats_resume": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/achats": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/articles": {
+      "status": 200,
+      "lignes": 13
+    },
+    "/lieux": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/reglements": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/profils": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/instance": {
+      "status": 403,
+      "lignes": null
+    },
+    "/categories": {
+      "status": 200,
+      "lignes": 7
+    },
+    "/comptes_totaux": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/marques": {
+      "status": 200,
+      "lignes": 72
+    },
+    "/sorties": {
+      "status": 200,
+      "lignes": 8
+    },
+    "/emplacements": {
+      "status": 200,
+      "lignes": 0
+    }
+  },
+  "L6_lea_lecture": {
+    "/articles_etat": {
+      "status": 200,
+      "lignes": 13
+    },
+    "/marques_categories": {
+      "status": 200,
+      "lignes": 94
+    },
+    "/ids_supprimes": {
+      "status": 403,
+      "lignes": null
+    },
+    "/envois": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/sous_categories": {
+      "status": 200,
+      "lignes": 51
+    },
+    "/achats_resume": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/achats": {
+      "status": 200,
+      "lignes": 5
+    },
+    "/articles": {
+      "status": 200,
+      "lignes": 13
+    },
+    "/lieux": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/reglements": {
+      "status": 200,
+      "lignes": 0
+    },
+    "/profils": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/instance": {
+      "status": 403,
+      "lignes": null
+    },
+    "/categories": {
+      "status": 200,
+      "lignes": 7
+    },
+    "/comptes_totaux": {
+      "status": 200,
+      "lignes": 2
+    },
+    "/marques": {
+      "status": 200,
+      "lignes": 72
+    },
+    "/sorties": {
+      "status": 200,
+      "lignes": 8
+    },
+    "/emplacements": {
+      "status": 200,
+      "lignes": 0
+    }
+  },
+  "L2_visiteur_ecriture": {
+    "/articles_etat": {
+      "ajout": 500,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/marques_categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/ids_supprimes": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/envois": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/sous_categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/achats_resume": {
+      "ajout": 500,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/achats": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/articles": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/lieux": {
+      "ajout": 400,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/reglements": {
+      "ajout": 401
+    },
+    "/profils": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/instance": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/comptes_totaux": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/marques": {
+      "ajout": 400,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/sorties": {
+      "ajout": 401,
+      "modif": {
+        "status": 401,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 401,
+        "lignes_touchees": null
+      }
+    },
+    "/emplacements": {
+      "ajout": 400
+    },
+    "rpc": {
+      "modifier_article": {
+        "status": 401,
+        "message": "permission denied for function modifier_article"
+      },
+      "supprimer_achat": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_achat(p) in the schema cache"
+      },
+      "_reponse_reglement": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_reglement(p) in the schema cache"
+      },
+      "modifier_sortie": {
+        "status": 401,
+        "message": "permission denied for function modifier_sortie"
+      },
+      "_lire_id": {
+        "status": 404,
+        "message": "Could not find the function public._lire_id(p) in the schema cache"
+      },
+      "enregistrer_sortie": {
+        "status": 401,
+        "message": "permission denied for function enregistrer_sortie"
+      },
+      "_dette": {
+        "status": 404,
+        "message": "Could not find the function public._dette(p) in the schema cache"
+      },
+      "cle_nom": {
+        "status": 404,
+        "message": "Could not find the function public.cle_nom(p) in the schema cache"
+      },
+      "_reponse_sortie": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_sortie(p) in the schema cache"
+      },
+      "_valeurs_sortie": {
+        "status": 404,
+        "message": "Could not find the function public._valeurs_sortie(p) in the schema cache"
+      },
+      "supprimer_article": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_article(p) in the schema cache"
+      },
+      "_trouver_categorie": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_categorie(p) in the schema cache"
+      },
+      "_inserer_articles": {
+        "status": 404,
+        "message": "Could not find the function public._inserer_articles(p) in the schema cache"
+      },
+      "masquer_element": {
+        "status": 404,
+        "message": "Could not find the function public.masquer_element(p) in the schema cache"
+      },
+      "rls_auto_enable": {
+        "status": 404,
+        "message": "Could not find the function public.rls_auto_enable(p) in the schema cache"
+      },
+      "_lire_centimes": {
+        "status": 404,
+        "message": "Could not find the function public._lire_centimes(p) in the schema cache"
+      },
+      "ajouter_element": {
+        "status": 404,
+        "message": "Could not find the function public.ajouter_element(p) in the schema cache"
+      },
+      "modifier_achat": {
+        "status": 401,
+        "message": "permission denied for function modifier_achat"
+      },
+      "_prix_article": {
+        "status": 404,
+        "message": "Could not find the function public._prix_article(p) in the schema cache"
+      },
+      "_trouver_sous_categorie": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_sous_categorie(p) in the schema cache"
+      },
+      "dev_executer_sql": {
+        "status": 404,
+        "message": "Could not find the function public.dev_executer_sql(p) in the schema cache"
+      },
+      "supprimer_sous_categorie": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_sous_categorie(p) in the schema cache"
+      },
+      "_trouver_marque": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_marque(p) in the schema cache"
+      },
+      "_nom_element": {
+        "status": 404,
+        "message": "Could not find the function public._nom_element(p) in the schema cache"
+      },
+      "annuler_sortie": {
+        "status": 404,
+        "message": "Could not find the function public.annuler_sortie(p) in the schema cache"
+      },
+      "est_membre": {
+        "status": 404,
+        "message": "Could not find the function public.est_membre(p) in the schema cache"
+      },
+      "enregistrer_achat": {
+        "status": 401,
+        "message": "permission denied for function enregistrer_achat"
+      },
+      "ajouter_articles": {
+        "status": 404,
+        "message": "Could not find the function public.ajouter_articles(p) in the schema cache"
+      },
+      "_reponse_element": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_element(p) in the schema cache"
+      },
+      "supprimer_reglement": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_reglement(p) in the schema cache"
+      },
+      "renommer_element": {
+        "status": 404,
+        "message": "Could not find the function public.renommer_element(p) in the schema cache"
+      },
+      "_liste_connue": {
+        "status": 404,
+        "message": "Could not find the function public._liste_connue(p) in the schema cache"
+      },
+      "_recaler_lot": {
+        "status": 404,
+        "message": "Could not find the function public._recaler_lot(p) in the schema cache"
+      },
+      "poser_photo": {
+        "status": 404,
+        "message": "Could not find the function public.poser_photo(p) in the schema cache"
+      },
+      "enregistrer_reglement": {
+        "status": 401,
+        "message": "permission denied for function enregistrer_reglement"
+      },
+      "supprimer_categorie": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_categorie(p) in the schema cache"
+      },
+      "_prix_lot": {
+        "status": 404,
+        "message": "Could not find the function public._prix_lot(p) in the schema cache"
+      }
+    }
+  },
+  "L5_intrus_ecriture": {
+    "/articles_etat": {
+      "ajout": 500,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/marques_categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 200,
+        "lignes_touchees": 0
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/ids_supprimes": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/envois": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/sous_categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/achats_resume": {
+      "ajout": 500,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/achats": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/articles": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/lieux": {
+      "ajout": 400,
+      "modif": {
+        "status": 500,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 500,
+        "lignes_touchees": null
+      }
+    },
+    "/reglements": {
+      "ajout": 403
+    },
+    "/profils": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/instance": {
+      "ajout": 400,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/categories": {
+      "ajout": 400,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/comptes_totaux": {
+      "ajout": 400,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/marques": {
+      "ajout": 400,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/sorties": {
+      "ajout": 403,
+      "modif": {
+        "status": 403,
+        "lignes_touchees": null
+      },
+      "suppr": {
+        "status": 403,
+        "lignes_touchees": null
+      }
+    },
+    "/emplacements": {
+      "ajout": 400
+    },
+    "rpc": {
+      "modifier_article": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "supprimer_achat": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_achat(p) in the schema cache"
+      },
+      "_reponse_reglement": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_reglement(p) in the schema cache"
+      },
+      "modifier_sortie": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "_lire_id": {
+        "status": 404,
+        "message": "Could not find the function public._lire_id(p) in the schema cache"
+      },
+      "enregistrer_sortie": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "_dette": {
+        "status": 404,
+        "message": "Could not find the function public._dette(p) in the schema cache"
+      },
+      "cle_nom": {
+        "status": 404,
+        "message": "Could not find the function public.cle_nom(p) in the schema cache"
+      },
+      "_reponse_sortie": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_sortie(p) in the schema cache"
+      },
+      "_valeurs_sortie": {
+        "status": 404,
+        "message": "Could not find the function public._valeurs_sortie(p) in the schema cache"
+      },
+      "supprimer_article": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_article(p) in the schema cache"
+      },
+      "_trouver_categorie": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_categorie(p) in the schema cache"
+      },
+      "_inserer_articles": {
+        "status": 404,
+        "message": "Could not find the function public._inserer_articles(p) in the schema cache"
+      },
+      "masquer_element": {
+        "status": 404,
+        "message": "Could not find the function public.masquer_element(p) in the schema cache"
+      },
+      "rls_auto_enable": {
+        "status": 404,
+        "message": "Could not find the function public.rls_auto_enable(p) in the schema cache"
+      },
+      "_lire_centimes": {
+        "status": 404,
+        "message": "Could not find the function public._lire_centimes(p) in the schema cache"
+      },
+      "ajouter_element": {
+        "status": 404,
+        "message": "Could not find the function public.ajouter_element(p) in the schema cache"
+      },
+      "modifier_achat": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "_prix_article": {
+        "status": 404,
+        "message": "Could not find the function public._prix_article(p) in the schema cache"
+      },
+      "_trouver_sous_categorie": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_sous_categorie(p) in the schema cache"
+      },
+      "dev_executer_sql": {
+        "status": 404,
+        "message": "Could not find the function public.dev_executer_sql(p) in the schema cache"
+      },
+      "supprimer_sous_categorie": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_sous_categorie(p) in the schema cache"
+      },
+      "_trouver_marque": {
+        "status": 404,
+        "message": "Could not find the function public._trouver_marque(p) in the schema cache"
+      },
+      "_nom_element": {
+        "status": 404,
+        "message": "Could not find the function public._nom_element(p) in the schema cache"
+      },
+      "annuler_sortie": {
+        "status": 404,
+        "message": "Could not find the function public.annuler_sortie(p) in the schema cache"
+      },
+      "est_membre": {
+        "status": 404,
+        "message": "Could not find the function public.est_membre(p) in the schema cache"
+      },
+      "enregistrer_achat": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "ajouter_articles": {
+        "status": 404,
+        "message": "Could not find the function public.ajouter_articles(p) in the schema cache"
+      },
+      "_reponse_element": {
+        "status": 404,
+        "message": "Could not find the function public._reponse_element(p) in the schema cache"
+      },
+      "supprimer_reglement": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_reglement(p) in the schema cache"
+      },
+      "renommer_element": {
+        "status": 404,
+        "message": "Could not find the function public.renommer_element(p) in the schema cache"
+      },
+      "_liste_connue": {
+        "status": 404,
+        "message": "Could not find the function public._liste_connue(p) in the schema cache"
+      },
+      "_recaler_lot": {
+        "status": 404,
+        "message": "Could not find the function public._recaler_lot(p) in the schema cache"
+      },
+      "poser_photo": {
+        "status": 404,
+        "message": "Could not find the function public.poser_photo(p) in the schema cache"
+      },
+      "enregistrer_reglement": {
+        "status": 403,
+        "message": "Accès refusé"
+      },
+      "supprimer_categorie": {
+        "status": 404,
+        "message": "Could not find the function public.supprimer_categorie(p) in the schema cache"
+      },
+      "_prix_lot": {
+        "status": 404,
+        "message": "Could not find the function public._prix_lot(p) in the schema cache"
+      }
+    }
+  },
+  "apres": {
+    "/articles_etat": {
+      "n": 13,
+      "empreinte": "0e368b136e"
+    },
+    "/marques_categories": {
+      "n": 94,
+      "empreinte": "d74c8180a9"
+    },
+    "/ids_supprimes": {
+      "n": 863,
+      "empreinte": "89f49ef00e"
+    },
+    "/envois": {
+      "n": 5,
+      "empreinte": "142282d67f"
+    },
+    "/sous_categories": {
+      "n": 51,
+      "empreinte": "3d274880a2"
+    },
+    "/achats_resume": {
+      "n": 5,
+      "empreinte": "9878a0f08f"
+    },
+    "/achats": {
+      "n": 5,
+      "empreinte": "4938d9adac"
+    },
+    "/articles": {
+      "n": 13,
+      "empreinte": "b8c77ccc3a"
+    },
+    "/lieux": {
+      "n": 2,
+      "empreinte": "42a27e00b8"
+    },
+    "/reglements": {
+      "n": 0,
+      "empreinte": "97d170e155"
+    },
+    "/profils": {
+      "n": 2,
+      "empreinte": "7c63c5de2d"
+    },
+    "/instance": {
+      "n": 1,
+      "empreinte": "7777854931"
+    },
+    "/categories": {
+      "n": 7,
+      "empreinte": "62d0364320"
+    },
+    "/comptes_totaux": {
+      "n": 2,
+      "empreinte": "3f27028641"
+    },
+    "/marques": {
+      "n": 72,
+      "empreinte": "d845cea573"
+    },
+    "/sorties": {
+      "n": 8,
+      "empreinte": "6af9d12933"
+    },
+    "/emplacements": {
+      "n": 0,
+      "empreinte": "97d170e155"
+    }
+  },
+  "identique": false,
+  "L3_ecran": [
+    "Les Reines de la Récup",
+    "Ce compte n'a pas accès à l'appli."
+  ],
+  "L3_boutons": [
+    "#btn-sortir:Se déconnecter"
+  ],
+  "L3_preuve": [
+    "tests/preuves-V1/campagne-1/CT-44-L3-intrus.txt",
+    "tests/preuves-V1/campagne-1/CT-44-L3-intrus.png"
+  ],
+  "L3_erreurs": []
+}

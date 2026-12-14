@@ -1,0 +1,65 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot9-avant-CT-51.json",
+  "L1": {
+    "status": 200,
+    "data": "{\"id\":2,\"nom\":\"Puzzles\",\"deja\":false,\"masque\":true}"
+  },
+  "L1_base": [
+    true
+  ],
+  "sous_masquees_eux_memes": 0,
+  "L2_categories": [
+    "Livres",
+    "Jeux éducatifs",
+    "Jeux de cartes et de société",
+    "Jeux de construction",
+    "Gros jouets",
+    "Éveil bébé"
+  ],
+  "L2_sous_de_puzzles": [],
+  "L2_temoin_livres": 11,
+  "L3_stock_puzzles": 2,
+  "L3_stock_boutons": [
+    "Puzzles › Cadre · Djeco / Acheté le 15/06/2026 · 1"
+  ],
+  "L3_bilan": 1,
+  "L3_stats": 5,
+  "L3_base_articles_puzzles": 4,
+  "preuve_L3": [
+    "tests/preuves-V1/campagne-1/CT-51-L3-stats.txt",
+    "tests/preuves-V1/campagne-1/CT-51-L3-stats.png"
+  ],
+  "L4_options": [
+    "Éveil bébé",
+    "Gros jouets",
+    "Jeux de cartes et de société",
+    "Jeux de construction",
+    "Jeux éducatifs",
+    "Livres",
+    "Puzzles (masquée)"
+  ],
+  "L4_ecran": [
+    "Cubes / empilables",
+    "Renommer",
+    "Supprimer",
+    "Hochets",
+    "Renommer",
+    "Supprimer"
+  ],
+  "L4_sous_visibles": 7,
+  "L5_ecran_bas": [
+    "Supprimer",
+    "Masqués",
+    "Puzzles",
+    "Réafficher",
+    "Supprimer"
+  ],
+  "L5_par_ecran": true,
+  "L5_base": [
+    false
+  ],
+  "L6_categories_ok": true,
+  "L6_sous": 7,
+  "sous_attendues": 7,
+  "erreurs": []
+}

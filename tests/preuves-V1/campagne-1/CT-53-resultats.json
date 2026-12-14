@@ -1,0 +1,54 @@
+{
+  "L1_200": {
+    "messages": [
+      "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    ],
+    "nouveau": true,
+    "delta_base": 1
+  },
+  "L2_201": {
+    "messages": [
+      "Le nom ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "nouveau": false,
+    "delta_base": 0
+  },
+  "L3_vide": {
+    "messages": [
+      "Indique un nom"
+    ],
+    "nouveau": false,
+    "delta_base": 0
+  },
+  "L4_espaces": {
+    "messages": [],
+    "nouveau": false,
+    "delta_base": 0
+  },
+  "maxlength_champ": -1,
+  "base_avant": 74,
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-53-apres.txt",
+    "tests/preuves-V1/campagne-1/CT-53-apres.png"
+  ],
+  "bord_piege": {
+    "messages": [
+      "<script>alert(1)</script> \"Guillemets\" & Émoji 😀"
+    ],
+    "nouveau": true
+  },
+  "bord_piege_dialogues": 0,
+  "bord_double_appui": {
+    "nouveau": true,
+    "occurrences_base": 1
+  },
+  "bord_casse": {
+    "messages": [
+      "Déjà dans la liste"
+    ],
+    "occurrences_base": 1
+  },
+  "piege_en_base": [
+    "<script>alert(1)</script> \"Guillemets\" & Émoji 😀"
+  ]
+}

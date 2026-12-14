@@ -1,0 +1,43 @@
+{
+  "haba": [
+    true
+  ],
+  "L1": [
+    "Déjà dans la liste"
+  ],
+  "L2": [
+    "Déjà dans la liste"
+  ],
+  "L3": [
+    "Déjà dans la liste"
+  ],
+  "L4": [
+    "Déjà dans la liste"
+  ],
+  "cat_apres": [
+    7,
+    7
+  ],
+  "L5": [
+    "Déjà dans la liste"
+  ],
+  "L6": [
+    "Déjà dans la liste"
+  ],
+  "marques_delta_L5_L6": 0,
+  "L7": [],
+  "L7_base": [
+    false
+  ],
+  "L8": [],
+  "L8_base": 2,
+  "L8_doublon_meme_cat": [
+    "Déjà dans la liste"
+  ],
+  "L9": {
+    "categories": 7,
+    "article": [
+      "Puzzles"
+    ]
+  }
+}

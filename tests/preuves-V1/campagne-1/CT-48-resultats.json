@@ -1,0 +1,155 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot9-avant-CT-48.json",
+  "avant_puzzles": 4,
+  "L1": {
+    "m": {
+      "messages": [
+        "Vêtements"
+      ],
+      "nouveau": true
+    }
+  },
+  "L2": {
+    "messages": [
+      "Bavoirs"
+    ],
+    "nouveau": true
+  },
+  "L3": {
+    "messages": [
+      "Marque Test"
+    ],
+    "nouveau": true
+  },
+  "L1_choix": true,
+  "L2_choix": true,
+  "L3_choix": true,
+  "L4_msg": [],
+  "L4_base": [
+    "2026-06-15#3",
+    "2026-01-12#1",
+    "2025-11-10#3",
+    "2026-03-20#3"
+  ],
+  "L4_stock": {
+    "nouveau": 2,
+    "ancien": 0
+  },
+  "L4_stock_boutons": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "#btn-reprendre:Reprendre",
+    "Livres › BD · Dupuis / Lucky Luke n° 3 / Acheté le",
+    "Éveil bébé › Hochets · Haba / Acheté le 20/03/2026",
+    "Livres › Albums / histoires · Nathan / Le petit ou",
+    "Livres › BD · Dupuis / Acheté le 15/06/2026 · 182 ",
+    "Puzzles et casse-têtes › Cadre · Djeco / Acheté le"
+  ],
+  "L4_achats": {
+    "10/11/2025": {
+      "nouveau": 1,
+      "ancien": 0
+    },
+    "12/01/2026": {
+      "nouveau": 1,
+      "ancien": 0
+    },
+    "20/03/2026": {
+      "nouveau": 1,
+      "ancien": 0
+    },
+    "15/06/2026": {
+      "nouveau": 1,
+      "ancien": 0
+    }
+  },
+  "L4_bilan": {
+    "nouveau": 1,
+    "ancien": 0,
+    "lignes": [
+      "Puzzles et casse-têtes"
+    ]
+  },
+  "L4_stats": {
+    "nouveau": 5,
+    "ancien": 0
+  },
+  "preuve_L4": [
+    "tests/preuves-V1/campagne-1/CT-48-L4-bilan.txt",
+    "tests/preuves-V1/campagne-1/CT-48-L4-bilan.png"
+  ],
+  "L5_base": [
+    true
+  ],
+  "L6_haba_propose": false,
+  "L7_P4d_base": [
+    "4:Haba"
+  ],
+  "L7_achat_haba": 1,
+  "L7_stock_haba": 2,
+  "L9_ecran_marques_bas": [
+    "Vulli (Sophie la girafe)",
+    "Renommer",
+    "Masquer",
+    "Masqués",
+    "Haba",
+    "Réafficher"
+  ],
+  "L8_base": [
+    false
+  ],
+  "L8_haba_propose": true,
+  "L10_msg_BD": [],
+  "L10_msg_Dupuis": [],
+  "L10_base": [
+    "2025-11-10#2 Bandes dessinées/Éditions Dupuis stock=false",
+    "2026-06-15#2 Bandes dessinées/Éditions Dupuis stock=true",
+    "2026-03-20#2 Bandes dessinées/Éditions Dupuis stock=true"
+  ],
+  "L10_stock": {
+    "bd": 2,
+    "dupuis": 3,
+    "ancien": 3
+  },
+  "L10_achats": {
+    "10/11/2025": {
+      "bd": 1,
+      "dupuis": 1,
+      "ancien": 1
+    },
+    "20/03/2026": {
+      "bd": 1,
+      "dupuis": 1,
+      "ancien": 1
+    },
+    "15/06/2026": {
+      "bd": 1,
+      "dupuis": 1,
+      "ancien": 1
+    }
+  },
+  "L10_fiche_P1b": [
+    "Saisie en cours",
+    "Reprendre",
+    "Retour",
+    "Article",
+    "Livres › Bandes dessinées · Éditions Dupuis",
+    "Acheté le 10/11/2025 · coût 10,00 €",
+    "Ajouter une photo",
+    "Vendu le 10/03/2026 : 25,00 € − 0,00 € de frais, encaissé par Léa · bénéfice 15,00 €",
+    "Saisi par Lys le 12/12/2026 à 10 h 24",
+    "Vente : saisi par Lys le 12/12/2026 à 10 h 24",
+    "Modifier l'article",
+    "Supprimer l'article",
+    "Modifier la vente",
+    "Annuler la vente"
+  ],
+  "preuve_L10": [
+    "tests/preuves-V1/campagne-1/CT-48-L10-fiche.txt",
+    "tests/preuves-V1/campagne-1/CT-48-L10-fiche.png"
+  ],
+  "cles_stockage": [
+    "sb-lpfahmedmotrgrfxqlnh-auth-token"
+  ],
+  "erreurs": []
+}

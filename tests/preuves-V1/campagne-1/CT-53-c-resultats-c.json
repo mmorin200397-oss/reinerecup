@@ -1,0 +1,16 @@
+{
+  "L3": [
+    "Indique un nom"
+  ],
+  "L4": [
+    "Indique un nom"
+  ],
+  "L2": [
+    "Le nom ne peut pas dépasser 200 caractères (il en a 201)"
+  ],
+  "base_delta": 72,
+  "categorie_200": [],
+  "sous_201": [
+    "Le nom ne peut pas dépasser 200 caractères (il en a 201)"
+  ]
+}

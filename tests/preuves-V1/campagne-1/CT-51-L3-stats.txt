@@ -1,0 +1,123 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Saisie en cours
+Reprendre
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+2025
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Catégorie
+Toutes
+Éveil bébé
+Jeux de construction
+Livres
+Puzzles
+Catégories rentables
+Puzzles
+3 vendus · bénéfice 17,49 € · marge 5,83 €
+Livres
+4 vendus · bénéfice 15,00 € · marge 3,75 €
+Sous-catégories rentables
+BD
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+100 à 500 pièces
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Cadre
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Sans sous-catégorie
+1 vendu · bénéfice 1,00 € · marge 1,00 €
+Albums / histoires
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Marques rentables
+Dupuis
+1 vendu · bénéfice 15,00 € · marge 15,00 €
+Ravensburger
+2 vendus · bénéfice 13,50 € · marge 6,75 €
+Djeco
+1 vendu · bénéfice 3,99 € · marge 3,99 €
+Sans marque
+1 vendu · bénéfice 1,00 € · marge 1,00 €
+Disney
+2 vendus · bénéfice -1,00 € · marge -0,50 €
+Délai de vente
+Puzzles
+3 ventes · 77 jours en moyenne
+Livres
+4 ventes · 80 jours en moyenne
+Stock qui dort
+Stock qui dort depuis plus de (jours)
+
+5 articles · valeur 29,98 €
+
+Livres · BD · Dupuis · Lucky Luke n° 3
+269 jours
+Éveil bébé · Hochets · Haba
+269 jours
+Puzzles · Cadre · Djeco
+182 jours
+Livres · Albums / histoires · Nathan · Le petit ours brun
+182 jours
+Livres · BD · Dupuis
+182 jours
+Meilleurs lieux d'achat
+Vide-greniers Lyon
+5 achetés · 5 vendus · bénéfice 26,49 €
+Brocante Annecy
+7 achetés · 2 vendus · bénéfice 6,00 €
+Lieu non noté
+1 acheté · 0 vendu · bénéfice 0,00 €
+Prix de vente moyen
+Puzzles
+3 ventes · 17,33 € en moyenne
+Livres
+4 ventes · 14,25 € en moyenne
+Saisonnalité (toutes années)
+Janvier
+1 vente · bénéfice 0,00 €
+Février
+0 vente · bénéfice 0,00 €
+Mars
+3 ventes · bénéfice 25,49 €
+Avril
+2 ventes · bénéfice 6,00 €
+Mai
+1 vente · bénéfice 1,00 €
+Juin
+0 vente · bénéfice 0,00 €
+Juillet
+0 vente · bénéfice 0,00 €
+Août
+0 vente · bénéfice 0,00 €
+Septembre
+0 vente · bénéfice 0,00 €
+Octobre
+0 vente · bénéfice 0,00 €
+Novembre
+0 vente · bénéfice 0,00 €
+Décembre
+0 vente · bénéfice 0,00 €

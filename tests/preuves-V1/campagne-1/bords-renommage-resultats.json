@@ -1,0 +1,36 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot9-avant-bords-renommage.json",
+  "concurrent_base": [
+    "49:Asmodee Lys"
+  ],
+  "concurrent_ecran_lys": [],
+  "concurrent_ecran_lea": [],
+  "lys_liste_avant_rafraichir": [
+    "Asmodee Lys"
+  ],
+  "apres_rafraichir_lea": [
+    "Asmodee Lys"
+  ],
+  "reload_base": [
+    "Auzou"
+  ],
+  "reload_ecran": [
+    "Auzou"
+  ],
+  "reload_formulaire_ouvert": false,
+  "renommer_201": [
+    "Le nom ne peut pas dépasser 200 caractères (il en a 201)"
+  ],
+  "renommer_vide": [
+    "Indique un nom"
+  ],
+  "renommer_piege": [],
+  "piege_ecran": [
+    "<img src=x onerror=alert(1)> \"q\""
+  ],
+  "dialogues": [],
+  "erreurs": {
+    "A": [],
+    "B": []
+  }
+}

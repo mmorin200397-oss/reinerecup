@@ -1,0 +1,44 @@
+{
+  "L1_options_categorie": [
+    "Puzzles"
+  ],
+  "L3_marques_rav": [
+    "Ravensburger"
+  ],
+  "apres_enreg": [
+    "Nouvel achat",
+    "14/12/2026",
+    "4,00 €",
+    "Lieu non indiqué",
+    "2 articles"
+  ],
+  "articles": [
+    [
+      "Puzzles",
+      "Ravensburger"
+    ],
+    [
+      "Livres",
+      "Zébulon Test"
+    ]
+  ],
+  "L7_occurrences": 1,
+  "nb_marques": 73,
+  "base_marque": [
+    {
+      "nom": "Zébulon Test",
+      "masque": false
+    }
+  ],
+  "lien_categories": [
+    1
+  ],
+  "L8_zeb": [
+    "Zébulon Test"
+  ],
+  "L8_rang": 19,
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-46-L8-saisie.txt",
+    "tests/preuves-V1/campagne-1/CT-46-L8-saisie.png"
+  ]
+}

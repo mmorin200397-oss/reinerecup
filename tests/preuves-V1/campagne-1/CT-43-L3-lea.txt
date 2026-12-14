@@ -1,0 +1,20 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Léa
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Achat du 14/12/2026
+
+Test partage 3 · 7,00 € · payé par Lys
+
+Saisi par Lys le 14/12/2026 à 19 h 33
+
+Modifier l'achat
+Supprimer l'achat
+Articles : à trier
+Ajouter des articles

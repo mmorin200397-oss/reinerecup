@@ -1,0 +1,107 @@
+{
+  "accueil": [
+    "Les Reines de la Récup",
+    "Mail",
+    "Mot de passe",
+    "Se connecter",
+    "Comment installer l'appli ?"
+  ],
+  "b0": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "Se connecter"
+  ],
+  "listes": [
+    "Catégories",
+    "Sous-catégories",
+    "Marques",
+    "Nouveau nom",
+    "Ajouter",
+    "Éveil bébé",
+    "Renommer",
+    "Supprimer",
+    "Gros jouets",
+    "Renommer",
+    "Supprimer",
+    "Jeux de cartes et de société",
+    "Renommer",
+    "Supprimer",
+    "Jeux de construction",
+    "Renommer",
+    "Supprimer",
+    "Jeux éducatifs",
+    "Renommer",
+    "Supprimer",
+    "Livres",
+    "Renommer",
+    "Supprimer",
+    "Puzzles",
+    "Renommer",
+    "Supprimer"
+  ],
+  "listes_b": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "Catégories",
+    "Sous-catégories",
+    "Marques",
+    "Ajouter",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer"
+  ],
+  "listes_html": [
+    "INPUT  nom  text -1"
+  ],
+  "achats_b": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "#btn-nouvel:Nouvel achat",
+    "15/06/2026 / 9,98 € / Brocante Annecy / 3 articles",
+    "20/03/2026 / 40,00 € / Brocante Annecy / 4 article",
+    "05/03/2026 / 15,00 € / Lieu non indiqué / 1 articl",
+    "12/01/2026 / 20,01 € / vide-greniers lyon / 2 arti",
+    "10/11/2025 / 30,00 € / Vide-greniers Lyon / 3 arti"
+  ],
+  "form": [
+    "Annuler",
+    "Nouvel achat",
+    "Date",
+    "Lieu",
+    "Prix payé",
+    "Payé par",
+    "Détail",
+    "Consommables (scotch, cartons, stylos…)",
+    "Ajouter une ligne",
+    "Enregistrer"
+  ],
+  "form_b": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "#btn-annuler:Annuler",
+    "#btn-ligne:Ajouter une ligne",
+    "Enregistrer"
+  ],
+  "form_champs": [
+    "INPUT  name=date_achat list= date -1",
+    "INPUT  name=lieu list=dl-lieux text -1",
+    "DATALIST dl-lieux name= list=  ",
+    "INPUT  name=prix list= text -1",
+    "SELECT  name=paye_par list= select-one ",
+    "TEXTAREA  name=detail list= textarea -1",
+    "INPUT  name=consommable list= checkbox -1",
+    "DATALIST dl-cat name= list=  "
+  ],
+  "erreurs": []
+}
