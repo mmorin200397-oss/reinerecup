@@ -83,7 +83,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-2.7 | Un achat sans aucun article est permis (lot pas en… | moyenne | CT-20 | 2 : parcours, securite | complète |
 | US-2.8 | Chaque achat et chaque article garde qui l'a saisi… | moyenne | CT-12, CT-21 | 2 : calculs, securite | partielle |
 | US-2.9 | Prix par article (V1.1, demande du 12/12/2026) : c… | haute | CT-108, CT-109 | 6 : calculs, parcours, prix-articles | complète |
-| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108 | 4 : calculs, parcours, prix-articles | complète |
+| US-2.10 | Quand toutes les lignes d'un nouvel achat ont un p… | haute | CT-108, CT-109 | 4 : calculs, parcours, prix-articles | complète |
 | US-2.11 | Dans un lot où certains articles n'ont pas de prix… | moyenne | CT-109 | 2 : parcours, prix-articles | complète |
 | US-2.12 | Emplacement (V1.2, demande du 12/12/2026) : chaque… | moyenne | CT-115 | 7 : calculs, emplacement, parcours | complète |
 | US-3.1 | On choisit l'article dans le stock en filtrant par… | moyenne | CT-23 | 1 : parcours | complète |
@@ -108,14 +108,14 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | US-7.5 | Deux noms qui ne diffèrent que par les majuscules… | moyenne | CT-49, CT-50 | 5 : calculs, listes, securite | complète |
 | US-7.6 | Supprimer une catégorie (V1.2, demande du 12/12/20… | haute | CT-116 | 9 : parcours, supprimer-categorie | complète |
 | US-7.7 | Supprimer une sous-catégorie (V1.2, demande du 13/… | haute | CT-120 | 7 : parcours, supprimer-sous-categorie | complète |
-| US-8.1 | Solde d'une personne = ce qu'elle a payé (achats,… | haute | CT-54, CT-55 | 4 : calculs, comptes, parcours | complète |
+| US-8.1 | Solde d'une personne = ce qu'elle a payé (achats,… | haute | CT-54, CT-55, CT-114 | 4 : calculs, comptes, parcours | complète |
 | US-8.2 | L'écran « Comptes entre nous » affiche une seule p… | haute | CT-54, CT-57 | 3 : calculs, parcours | complète |
 | US-8.3 | Le bouton « On a fait les comptes » enregistre un… | haute | CT-56, CT-59 | 3 : calculs, comptes, parcours | complète |
 | US-9.1 | Si l'enregistrement échoue (pas de réseau, serveur… | haute | CT-60, CT-92 | 1 : parcours | partielle |
 | US-9.2 | Si l'appli est fermée avant que l'enregistrement r… | haute | CT-62 | 5 : calculs, parcours | complète |
 | US-9.3 | Une saisie n'est jamais enregistrée deux fois, mêm… | haute | CT-60, CT-61 | 3 : parcours | complète |
 | US-9.4 | Si la base en ligne est en pause (inactivité), l'a… | moyenne | CT-63 | 2 : calculs, parcours | partielle |
-| US-10.1 | Pour chaque mois : dépensé (somme des achats du mo… | haute | CT-64, CT-67 | 3 : calculs, parcours | complète |
+| US-10.1 | Pour chaque mois : dépensé (somme des achats du mo… | haute | CT-64, CT-67, CT-114 | 3 : calculs, parcours | complète |
 | US-10.2 | Un sélecteur d'année ; les mois sans mouvement aff… | moyenne | CT-64, CT-65, CT-66, CT-68 | 2 : calculs, parcours | complète |
 | US-10.3 | Le total de l'année est affiché sous les mois. | haute | CT-64, CT-67, CT-68 | 2 : calculs, parcours | complète |
 | US-11.1 | « Ce qu'on vend le plus » : barres par catégorie,… | moyenne | CT-69 | 2 : calculs, parcours | complète |
@@ -160,7 +160,7 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | EG-5 | Ergonomie au pouce : zones touchables d'au moins 4… | moyenne | CT-99, CT-100 | 7 : parcours | partielle |
 | EG-6 | Accessibilité : pas d'exigence au-delà d'EG-5 et d… | basse | CT-101 | 5 : parcours | complète |
 | EG-7 | Échanges : export CSV (US-13). Pas d'import en V1. | basse | CT-82, CT-84, CT-102 | manuel : ouverture réelle dans Excel | complète |
-| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103 | 13 : comptes, listes, photos, securite, supprimer-categorie, supprimer-sous-categorie | partielle |
+| EG-8 | Sécurité : règles d'accès par ligne sur toutes les… | haute | CT-44, CT-103, CT-118 | 13 : comptes, listes, photos, securite, supprimer-categorie, supprimer-sous-categorie | partielle |
 | EG-9 | Coût : 0 € par mois (offres gratuites de Supabase… | basse | CT-104 | 1 : photos | partielle |
 | EG-10 | Bandeau du haut (V1.1) : une seule ligne, discrète… | basse | CT-111 | 1 : parcours | complète |
 | CD-1 | Appli web installable (PWA) : un seul code pour An… | moyenne | CT-1, CT-2 | manuel : installation sur téléphones réels | complète |
@@ -222,8 +222,8 @@ Colonnes Début du critère, Cas et Auto : écrites par `node tests/outils/cahie
 | CD-57 | Saisonnalité : toujours toutes années confondues (… | moyenne | CT-79 | 2 : calculs, parcours | complète |
 | CD-58 | Pas assez de ventes : chaque statistique compte le… | moyenne | CT-80 | 2 : calculs, parcours | complète |
 | CD-59 | Où est « Exporter » : troisième bouton en haut de… | basse | CT-72, CT-81, CT-86 | 2 : calculs, parcours | partielle |
-| CD-60 | Format des CSV : UTF-8 avec la marque d'ordre (BOM… | haute | CT-82, CT-83, CT-84, CT-91 | 4 : calculs, parcours | complète |
-| CD-61 | Contenu des fichiers : achats (date, lieu, prix pa… | moyenne | CT-81 | 6 : calculs, parcours | complète |
+| CD-60 | Format des CSV : UTF-8 avec la marque d'ordre (BOM… | haute | CT-82, CT-83, CT-84, CT-91, CT-115 | 4 : calculs, parcours | complète |
+| CD-61 | Contenu des fichiers : achats (date, lieu, prix pa… | moyenne | CT-81, CT-114 | 6 : calculs, parcours | complète |
 | CD-62 | Sauvegarde : node outils/sauvegarde.js sauvegarde… | haute | CT-87 |  | partielle |
 | CD-63 | Restauration : node outils/restauration.js <sauveg… | haute | CT-88, CT-89 |  | complète |
 | CD-64 | Page « Comment installer » : page à part (installe… | basse | CT-4 | 1 : parcours | complète |
@@ -288,6 +288,17 @@ Chaque question renvoie à l'hypothèse `H-n` du même numéro, citée dans un c
 - **Q-38** (H-38) US-4.4 / CD-6 contre CD-28 : la perte d'un article sorti sans vente compte-t-elle une seule fois ? Hypothèse : oui, le cahier suit CD-28 ; le texte de US-4.4 et CD-6 est à aligner.
 - **Q-39** (H-39) US-5.2 : la confirmation de suppression d'un achat sans lieu cite-t-elle sa date ? Hypothèse : oui.
 - **Q-40** (H-40) CD-36 / US-7.3 : une marque tapée à la saisie est-elle liée à la catégorie de l'article ? Hypothèse : oui.
+- **Q-41** (H-41) US-2.10 : corriger le prix d'un lot dont tous les articles ont un prix : refusé, champ verrouillé ou ignoré ? Hypothèse : le lot garde la somme de ses articles, quel que soit le moyen.
+- **Q-42** (H-42) US-2.9 : un prix de ligne « 0 » vaut-il 0 € (CD-16) ou « sans prix » ? Règles du prix d'article et longueur de l'emplacement (CD-13) non dites. Hypothèse : mêmes règles que le prix du lot ; emplacement limité comme le lieu.
+- **Q-43** (H-43) CD-71 : la base accepte-t-elle encore de masquer une catégorie (ancien téléphone) ? US-2.12 renvoie au choix 70 pour l'ancien téléphone, qui n'en parle pas. Hypothèse : article sans emplacement accepté sans erreur.
+- **Q-44** (H-44) US-14.2 : un achat de consommables (ou « à trier ») apparaît-il dans « Meilleurs lieux d'achat » (CD-55) ? Hypothèse : non, il n'entre pas dans les statistiques.
+- **Q-45** (H-45) US-14.1 : cocher « Consommables » après avoir rempli des lignes efface-t-il les lignes ? Le nombre d'articles d'un consommable dans l'export vaut-il 0 ? Hypothèse : oui aux deux.
+- **Q-46** (H-46) CD-73 : après restauration, fichiers présents, l'article retrouve-t-il sa photo ? « Changer la photo » supprime-t-il l'ancien fichier ? Hypothèse : oui à la première ; la seconde est relevée, pas exigée.
+- **Q-47** (H-47) US-16.2 : une saisie tapée puis effacée, ou une correction remise à sa valeur d'origine, ferme-t-elle sans question ? Hypothèse : non tranché, relevé en observation.
+- **Q-48** (H-48) US-16.3 et CD-31 : à la réouverture avec une saisie en cours, l'écran se rouvre-t-il seul, ou seul le bandeau « Reprendre » s'affiche ? Hypothèse : les deux sont admis si la saisie revient intacte.
+- **Q-49** (H-49) US-17.3 : « blanc à 70 % au moins » = opacité du fond ≥ 0,70 ? Un `?verre` doit-il ne pas être mémorisé ? Hypothèse : oui aux deux.
+- **Q-50** (H-50) CD-61 et US-2.12 : la liste des colonnes d'« Articles » ne cite pas l'emplacement, que US-2.12 fait sortir dans cet export. Hypothèse : une colonne « Emplacement », à n'importe quelle place avant l'identifiant.
+- **Q-51** (H-51) US-15.1 et US-15.6 : textes de la confirmation de retrait non donnés ; « réessaie » : bouton ou nouveau choix de la photo ? Hypothèse : toute confirmation explicite ; rechoisir la photo suffit.
 
 ## 8. Historique
 
