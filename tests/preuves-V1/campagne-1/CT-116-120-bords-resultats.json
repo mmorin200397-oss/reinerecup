@@ -1,0 +1,206 @@
+{
+  "dialogues": [],
+  "restaure_b0": "Restauration appliquée au dev.",
+  "achat_util": 200,
+  "B1_cat": {
+    "en_base": false,
+    "ecran": [
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer",
+      "Supprimer"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-bord-double-appui.txt",
+      "tests/preuves-V1/campagne-1/CT-116-bord-double-appui.png"
+    ]
+  },
+  "B1_sous": {
+    "en_base": false,
+    "ecran": [
+      "Supprimer"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-bord-double-appui.txt",
+      "tests/preuves-V1/campagne-1/CT-120-bord-double-appui.png"
+    ]
+  },
+  "B2a": {
+    "supprimee": true,
+    "apres_lea": {
+      "ecran_lea": [
+        "Nouvel achat",
+        "14/12/2026",
+        "3,00 €",
+        "Lieu non indiqué",
+        "1 article"
+      ],
+      "categorie_recreee": true,
+      "articles": 1
+    }
+  },
+  "B2b": {
+    "ecran_lys": [
+      "Course2"
+    ],
+    "ecran_lea": [
+      "Nouvel achat",
+      "14/12/2026",
+      "3,00 €",
+      "Lieu non indiqué",
+      "1 article"
+    ],
+    "categorie": 15,
+    "ancien_id": 10,
+    "articles": 1
+  },
+  "B2_achats_leaa": 2,
+  "B2_erreurs_lea": [],
+  "B3": {
+    "script": {
+      "cree": true,
+      "message": [],
+      "affiche_litteral": true,
+      "balises_script_dom": 0,
+      "question": [
+        "Supprimer la catégorie <script>alert(1)</script> ? Ses sous-catégories seront su"
+      ],
+      "supprimee": true
+    },
+    "accents": {
+      "cree": true,
+      "message": [],
+      "affiche_litteral": true,
+      "balises_script_dom": 0,
+      "question": [
+        "Supprimer la catégorie Café \"ç\" 'x' 😀 & é ? Ses sous-catégories seront supprimé"
+      ],
+      "supprimee": true
+    },
+    "long200": {
+      "cree": true,
+      "message": [],
+      "affiche_litteral": true,
+      "balises_script_dom": 0,
+      "question": [
+        "Supprimer la catégorie ééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      ],
+      "supprimee": true
+    },
+    "long201": {
+      "cree": false,
+      "message": [
+        "Le nom ne peut pas dépasser 200 caractères (il en a 201)"
+      ],
+      "affiche_litteral": false,
+      "balises_script_dom": 0
+    }
+  },
+  "B3_preuve": [
+    "tests/preuves-V1/campagne-1/CT-116-bord-noms-pieges.txt",
+    "tests/preuves-V1/campagne-1/CT-116-bord-noms-pieges.png"
+  ],
+  "B4": {
+    "categorie_utilisee_lys": [
+      400,
+      {
+        "code": "22023",
+        "details": null,
+        "hint": null,
+        "message": "1 article utilise cette catégorie : change d'abord sa catégorie"
+      }
+    ],
+    "sous_utilisee_lys": [
+      400,
+      {
+        "code": "22023",
+        "details": null,
+        "hint": null,
+        "message": "1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie"
+      }
+    ],
+    "categorie_anonyme": [
+      401,
+      {
+        "code": "42501",
+        "details": null,
+        "hint": null,
+        "message": "permission denied for function supprimer_categorie"
+      }
+    ],
+    "sous_anonyme": [
+      401,
+      {
+        "code": "42501",
+        "details": null,
+        "hint": null,
+        "message": "permission denied for function supprimer_sous_categorie"
+      }
+    ],
+    "categorie_intrus": [
+      403,
+      {
+        "code": "42501",
+        "details": null,
+        "hint": null,
+        "message": "Accès refusé"
+      }
+    ],
+    "sous_intrus": [
+      403,
+      {
+        "code": "42501",
+        "details": null,
+        "hint": null,
+        "message": "Accès refusé"
+      }
+    ],
+    "categorie_inexistante": [
+      200,
+      {
+        "supprime": false
+      }
+    ],
+    "sous_inexistante": [
+      200,
+      {
+        "supprime": false
+      }
+    ],
+    "categorie_id_texte": [
+      400,
+      {
+        "code": "22P02",
+        "details": null,
+        "hint": null,
+        "message": "invalid input syntax for type bigint: \"abc\""
+      }
+    ],
+    "sous_sans_param": [
+      404,
+      {
+        "code": "PGRST202",
+        "details": "Searched for the function public.supprimer_sous_categorie without parameters or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.",
+        "hint": null,
+        "message": "Could not find the function public.supprimer_sous_categorie without parameters in the schema cache"
+      }
+    ],
+    "apres_refus": {
+      "cats": 0,
+      "sous": 0,
+      "forge_ok": true,
+      "util_ok": true,
+      "utilS_ok": true,
+      "articles_util": 1
+    }
+  },
+  "erreurs": [],
+  "navigateur": "chromium 160.0.8195.19"
+}

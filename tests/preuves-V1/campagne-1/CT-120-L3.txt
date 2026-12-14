@@ -1,0 +1,52 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Saisie en cours
+Reprendre
+
+Supprimer la sous-catégorie Jetable ?
+
+Supprimer
+Non
+Listes
+Catégories
+Sous-catégories
+Marques
+Catégorie
+Éveil bébé
+Gros jouets
+Jeux de cartes et de société
+Jeux de construction
+Jeux éducatifs
+Livres
+Mère
+Puzzles
+Nouveau nom
+Ajouter
+Donnée
+Renommer
+Supprimer
+Jetable
+Renommer
+Supprimer
+Plusieurs
+Renommer
+Supprimer
+Restaurée
+Renommer
+Supprimer
+Revenue
+Renommer
+Supprimer
+Stockée
+Renommer
+Supprimer
+Vendue
+Renommer
+Supprimer

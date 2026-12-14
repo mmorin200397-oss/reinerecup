@@ -1,0 +1,62 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Saisie en cours
+Reprendre
+
+Supprimer la catégorie Jetable ? Ses sous-catégories seront supprimées aussi.
+
+Supprimer
+Non
+Listes
+Catégories
+Sous-catégories
+Marques
+Nouveau nom
+Ajouter
+Donnée
+Renommer
+Supprimer
+Éveil bébé
+Renommer
+Supprimer
+Gros jouets
+Renommer
+Supprimer
+Jetable
+Renommer
+Supprimer
+Jeux de cartes et de société
+Renommer
+Supprimer
+Jeux de construction
+Renommer
+Supprimer
+Jeux éducatifs
+Renommer
+Supprimer
+Livres
+Renommer
+Supprimer
+Plusieurs
+Renommer
+Supprimer
+Puzzles
+Renommer
+Supprimer
+Stockée
+Renommer
+Supprimer
+Vendue
+Renommer
+Supprimer
+Masqués
+Cachée
+Réafficher
+Supprimer

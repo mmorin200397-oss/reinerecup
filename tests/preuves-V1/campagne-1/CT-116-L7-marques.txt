@@ -1,0 +1,236 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Saisie en cours
+Reprendre
+Listes
+Catégories
+Sous-catégories
+Marques
+Nouveau nom
+Ajouter
+Asmodee
+Renommer
+Masquer
+Auzou
+Renommer
+Masquer
+Bayard Jeunesse
+Renommer
+Masquer
+Berchet
+Renommer
+Masquer
+Bioviva
+Renommer
+Masquer
+Blue Orange
+Renommer
+Masquer
+Brio
+Renommer
+Masquer
+Casterman
+Renommer
+Masquer
+Chicco
+Renommer
+Masquer
+Clementoni
+Renommer
+Masquer
+Clics
+Renommer
+Masquer
+Dargaud
+Renommer
+Masquer
+Disney
+Renommer
+Masquer
+Djeco
+Renommer
+Masquer
+Doudou et Compagnie
+Renommer
+Masquer
+Dujardin
+Renommer
+Masquer
+Dupuis
+Renommer
+Masquer
+Écoiffier
+Renommer
+Masquer
+Educa
+Renommer
+Masquer
+Fisher-Price
+Renommer
+Masquer
+Flammarion Jeunesse / Père Castor
+Renommer
+Masquer
+Fleurus
+Renommer
+Masquer
+France Cartes
+Renommer
+Masquer
+Gallimard Jeunesse
+Renommer
+Masquer
+Geomag
+Renommer
+Masquer
+Gigamic
+Renommer
+Masquer
+Glénat
+Renommer
+Masquer
+Gründ
+Renommer
+Masquer
+Haba
+Renommer
+Masquer
+Hachette Jeunesse
+Renommer
+Masquer
+Hape
+Renommer
+Masquer
+Hasbro
+Renommer
+Masquer
+Infantino
+Renommer
+Masquer
+Janod
+Renommer
+Masquer
+Jellycat
+Renommer
+Masquer
+K'Nex
+Renommer
+Masquer
+Kaloo
+Renommer
+Masquer
+Kapla
+Renommer
+Masquer
+Kinderkraft
+Renommer
+Masquer
+L'École des loisirs
+Renommer
+Masquer
+Larousse
+Renommer
+Masquer
+Lego
+Renommer
+Masquer
+Lego Duplo
+Renommer
+Masquer
+Lilliputiens
+Renommer
+Masquer
+Lisciani
+Renommer
+Masquer
+Little Tikes
+Renommer
+Masquer
+Magformers
+Renommer
+Masquer
+MarqueJ
+Renommer
+Masquer
+Mattel
+Renommer
+Masquer
+Meccano
+Renommer
+Masquer
+Mega Bloks
+Renommer
+Masquer
+Melissa & Doug
+Renommer
+Masquer
+Milan
+Renommer
+Masquer
+Moulin Roty
+Renommer
+Masquer
+Nathan
+Renommer
+Masquer
+Orchard Toys
+Renommer
+Masquer
+Oxybul
+Renommer
+Masquer
+Piccolia
+Renommer
+Masquer
+Playmobil
+Renommer
+Masquer
+Plus-Plus
+Renommer
+Masquer
+Pocket Jeunesse
+Renommer
+Masquer
+Rageot
+Renommer
+Masquer
+Ravensburger
+Renommer
+Masquer
+Schmidt
+Renommer
+Masquer
+SmartGames
+Renommer
+Masquer
+Smoby
+Renommer
+Masquer
+Tiny Love
+Renommer
+Masquer
+Trefl
+Renommer
+Masquer
+Usborne
+Renommer
+Masquer
+Vilac
+Renommer
+Masquer
+VTech
+Renommer
+Masquer
+VTech Baby
+Renommer
+Masquer
+Vulli (Sophie la girafe)
+Renommer
+Masquer

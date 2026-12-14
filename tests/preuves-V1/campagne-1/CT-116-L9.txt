@@ -1,0 +1,30 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Annuler
+Nouvel achat
+Date
+Lieu
+Prix payé
+Payé par
+Léa
+Lys
+Détail
+Consommables (scotch, cartons, stylos…)
+Article
+Catégorie
+Sous-catégorie
+Marque
+Quantité
+Prix de l'article
+Détail de l'article
+Emplacement
+Retirer cette ligne
+Ajouter une ligne
+Enregistrer

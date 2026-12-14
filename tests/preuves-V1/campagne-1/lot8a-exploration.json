@@ -1,0 +1,131 @@
+{
+  "restaure": "SQL écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\S-B0.sql\nSauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190758.json\nRestauration appliquée au dev.\n",
+  "cles": [
+    "jeton",
+    "id"
+  ],
+  "prep": {
+    "a1": [
+      200,
+      1
+    ],
+    "sup_a1": 200,
+    "a2": [
+      200,
+      5
+    ],
+    "vendu": 200,
+    "donne": 200,
+    "ajout_cachee": 200,
+    "masquer": [
+      200,
+      {
+        "id": 14,
+        "nom": "Cachée",
+        "deja": false,
+        "masque": true
+      }
+    ],
+    "cats": [
+      [
+        "Cachée",
+        true
+      ],
+      [
+        "Donnée",
+        false
+      ],
+      [
+        "Jetable",
+        false
+      ],
+      [
+        "Plusieurs",
+        false
+      ],
+      [
+        "Stockée",
+        false
+      ],
+      [
+        "Vendue",
+        false
+      ]
+    ]
+  },
+  "listes": "Reines Récup\nLys\nStock\nAchats\nListes\nComptes\nBilan\nListes\nCatégories\nSous-catégories\nMarques\nNouveau nom\nAjouter\nDonnée\nRenommer\nSupprimer\nÉveil bébé\nRenommer\nSupprimer\nGros jouets\nRenommer\nSupprimer\nJetable\nRenommer\nSupprimer\nJeux de cartes et de société\nRenommer\nSupprimer\nJeux de construction\nRenommer\nSupprimer\nJeux éducatifs\nRenommer\nSupprimer\nLivres\nRenommer\nSupprimer\nPlusieurs\nRenommer\nSupprimer\nPuzzles\nRenommer\nSupprimer\nStockée\nRenommer\nSupprimer\nVendue\nRenommer\nSupprimer\nMasqués\nCachée\nRéafficher\nSupprimer",
+  "b0": [
+    "#btn-rafraichir:",
+    "#btn-deconnexion:",
+    "Catégories",
+    "Sous-catégories",
+    "Marques",
+    "Ajouter",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Renommer",
+    "Supprimer",
+    "Réafficher",
+    "Supprimer"
+  ],
+  "html": [
+    "btn-rafraichir|{}|",
+    "btn-deconnexion|{}|",
+    "|{\"onglet\":\"stock\"}|Stock",
+    "|{\"onglet\":\"achats\"}|Achats",
+    "|{\"onglet\":\"listes\"}|Listes",
+    "|{\"onglet\":\"comptes\"}|Comptes",
+    "|{\"onglet\":\"bilan\"}|Bilan",
+    "|{\"liste\":\"categorie\"}|Catégories",
+    "|{\"liste\":\"sous_categorie\"}|Sous-catégories",
+    "|{\"liste\":\"marque\"}|Marques",
+    "|{}|Ajouter",
+    "|{\"act\":\"renommer\",\"id\":\"11\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"11\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"7\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"7\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"6\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"6\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"8\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"8\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"4\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"4\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"5\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"5\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"3\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"3\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"1\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"1\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"12\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"12\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"2\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"2\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"10\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"10\"}|Supprimer",
+    "|{\"act\":\"renommer\",\"id\":\"9\"}|Renommer",
+    "|{\"act\":\"supprimer\",\"id\":\"9\"}|Supprimer",
+    "|{\"act\":\"afficher\",\"id\":\"14\"}|Réafficher",
+    "|{\"act\":\"supprimer\",\"id\":\"14\"}|Supprimer"
+  ],
+  "erreurs": []
+}

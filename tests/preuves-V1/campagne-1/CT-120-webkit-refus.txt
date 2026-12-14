@@ -1,0 +1,22 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Listes
+Catégories
+Sous-catégories
+Marques
+Catégorie
+Nouveau nom
+Ajouter
+
+1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie
+
+WSousUtil
+Renommer
+Supprimer

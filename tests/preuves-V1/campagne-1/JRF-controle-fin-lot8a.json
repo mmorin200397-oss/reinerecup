@@ -1,0 +1,569 @@
+{
+  "date": "2026-12-14T18:15:20.565Z",
+  "tout_ok": true,
+  "nb_controles": 39,
+  "ko": [],
+  "comptes_totaux_vue": {
+    "status": 200,
+    "data": [
+      {
+        "profil": "ea2bae0b-479c-46c7-8684-04cb21625c0e",
+        "paye_centimes": 5498,
+        "encaisse_centimes": 5450,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      },
+      {
+        "profil": "1780b453-4eef-4770-bf96-ecb3b77bf940",
+        "paye_centimes": 6001,
+        "encaisse_centimes": 4800,
+        "verse_centimes": 0,
+        "recu_centimes": 0
+      }
+    ]
+  },
+  "profils": [
+    "Lys",
+    "Léa"
+  ],
+  "controles": [
+    {
+      "controle": "nombre d'achats",
+      "attendu": 5,
+      "obtenu": 5,
+      "ok": true
+    },
+    {
+      "controle": "nombre d'articles",
+      "attendu": 13,
+      "obtenu": 13,
+      "ok": true
+    },
+    {
+      "controle": "nombre de sorties",
+      "attendu": 8,
+      "obtenu": 8,
+      "ok": true
+    },
+    {
+      "controle": "nombre de ventes",
+      "attendu": 7,
+      "obtenu": 7,
+      "ok": true
+    },
+    {
+      "controle": "règlements",
+      "attendu": 0,
+      "obtenu": 0,
+      "ok": true
+    },
+    {
+      "controle": "P1 : prix, payeur, lieu",
+      "attendu": [
+        3000,
+        "lys",
+        "Vide-greniers Lyon"
+      ],
+      "obtenu": [
+        3000,
+        "lys",
+        "Vide-greniers Lyon"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P1 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 3,
+      "ok": true
+    },
+    {
+      "controle": "P1a : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "Albums / histoires",
+        "Disney",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Livres",
+        "Albums / histoires",
+        "Disney",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P1b : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P1c : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Puzzles",
+        "100 à 500 pièces",
+        "Ravensburger",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Puzzles",
+        "100 à 500 pièces",
+        "Ravensburger",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P2 : prix, payeur, lieu",
+      "attendu": [
+        2001,
+        "lea",
+        "vide-greniers lyon"
+      ],
+      "obtenu": [
+        2001,
+        "lea",
+        "vide-greniers lyon"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P2 : nombre d'articles",
+      "attendu": 2,
+      "obtenu": 2,
+      "ok": true
+    },
+    {
+      "controle": "P2a : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Puzzles",
+        "Cadre",
+        "Djeco",
+        null,
+        1001
+      ],
+      "obtenu": [
+        "Puzzles",
+        "Cadre",
+        "Djeco",
+        null,
+        1001
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P2b : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        null,
+        null,
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Livres",
+        null,
+        null,
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P3 : prix, payeur, lieu",
+      "attendu": [
+        1500,
+        "lys",
+        null
+      ],
+      "obtenu": [
+        1500,
+        "lys",
+        null
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P3 : nombre d'articles",
+      "attendu": 1,
+      "obtenu": 1,
+      "ok": true
+    },
+    {
+      "controle": "P3a : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Jeux de construction",
+        "Briques",
+        "Lego",
+        null,
+        1500
+      ],
+      "obtenu": [
+        "Jeux de construction",
+        "Briques",
+        "Lego",
+        null,
+        1500
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P4 : prix, payeur, lieu",
+      "attendu": [
+        4000,
+        "lea",
+        "Brocante Annecy"
+      ],
+      "obtenu": [
+        4000,
+        "lea",
+        "Brocante Annecy"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P4 : nombre d'articles",
+      "attendu": 4,
+      "obtenu": 4,
+      "ok": true
+    },
+    {
+      "controle": "P4a : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "Albums / histoires",
+        "Disney",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Livres",
+        "Albums / histoires",
+        "Disney",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P4b : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        "Lucky Luke n° 3",
+        1000
+      ],
+      "obtenu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        "Lucky Luke n° 3",
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P4c : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Puzzles",
+        "100 à 500 pièces",
+        "Ravensburger",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Puzzles",
+        "100 à 500 pièces",
+        "Ravensburger",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P4d : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Éveil bébé",
+        "Hochets",
+        "Haba",
+        null,
+        1000
+      ],
+      "obtenu": [
+        "Éveil bébé",
+        "Hochets",
+        "Haba",
+        null,
+        1000
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P5 : prix, payeur, lieu",
+      "attendu": [
+        998,
+        "lys",
+        "Brocante Annecy"
+      ],
+      "obtenu": [
+        998,
+        "lys",
+        "Brocante Annecy"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P5 : nombre d'articles",
+      "attendu": 3,
+      "obtenu": 3,
+      "ok": true
+    },
+    {
+      "controle": "P5a : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "Albums / histoires",
+        "Nathan",
+        "Le petit ours brun",
+        333
+      ],
+      "obtenu": [
+        "Livres",
+        "Albums / histoires",
+        "Nathan",
+        "Le petit ours brun",
+        333
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P5b : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        null,
+        333
+      ],
+      "obtenu": [
+        "Livres",
+        "BD",
+        "Dupuis",
+        null,
+        333
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P5c : catégorie/sous/marque/détail/coût",
+      "attendu": [
+        "Puzzles",
+        "Cadre",
+        "Djeco",
+        null,
+        332
+      ],
+      "obtenu": [
+        "Puzzles",
+        "Cadre",
+        "Djeco",
+        null,
+        332
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V1 (P1a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-01-20",
+        1200,
+        200,
+        "lys",
+        0
+      ],
+      "obtenu": [
+        "2026-01-20",
+        1200,
+        200,
+        "lys",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V2 (P1b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-10",
+        2500,
+        0,
+        "lea",
+        1500
+      ],
+      "obtenu": [
+        "2026-03-10",
+        2500,
+        0,
+        "lea",
+        1500
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V3 (P1c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-25",
+        1800,
+        150,
+        "lys",
+        650
+      ],
+      "obtenu": [
+        "2026-03-25",
+        1800,
+        150,
+        "lys",
+        650
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V4 (P2a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-03-28",
+        1400,
+        0,
+        "lea",
+        399
+      ],
+      "obtenu": [
+        "2026-03-28",
+        1400,
+        0,
+        "lea",
+        399
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V5 (P4a) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-05",
+        900,
+        0,
+        "lea",
+        -100
+      ],
+      "obtenu": [
+        "2026-04-05",
+        900,
+        0,
+        "lea",
+        -100
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V6 (P4c) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-04-10",
+        2000,
+        300,
+        "lys",
+        700
+      ],
+      "obtenu": [
+        "2026-04-10",
+        2000,
+        300,
+        "lys",
+        700
+      ],
+      "ok": true
+    },
+    {
+      "controle": "V7 (P2b) : date, prix, frais, encaissé, bénéfice",
+      "attendu": [
+        "2026-05-05",
+        1100,
+        0,
+        "lys",
+        100
+      ],
+      "obtenu": [
+        "2026-05-05",
+        1100,
+        0,
+        "lys",
+        100
+      ],
+      "ok": true
+    },
+    {
+      "controle": "P3a : donné le 02/05/2026",
+      "attendu": [
+        "donne",
+        "2026-05-02"
+      ],
+      "obtenu": [
+        "donne",
+        "2026-05-02"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "stock restant (articles)",
+      "attendu": [
+        "P4b",
+        "P4d",
+        "P5a",
+        "P5b",
+        "P5c"
+      ],
+      "obtenu": [
+        "P4b",
+        "P4d",
+        "P5a",
+        "P5b",
+        "P5c"
+      ],
+      "ok": true
+    },
+    {
+      "controle": "stock restant : total des coûts",
+      "attendu": 2998,
+      "obtenu": 2998,
+      "ok": true
+    },
+    {
+      "controle": "dette recalculée à part (soldes nets, centimes)",
+      "attendu": "Lys doit 5,76 € à Léa (576)",
+      "obtenu": {
+        "net": {
+          "lys": -48,
+          "lea": -1201
+        },
+        "ecart_moitie": 576.5
+      },
+      "ok": true
+    }
+  ]
+}

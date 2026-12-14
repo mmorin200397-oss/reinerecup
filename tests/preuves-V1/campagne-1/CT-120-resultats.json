@@ -1,0 +1,240 @@
+{
+  "dialogues": [],
+  "restaure_b0": "Restauration appliquée au dev.",
+  "achat": [
+    200,
+    5
+  ],
+  "vendu": 200,
+  "donne": 200,
+  "ajout_Jetable": 200,
+  "ajout_Restaurée": 200,
+  "ajout_Revenue": 200,
+  "sauvegarde": [
+    "dev-2026-12-14-191112.json"
+  ],
+  "marquees_dans_copie": 2,
+  "restauration_masquees": "Restauration appliquée au dev.",
+  "sous_avant": [
+    [
+      54,
+      "Donnée",
+      false
+    ],
+    [
+      57,
+      "Jetable",
+      false
+    ],
+    [
+      55,
+      "Plusieurs",
+      false
+    ],
+    [
+      58,
+      "Restaurée",
+      true
+    ],
+    [
+      59,
+      "Revenue",
+      true
+    ],
+    [
+      53,
+      "Stockée",
+      false
+    ],
+    [
+      52,
+      "Vendue",
+      false
+    ]
+  ],
+  "L1": {
+    "rangees": {
+      "Donnée": "Renommer / Supprimer",
+      "Jetable": "Renommer / Supprimer",
+      "Plusieurs": "Renommer / Supprimer",
+      "Restaurée": "Renommer / Supprimer",
+      "Revenue": "Renommer / Supprimer",
+      "Stockée": "Renommer / Supprimer",
+      "Vendue": "Renommer / Supprimer"
+    },
+    "masquer": 0,
+    "titres": [],
+    "ecran": [
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Catégorie",
+      "Éveil bébé",
+      "Gros jouets",
+      "Jeux de cartes et de société",
+      "Jeux de construction",
+      "Jeux éducatifs",
+      "Livres",
+      "Mère",
+      "Puzzles",
+      "Nouveau nom",
+      "Ajouter"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-L1.txt",
+      "tests/preuves-V1/campagne-1/CT-120-L1.png"
+    ]
+  },
+  "L2": {
+    "bandeau": [
+      "Saisie en cours",
+      "Reprendre"
+    ]
+  },
+  "L3": {
+    "question": [
+      "Supprimer la sous-catégorie Jetable ?",
+      "Non"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-L3.txt",
+      "tests/preuves-V1/campagne-1/CT-120-L3.png"
+    ],
+    "apres_non": {
+      "en_base": true,
+      "rangee": "Renommer / Supprimer"
+    }
+  },
+  "L4": {
+    "oui": true,
+    "en_base": false,
+    "ecran": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-L4.txt",
+      "tests/preuves-V1/campagne-1/CT-120-L4.png"
+    ]
+  },
+  "L5": {
+    "Vendue": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie"
+      ],
+      "en_base": true
+    },
+    "Stockée": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie"
+      ],
+      "en_base": true
+    },
+    "Donnée": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie"
+      ],
+      "en_base": true
+    },
+    "Plusieurs": {
+      "oui": true,
+      "message": [
+        "2 articles utilisent cette sous-catégorie : change d'abord leur sous-catégorie"
+      ],
+      "en_base": true
+    }
+  },
+  "L6": {
+    "status": 400,
+    "data": {
+      "code": "22023",
+      "details": null,
+      "hint": null,
+      "message": "Les sous-catégories se suppriment maintenant : rafraîchis l'appli"
+    },
+    "masque_en_base": false
+  },
+  "L7": {
+    "status": 200,
+    "data": {
+      "id": 59,
+      "nom": "Revenue",
+      "deja": false,
+      "masque": false
+    },
+    "masque_en_base": false,
+    "rangee_revenue": "Renommer / Supprimer",
+    "titres": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-L7.txt",
+      "tests/preuves-V1/campagne-1/CT-120-L7.png"
+    ]
+  },
+  "L8": {
+    "oui": true,
+    "en_base": false,
+    "rangee": null,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-120-L8.txt",
+      "tests/preuves-V1/campagne-1/CT-120-L8.png"
+    ]
+  },
+  "L9": {
+    "mere": [
+      "Mère"
+    ],
+    "en_base": true
+  },
+  "L10": {
+    "reprendre": 1,
+    "form": {
+      "cat": "Mère",
+      "sous": "Jetable"
+    },
+    "apres": [
+      "Nouvel achat",
+      "14/12/2026",
+      "4,00 €",
+      "Lieu non indiqué",
+      "1 article"
+    ],
+    "sous_apres": [
+      [
+        "Donnée",
+        false
+      ],
+      [
+        "Jetable",
+        false
+      ],
+      [
+        "Plusieurs",
+        false
+      ],
+      [
+        "Revenue",
+        false
+      ],
+      [
+        "Stockée",
+        false
+      ],
+      [
+        "Vendue",
+        false
+      ]
+    ],
+    "articles_jetable": 1
+  },
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_sous_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_sous_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_sous_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_sous_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()"
+  ],
+  "navigateur": "chromium 160.0.8195.19"
+}

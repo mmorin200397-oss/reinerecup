@@ -1,0 +1,48 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Listes
+Catégories
+Sous-catégories
+Marques
+Nouveau nom
+Ajouter
+Course
+Renommer
+Supprimer
+Course2
+Renommer
+Supprimer
+Éveil bébé
+Renommer
+Supprimer
+Forge
+Renommer
+Supprimer
+Gros jouets
+Renommer
+Supprimer
+Jeux de cartes et de société
+Renommer
+Supprimer
+Jeux de construction
+Renommer
+Supprimer
+Jeux éducatifs
+Renommer
+Supprimer
+Livres
+Renommer
+Supprimer
+Puzzles
+Renommer
+Supprimer
+Util
+Renommer
+Supprimer

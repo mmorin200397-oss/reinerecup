@@ -1,0 +1,43 @@
+{
+  "restaure": "Restauration appliquée au dev.",
+  "navigateur": "webkit 27.2",
+  "question": [
+    "Supprimer la catégorie WLibre ? Ses sous-catégories seront supprimées aussi."
+  ],
+  "libre_supprimee": true,
+  "apres_dbl": [],
+  "utilisee": {
+    "message": [
+      "1 article utilise cette catégorie : change d'abord sa catégorie"
+    ],
+    "en_base": true
+  },
+  "preuve_refus": [
+    "tests/preuves-V1/campagne-1/CT-116-webkit-refus.txt",
+    "tests/preuves-V1/campagne-1/CT-116-webkit-refus.png"
+  ],
+  "question_sous": [
+    "Supprimer la sous-catégorie WSousLibre ?"
+  ],
+  "sous_supprimee": true,
+  "sous_utilisee": {
+    "message": [
+      "1 article utilise cette sous-catégorie : change d'abord sa sous-catégorie"
+    ],
+    "en_base": true
+  },
+  "preuve_sous": [
+    "tests/preuves-V1/campagne-1/CT-120-webkit-refus.txt",
+    "tests/preuves-V1/campagne-1/CT-120-webkit-refus.png"
+  ],
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_sous_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "console: Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy."
+  ],
+  "jrf_restauration": "Restauration appliquée au dev.",
+  "jrf_verification": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot8a.json | comptes_totaux [{\"profil\":\"ea2bae0b-479c-46c7-8684-04cb21625c0e\",\"paye_centimes\":5498,\"encaisse_centimes\":5450,\"verse_centimes\":0,\"recu_centimes\":0},{\"profil\":\"1780b453-4eef-4770-bf96-ecb3b77bf940\",\"paye_centimes\":6001,\"encaisse_centimes\":4800,\"verse_centimes\":0,\"recu_centimes\":0}] | "
+}

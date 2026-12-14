@@ -1,0 +1,278 @@
+{
+  "dialogues": [],
+  "restaure": "Restauration appliquée au dev.",
+  "prep": {
+    "a1": [
+      200,
+      1
+    ],
+    "sup_a1": 200,
+    "a2": [
+      200,
+      5
+    ],
+    "vendu": 200,
+    "donne": 200,
+    "ajout_cachee": 200,
+    "masquer": [
+      200,
+      {
+        "id": 14,
+        "nom": "Cachée",
+        "deja": false,
+        "masque": true
+      }
+    ],
+    "cats": [
+      [
+        "Cachée",
+        true
+      ],
+      [
+        "Donnée",
+        false
+      ],
+      [
+        "Jetable",
+        false
+      ],
+      [
+        "Plusieurs",
+        false
+      ],
+      [
+        "Stockée",
+        false
+      ],
+      [
+        "Vendue",
+        false
+      ]
+    ]
+  },
+  "ids": {
+    "Cachée": 14,
+    "Donnée": 11,
+    "Éveil bébé": 7,
+    "Gros jouets": 6,
+    "Jetable": 8,
+    "Jeux de cartes et de société": 4,
+    "Jeux de construction": 5,
+    "Jeux éducatifs": 3,
+    "Livres": 1,
+    "Plusieurs": 12,
+    "Puzzles": 2,
+    "Stockée": 10,
+    "Vendue": 9
+  },
+  "etat0": {
+    "cats": 13,
+    "sous": 52,
+    "mc": 95
+  },
+  "marqueJ": 93,
+  "lien_marqueJ_avant": 1,
+  "L1": {
+    "Jetable": "Renommer / Supprimer",
+    "Cachee": "Réafficher / Supprimer",
+    "masquer_present": 0,
+    "titres": [
+      "Masqués"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L1-listes-categories.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L1-listes-categories.png"
+    ]
+  },
+  "L2": {
+    "marques_proposees": [
+      "MarqueJ",
+      "Asmodee",
+      "Auzou",
+      "Bayard Jeunesse",
+      "Berchet",
+      "Bioviva"
+    ],
+    "sous_proposees": [
+      "Jet-sous"
+    ],
+    "apres_listes": [
+      "Saisie en cours",
+      "Reprendre",
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Nouveau nom"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L2-brouillon-listes.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L2-brouillon-listes.png"
+    ]
+  },
+  "L3": {
+    "question": [
+      "Supprimer la catégorie Jetable ? Ses sous-catégories seront supprimées aussi.",
+      "Non"
+    ],
+    "boutons": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L3-question.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L3-question.png"
+    ],
+    "non_present": 1,
+    "apres_non": {
+      "base_jetable": true,
+      "sous": 1,
+      "rangee": "Renommer / Supprimer"
+    }
+  },
+  "L4": {
+    "oui": true,
+    "base": {
+      "jetable": false,
+      "jet_sous": 0,
+      "marqueJ": true,
+      "liens_marqueJ": 0
+    },
+    "ecran_cat": [],
+    "preuve_cat": [
+      "tests/preuves-V1/campagne-1/CT-116-L4-categories.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L4-categories.png"
+    ],
+    "sous_ecran": [],
+    "sous_texte": [
+      "Saisie en cours",
+      "Reprendre",
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Catégorie",
+      "Cachée (masquée)",
+      "Donnée"
+    ],
+    "marques_ecran": [
+      "MarqueJ"
+    ],
+    "preuve_marques": [
+      "tests/preuves-V1/campagne-1/CT-116-L4-marques.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L4-marques.png"
+    ]
+  },
+  "L5": {
+    "Vendue": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette catégorie : change d'abord sa catégorie"
+      ],
+      "encore_en_base": true,
+      "encore_en_liste": true
+    },
+    "Stockée": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette catégorie : change d'abord sa catégorie"
+      ],
+      "encore_en_base": true,
+      "encore_en_liste": true
+    },
+    "Donnée": {
+      "oui": true,
+      "message": [
+        "1 article utilise cette catégorie : change d'abord sa catégorie"
+      ],
+      "encore_en_base": true,
+      "encore_en_liste": true
+    },
+    "Plusieurs": {
+      "oui": true,
+      "message": [
+        "2 articles utilisent cette catégorie : change d'abord leur catégorie"
+      ],
+      "encore_en_base": true,
+      "encore_en_liste": true
+    }
+  },
+  "L6": {
+    "oui": true,
+    "base": false,
+    "ecran": [],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L6.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L6.png"
+    ]
+  },
+  "L7": {
+    "masquer": 73,
+    "supprimer": 0,
+    "renommer": 73,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L7-marques.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L7-marques.png"
+    ]
+  },
+  "L8": {
+    "avant": [
+      "Saisie en cours",
+      "Reprendre",
+      "Nouvel achat",
+      "14/12/2026",
+      "10,00 €"
+    ],
+    "reprendre_present": 1,
+    "formulaire": {
+      "cat": "Jetable",
+      "prix": "4"
+    },
+    "apres": [
+      "Nouvel achat",
+      "14/12/2026",
+      "4,00 €",
+      "Lieu non indiqué",
+      "1 article",
+      "14/12/2026"
+    ],
+    "base": {
+      "jetable": {
+        "id": 15,
+        "nom": "Jetable",
+        "cle": "jetable",
+        "masque": false,
+        "ordre": 1000
+      },
+      "sous": 0,
+      "articles": [
+        {
+          "id": "18ba2962-a0df-4c85-abf4-6171052036e0",
+          "sous_categorie_id": null,
+          "marque_id": null
+        }
+      ],
+      "liens": 0
+    }
+  },
+  "L9": {
+    "marques_proposees": [
+      "Asmodee",
+      "Auzou",
+      "Bayard Jeunesse",
+      "Berchet",
+      "Bioviva",
+      "Blue Orange"
+    ],
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-116-L9.txt",
+      "tests/preuves-V1/campagne-1/CT-116-L9.png"
+    ]
+  },
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/supprimer_categorie",
+    "console: Failed to load resource: the server responded with a status of 400 ()"
+  ],
+  "navigateur": "chromium 160.0.8195.19"
+}
