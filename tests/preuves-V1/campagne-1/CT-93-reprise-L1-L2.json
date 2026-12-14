@@ -1,0 +1,36 @@
+{
+  "L1filtre": {
+    "option": "Livres (270)",
+    "lignesTotaux": [
+      "2012 articles en stock, valeur 11 261,15 €"
+    ],
+    "attendu": "259 articles, 1 488,89 €",
+    "hautOK": false,
+    "premierePage": 50,
+    "cartesApresVoirPlus": 270,
+    "attenduCartes": 259,
+    "voirPlusOK": false
+  },
+  "L2achats": {
+    "clics": 10,
+    "pas": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      511
+    ],
+    "achatsAffiches": 511,
+    "lignesDate": 511,
+    "attendu": 500,
+    "ok": false,
+    "boutonVoirPlusRestant": 0
+  },
+  "erreurs": []
+}

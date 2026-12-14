@@ -1,0 +1,23 @@
+{
+  "stockTotal": {
+    "n": 2012,
+    "somme": "11 261,15"
+  },
+  "attendu": {
+    "n": 270,
+    "somme": "1 531,89"
+  },
+  "hautSansFiltre": "2012 articles en stock, valeur 11 261,15 €",
+  "option": "Livres (270)",
+  "lignesHaut": [
+    "2012 articles en stock, valeur 11 261,15 €",
+    "Éveil bébé (317)",
+    "Gros jouets (285)",
+    "Jeux de cartes et de société (280)"
+  ],
+  "ok": {
+    "total": true,
+    "filtre": false
+  },
+  "erreurs": []
+}

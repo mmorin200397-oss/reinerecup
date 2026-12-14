@@ -1,0 +1,290 @@
+{
+  "graine": 20261214,
+  "tirage": [
+    "0:apres",
+    "1:aucun",
+    "2:apres",
+    "3:apres+double",
+    "4:apres",
+    "5:avant",
+    "6:avant",
+    "7:avant+double",
+    "8:apres",
+    "9:aucun+double",
+    "10:avant",
+    "11:avant",
+    "12:aucun",
+    "13:avant",
+    "14:apres+double",
+    "15:avant+double",
+    "16:apres",
+    "17:avant",
+    "18:aucun",
+    "19:aucun+double"
+  ],
+  "ventesTirage": [
+    "0:avant+double",
+    "1:apres+double",
+    "2:aucun",
+    "3:avant+double",
+    "4:aucun+double"
+  ],
+  "depart": "ECHEC 1/26 contrôles OK ; preuve : tests",
+  "navigateur": "chromium 160.0.8195.19",
+  "achats": [
+    {
+      "i": 0,
+      "mode": "apres",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 1,
+      "mode": "aucun",
+      "doubleRetry": false,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 2,
+      "mode": "apres",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 3,
+      "mode": "apres",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 4,
+      "mode": "apres",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 5,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 6,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 7,
+      "mode": "avant",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 8,
+      "mode": "apres",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 9,
+      "mode": "aucun",
+      "doubleRetry": true,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 10,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 11,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 12,
+      "mode": "aucun",
+      "doubleRetry": false,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 13,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 14,
+      "mode": "apres",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 15,
+      "mode": "avant",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 16,
+      "mode": "apres",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "i": 17,
+      "mode": "avant",
+      "doubleRetry": false,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 18,
+      "mode": "aucun",
+      "doubleRetry": false,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "i": 19,
+      "mode": "aucun",
+      "doubleRetry": true,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    }
+  ],
+  "base": {
+    "achats": 20,
+    "articles": 20,
+    "lieuxDistincts": 20,
+    "detailsDistincts": 20,
+    "manquants": []
+  },
+  "exportAchats": {
+    "lignes": 20,
+    "octets": 1968
+  },
+  "exportArticles": {
+    "lignes": 20,
+    "octets": 2931
+  },
+  "ventes": [
+    {
+      "k": 0,
+      "mode": "avant",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "k": 1,
+      "mode": "apres",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": true,
+      "reussi": true
+    },
+    {
+      "k": 2,
+      "mode": "aucun",
+      "doubleRetry": false,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "k": 3,
+      "mode": "avant",
+      "doubleRetry": true,
+      "essais": 1,
+      "intercepte": false,
+      "reussi": true
+    },
+    {
+      "k": 4,
+      "mode": "aucun",
+      "doubleRetry": true,
+      "essais": 0,
+      "intercepte": false,
+      "reussi": true
+    }
+  ],
+  "sorties": {
+    "status": 200,
+    "n": 5,
+    "motifs": [
+      "vendu"
+    ],
+    "articlesDistincts": 5,
+    "prix": [
+      1000,
+      1100,
+      1200,
+      1300,
+      1400
+    ]
+  },
+  "exportVentes": {
+    "lignes": 5,
+    "octets": 754
+  },
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_CONNECTION_RESET",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct96-fin-jrf.json"
+}

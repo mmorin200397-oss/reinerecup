@@ -1,0 +1,66 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+Année
+2026
+Période
+Tout
+Année 2026
+Janvier 2026
+Février 2026
+Mars 2026
+Avril 2026
+Mai 2026
+Juin 2026
+Juillet 2026
+Août 2026
+Septembre 2026
+Octobre 2026
+Novembre 2026
+Décembre 2026
+Catégorie
+Toutes
+Éveil bébé
+Livres
+Catégories rentables
+
+Pas encore assez de ventes
+
+Sous-catégories rentables
+
+Pas encore assez de ventes
+
+Marques rentables
+
+Pas encore assez de ventes
+
+Délai de vente
+
+Pas encore assez de ventes
+
+Stock qui dort
+Stock qui dort depuis plus de (jours)
+
+0 article · valeur 0,00 €
+
+Meilleurs lieux d'achat
+
+Pas encore assez de ventes
+
+Prix de vente moyen
+
+Pas encore assez de ventes
+
+Saisonnalité (toutes années)
+
+Pas encore assez de ventes

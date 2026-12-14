@@ -1,0 +1,7 @@
+{
+  "nettoyage": {
+    "supprimes": 500,
+    "restants": 0
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot13a-vol.json"
+}

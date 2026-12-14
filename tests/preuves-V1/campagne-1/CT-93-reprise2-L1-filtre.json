@@ -1,0 +1,36 @@
+{
+  "stockTotal": {
+    "n": 2000,
+    "somme": "11 095,88"
+  },
+  "attendu": {
+    "n": 289,
+    "somme": "1 628,22"
+  },
+  "hautSansFiltre": "2000 articles en stock, valeur 11 095,88 €",
+  "option": "Livres (289)",
+  "lignesHaut": [
+    "2000 articles en stock, valeur 11 095,88 €"
+  ],
+  "tete": [
+    "2000 articles en stock, valeur 11 095,88 €",
+    "Catégorie",
+    "Toutes",
+    "Sous-catégorie",
+    "Toutes",
+    "Marque",
+    "Toutes",
+    "Trier",
+    "Plus ancien d'abord",
+    "Par catégorie",
+    "Rechercher",
+    "289 affichés, valeur 1 628,22 €",
+    "Effacer les filtres",
+    "Livres"
+  ],
+  "ok": {
+    "total": true,
+    "filtre": false
+  },
+  "erreurs": []
+}

@@ -1,0 +1,55 @@
+{
+  "navigateur": "chromium 160.0.8195.19",
+  "4G": {
+    "reseau": {
+      "latency": 170,
+      "downloadThroughput": 1125000,
+      "uploadThroughput": 1125000
+    },
+    "ouvertures": [
+      2647,
+      3170,
+      2657,
+      3156,
+      3207
+    ],
+    "enregistrements": [
+      847,
+      863,
+      843,
+      866,
+      860
+    ],
+    "chauffeEcartee": 3145,
+    "pireOuverture": 3207,
+    "pireEnregistrement": 866
+  },
+  "4G lente": {
+    "reseau": {
+      "latency": 150,
+      "downloadThroughput": 200000,
+      "uploadThroughput": 93750
+    },
+    "ouvertures": [
+      4602,
+      5109,
+      5121,
+      4600,
+      4576
+    ],
+    "enregistrements": [
+      865,
+      850,
+      845,
+      856,
+      850
+    ],
+    "chauffeEcartee": 4648,
+    "pireOuverture": 5121,
+    "pireEnregistrement": 865
+  },
+  "verdict": {
+    "ouverture4G": "KO",
+    "enregistrement4G": "OK"
+  }
+}

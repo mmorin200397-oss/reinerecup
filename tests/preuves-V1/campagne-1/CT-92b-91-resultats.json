@@ -1,0 +1,92 @@
+{
+  "departJRF": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct92-depart.json",
+  "ct92": {
+    "achatsAvant": 5,
+    "B_apresDeconnexion": {
+      "deconnexion": 0,
+      "formConnexion": 1
+    },
+    "A_apresEnregistrer": [
+      "Retirer cette ligne",
+      "Ajouter une ligne",
+      "Reconnecte-toi",
+      "Réessayer"
+    ],
+    "achats_apres_echec": 5,
+    "B_reconnecte": {
+      "deconnexion": 1,
+      "formConnexion": 0
+    },
+    "A_reessayer": {
+      "boutonReessayer": 1,
+      "ecran": [
+        "Nouvel achat",
+        "14/12/2026",
+        "12,00 €",
+        "Lieu CT92 reconnexion",
+        "1 article",
+        "15/06/2026"
+      ],
+      "enFormulaire": 0
+    },
+    "achats_apres_reessayer": 6,
+    "achatsFin": 1,
+    "erreurs": [
+      "http 401 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_achat",
+      "console: Failed to load resource: the server responded with a status of 401 ()"
+    ]
+  },
+  "finJRF": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct92-fin.json",
+  "ct91": {
+    "departB0": "ECHEC 1/26 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct91-depart-b0.json\nKO {\"controle\":\"nombre d'achats\",\"attendu\":5,\"obtenu\":0,\"ok\":false}\nKO {\"controle\":\"nombre d'articles\",\"attendu\"",
+    "apresSaisie": [
+      "Nouvel achat",
+      "14/12/2026",
+      "5,00 €",
+      "Café de l’École œuvre ç ñ ß",
+      "1 article"
+    ],
+    "base": [
+      {
+        "lieu": "Café de l’École œuvre ç ñ ß",
+        "detail": "😀 \"test\" ; ça"
+      }
+    ],
+    "lieuIdentique": true,
+    "recherche_ecole": {
+      "cartes": 0,
+      "resume": "1 article en stock, valeur 5,00 €"
+    },
+    "recherche_eveil": {
+      "cartes": 1,
+      "resume": "1 article en stock, valeur 5,00 €"
+    },
+    "recherche_Éveil": {
+      "cartes": 1,
+      "resume": "1 article en stock, valeur 5,00 €"
+    },
+    "recherche_ÉCOLE": {
+      "cartes": 0,
+      "resume": "1 article en stock, valeur 5,00 €"
+    },
+    "recherche_oeuvre": {
+      "cartes": 0,
+      "resume": "1 article en stock, valeur 5,00 €"
+    },
+    "export": {
+      "nomFichier": "reines-recup-achats-2026-12-14.csv",
+      "octets": 242,
+      "lignes": 1,
+      "contientLieu": true,
+      "contientEmoji": true,
+      "guillemetsDoubles": true,
+      "contientDetail": true,
+      "debut": "﻿Date;Lieu;Prix payé;Payé par;Nombre d'articles;Consommables;Détail;Saisi par;Saisi le;Identifiant\r\n14/12/2026;Café de l’École œuvre ç ñ ß;5,00;Lys;1;non;\"😀 \"\"test\"\" ; ça\";Lys;14/12/2026;eda02dca-06c7-4556-98db-1163cb9b9905\r\n"
+    },
+    "etape4": {
+      "exception": "locator.click: Error: strict mode violation: getByRole('button', { name: /^Achats$/ }) resolved to 2 elements:"
+    },
+    "erreurs": []
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct91-fin-jrf.json"
+}

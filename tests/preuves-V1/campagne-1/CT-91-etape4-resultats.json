@@ -1,0 +1,49 @@
+{
+  "departB0": "ECHEC 1/26 contrôles OK ; preuve : tests/preuves-V1/campagne",
+  "suggestions": [
+    "Café de l’École œuvre ç ñ ß",
+    "Livres",
+    "Puzzles",
+    "Jeux éducatifs",
+    "Jeux de cartes et de société",
+    "Jeux de construction",
+    "Gros jouets",
+    "Éveil bébé"
+  ],
+  "valeurSaisie": "cafe de l'ecole OEUVRE",
+  "ecranApres": [
+    "Nouvel achat",
+    "14/12/2026",
+    "2,00 €",
+    "cafe de l'ecole OEUVRE",
+    "1 article",
+    "14/12/2026",
+    "5,00 €",
+    "Café de l’École œuvre ç ñ ß",
+    "1 article"
+  ],
+  "achats": [
+    "Café de l’École œuvre ç ñ ß",
+    "cafe de l'ecole OEUVRE"
+  ],
+  "table_lieux": {
+    "status": 200,
+    "data": [
+      {
+        "lieu": "cafe de l'ecole OEUVRE"
+      },
+      {
+        "lieu": "Café de l’École œuvre ç ñ ß"
+      }
+    ]
+  },
+  "table_lieu": {
+    "status": 404,
+    "data": "{\"code\":\"PGRST205\",\"details\":null,\"hint\":\"Perhaps you meant the table 'public.lieux'\",\"message\":\"Cou"
+  },
+  "statsLieux": [
+    "Pas encore assez de ventes"
+  ],
+  "erreurs": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13a-ct91b-fin-jrf.json"
+}

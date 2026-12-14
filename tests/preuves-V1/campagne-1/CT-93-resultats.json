@@ -1,0 +1,505 @@
+{
+  "genere": {
+    "achats": 500,
+    "articles": 5000,
+    "ventes": 3000,
+    "depenseCentimes": 2811823,
+    "encaisseNetCentimes": 6069932,
+    "secondes": 68
+  },
+  "navigateur": "chromium 160.0.8195.19",
+  "ouvertureMs": 2884,
+  "boutonsExport": [
+    "Achats",
+    "Articles",
+    "Ventes",
+    "Règlements",
+    "Listes"
+  ],
+  "exports": {
+    "Achats": {
+      "fichier": "reines-recup-achats-2026-12-14.csv",
+      "lignes": 500,
+      "octets": 53811,
+      "ms": 2314,
+      "tete": "﻿Date;Lieu;Prix payé;Payé par;Nombre d'articles;Consommables;Détail;Saisi par;Saisi le;Identifiant || 16/12/2023;Lot 20 peluche VOL-mxnpewa8;14,96;Lys;10;non;;Lys;14/12/2026;7efb7283-2eec-4113-87ae-3b2984817a01"
+    },
+    "Articles": {
+      "fichier": "reines-recup-articles-2026-12-14.csv",
+      "lignes": 5000,
+      "octets": 908556,
+      "ms": 2446,
+      "tete": "﻿Date d'achat;Lieu;Catégorie;Sous-catégorie;Marque;Détail;Emplacement;Coût;État;Date de sortie;Identifiant de l'achat;Identifiant || 16/12/2023;Lot 20 peluche VOL-mxnpewa8;Éveil bébé;;;Article 420-0 peluche VOL-mxnpewa8;;1,50;en stock;;7efb7283-2eec-4113-87ae-3b2984817a01;5a39baad-d759-4bc6-a666-30d"
+    },
+    "Ventes": {
+      "fichier": "reines-recup-ventes-2026-12-14.csv",
+      "lignes": 3000,
+      "octets": 483253,
+      "ms": 2378,
+      "tete": "﻿Date de vente;Catégorie;Sous-catégorie;Marque;Détail;Prix;Frais;Coût;Bénéfice;Encaissé par;Date d'achat;Lieu d'achat;Identifiant || 23/01/2024;Jeux éducatifs;;;Article 149-8 jeu VOL-mxnpewa8;12,74;0,00;9,65;3,09;Lys;18/01/2024;Lot 29 livre VOL-mxnpewa8;1f59b8bf-9f21-44a0-a2eb-37d76ae125e3"
+    },
+    "Règlements": {
+      "fichier": "reines-recup-reglements-2026-12-14.csv",
+      "lignes": 0,
+      "octets": 35,
+      "ms": 1681,
+      "tete": "﻿Date;Montant;De;À;Identifiant || "
+    },
+    "Listes": {
+      "fichier": "reines-recup-listes-2026-12-14.csv",
+      "lignes": 130,
+      "octets": 4399,
+      "ms": 1774,
+      "tete": "﻿Liste;Nom;Catégorie;Masqué || Catégorie;Éveil bébé;;non"
+    }
+  },
+  "L1": {
+    "haut": "2000 articles en stock, valeur 11 213,65 €",
+    "attendu": "2000 articles en stock, valeur 11 213,65 €",
+    "hautOK": true,
+    "cartesAffichees": 50,
+    "tri": {
+      "premierParCategorie": "Éveil bébé Article 420-0 peluche VOL-mxnpewa8 Acheté le 16/12/2023 · 1094 jours · coût 1,50 €",
+      "premierAncien": "Éveil bébé Article 420-0 peluche VOL-mxnpewa8 Acheté le 16/12/2023 · 1094 jours · coût 1,50 €"
+    },
+    "filtre": {
+      "lignesHaut": [
+        "2000 articles en stock, valeur 11 213,65 €",
+        "Catégorie",
+        "Toutes"
+      ],
+      "attendu": "259 articles, 1 488,89 €",
+      "ok": false
+    },
+    "voirPlus": {
+      "clics": 39,
+      "premierePage": 50,
+      "cartesFin": 2000,
+      "attendu": 2000,
+      "ok": true,
+      "ms": 14868
+    }
+  },
+  "L2": {
+    "clics": 8,
+    "lignesDate": 401,
+    "attendu": 500,
+    "ok": false
+  },
+  "L3": {
+    "total2026": "Dépensé 8 129,67 € | Encaissé 40 922,27 € | Bénéfice 32 792,60 € | Bénéfice sur l'année",
+    "attendu": [
+      "8 129,67",
+      "40 922,27",
+      "32 792,60"
+    ],
+    "ok": true,
+    "pointsCourbe": 12,
+    "moisAffiches": 13
+  },
+  "L4": {
+    "selects": [
+      "bilan-annee:2026|2025|2024|2023",
+      "stat-periode:Tout|Année 2026|Janvier 2026|Février 2026|Mars 2026|Avril 2026|Mai 2026|Juin 2026|Juillet 2026|Août 2026|Septembre 2026|Octobre 2026|Novembre 2026|",
+      "stat-categorie:Toutes|Éveil bébé|Gros jouets|Jeux de cartes et de société|Jeux de construction|Jeux éducatifs|Livres|Puzzles"
+    ],
+    "toutBlocs": {
+      "Catégories rentables": 14,
+      "Sous-catégories rentables": 2,
+      "Marques rentables": 2,
+      "Délai de vente": 14,
+      "Stock qui dort": 102,
+      "Meilleurs lieux d'achat": 720,
+      "Prix de vente moyen": 14,
+      "Saisonnalité": 24
+    },
+    "toutExtrait": {
+      "Catégories rentables": [
+        "Puzzles",
+        "467 vendus · bénéfice 6 818,85 € · marge 14,60 €",
+        "Jeux de cartes et de société",
+        "444 vendus · bénéfice 6 710,05 € · marge 15,11 €",
+        "Éveil bébé",
+        "431 vendus · bénéfice 6 496,59 € · marge 15,07 €",
+        "Jeux éducatifs",
+        "418 vendus · bénéfice 6 132,33 € · marge 14,67 €"
+      ],
+      "Sous-catégories rentables": [
+        "Sans sous-catégorie",
+        "3000 vendus · bénéfice 43 794,74 € · marge 14,60 €"
+      ],
+      "Marques rentables": [
+        "Sans marque",
+        "3000 vendus · bénéfice 43 794,74 € · marge 14,60 €"
+      ],
+      "Délai de vente": [
+        "Jeux de cartes et de société",
+        "444 ventes · 268 jours en moyenne",
+        "Livres",
+        "406 ventes · 279 jours en moyenne",
+        "Gros jouets",
+        "405 ventes · 285 jours en moyenne",
+        "Jeux éducatifs",
+        "418 ventes · 290 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "1840 articles · valeur 10 421,00 €",
+        "Puzzles · Article 420-6 œuvre VOL-mxnpewa8",
+        "1094 jours",
+        "Éveil bébé · Article 420-0 peluche VOL-mxnpewa8",
+        "1094 jours",
+        "Jeux de cartes et de société · Article 420-5 Café VOL-mxnpewa8",
+        "1094 jours",
+        "Jeux de cartes et de société · Article 219-4 ç VOL-mxnpewa8"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Lot 35 ç VOL-mxnpewa8",
+        "20 achetés · 19 vendus · bénéfice 411,05 €",
+        "Lot 25 peluche VOL-mxnpewa8",
+        "20 achetés · 19 vendus · bénéfice 330,61 €",
+        "Lot 7 ç VOL-mxnpewa8",
+        "20 achetés · 16 vendus · bénéfice 327,98 €",
+        "Lot 15 livre VOL-mxnpewa8",
+        "20 achetés · 19 vendus · bénéfice 320,98 €"
+      ],
+      "Prix de vente moyen": [
+        "Jeux de cartes et de société",
+        "444 ventes · 21,74 € en moyenne",
+        "Éveil bébé",
+        "431 ventes · 21,50 € en moyenne",
+        "Jeux éducatifs",
+        "418 ventes · 21,20 € en moyenne",
+        "Puzzles",
+        "467 ventes · 21,14 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "174 ventes · bénéfice 2 215,08 €",
+        "Février",
+        "152 ventes · bénéfice 2 019,25 €",
+        "Mars",
+        "164 ventes · bénéfice 2 244,24 €",
+        "Avril",
+        "172 ventes · bénéfice 2 333,02 €"
+      ]
+    },
+    "rentables": [
+      {
+        "c": "Jeux éducatifs",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "6 132,33",
+          "418",
+          "14,67"
+        ],
+        "segment": "Jeuxéducatifs418vendus·bénéfice6132,33€·marge14,67€Jeuxdeconstruction429vendus·bénéfice606"
+      },
+      {
+        "c": "Jeux de construction",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "6 069,10",
+          "429",
+          "14,15"
+        ],
+        "segment": "Jeuxdeconstruction429vendus·bénéfice6069,10€·marge14,15€Grosjouets405vendus·bénéfice5806,5"
+      },
+      {
+        "c": "Éveil bébé",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "6 496,59",
+          "431",
+          "15,07"
+        ],
+        "segment": "Éveilbébé431vendus·bénéfice6496,59€·marge15,07€Jeuxéducatifs418vendus·bénéfice6132,33€·mar"
+      },
+      {
+        "c": "Puzzles",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "6 818,85",
+          "467",
+          "14,60"
+        ],
+        "segment": "Puzzles467vendus·bénéfice6818,85€·marge14,60€Jeuxdecartesetdesociété444vendus·bénéfice6710"
+      },
+      {
+        "c": "Gros jouets",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "5 806,55",
+          "405",
+          "14,34"
+        ],
+        "segment": "Grosjouets405vendus·bénéfice5806,55€·marge14,34€Livres406vendus·bénéfice5761,27€·marge14,1"
+      },
+      {
+        "c": "Jeux de cartes et de société",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "6 710,05",
+          "444",
+          "15,11"
+        ],
+        "segment": "Jeuxdecartesetdesociété444vendus·bénéfice6710,05€·marge15,11€Éveilbébé431vendus·bénéfice64"
+      },
+      {
+        "c": "Livres",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "5 761,27",
+          "406",
+          "14,19"
+        ],
+        "segment": "Livres406vendus·bénéfice5761,27€·marge14,19€"
+      }
+    ],
+    "prixMoyen": [
+      {
+        "c": "Jeux éducatifs",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "21,20"
+        ],
+        "segment": "Jeuxéducatifs418ventes·21,20€enmoyennePuzzles467ventes·21,14€enmoyenneGrosjouets405ventes·"
+      },
+      {
+        "c": "Jeux de construction",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "20,52"
+        ],
+        "segment": "Jeuxdeconstruction429ventes·20,52€enmoyenne"
+      },
+      {
+        "c": "Éveil bébé",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "21,50"
+        ],
+        "segment": "Éveilbébé431ventes·21,50€enmoyenneJeuxéducatifs418ventes·21,20€enmoyennePuzzles467ventes·2"
+      },
+      {
+        "c": "Puzzles",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "21,14"
+        ],
+        "segment": "Puzzles467ventes·21,14€enmoyenneGrosjouets405ventes·20,81€enmoyenneLivres406ventes·20,56€e"
+      },
+      {
+        "c": "Gros jouets",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "20,81"
+        ],
+        "segment": "Grosjouets405ventes·20,81€enmoyenneLivres406ventes·20,56€enmoyenneJeuxdeconstruction429ven"
+      },
+      {
+        "c": "Jeux de cartes et de société",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "21,74"
+        ],
+        "segment": "Jeuxdecartesetdesociété444ventes·21,74€enmoyenneÉveilbébé431ventes·21,50€enmoyenneJeuxéduc"
+      },
+      {
+        "c": "Livres",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "20,56"
+        ],
+        "segment": "Livres406ventes·20,56€enmoyenneJeuxdeconstruction429ventes·20,52€enmoyenne"
+      }
+    ],
+    "delai": [
+      {
+        "c": "Jeux éducatifs",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "290j"
+        ],
+        "segment": "Jeuxéducatifs418ventes·290joursenmoyenneJeuxdeconstruction429ventes·294joursenmoyennePuzzl"
+      },
+      {
+        "c": "Jeux de construction",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "294j"
+        ],
+        "segment": "Jeuxdeconstruction429ventes·294joursenmoyennePuzzles467ventes·294joursenmoyenneÉveilbébé43"
+      },
+      {
+        "c": "Éveil bébé",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "295j"
+        ],
+        "segment": "Éveilbébé431ventes·295joursenmoyenne"
+      },
+      {
+        "c": "Puzzles",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "294j"
+        ],
+        "segment": "Puzzles467ventes·294joursenmoyenneÉveilbébé431ventes·295joursenmoyenne"
+      },
+      {
+        "c": "Gros jouets",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "285j"
+        ],
+        "segment": "Grosjouets405ventes·285joursenmoyenneJeuxéducatifs418ventes·290joursenmoyenneJeuxdeconstru"
+      },
+      {
+        "c": "Jeux de cartes et de société",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "268j"
+        ],
+        "segment": "Jeuxdecartesetdesociété444ventes·268joursenmoyenneLivres406ventes·279joursenmoyenneGrosjou"
+      },
+      {
+        "c": "Livres",
+        "trouve": true,
+        "ok": true,
+        "tokens": [
+          "279j"
+        ],
+        "segment": "Livres406ventes·279joursenmoyenneGrosjouets405ventes·285joursenmoyenneJeuxéducatifs418vent"
+      }
+    ],
+    "estOK": {
+      "rentables": true,
+      "prixMoyen": true,
+      "delai": true
+    },
+    "periode": {
+      "id": "stat-periode",
+      "options": [
+        "Tout",
+        "Année 2026",
+        "Janvier 2026",
+        "Février 2026",
+        "Mars 2026",
+        "Avril 2026",
+        "Mai 2026",
+        "Juin 2026",
+        "Juillet 2026",
+        "Août 2026",
+        "Septembre 2026",
+        "Octobre 2026",
+        "Novembre 2026",
+        "Décembre 2026"
+      ]
+    },
+    "anneeBlocs": {
+      "Catégories rentables": 14,
+      "Sous-catégories rentables": 2,
+      "Marques rentables": 2,
+      "Délai de vente": 14,
+      "Stock qui dort": 102,
+      "Meilleurs lieux d'achat": 698,
+      "Prix de vente moyen": 14,
+      "Saisonnalité": 24
+    },
+    "anneeExtrait": {
+      "Catégories rentables": [
+        "Éveil bébé",
+        "296 vendus · bénéfice 4 455,77 € · marge 15,05 €",
+        "Puzzles",
+        "304 vendus · bénéfice 4 448,53 € · marge 14,63 €"
+      ],
+      "Sous-catégories rentables": [
+        "Sans sous-catégorie",
+        "2020 vendus · bénéfice 29 538,96 € · marge 14,62 €"
+      ],
+      "Marques rentables": [
+        "Sans marque",
+        "2020 vendus · bénéfice 29 538,96 € · marge 14,62 €"
+      ],
+      "Délai de vente": [
+        "Jeux de cartes et de société",
+        "285 ventes · 293 jours en moyenne",
+        "Livres",
+        "277 ventes · 304 jours en moyenne"
+      ],
+      "Stock qui dort": [
+        "1840 articles · valeur 10 421,00 €",
+        "Puzzles · Article 420-6 œuvre VOL-mxnpewa8",
+        "1094 jours",
+        "Éveil bébé · Article 420-0 peluche VOL-mxnpewa8"
+      ],
+      "Meilleurs lieux d'achat": [
+        "Lot 35 ç VOL-mxnpewa8",
+        "20 achetés · 19 vendus · bénéfice 411,05 €",
+        "Lot 15 livre VOL-mxnpewa8",
+        "20 achetés · 19 vendus · bénéfice 320,98 €"
+      ],
+      "Prix de vente moyen": [
+        "Jeux de cartes et de société",
+        "285 ventes · 21,84 € en moyenne",
+        "Jeux éducatifs",
+        "286 ventes · 21,70 € en moyenne"
+      ],
+      "Saisonnalité": [
+        "Janvier",
+        "174 ventes · bénéfice 2 215,08 €",
+        "Février",
+        "152 ventes · bénéfice 2 019,25 €"
+      ]
+    }
+  },
+  "L5": {
+    "ecran": [
+      "Comptes entre nous",
+      "Lys doit 16 290,54 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ],
+    "phrase": "Lys doit 16 290,54 € à Léa",
+    "netCentimes": 3258109,
+    "sensAttendu": "Lys doit à Léa",
+    "attendu": [
+      "16 290,54",
+      "16 290,55"
+    ],
+    "ok": true
+  },
+  "L7": {
+    "avant": "2000 articles en stock, valeur 11 213,65 €",
+    "apres": "2003 articles en stock, valeur 11 222,65 €",
+    "ms": 356,
+    "enBase": 1
+  },
+  "L8": {
+    "avant": "2003 articles en stock, valeur 11 222,65 €",
+    "apres": "Vendu 7,00 € − 0,00 € de frais − 1,50 € de coût = 5,50 € de bénéfice",
+    "ms": 236
+  },
+  "erreurs": []
+}

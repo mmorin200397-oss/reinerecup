@@ -1,0 +1,12 @@
+{
+  "marque": "VOL-mxnpkx5v",
+  "depart": "ECHEC 1/26 contrôles OK ; preuve : tests/preuves-V1/campagne",
+  "genere": {
+    "achats": 500,
+    "articles": 5000,
+    "ventes": 3000,
+    "depenseCentimes": 2687547,
+    "encaisseNetCentimes": 6068729,
+    "secondes": 82
+  }
+}

@@ -1,0 +1,63 @@
+CT-97 : node --test tests/auto/ (14/12/2026, commit ac7e09d), sortie complete dans _local/2026-12-14-recette/CT-97-sortie-complete.txt (47079 octets)
+parcours Chromium passes : 80 ; parcours WebKit passes : 80 ; lignes en echec : 0 ; lignes ignorees : 0
+ℹ tests 380
+ℹ suites 0
+ℹ pass 380
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 370711.7947
+CODE_SORTIE=0
+--- 25 premieres lignes
+✔ un petit cahier correct passe, avec ses taux (25.4725ms)
+✔ signale un identifiant orphelin (cité par un cas, absent de la spec) (11.9502ms)
+✔ signale une ligne de matrice qui n'existe pas dans la spec, et un critère oublié (13.1795ms)
+✔ signale un texte de critère changé dans la spec depuis la matrice (5.2138ms)
+✔ signale un numéro de cas en double et un numéro manquant (22.1894ms)
+✔ un cas « supprimé » garde son numéro et ne compte pas (14.2872ms)
+✔ signale une colonne Cas fausse et une exigence qu'aucun cas ne cite (10.8581ms)
+✔ signale un attendu qui ne découpe pas par exigence, ou qui cite une exigence absente (19.4541ms)
+✔ relève la colonne Auto dans les noms de tests, signale un écart, --maj la corrige (21.9259ms)
+✔ une cellule Auto « manuel » est gardée par --maj et comptée non protégée ; sans raison ou avec un test, elle est signalée (17.6231ms)
+✔ criticité haute sans test automatique : alerte, pas un défaut (12.2337ms)
+✔ hypothèses et questions : une H sans Q, et une Q sans H, sont signalées (13.6579ms)
+✔ couverture « aucune » : raison obligatoire, aucun cas permis (10.1285ms)
+✔ lit les critères de la spec : numéros d'US, EG avec ou sans case, choix par défaut (0.222ms)
+✔ identifiants cités par un nom de test : listes, plages, « choix », sans confondre DC et CD (0.1495ms)
+✔ le vrai cahier V1 couvre toute la spec, sans défaut (7.8865ms)
+✔ US-2.5 : le coût du lot est réparti, la somme fait le prix, les centimes restants vont aux premiers (1.733ms)
+✔ US-2.5 / US-2.6 : chaque article reçoit le coût de sa place, triée par rang puis date puis id (rangs à trous) (0.2211ms)
+✔ US-2.3 : le prix accepte la virgule ou le point, refuse négatif, trop de décimales, texte et plafond (0.5422ms)
+✔ Affichage : montants « 12,50 € » (espaces insécables) et dates JJ/MM/AAAA (0.1958ms)
+✔ US-2.1 : la date par défaut est la date locale du téléphone, pas l'heure UTC (0.6577ms)
+✔ US-7.5 : la clé d'un nom ignore majuscules, accents, espaces en trop et apostrophe typographique (0.2391ms)
+✔ Sécurité : echapper() neutralise le HTML, guillemets compris (0.0669ms)
+✔ EG-3 : un identifiant d'envoi est un UUID v4, même sans crypto.randomUUID (2.8891ms)
+✔ US-4.1 : jours en stock, en jours de calendrier (heure d'été et 29 février sans effet) (0.2306ms)
+--- 25 dernieres lignes
+✔ US-7.7 / EG-8 : ni un visiteur ni un compte sans profil ne suppriment une sous-catégorie (2408.5671ms)
+✔ US-7.7 : une sous-catégorie vide disparaît ; sa catégorie et ses sœurs restent ; rejouer répond sans erreur (EG-3) (592.9289ms)
+✔ US-7.7 / choix 74 : refusée si un article l'utilise (au singulier), puis au pluriel, article vendu compris ; rien ne change (539.666ms)
+✔ US-7.7 / choix 74 : une sous-catégorie masquée (restauration) se supprime pareil (187.3439ms)
+✔ Choix 74 / DC-107 : un ancien téléphone ne peut plus masquer une sous-catégorie ; réafficher et masquer une catégorie marchent (933.2366ms)
+✔ US-7.7 / choix 74 : une sous-catégorie supprimée est recréée par son nom (brouillon, ajout à un lot existant) (694.2416ms)
+✔ DC-107 RD-4 : masquer une sous-catégorie sans dire « réafficher » (défaut, null) est refusé aussi (725.2968ms)
+✔ US-7.7 / DC-107 : garde de fond, même un effacement direct d'une sous-catégorie utilisée est refusé par la base (681.8377ms)
+✔ DC-107 RD-3 : renommer vers le nom d'une sous-catégorie masquée (restauration) répond « déjà dans la liste » (339.5096ms)
+✔ US-17.1 : sans ?verre dans l'adresse, le look reste celui d'avant (0.494ms)
+✔ US-17.2 : ?verre (seul, avec valeur ou avec d'autres paramètres) active le verre (0.0776ms)
+✔ US-17.2 : la page pose la classe « verre » sur <html> quand c'est demandé (0.0843ms)
+✔ US-17.2 : bandeau et onglets sont translucides et floutés, Safari compris (0.1958ms)
+✔ US-17.3 : le verre reste blanc à 70 % au moins, et plein si le flou manque (0.1976ms)
+✔ US-17.4 : listes, montants et formulaires ne passent jamais en verre (0.9009ms)
+✔ US-17.5 : le verre ne touche que l'apparence, jamais la base (0.4287ms)
+ℹ tests 380
+ℹ suites 0
+ℹ pass 380
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 370711.7947
+CODE_SORTIE=0
