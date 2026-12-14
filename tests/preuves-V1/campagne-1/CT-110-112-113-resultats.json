@@ -1,0 +1,292 @@
+{
+  "restauration_B0": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "navigateur": "chromium 160.0.8195.19",
+  "ct110_creation": {
+    "s": [
+      "14/12/2026",
+      "30,00 €",
+      "ATrier"
+    ],
+    "base": {
+      "id": "e066597b-6f61-4b46-ad81-4357b8d988ee",
+      "prix": 3000,
+      "consommable": false,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "CT110_L0": [
+    "Léa doit 15,00 € à Lys"
+  ],
+  "CT110_L1": {
+    "s": [
+      "Retour",
+      "Achat du 14/12/2026",
+      "ATrier · 25,00 € · payé par Lys"
+    ],
+    "enFormulaire": false
+  },
+  "ct110_ecran": [
+    "Retour",
+    "Achat du 14/12/2026",
+    "ATrier · 25,00 € · payé par Lys",
+    "Saisi par Lys le 14/12/2026 à 20 h 40",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Vêtements",
+    "10,00 €",
+    "Vêtements",
+    "10,00 €",
+    "Livres",
+    "5,00 €",
+    "Ajouter des articles"
+  ],
+  "CT110_L2": {
+    "id": "e066597b-6f61-4b46-ad81-4357b8d988ee",
+    "prix": 2500,
+    "consommable": false,
+    "nb": 3,
+    "articles": [
+      {
+        "cat": "Vêtements",
+        "rang": 1,
+        "prix": 1000,
+        "cout": 1000
+      },
+      {
+        "cat": "Vêtements",
+        "rang": 2,
+        "prix": 1000,
+        "cout": 1000
+      },
+      {
+        "cat": "Livres",
+        "rang": 3,
+        "prix": 500,
+        "cout": 500
+      }
+    ]
+  },
+  "CT110_L3": [
+    "Léa doit 12,50 € à Lys"
+  ],
+  "restauration_JRF": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct112.json",
+  "CT109_L9": {
+    "s": [
+      [
+        "Retour",
+        "Article"
+      ],
+      [
+        "Retour",
+        "Article"
+      ]
+    ],
+    "base": {
+      "id": "526af1f6-e023-4155-8693-beaf292f3381",
+      "prix": 700,
+      "consommable": false,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": 200,
+          "cout": 200
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": 200,
+          "cout": 200
+        }
+      ]
+    }
+  },
+  "stock_avant": [
+    "8 articles en stock, valeur 36,98 €",
+    "Catégorie",
+    "Toutes",
+    "Éveil bébé (1)"
+  ],
+  "CT112_L1_L2_L3": {
+    "L1_cochee_au_depart": false,
+    "L2_lignes": 0,
+    "L2_bouton_ajouter": {
+      "present": 1,
+      "visible": false
+    },
+    "L3_date": "2026-12-14",
+    "aujourdhui": "2026-12-14",
+    "L3_paye_par": "Lys",
+    "enregistrement": [
+      "14/12/2026",
+      "8,40 €",
+      "Action",
+      "consommables"
+    ],
+    "base": {
+      "id": "52c10b26-54c0-4a29-b5ac-91c4d3364e98",
+      "prix": 840,
+      "consommable": true,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "CT112_L4": [
+    "14/12/2026",
+    "8,40 €",
+    "Action",
+    "consommables",
+    "14/12/2026",
+    "7,00 €"
+  ],
+  "CT112_L5": {
+    "ecran": [
+      "Retour",
+      "Achat du 14/12/2026",
+      "Action · 8,40 € · payé par Lys",
+      "scotch et cartons",
+      "Saisi par Lys le 14/12/2026 à 20 h 40",
+      "Modifier l'achat",
+      "Supprimer l'achat",
+      "Consommables : pas d'articles"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-retour:Retour",
+      "#btn-modifier:Modifier l'achat",
+      "#btn-supprimer:Supprimer l'achat"
+    ]
+  },
+  "CT112_L6": {
+    "present": 0,
+    "etat": null,
+    "essai": null
+  },
+  "CT113": {
+    "rpc": {
+      "status": 400,
+      "data": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Un achat de consommables n'a pas d'articles\"}"
+    },
+    "articles_avant": 16,
+    "articles_apres": 16,
+    "stock_debut": [
+      "8 articles en stock, valeur 36,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)"
+    ],
+    "stock_mentions_Action": [],
+    "lieux_achat": [
+      "Vide-greniers Lyon",
+      "5 achetés · 5 vendus · bénéfice 26,49 €",
+      "Brocante Annecy",
+      "7 achetés · 2 vendus · bénéfice 6,00 €",
+      "Lieu non noté",
+      "1 acheté · 0 vendu · bénéfice 0,00 €",
+      "LotMixte1",
+      "3 achetés · 0 vendu · bénéfice 0,00 €"
+    ],
+    "base": {
+      "id": "52c10b26-54c0-4a29-b5ac-91c4d3364e98",
+      "prix": 840,
+      "consommable": true,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "CT112_L7": {
+    "-1": {
+      "msg": [
+        "Le prix ne peut pas être négatif"
+      ],
+      "enFormulaire": true,
+      "base": null
+    },
+    "12,505": {
+      "msg": [
+        "Pas plus de deux chiffres après la virgule"
+      ],
+      "enFormulaire": true,
+      "base": null
+    },
+    "(vide)": {
+      "msg": [
+        "Indique un prix"
+      ],
+      "enFormulaire": true,
+      "base": null
+    },
+    "8.40": {
+      "msg": [
+        "14/12/2026",
+        "8,40 €",
+        "ActionL7"
+      ],
+      "enFormulaire": false,
+      "base": {
+        "id": "c0ec5784-83cc-4fed-ae8f-b775e151eb28",
+        "prix": 840,
+        "consommable": true,
+        "nb": 0,
+        "articles": []
+      }
+    }
+  },
+  "CT112_L8": {
+    "lignes_apres_cocher": 1,
+    "s": [
+      "14/12/2026",
+      "5,00 €",
+      "ActionL8"
+    ],
+    "base": {
+      "id": "d3273d35-de48-40df-be42-61c87cff8acb",
+      "prix": 500,
+      "consommable": true,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "boutons_ecrans": {
+    "Comptes": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-regler:On a fait les comptes"
+    ],
+    "Bilan": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "Mois",
+      "Statistiques",
+      "Exporter"
+    ],
+    "Listes": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "Catégories",
+      "Sous-catégories",
+      "Marques",
+      "Ajouter",
+      "Renommer",
+      "Supprimer",
+      "Renommer",
+      "Supprimer",
+      "Renommer",
+      "Supprimer",
+      "Renommer",
+      "Supprimer"
+    ]
+  },
+  "erreurs": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct112-fin.json"
+}

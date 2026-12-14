@@ -1,0 +1,26 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Achat du 14/12/2026
+
+ATrier · 25,00 € · payé par Lys
+
+Saisi par Lys le 14/12/2026 à 20 h 40
+
+Modifier l'achat
+Supprimer l'achat
+3 articles
+Vêtements
+10,00 €
+Vêtements
+10,00 €
+Livres
+5,00 €
+Ajouter des articles

@@ -1,0 +1,202 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct113.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "CT113": {
+    "rpc": {
+      "status": 400,
+      "data": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Un achat de consommables n'a pas d'articles\"}"
+    },
+    "articles_avant": 13,
+    "articles_apres": 13,
+    "stock": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie"
+    ],
+    "stock_mentions_Action": 0,
+    "lieux_achat": [
+      "Vide-greniers Lyon",
+      "5 achetés · 5 vendus · bénéfice 26,49 €",
+      "Brocante Annecy",
+      "7 achetés · 2 vendus · bénéfice 6,00 €",
+      "Lieu non noté",
+      "1 acheté · 0 vendu · bénéfice 0,00 €"
+    ]
+  },
+  "restauration2": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct115.json",
+  "CT115_L1_L2": {
+    "s": [
+      "14/12/2026",
+      "6,00 €",
+      "LotEmpl"
+    ],
+    "base": {
+      "id": "99c9e5d2-c163-4534-ae88-bdb3f8018620",
+      "prix": 600,
+      "consommable": false,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Livres",
+          "rang": 1,
+          "prix": null,
+          "cout": 200,
+          "emplacement": "carton 3, garage"
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 200,
+          "emplacement": "carton 3, garage"
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 200,
+          "emplacement": "carton 3, garage"
+        }
+      ]
+    },
+    "stock_lignes_emplacement": 3,
+    "fiche": [
+      "Retour",
+      "Article",
+      "Livres",
+      "Emplacement : carton 3, garage",
+      "Acheté le 14/12/2026 · coût 2,00 €",
+      "Ajouter une photo",
+      "En stock",
+      "Saisi par Lys le 14/12/2026 à 20 h 42",
+      "Modifier l'article",
+      "Supprimer l'article"
+    ]
+  },
+  "CT115_L3": {
+    "champsStock": [
+      "search#f-texte[] "
+    ],
+    "avant_en_tete": [
+      "8 articles en stock, valeur 35,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "apres": [
+      "8 articles en stock, valeur 35,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (6)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes",
+      "Marque",
+      "Toutes",
+      "Djeco (1)",
+      "Dupuis (2)",
+      "Haba (1)",
+      "Nathan (1)"
+    ],
+    "lignes_carton": 3
+  },
+  "CT115_L4": {
+    "suggestions": [
+      "carton 3, garage"
+    ]
+  },
+  "CT115_L5": {
+    "chiffres_identiques": true,
+    "s": [
+      "Retour",
+      "Article"
+    ],
+    "emplacements_base": [
+      "étagère",
+      "carton 3, garage",
+      "carton 3, garage"
+    ],
+    "avant_comptes": [
+      "Comptes entre nous",
+      "Lys doit 2,76 € à Léa",
+      "On a fait les comptes",
+      "Règlements",
+      "Aucun règlement pour l'instant."
+    ]
+  },
+  "CT115_L6": {
+    "ecran": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit.",
+      "Articles",
+      "Ventes",
+      "Règlements"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Articles",
+      "Ventes",
+      "Règlements"
+    ],
+    "fichier": "tests/preuves-V1/campagne-1/CT-115-L6-export-articles.csv",
+    "nom": "reines-recup-articles-2026-12-14.csv",
+    "entete": "﻿Date d'achat;Lieu;Catégorie;Sous-catégorie;Marque;Détail;Emplacement;Coût;État;Date de sortie;Identifiant de l'achat;Identifiant\r",
+    "lignes_lot": 3
+  },
+  "CT115_L7": {
+    "sauvegarde": {
+      "out": "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit) | Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-204332.json |   profils : 2",
+      "fichier": "dev-2026-12-14-204332.json"
+    },
+    "restauration": "SQL écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-204332.sql | Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-204333.json",
+    "avant": [
+      "étagère",
+      "carton 3, garage",
+      "carton 3, garage"
+    ],
+    "apres_restauration": [
+      "étagère",
+      "carton 3, garage",
+      "carton 3, garage"
+    ]
+  },
+  "CT115_L8": {
+    "status": 204,
+    "data": "null",
+    "articles": [
+      [
+        "Livres",
+        "étagère"
+      ],
+      [
+        "Livres",
+        "carton 3, garage"
+      ],
+      [
+        "Livres",
+        "carton 3, garage"
+      ],
+      [
+        "Jouets",
+        null
+      ]
+    ]
+  },
+  "CT115_L9": {
+    "s": [
+      "Retour",
+      "Article"
+    ],
+    "lignes": [
+      "14/12/2026;LotEmpl;Livres;;;;'=1+1;1,50;en stock;;99c9e5d2-c163-4534-ae88-bdb3f8018620;146bca2e-30d2-465c-bf4d-b3a89cd56111\r"
+    ]
+  },
+  "erreurs": [],
+  "dialogues": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct115-fin.json"
+}

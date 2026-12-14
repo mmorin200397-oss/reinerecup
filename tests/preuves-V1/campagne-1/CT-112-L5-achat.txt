@@ -1,0 +1,21 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Achat du 14/12/2026
+
+Action · 8,40 € · payé par Lys
+
+scotch et cartons
+
+Saisi par Lys le 14/12/2026 à 20 h 40
+
+Modifier l'achat
+Supprimer l'achat
+Consommables : pas d'articles

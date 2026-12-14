@@ -1,0 +1,344 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct106.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "achats": [
+    {
+      "id": "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "date": "2025-11-10",
+      "lieu": "Vide-greniers Lyon",
+      "prix": 3000
+    },
+    {
+      "id": "c0d31e88-efda-4c31-b616-4ef54fafe668",
+      "date": "2026-01-12",
+      "lieu": "vide-greniers lyon",
+      "prix": 2001
+    },
+    {
+      "id": "f672f4d9-614f-4cb6-9e62-4de5376157a2",
+      "date": "2026-03-05",
+      "lieu": null,
+      "prix": 1500
+    },
+    {
+      "id": "89f4444b-3672-4155-b044-108b174e27c7",
+      "date": "2026-03-20",
+      "lieu": "Brocante Annecy",
+      "prix": 4000
+    },
+    {
+      "id": "6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35",
+      "date": "2026-06-15",
+      "lieu": "Brocante Annecy",
+      "prix": 998
+    }
+  ],
+  "sorties": [
+    {
+      "id": "c483ff2d-48ee-4767-9641-6cdfd1e93e29",
+      "art": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+      "date": "2026-01-20",
+      "prix": 1200,
+      "motif": "vendu"
+    },
+    {
+      "id": "3319125d-2369-452e-a316-011bbb895d9c",
+      "art": "15ebd28c-c2ec-46d9-8730-6d7c8d53fa10",
+      "date": "2026-03-10",
+      "prix": 2500,
+      "motif": "vendu"
+    },
+    {
+      "id": "af831f20-b024-4f30-8326-1a984076f832",
+      "art": "2e1c13de-53f5-4283-97a0-ae321a8662a9",
+      "date": "2026-03-25",
+      "prix": 1800,
+      "motif": "vendu"
+    },
+    {
+      "id": "30f3bc39-751a-4ae2-8f3a-6a35026c414c",
+      "art": "a040bfba-381f-41ae-872b-21f22dc2e601",
+      "date": "2026-03-28",
+      "prix": 1400,
+      "motif": "vendu"
+    },
+    {
+      "id": "91db9986-2797-4dd3-8881-effd3bbe1369",
+      "art": "c3e010ce-c355-4eb3-85aa-41934f5afd1b",
+      "date": "2026-04-05",
+      "prix": 900,
+      "motif": "vendu"
+    },
+    {
+      "id": "8d7bf5d2-58e5-4d06-9f68-177faaa33e48",
+      "art": "e69e65e9-51a9-4625-9276-4ffa2e5acf34",
+      "date": "2026-04-10",
+      "prix": 2000,
+      "motif": "vendu"
+    },
+    {
+      "id": "97b0a94f-9aab-4ebb-a9ea-21b816142191",
+      "art": "5ad34efb-ebb3-46b5-a2dc-f06efa883636",
+      "date": "2026-05-05",
+      "prix": 1100,
+      "motif": "vendu"
+    },
+    {
+      "id": "c5df6582-291f-4349-84e9-64e0c0d57d34",
+      "art": "c1c2014e-65b2-4880-8469-70443f3bfd8f",
+      "date": "2026-05-02",
+      "prix": null,
+      "motif": "donne"
+    }
+  ],
+  "P5": {
+    "date": "2026-06-15",
+    "lieu": "Brocante Annecy",
+    "prix": 998
+  },
+  "V1": {
+    "id": "c483ff2d-48ee-4767-9641-6cdfd1e93e29",
+    "art": "7a0b2b02-79c2-41fa-892d-30e29480774e",
+    "date": "2026-01-20",
+    "prix": 1200,
+    "motif": "vendu"
+  },
+  "avant": {
+    "P1": {
+      "date": "2025-11-10",
+      "prix": 3000
+    },
+    "V1": {
+      "date": "2026-01-20",
+      "prix": 1200
+    },
+    "P5": {
+      "date": "2026-06-15",
+      "prix": 998
+    }
+  },
+  "L1": {
+    "sortie": {
+      "nouveau": [
+        "Enregistrement refusé : La date d'achat ne peut pas être après une vente ou sortie de ce lot",
+        "Réessayer"
+      ],
+      "disparu": [
+        "Enregistrer"
+      ],
+      "enFormulaire": true
+    },
+    "base": {
+      "date": "2025-11-10",
+      "prix": 3000
+    }
+  },
+  "L2": {
+    "sortie": {
+      "nouveau": [
+        "La date ne peut pas être avant l'achat"
+      ],
+      "disparu": [],
+      "enFormulaire": true
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "L3": {
+    "sortie": {
+      "nouveau": [
+        "La date ne peut pas être dans le futur"
+      ],
+      "disparu": [],
+      "enFormulaire": true
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "L4": {
+    "sortie": {
+      "nouveau": [
+        "Le prix ne peut pas dépasser 100 000 €"
+      ],
+      "disparu": [],
+      "enFormulaire": true
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "L5": {
+    "sortie": {
+      "nouveau": [
+        "La date d'achat ne peut pas être dans le futur"
+      ],
+      "disparu": [],
+      "enFormulaire": true
+    },
+    "base": {
+      "date": "2026-06-15",
+      "prix": 998
+    }
+  },
+  "L6": {
+    "P1": {
+      "date": "2025-11-10",
+      "prix": 3000
+    },
+    "V1": {
+      "date": "2026-01-20",
+      "prix": 1200
+    },
+    "P5": {
+      "date": "2026-06-15",
+      "prix": 998
+    }
+  },
+  "L7": {
+    "sortie": {
+      "nouveau": [
+        "Retour",
+        "Achat du 20/01/2026",
+        "Vide-greniers Lyon · 30,00 € · payé par Lys",
+        "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 35",
+        "Supprimer l'achat",
+        "3 articles",
+        "Livres › Albums / histoires · Disney",
+        "Sorti du stock",
+        "10,00 €",
+        "Livres › BD · Dupuis",
+        "Sorti du stock",
+        "10,00 €",
+        "Puzzles › 100 à 500 pièces · Ravensburger",
+        "Sorti du stock",
+        "10,00 €",
+        "Ajouter des articles"
+      ],
+      "disparu": [
+        "Annuler",
+        "Date",
+        "Lieu",
+        "Prix payé",
+        "Payé par",
+        "Détail",
+        "Enregistrer"
+      ],
+      "enFormulaire": false
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 3000
+    }
+  },
+  "ecran_L8_note": "date de V1 mise à la date de P1 (après L7 : 20/01/2026)",
+  "L8": {
+    "sortie": {
+      "nouveau": [
+        "Retour",
+        "Article",
+        "Acheté le 20/01/2026 · coût 10,00 €",
+        "Ajouter une photo",
+        "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+        "Saisi par Lys le 12/12/2026 à 10 h 24",
+        "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 35",
+        "Modifier l'article",
+        "Supprimer l'article",
+        "Annuler la vente"
+      ],
+      "disparu": [
+        "Annuler",
+        "Acheté le 20/01/2026 · 328 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente"
+      ],
+      "enFormulaire": false
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "L8b_date_achat_jour_meme": "2026-01-20",
+  "L9": {
+    "exception": "locator.click: Timeout 30000ms exceeded."
+  },
+  "L10": {
+    "s1": {
+      "nouveau": [
+        "Retour",
+        "Achat du 10/11/2025",
+        "Vide-greniers Lyon · 30,00 € · payé par Lys",
+        "Saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 36",
+        "Supprimer l'achat",
+        "3 articles",
+        "Livres › Albums / histoires · Disney",
+        "Sorti du stock",
+        "10,00 €",
+        "Livres › BD · Dupuis",
+        "Sorti du stock",
+        "10,00 €",
+        "Puzzles › 100 à 500 pièces · Ravensburger",
+        "Sorti du stock",
+        "10,00 €",
+        "Ajouter des articles"
+      ],
+      "disparu": [
+        "Annuler",
+        "Date",
+        "Lieu",
+        "Prix payé",
+        "Payé par",
+        "Détail",
+        "Enregistrer"
+      ],
+      "enFormulaire": false
+    },
+    "s2": {
+      "nouveau": [
+        "Retour",
+        "Article",
+        "Acheté le 10/11/2025 · coût 10,00 €",
+        "Ajouter une photo",
+        "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+        "Saisi par Lys le 12/12/2026 à 10 h 24",
+        "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 36",
+        "Modifier l'article",
+        "Supprimer l'article",
+        "Annuler la vente"
+      ],
+      "disparu": [
+        "Annuler",
+        "Acheté le 10/11/2025 · 399 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente"
+      ],
+      "enFormulaire": false
+    },
+    "P1": {
+      "date": "2025-11-10",
+      "prix": 3000
+    },
+    "V1": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/modifier_achat",
+    "console: Failed to load resource: the server responded with a status of 400 ()"
+  ],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct106-fin.json"
+}

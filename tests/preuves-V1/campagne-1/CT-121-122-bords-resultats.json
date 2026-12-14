@@ -1,0 +1,239 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-bords.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "CT121_L6_Vendre": {
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-annuler:Annuler",
+      "Vendu",
+      "Donné",
+      "Perdu",
+      "Gardé",
+      "Enregistrer la vente"
+    ],
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 694,
+      "width": 358,
+      "height": 44
+    },
+    "tete": [
+      "Annuler",
+      "Vendre ou sortir",
+      "Livres › BD · Dupuis"
+    ],
+    "sans_changement": {
+      "question": [],
+      "formulaires": 0
+    },
+    "question": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaire_avant_non": 1,
+    "formulaire_apres_non": 1,
+    "apres_abandon": {
+      "formulaires": 0,
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    }
+  },
+  "bord_prix_article_0": {
+    "msg": [
+      "14/12/2026",
+      "0,00 €"
+    ],
+    "enregistre": true,
+    "base": {
+      "prix": 0,
+      "articles": [
+        [
+          0,
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  "bord_prix_article_negatif": {
+    "msg": [
+      "Prix de l'article : le prix ne peut pas être négatif"
+    ],
+    "enregistre": false,
+    "base": null
+  },
+  "bord_prix_article_trois_decimales": {
+    "msg": [
+      "Prix de l'article : pas plus de deux chiffres après la virgule"
+    ],
+    "enregistre": false,
+    "base": null
+  },
+  "bord_prix_article_max": {
+    "msg": [
+      "14/12/2026",
+      "99 999,99 €"
+    ],
+    "enregistre": true,
+    "base": {
+      "prix": 9999999,
+      "articles": [
+        [
+          9999999,
+          9999999,
+          null
+        ]
+      ]
+    }
+  },
+  "bord_prix_article_point": {
+    "msg": [
+      "14/12/2026",
+      "4,50 €"
+    ],
+    "enregistre": true,
+    "base": {
+      "prix": 450,
+      "articles": [
+        [
+          450,
+          450,
+          null
+        ]
+      ]
+    }
+  },
+  "bord_emplacement_200": {
+    "msg": [
+      "14/12/2026",
+      "5,00 €"
+    ],
+    "enregistre": true,
+    "base": {
+      "prix": 500,
+      "articles": [
+        [
+          null,
+          500,
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        ]
+      ]
+    }
+  },
+  "bord_emplacement_201": {
+    "msg": [
+      "L'emplacement ne peut pas dépasser 200 caractères (il en a 201)"
+    ],
+    "enregistre": false,
+    "base": null
+  },
+  "bord_emplacement_script": {
+    "msg": [
+      "14/12/2026",
+      "5,00 €"
+    ],
+    "enregistre": true,
+    "base": {
+      "prix": 500,
+      "articles": [
+        [
+          null,
+          500,
+          "<script>alert(1)</script>"
+        ]
+      ]
+    },
+    "texte_litteral_en_stock": [
+      "Emplacement : <script>alert(1)</script>"
+    ],
+    "fiche": [
+      "Emplacement : <script>alert(1)</script>"
+    ],
+    "dialogues": []
+  },
+  "bord_consommable_coche_decoche": {
+    "lignes_avant": 1,
+    "lignes_cochee": 1,
+    "prix_cochee": {
+      "valeur": "",
+      "readOnly": false,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "lignes_decochee": 1,
+    "bouton_ajouter_visible": true,
+    "prix_decochee": {
+      "valeur": "2,00",
+      "readOnly": true,
+      "disabled": false,
+      "placeholder": "12,50"
+    }
+  },
+  "bord_double_annuler": {
+    "question_apres_double_appui": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaires_apres_double_appui": 1,
+    "formulaires_final": 0,
+    "ecran": [
+      "Nouvel achat",
+      "14/12/2026",
+      "5,00 €"
+    ],
+    "bandeau": {
+      "saisie_en_cours": false,
+      "reprendre": false
+    },
+    "nouvelles_erreurs": []
+  },
+  "bord_onglet_pendant_enregistrement": {
+    "achats_crees": 1,
+    "ecran": [
+      "Nouvel achat",
+      "14/12/2026",
+      "3,00 €"
+    ],
+    "bandeau": {
+      "saisie_en_cours": false,
+      "reprendre": false
+    },
+    "formulaires": 0
+  },
+  "bord_rechargement_saisie": {
+    "formulaire_ouvert_seul": true,
+    "valeurs": {
+      "lieu": "BordRecharge",
+      "prix": "2,00",
+      "lignes": 1
+    }
+  },
+  "erreurs": [],
+  "dialogues": [],
+  "webkit": {
+    "navigateur": "webkit 27.2",
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "question": [
+      "Abandonner la saisie ?"
+    ],
+    "lieu_apres_non": "WK121",
+    "bandeau_stock": true,
+    "reprendre": 1,
+    "lieu_repris": "WK121",
+    "formulaires_fin": 0,
+    "erreurs": []
+  },
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-fin-lot12.json"
+}

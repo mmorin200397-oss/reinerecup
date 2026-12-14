@@ -1,0 +1,41 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct69-l7.json",
+  "masquer": {
+    "status": 200,
+    "data": "{\"id\":2,\"nom\":\"Puzzles\",\"deja\":false,\"masque\":true}"
+  },
+  "masque_en_base": [
+    {
+      "masque": true
+    }
+  ],
+  "navigateur": "chromium 160.0.8195.19",
+  "periode_par_defaut": "annee",
+  "barres_defaut": [
+    [
+      "Livres",
+      "4"
+    ],
+    [
+      "Puzzles",
+      "3"
+    ]
+  ],
+  "periode": "annee",
+  "barres_annee": [
+    [
+      "Livres",
+      "4"
+    ],
+    [
+      "Puzzles",
+      "3"
+    ]
+  ],
+  "preuve": [
+    "tests/preuves-V1/campagne-1/CT-69-L7-retest-ecran.txt",
+    "tests/preuves-V1/campagne-1/CT-69-L7-retest-ecran.png"
+  ],
+  "erreurs": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct69-l7-fin.json"
+}

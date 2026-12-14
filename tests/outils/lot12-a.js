@@ -1,0 +1,34 @@
+'use strict';
+// Lot 12 : CT-106 (JR-F)
+const L = require('./lot12-lib.js'); const { r, U, L3, ecran, boutons, attendre, aller } = L;
+const g = L.garde();
+(async () => {
+  const R = { restauration: L.restaurer('JRF-lot12-ct106.json') };
+  const o = await r.ouvrir({ compte: 'lys' }); const p = o.page; R.navigateur = o.navigateur;
+  const A = (await L.achatsBase()); R.achats = A.map((a) => ({ id: a.id, date: a.date_achat, lieu: a.lieu, prix: a.prix_centimes }));
+  R.sorties = (await L3.sorties(L.cfg)).map((s) => ({ id: s.id, art: s.article_id, date: s.date_sortie, prix: s.prix_centimes, motif: s.motif }));
+  const P1 = A.find((a) => a.date_achat === '2025-11-10'); const P5 = [...A].sort((a, b) => a.date_achat.localeCompare(b.date_achat)).pop();
+  R.P5 = { date: P5.date_achat, lieu: P5.lieu, prix: P5.prix_centimes };
+  const V1 = R.sorties.find((s) => s.date === '2026-01-20'); R.V1 = V1;
+  const lireAchat = async (a) => { const x = (await L.achatsBase()).find((y) => y.id === a.id); return { date: x.date_achat, prix: x.prix_centimes }; };
+  const lireV1 = async () => { const s = (await L3.sorties(L.cfg)).find((y) => y.id === V1.id); return { date: s.date_sortie, prix: s.prix_centimes }; };
+  const modAchat = async (a, dateFR, valeurs) => { await L.purge(p); await U.ouvrirAchat(p, dateFR); await U.cliquer(p, /Modifier l.achat/); for (const [k, v] of Object.entries(valeurs)) await U.form(p, k, v); const s = await L.soumettre(p); return { sortie: s, base: await lireAchat(a) }; };
+  const modVente = async (valeurs) => { await L.purge(p); await U.ouvrirAchat(p, '10/11/2025'); await U.cliquer(p, /Disney|Vendu|vendu/); await U.cliquer(p, /Modifier la vente/); for (const [k, v] of Object.entries(valeurs)) await U.form(p, k, v); const s = await L.soumettre(p); return { sortie: s, base: await lireV1() }; };
+  const fr = (iso) => iso.split('-').reverse().join('/');
+  R.avant = { P1: await lireAchat(P1), V1: await lireV1(), P5: await lireAchat(P5) };
+  await L.etape(R, 'L1', () => modAchat(P1, '10/11/2025', { date_achat: '2026-01-21' }));
+  await L.etape(R, 'L2', () => modVente({ date_sortie: '2025-11-09' }));
+  await L.etape(R, 'L3', () => modVente({ date_sortie: L.demain() }));
+  await L.etape(R, 'L4', () => modVente({ prix: '100000,01' }));
+  await L.etape(R, 'L5', () => modAchat(P5, fr(P5.date_achat), { date_achat: L.demain() }));
+  await L.etape(R, 'L6', async () => ({ P1: await lireAchat(P1), V1: await lireV1(), P5: await lireAchat(P5) }));
+  await L.etape(R, 'L7', () => modAchat(P1, '10/11/2025', { date_achat: '2026-01-20' }));
+  await L.etape(R, 'L8', async () => { await L.purge(p); await U.ouvrirAchat(p, '20/01/2026'); await U.cliquer(p, /Disney|Vendu|vendu/); await U.cliquer(p, /Modifier la vente/); await U.form(p, 'date_sortie', '2026-01-20'); const s = await L.soumettre(p); R.ecran_L8_note = 'date de V1 mise à la date de P1 (après L7 : 20/01/2026)'; return { sortie: s, base: await lireV1() }; });
+  await L.etape(R, 'L8b_date_achat_jour_meme', async () => { const A2 = await L.achatsBase(); return A2.find((a) => a.id === P1.id).date_achat; });
+  await L.etape(R, 'L9', () => modVente({ prix: '100000,00' }));
+  await L.etape(R, 'L10', async () => { await L.purge(p); await U.ouvrirAchat(p, '20/01/2026'); await U.cliquer(p, /Modifier l.achat/); await U.form(p, 'date_achat', '2025-11-10'); const s1 = await L.soumettre(p);
+    await L.purge(p); await U.ouvrirAchat(p, '10/11/2025'); await U.cliquer(p, /Disney|Vendu|vendu/); await U.cliquer(p, /Modifier la vente/); await U.form(p, 'prix', String(V1.prix / 100).replace('.', ',')); await U.form(p, 'date_sortie', V1.date); const s2 = await L.soumettre(p); return { s1, s2, P1: await lireAchat(P1), V1: await lireV1() }; });
+  R.erreurs = o.erreurs; await o.fermer();
+  R.fin = L.restaurer('JRF-lot12-ct106-fin.json');
+  L.sortie('CT-106', R); clearTimeout(g); process.exit(0);
+})().catch((e) => { console.log('ERR', e.stack); process.exit(1); });

@@ -1,0 +1,561 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct108.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "CT106_L8": {
+    "sortie": {
+      "nouveau": [
+        "Retour",
+        "Article",
+        "Acheté le 10/11/2025 · coût 10,00 €",
+        "Ajouter une photo",
+        "Vendu le 10/11/2025 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+        "Saisi par Lys le 12/12/2026 à 10 h 24",
+        "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 37",
+        "Modifier l'article",
+        "Supprimer l'article",
+        "Annuler la vente"
+      ],
+      "disparu": [
+        "Annuler",
+        "Acheté le 10/11/2025 · 399 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente"
+      ],
+      "enFormulaire": false
+    },
+    "base": {
+      "date": "2025-11-10",
+      "prix": 1200
+    }
+  },
+  "CT106_L9": {
+    "sortie": {
+      "nouveau": [
+        "Retour",
+        "Article",
+        "Acheté le 10/11/2025 · coût 10,00 €",
+        "Ajouter une photo",
+        "Vendu le 10/11/2025 : 100 000,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 99 988,00 €",
+        "Saisi par Lys le 12/12/2026 à 10 h 24",
+        "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 37",
+        "Modifier l'article",
+        "Supprimer l'article",
+        "Annuler la vente"
+      ],
+      "disparu": [
+        "Annuler",
+        "Acheté le 10/11/2025 · 399 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente"
+      ],
+      "enFormulaire": false
+    },
+    "base": {
+      "date": "2025-11-10",
+      "prix": 10000000
+    }
+  },
+  "CT106_L10": {
+    "sortie": {
+      "nouveau": [
+        "Retour",
+        "Article",
+        "Acheté le 10/11/2025 · coût 10,00 €",
+        "Ajouter une photo",
+        "Vendu le 20/01/2026 : 12,00 € − 2,00 € de frais, encaissé par Lys · bénéfice 0,00 €",
+        "Saisi par Lys le 12/12/2026 à 10 h 24",
+        "Vente : saisi par Lys le 12/12/2026 à 10 h 24 · modifié par Lys le 14/12/2026 à 20 h 37",
+        "Modifier l'article",
+        "Supprimer l'article",
+        "Annuler la vente"
+      ],
+      "disparu": [
+        "Annuler",
+        "Acheté le 10/11/2025 · 399 jours · coût 10,00 €",
+        "Vendu",
+        "Donné",
+        "Perdu",
+        "Gardé",
+        "Date",
+        "Prix de vente"
+      ],
+      "enFormulaire": false
+    },
+    "base": {
+      "date": "2026-01-20",
+      "prix": 1200
+    }
+  },
+  "CT108_L1_L2": {
+    "champ_prix_lot": {
+      "valeur": "7,00",
+      "readOnly": true,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "essai_taper": "refusée : locator.fill: Timeout 3000ms exceeded.",
+    "apres": {
+      "valeur": "7,00",
+      "readOnly": true,
+      "disabled": false,
+      "placeholder": "12,50"
+    }
+  },
+  "CT108_ecran_achat": [
+    "Retour",
+    "Achat du 14/12/2026",
+    "Ressourcerie · 7,00 € · payé par Lys",
+    "Saisi par Lys le 14/12/2026 à 20 h 37",
+    "Modifier l'achat",
+    "Supprimer l'achat",
+    "3 articles",
+    "Vêtements",
+    "2,50 €",
+    "Vêtements",
+    "2,50 €",
+    "Livres",
+    "2,00 €",
+    "Ajouter des articles"
+  ],
+  "CT108_L3": {
+    "s": [
+      "14/12/2026",
+      "7,00 €",
+      "Ressourcerie",
+      "3 articles"
+    ],
+    "base": {
+      "prix": 700,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Vêtements",
+          "rang": 2,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": 200,
+          "cout": 200
+        }
+      ]
+    }
+  },
+  "CT108_L4": {
+    "s": [
+      "Retour",
+      "Article",
+      "Livres"
+    ],
+    "base": {
+      "prix": 1400,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Vêtements",
+          "rang": 2,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": 900,
+          "cout": 900
+        }
+      ]
+    }
+  },
+  "CT108_L5": {
+    "champ": {
+      "valeur": "14,00",
+      "readOnly": false,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "tape": "saisie acceptée",
+    "s": [
+      "Retour",
+      "Achat du 14/12/2026",
+      "Ressourcerie · 14,00 € · payé par Lys"
+    ],
+    "base": {
+      "prix": 1400,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Vêtements",
+          "rang": 2,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": 900,
+          "cout": 900
+        }
+      ]
+    }
+  },
+  "CT108_L6": {
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-retour:Retour",
+      "#btn-photo:Ajouter une photo",
+      "#btn-modifier:Modifier l'article",
+      "#btn-supprimer:Supprimer l'article"
+    ],
+    "dialogues": [],
+    "base": {
+      "prix": 1150,
+      "nb": 2,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 2,
+          "prix": 250,
+          "cout": 250
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": 900,
+          "cout": 900
+        }
+      ]
+    }
+  },
+  "CT108_L7": {
+    "L7": {
+      "valeur": "8,00",
+      "readOnly": true,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "L8": {
+      "valeur": "20,00",
+      "readOnly": false,
+      "disabled": false,
+      "placeholder": "12,50"
+    }
+  },
+  "CT108_L9": {
+    "avant_ligne_sans_prix": {
+      "valeur": "8,00",
+      "readOnly": true,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "apres": {
+      "valeur": "",
+      "readOnly": false,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "base_rien": [
+      null,
+      null
+    ]
+  },
+  "CT109_L1": {
+    "s": [
+      "14/12/2026",
+      "10,00 €",
+      "LotMixte1"
+    ],
+    "enFormulaire": false,
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 350
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 350
+        }
+      ]
+    }
+  },
+  "CT109_L2": {
+    "s": [
+      "Enregistrement refusé : Les prix des articles dépassent le prix payé pour le lot",
+      "Réessayer"
+    ],
+    "enFormulaire": true,
+    "base": null
+  },
+  "CT109_L3": {
+    "s": [
+      "14/12/2026",
+      "10,00 €",
+      "LotAncien"
+    ],
+    "enFormulaire": false,
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": null,
+          "cout": 334
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 333
+        },
+        {
+          "cat": "Jouets",
+          "rang": 3,
+          "prix": null,
+          "cout": 333
+        }
+      ]
+    }
+  },
+  "CT109_L4": {
+    "s": [
+      "14/12/2026",
+      "10,00 €",
+      "LotMixte4"
+    ],
+    "enFormulaire": false,
+    "base": {
+      "prix": 1000,
+      "nb": 2,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 1000,
+          "cout": 1000
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 0
+        }
+      ]
+    }
+  },
+  "CT109_L5": {
+    "s": [
+      "Enregistrement refusé : Les prix des articles dépassent le prix payé pour le lot",
+      "Réessayer"
+    ],
+    "enFormulaire": true,
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 350
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 350
+        }
+      ]
+    }
+  },
+  "CT109_L6": {
+    "s": [
+      "Enregistrement refusé : Les prix des articles dépassent le prix payé pour le lot",
+      "Réessayer"
+    ],
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 350
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 350
+        }
+      ]
+    }
+  },
+  "CT109_L7": {
+    "champ": {
+      "valeur": "10,00",
+      "readOnly": false,
+      "disabled": false,
+      "placeholder": "12,50"
+    },
+    "s": [
+      "Enregistrement refusé : Les prix des articles dépassent le prix payé pour le lot",
+      "Réessayer"
+    ],
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 350
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 350
+        }
+      ]
+    }
+  },
+  "CT109_L8": {
+    "status": 400,
+    "data": "{\"code\":\"23514\",\"details\":null,\"hint\":null,\"message\":\"Les prix des articles dépassent le prix payé pour le lot\"}",
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": null,
+          "cout": 350
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 350
+        }
+      ]
+    }
+  },
+  "CT109_L9": {
+    "s": [
+      [
+        "Retour",
+        "Article"
+      ],
+      [
+        "Retour",
+        "Article"
+      ]
+    ],
+    "base": {
+      "prix": 1000,
+      "nb": 3,
+      "articles": [
+        {
+          "cat": "Vêtements",
+          "rang": 1,
+          "prix": 300,
+          "cout": 300
+        },
+        {
+          "cat": "Livres",
+          "rang": 2,
+          "prix": 200,
+          "cout": 200
+        },
+        {
+          "cat": "Livres",
+          "rang": 3,
+          "prix": null,
+          "cout": 500
+        }
+      ]
+    }
+  },
+  "erreurs": [
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/enregistrer_achat",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/ajouter_articles",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/modifier_article",
+    "console: Failed to load resource: the server responded with a status of 400 ()",
+    "http 400 https://lpfahmedmotrgrfxqlnh.supabase.co/rest/v1/rpc/modifier_achat",
+    "console: Failed to load resource: the server responded with a status of 400 ()"
+  ],
+  "dialogues": [],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct109-fin.json"
+}

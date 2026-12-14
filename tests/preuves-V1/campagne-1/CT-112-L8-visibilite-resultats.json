@@ -1,0 +1,21 @@
+{
+  "avant": {
+    "champ_categorie_visible": [
+      true
+    ],
+    "bouton_ajouter": true
+  },
+  "cochee": {
+    "champ_categorie_visible": [
+      false
+    ],
+    "bouton_ajouter": false
+  },
+  "decochee": {
+    "champ_categorie_visible": [
+      true
+    ],
+    "bouton_ajouter": true
+  },
+  "erreurs": []
+}

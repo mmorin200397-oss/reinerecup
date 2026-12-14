@@ -1,0 +1,42 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+
+8 articles en stock, valeur 35,98 €
+
+Catégorie
+Toutes
+Éveil bébé (1)
+Livres (6)
+Puzzles (1)
+Sous-catégorie
+Toutes
+Marque
+Toutes
+Djeco (1)
+Dupuis (2)
+Haba (1)
+Nathan (1)
+Trier
+Plus ancien d'abord
+Par catégorie
+Rechercher
+
+3 affichés, valeur 6,00 €
+
+Effacer les filtres
+Livres
+Emplacement : carton 3, garage
+Acheté le 14/12/2026 · 0 jour · coût 2,00 €
+Livres
+Emplacement : carton 3, garage
+Acheté le 14/12/2026 · 0 jour · coût 2,00 €
+Livres
+Emplacement : carton 3, garage
+Acheté le 14/12/2026 · 0 jour · coût 2,00 €

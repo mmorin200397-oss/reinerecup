@@ -1,0 +1,422 @@
+{
+  "restauration": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct121.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "prep": {
+    "A": {
+      "id": "c3ee9bc1-704c-4b40-9fc5-6b68d5caece9",
+      "status": 200
+    },
+    "B": {
+      "id": "26c06675-4753-4b7f-bd54-28e3f1035e03",
+      "status": 200
+    },
+    "vente": 200
+  },
+  "CT121_L1": {
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "titre": {
+      "x": 121.359375,
+      "y": 138,
+      "width": 136.125,
+      "height": 30
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 748,
+      "width": 358,
+      "height": 44
+    }
+  },
+  "CT121_L2": {
+    "question": [],
+    "formulaires": 0,
+    "ecran": [
+      "Nouvel achat",
+      "14/12/2026",
+      "4,00 €"
+    ]
+  },
+  "CT121_L3": {
+    "question": [
+      "Abandonner la saisie ?"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#conf-oui:Abandonner",
+      "#conf-non:Non",
+      "#btn-annuler:Annuler",
+      "#btn-ligne:Ajouter une ligne"
+    ],
+    "apres_non": {
+      "formulaires": 1,
+      "lieu": "Essai121"
+    }
+  },
+  "CT121_L4": {
+    "formulaires": 0,
+    "ecran": [
+      "Nouvel achat",
+      "14/12/2026",
+      "4,00 €"
+    ],
+    "apres_rechargement": {
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      },
+      "formulaires": 0,
+      "ecran": [
+        "9 articles en stock, valeur 37,98 €",
+        "Catégorie",
+        "Toutes"
+      ]
+    }
+  },
+  "CT121_L5": {
+    "lieu": "",
+    "date": "2026-12-14",
+    "lignes": 0
+  },
+  "CT121_L6_Ajouter des articles": {
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 309,
+      "width": 358,
+      "height": 44
+    },
+    "tete": [
+      "Annuler",
+      "Ajouter des articles"
+    ],
+    "sans_changement": {
+      "question": [],
+      "formulaires": 0
+    },
+    "apres_changement_question": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaire_encore_la_avant_non": 1,
+    "formulaire_apres_non": 1,
+    "apres_abandon": {
+      "formulaires": 0,
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    }
+  },
+  "CT121_L6_Vendre": {
+    "exception": "locator.boundingBox: Timeout 30000ms exceeded."
+  },
+  "CT121_L6_Modifier l'achat": {
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 617,
+      "width": 358,
+      "height": 44
+    },
+    "tete": [
+      "Annuler",
+      "Modifier l'achat"
+    ],
+    "sans_changement": {
+      "question": [],
+      "formulaires": 0
+    },
+    "apres_changement_question": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaire_encore_la_avant_non": 1,
+    "formulaire_apres_non": 1,
+    "apres_abandon": {
+      "formulaires": 0,
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    }
+  },
+  "CT121_L6_Modifier l'article": {
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 682,
+      "width": 358,
+      "height": 44
+    },
+    "tete": [
+      "Annuler",
+      "Modifier l'article"
+    ],
+    "sans_changement": {
+      "question": [],
+      "formulaires": 0
+    },
+    "apres_changement_question": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaire_encore_la_avant_non": 1,
+    "formulaire_apres_non": 1,
+    "apres_abandon": {
+      "formulaires": 0,
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    }
+  },
+  "CT121_L6_Modifier la vente": {
+    "annuler": {
+      "x": 16,
+      "y": 126.5,
+      "width": 93.359375,
+      "height": 45
+    },
+    "enregistrer": {
+      "x": 16,
+      "y": 666,
+      "width": 358,
+      "height": 44
+    },
+    "tete": [
+      "Annuler",
+      "Modifier la vente"
+    ],
+    "sans_changement": {
+      "question": [],
+      "formulaires": 0
+    },
+    "apres_changement_question": [
+      "Abandonner la saisie ?"
+    ],
+    "formulaire_encore_la_avant_non": 1,
+    "formulaire_apres_non": 1,
+    "apres_abandon": {
+      "formulaires": 0,
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    }
+  },
+  "CT122_L1_L3": {
+    "avant": {
+      "lieu": "Brouillon122",
+      "prix_lot": "10,00",
+      "lignes": [
+        {
+          "cat": "Livres",
+          "q": "2",
+          "prix": "3,00"
+        },
+        {
+          "cat": "Jouets",
+          "q": "1",
+          "prix": ""
+        }
+      ],
+      "consommable": false
+    },
+    "tabs": {
+      "Stock": {
+        "saisie_en_cours": true,
+        "reprendre": true
+      },
+      "Achats": {
+        "saisie_en_cours": true,
+        "reprendre": true
+      },
+      "Listes": {
+        "saisie_en_cours": true,
+        "reprendre": true
+      },
+      "Comptes": {
+        "saisie_en_cours": true,
+        "reprendre": true
+      },
+      "Bilan": {
+        "saisie_en_cours": true,
+        "reprendre": true
+      }
+    },
+    "apres": {
+      "lieu": "Brouillon122",
+      "prix_lot": "10,00",
+      "lignes": [
+        {
+          "cat": "Livres",
+          "q": "2",
+          "prix": "3,00"
+        },
+        {
+          "cat": "Jouets",
+          "q": "1",
+          "prix": ""
+        }
+      ],
+      "consommable": false
+    },
+    "identique": true
+  },
+  "CT122_L4": {
+    "question": [
+      "Une saisie est déjà en cours : la reprendre ?"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-reprendre:Reprendre",
+      "#conf-oui:Reprendre",
+      "#conf-non:Abandonner et commencer",
+      "#btn-nouvel:Nouvel achat"
+    ],
+    "reprise": {
+      "lieu": "Brouillon122",
+      "prix_lot": "10,00",
+      "lignes": [
+        {
+          "cat": "Livres",
+          "q": "2",
+          "prix": "3,00"
+        },
+        {
+          "cat": "Jouets",
+          "q": "1",
+          "prix": ""
+        }
+      ],
+      "consommable": false
+    },
+    "coupure": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "achats_pendant": 0,
+    "achats_final": 1,
+    "bandeau_apres": {
+      "saisie_en_cours": false,
+      "reprendre": false
+    }
+  },
+  "CT122_L5": {
+    "bandeau_comptes": {
+      "saisie_en_cours": true,
+      "reprendre": true
+    },
+    "question": [
+      "Une saisie est déjà en cours : la reprendre ?"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-reprendre:Reprendre",
+      "#conf-oui:Reprendre",
+      "#conf-non:Abandonner et commencer",
+      "#btn-nouvel:Nouvel achat"
+    ],
+    "lieu_apres": "",
+    "formulaires": 1
+  },
+  "CT122_L6": {
+    "question": [],
+    "formulaires": 0,
+    "ecran": [
+      "12 articles en stock, valeur 47,98 €",
+      "Catégorie"
+    ],
+    "bandeau": {
+      "saisie_en_cours": false,
+      "reprendre": false
+    }
+  },
+  "CT122_L7": {
+    "question": [
+      "Abandonner la correction ?"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#conf-oui:Abandonner",
+      "#conf-non:Non",
+      "#btn-annuler:Annuler",
+      "Enregistrer"
+    ],
+    "lieu_apres_non": "LotB7",
+    "apres_abandon": {
+      "formulaires": 0,
+      "ecran": [
+        "12 articles en stock, valeur 47,98 €",
+        "Catégorie"
+      ],
+      "bandeau": {
+        "saisie_en_cours": false,
+        "reprendre": false
+      }
+    },
+    "base_lieu_LotB": [
+      "LotB"
+    ]
+  },
+  "CT122_L8": {
+    "formulaire_ouvert_seul": true,
+    "bandeau": {
+      "saisie_en_cours": false,
+      "reprendre": false
+    },
+    "lieu": "Fermee122"
+  },
+  "CT122_L9": {
+    "bandeau_ajout": {
+      "saisie_en_cours": true,
+      "reprendre": true
+    },
+    "question_vendre": [
+      "Une saisie est déjà en cours : la reprendre ?"
+    ],
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#btn-reprendre:Reprendre",
+      "#conf-oui:Reprendre",
+      "#conf-non:Abandonner et commencer",
+      "Livres › BD · Dupuis / Lucky Luke n° 3 / Acheté le"
+    ]
+  },
+  "CT122_L10": {
+    "formulaires_apres_commencer": 1,
+    "bandeau_vente": {
+      "saisie_en_cours": true,
+      "reprendre": true
+    },
+    "prix_repris": "7,50"
+  },
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct122-fin.json"
+}

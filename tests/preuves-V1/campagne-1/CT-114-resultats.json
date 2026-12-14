@@ -1,0 +1,156 @@
+{
+  "restauration_B0": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "navigateur": "chromium 160.0.8195.19",
+  "L0_creation": {
+    "s": [
+      "14/12/2026",
+      "8,40 €",
+      "Action",
+      "consommables"
+    ],
+    "base": {
+      "id": "54988792-4d55-4b80-b801-bf7bde7dbb17",
+      "prix": 840,
+      "consommable": true,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "L1_comptes": [
+    "Léa doit 4,20 € à Lys"
+  ],
+  "L2_bilan_mois": {
+    "decembre": [
+      "Dépensé 8,40 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -8,40 €"
+    ],
+    "total": [
+      [
+        "Total 2026",
+        [
+          "Dépensé 8,40 €",
+          "Encaissé 0,00 €",
+          "Bénéfice -8,40 €",
+          "Bénéfice sur l'année"
+        ]
+      ]
+    ],
+    "ecran_extrait": [
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ]
+  },
+  "L3_correction_puis_suppression": {
+    "s": [
+      "Retour",
+      "Achat du 14/12/2026"
+    ],
+    "comptes_apres_correction": [
+      "Léa doit 5,00 € à Lys"
+    ],
+    "prix_base": 1000,
+    "boutons_suppression": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "#conf-oui:Oui, supprimer",
+      "#conf-non:Non",
+      "#btn-retour:Retour",
+      "#btn-modifier:Modifier l'achat"
+    ],
+    "comptes_apres_suppression": [
+      "Vous êtes quittes"
+    ],
+    "achats_restants": 0,
+    "dialogues": []
+  },
+  "L4_reseau_coupe": {
+    "apres_envoi": [
+      "Pas de réseau, réessaie",
+      "Réessayer"
+    ],
+    "essais": [
+      [
+        "Pas de réseau, réessaie",
+        "Réessayer"
+      ],
+      [
+        "Pas de réseau, réessaie",
+        "Réessayer"
+      ]
+    ],
+    "achats_Action_pendant_coupure": 0,
+    "achats_Action_final": 1,
+    "ecran_final": [
+      "Nouvel achat",
+      "14/12/2026",
+      "8,40 €",
+      "Action",
+      "consommables"
+    ]
+  },
+  "L5_export_achats": {
+    "boutons": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Articles",
+      "Ventes",
+      "Règlements"
+    ],
+    "nom": "reines-recup-achats-2026-12-14.csv",
+    "entete": "﻿Date;Lieu;Prix payé;Payé par;Nombre d'articles;Consommables;Détail;Saisi par;Saisi le;Identifiant\r",
+    "ligne_Action": [
+      "14/12/2026;Action;8,40;Lys;0;oui;;Lys;14/12/2026;1643fac7-263d-4d62-ad5b-b317ef035d0a\r"
+    ]
+  },
+  "L6_sauvegarde_restauration": {
+    "sauvegarde": "dev-2026-12-14-204528.json",
+    "restauration": "SQL écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-204528",
+    "liste_achats": [
+      "Action",
+      "consommables"
+    ],
+    "ligne_export": [
+      "14/12/2026;Action;8,40;Lys;0;oui;;Lys;14/12/2026;1643fac7-263d-4d62-ad5b-b317ef035d0a\r"
+    ],
+    "base": {
+      "id": "1643fac7-263d-4d62-ad5b-b317ef035d0a",
+      "prix": 840,
+      "consommable": true,
+      "nb": 0,
+      "articles": []
+    }
+  },
+  "L7_brouillon": {
+    "formulaire_ouvert_seul": true,
+    "ecran_debut": [
+      "Annuler",
+      "Nouvel achat",
+      "Date",
+      "Lieu",
+      "Prix payé",
+      "Payé par"
+    ],
+    "valeurs": {
+      "lieu": "BrouillonC",
+      "prix": "4,20",
+      "consommable": true
+    },
+    "achat_cree": 0
+  },
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "dialogues": [],
+  "fin_B0": "Annexe A : 7 catégories, 51 sous-catégories, 72 marques (noms distincts)",
+  "fin": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot12-ct114-fin.json"
+}

@@ -1,0 +1,19 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Annuler
+Modifier l'achat
+Date
+Lieu
+Prix payé
+Payé par
+Léa
+Lys
+Détail
+Enregistrer

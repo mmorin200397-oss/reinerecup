@@ -1,0 +1,26 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Retour
+Article
+
+Livres
+
+Emplacement : carton 3, garage
+
+Acheté le 14/12/2026 · coût 2,00 €
+
+Ajouter une photo
+
+En stock
+
+Saisi par Lys le 14/12/2026 à 20 h 42
+
+Modifier l'article
+Supprimer l'article
