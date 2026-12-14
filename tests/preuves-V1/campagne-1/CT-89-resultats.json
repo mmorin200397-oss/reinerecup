@@ -1,0 +1,336 @@
+{
+  "debut": "2026-12-14T18:03:52.069Z",
+  "lignes": {
+    "L1_json_coupe": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde illisible (sauvegardes/lot7-L1_json_coupe.json) : Unterminated string in JSON at position 60523 (line 1 column 60524)"
+      ],
+      "sql_ecrit": false,
+      "taille_sql": 0,
+      "nouveaux_fichiers": [],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true
+    },
+    "L2_sans_table_ventes": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde incomplète : table sorties manquante"
+      ],
+      "sql_ecrit": false,
+      "taille_sql": 0,
+      "nouveaux_fichiers": [],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true
+    },
+    "L3a_cle_json_en_double": {
+      "code": 1,
+      "sortie": [
+        "SQL écrit : sauvegardes/lot7-L3a_cle_json_en_double.sql"
+      ],
+      "erreur": [
+        "Restauration refusée, rien n'a changé : insert or update on table \"envois\" violates foreign key constraint \"envois_achat_id_fkey\""
+      ],
+      "sql_ecrit": true,
+      "taille_sql": 124200,
+      "nouveaux_fichiers": [
+        "dev-2026-12-14-190403.json",
+        "lot7-L3a_cle_json_en_double.sql"
+      ],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true,
+      "copie_sql": "tests/preuves-V1/campagne-1/CT-89-L3a_cle_json_en_double.sql"
+    },
+    "L3b_ligne_achat_en_double": {
+      "code": 1,
+      "sortie": [
+        "SQL écrit : sauvegardes/lot7-L3b_ligne_achat_en_double.sql"
+      ],
+      "erreur": [
+        "Restauration refusée, rien n'a changé : duplicate key value violates unique constraint \"achats_pkey\""
+      ],
+      "sql_ecrit": true,
+      "taille_sql": 126669,
+      "nouveaux_fichiers": [
+        "dev-2026-12-14-190406.json",
+        "lot7-L3b_ligne_achat_en_double.sql"
+      ],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true,
+      "copie_sql": "tests/preuves-V1/campagne-1/CT-89-L3b_ligne_achat_en_double.sql"
+    },
+    "L4_instance_reel": {
+      "code": 1,
+      "sortie": [
+        "SQL écrit : sauvegardes/lot7-L4_instance_reel.sql"
+      ],
+      "erreur": [
+        "Refus : cette sauvegarde vient de l'instance réelle ; elle ne se restaure jamais sur le dev"
+      ],
+      "sql_ecrit": true,
+      "taille_sql": 126340,
+      "nouveaux_fichiers": [
+        "lot7-L4_instance_reel.sql"
+      ],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true,
+      "copie_sql": "tests/preuves-V1/campagne-1/CT-89-L4_instance_reel.sql"
+    },
+    "L5_prenom_Zoe": {
+      "code": 1,
+      "sortie": [
+        "SQL écrit : sauvegardes/lot7-L5_prenom_Zoe.sql"
+      ],
+      "erreur": [
+        "Restauration refusée, rien n'a changé : Crée d'abord les comptes de Zoé"
+      ],
+      "sql_ecrit": true,
+      "taille_sql": 126332,
+      "nouveaux_fichiers": [
+        "dev-2026-12-14-190411.json",
+        "lot7-L5_prenom_Zoe.sql"
+      ],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true,
+      "copie_sql": "tests/preuves-V1/campagne-1/CT-89-L5_prenom_Zoe.sql"
+    },
+    "bord_fichier_vide": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde illisible (sauvegardes/lot7-bord_fichier_vide.json) : Unexpected end of JSON input"
+      ],
+      "sql_ecrit": false,
+      "taille_sql": 0,
+      "nouveaux_fichiers": [],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true
+    },
+    "bord_objet_vide": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Fichier de sauvegarde illisible"
+      ],
+      "sql_ecrit": false,
+      "taille_sql": 0,
+      "nouveaux_fichiers": [],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true
+    },
+    "bord_texte_quelconque": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde illisible (sauvegardes/lot7-bord_texte_quelconque.json) : Unexpected token 'c', \"ceci n'est\"... is not valid JSON"
+      ],
+      "sql_ecrit": false,
+      "taille_sql": 0,
+      "nouveaux_fichiers": [],
+      "base_avant": {
+        "profils": "2:c2db88f8ed16",
+        "categories": "7:dc66951d0e3e",
+        "sous_categories": "51:985b8b3c625e",
+        "marques": "72:6fec51f857fe",
+        "marques_categories": "94:af9aee144348",
+        "achats": "5:478e119a1e8a",
+        "envois": "5:1457a916a8b3",
+        "articles": "13:d23f05632aa9",
+        "sorties": "8:a1261c74247d",
+        "reglements": "0:da39a3ee5e6b",
+        "ids_supprimes": "863:ed4f0ba41725"
+      },
+      "base_apres_identique": true,
+      "base_apres_egale_reference": true
+    }
+  },
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct89-depart.json",
+  "verifs_fabrication": {
+    "coupe_json_invalide": true,
+    "dupliquee_a_deux_cles_achats": 2,
+    "nb_achats_S1": 5,
+    "nb_achats_dupId": 6,
+    "instance_reel": "reel",
+    "profils_zoe": [
+      "Zoé",
+      "Lys"
+    ]
+  },
+  "base_reference": {
+    "profils": "2:c2db88f8ed16",
+    "categories": "7:dc66951d0e3e",
+    "sous_categories": "51:985b8b3c625e",
+    "marques": "72:6fec51f857fe",
+    "marques_categories": "94:af9aee144348",
+    "achats": "5:478e119a1e8a",
+    "envois": "5:1457a916a8b3",
+    "articles": "13:d23f05632aa9",
+    "sorties": "8:a1261c74247d",
+    "reglements": "0:da39a3ee5e6b",
+    "ids_supprimes": "863:ed4f0ba41725"
+  },
+  "sans_option": {
+    "L1_json_coupe": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde illisible (sauvegardes/lot7-L1_json_coupe.json) : Unterminated string in JSON at position 60523 (line 1 column 60524)"
+      ],
+      "sql_ecrit": false
+    },
+    "L2_sans_table_ventes": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde incomplète : table sorties manquante"
+      ],
+      "sql_ecrit": false
+    },
+    "L4_instance_reel": {
+      "code": 0,
+      "sortie": [
+        "SQL écrit : sauvegardes/lot7-L4_instance_reel.sql"
+      ],
+      "erreur": [
+        ""
+      ],
+      "sql_ecrit": true
+    },
+    "bord_fichier_vide": {
+      "code": 1,
+      "sortie": [
+        ""
+      ],
+      "erreur": [
+        "Sauvegarde illisible (sauvegardes/lot7-bord_fichier_vide.json) : Unexpected end of JSON input"
+      ],
+      "sql_ecrit": false
+    }
+  },
+  "fin_verif_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct89.json",
+  "lea_apres": [
+    "5 articles en stock, valeur 29,98 €",
+    "Catégorie"
+  ],
+  "fin": "2026-12-14T18:04:23.510Z"
+}

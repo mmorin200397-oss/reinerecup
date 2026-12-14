@@ -1,0 +1,240 @@
+{
+  "debut": "2026-12-14T17:56:48.350Z",
+  "navigateur": "chromium 160.0.8195.19",
+  "L1": {
+    "telecharge": null,
+    "dialogues": [],
+    "ecran_apres": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit.",
+      "Préparation…",
+      "Articles",
+      "Ventes",
+      "Règlements"
+    ],
+    "nouveau_texte": [
+      "Préparation…"
+    ],
+    "bouton_apres_erreur": {
+      "disabled": true,
+      "ariaDisabled": null,
+      "texte": "Préparation…"
+    },
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-85-L1-reseau-coupe.txt",
+      "tests/preuves-V1/campagne-1/CT-85-L1-reseau-coupe.png"
+    ],
+    "apres_retour_reseau": {
+      "nom": "reines-recup-achats-2026-12-14.csv",
+      "octets": 584
+    }
+  },
+  "L2": {
+    "etat_apres_1er_appui": {
+      "disabled": true,
+      "ariaDisabled": null,
+      "texte": "Préparation…"
+    },
+    "fichiers": [
+      "reines-recup-achats-2026-12-14.csv",
+      "reines-recup-articles-2026-12-14.csv"
+    ],
+    "requetes_pendant": [
+      "achats_resume",
+      "articles_etat",
+      "sorties",
+      "achats_resume",
+      "articles_etat",
+      "achats_resume",
+      "sorties"
+    ],
+    "etat_final": {
+      "disabled": false,
+      "ariaDisabled": null,
+      "texte": "Articles"
+    },
+    "dblclick_natif_fichiers": [
+      "reines-recup-articles-2026-12-14.csv"
+    ]
+  },
+  "bord_rechargement": {
+    "telechargements_pendant": [
+      "reines-recup-ventes-2026-12-14.csv"
+    ],
+    "ecran_apres_rechargement": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes",
+      "Éveil bébé (1)",
+      "Livres (3)",
+      "Puzzles (1)",
+      "Sous-catégorie",
+      "Toutes"
+    ],
+    "connecte": true,
+    "export_apres": {
+      "nom": "reines-recup-ventes-2026-12-14.csv",
+      "octets": 1072
+    }
+  },
+  "erreurs_chromium": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "intrus_api": {
+    "achats": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 5
+    },
+    "articles": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 13
+    },
+    "sorties": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 8
+    },
+    "reglements": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 0
+    },
+    "categories": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 7
+    },
+    "sous_categories": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 51
+    },
+    "marques": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 72
+    },
+    "profils": {
+      "anonyme": "HTTP 401",
+      "intrus": 0,
+      "lys": 2
+    }
+  },
+  "intrus_appli": {
+    "ecran": [
+      "Les Reines de la Récup",
+      "Ce compte n'a pas accès à l'appli."
+    ],
+    "boutons": [
+      "#btn-sortir:Se déconnecter"
+    ],
+    "a_un_export": 0,
+    "preuve": [
+      "tests/preuves-V1/campagne-1/CT-85-bord-intrus-appli.txt",
+      "tests/preuves-V1/campagne-1/CT-85-bord-intrus-appli.png"
+    ]
+  },
+  "L3": {
+    "fichiers": {
+      "achats": {
+        "nom": "reines-recup-achats-2026-12-14.csv",
+        "records": 1,
+        "entete": [
+          "Date",
+          "Lieu",
+          "Prix payé",
+          "Payé par",
+          "Nombre d'articles",
+          "Consommables",
+          "Détail",
+          "Saisi par",
+          "Saisi le",
+          "Identifiant"
+        ],
+        "octets": 105,
+        "bom": "EF BB BF"
+      },
+      "articles": {
+        "nom": "reines-recup-articles-2026-12-14.csv",
+        "records": 1,
+        "entete": [
+          "Date d'achat",
+          "Lieu",
+          "Catégorie",
+          "Sous-catégorie",
+          "Marque",
+          "Détail",
+          "Emplacement",
+          "Coût",
+          "État",
+          "Date de sortie",
+          "Identifiant de l'achat",
+          "Identifiant"
+        ],
+        "octets": 138,
+        "bom": "EF BB BF"
+      },
+      "ventes": {
+        "nom": "reines-recup-ventes-2026-12-14.csv",
+        "records": 1,
+        "entete": [
+          "Date de vente",
+          "Catégorie",
+          "Sous-catégorie",
+          "Marque",
+          "Détail",
+          "Prix",
+          "Frais",
+          "Coût",
+          "Bénéfice",
+          "Encaissé par",
+          "Date d'achat",
+          "Lieu d'achat",
+          "Identifiant"
+        ],
+        "octets": 140,
+        "bom": "EF BB BF"
+      },
+      "reglements": {
+        "nom": "reines-recup-reglements-2026-12-14.csv",
+        "records": 1,
+        "entete": [
+          "Date",
+          "Montant",
+          "De",
+          "À",
+          "Identifiant"
+        ],
+        "octets": 35,
+        "bom": "EF BB BF"
+      },
+      "listes": {
+        "nom": "reines-recup-listes-2026-12-14.csv",
+        "records": 131,
+        "entete": [
+          "Liste",
+          "Nom",
+          "Catégorie",
+          "Masqué"
+        ],
+        "octets": 4399,
+        "bom": "EF BB BF"
+      }
+    },
+    "listes_lignes": 130,
+    "listes_masque": [
+      "non"
+    ],
+    "erreur_affichee": [],
+    "dialogues": [],
+    "erreurs": []
+  },
+  "restauration_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct85.json",
+  "fin": "2026-12-14T17:57:25.045Z"
+}

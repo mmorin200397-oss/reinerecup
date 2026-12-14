@@ -1,0 +1,30 @@
+// CT-88 L1 refait : la base modifiée porte bien un règlement récent (le premier essai l'avait refusé) ; contrôle de Léa après restauration.
+'use strict';
+const X = require('./lot7-lib2.js');
+const R = { debut: new Date().toISOString() };
+(async () => {
+  R.depart = X.restaurer('JRF-lot7-ct88b-depart.json');
+  const T = await X.jetons(); const S1nom = 'dev-2026-12-14-190121.json';
+  const S1 = JSON.parse(X.fs.readFileSync(X.path.join(X.r.RACINE, 'sauvegardes', S1nom), 'utf8')); R.S1_date = S1.date;
+  const sig1 = X.resume(await X.signature());
+  const g = await X.RPC('enregistrer_reglement', { p: { id: X.crypto.randomUUID(), de: T.lys.id, a: T.lea.id, montant_centimes: 576 } }, T.lys.jeton); R.reglement = { status: g.status, data: g.status === 200 ? undefined : g.data };
+  const P1 = (await X.S(X.cfg, '/rest/v1/achats?select=id&date_achat=eq.2025-11-10')).data[0].id;
+  const arts = (await X.S(X.cfg, `/rest/v1/articles?select=id&achat_id=eq.${P1}`)).data.map((a) => a.id);
+  R.suppr = [(await X.S(X.cfg, `/rest/v1/sorties?article_id=in.(${arts.join(',')})`, { methode: 'DELETE' })).status, (await X.S(X.cfg, `/rest/v1/articles?achat_id=eq.${P1}`, { methode: 'DELETE' })).status, (await X.S(X.cfg, `/rest/v1/envois?achat_id=eq.${P1}`, { methode: 'DELETE' })).status, (await X.S(X.cfg, `/rest/v1/achats?id=eq.${P1}`, { methode: 'DELETE' })).status];
+  const modif = await X.signature(); const modifResume = X.resume(modif); R.base_modifiee = Object.fromEntries(Object.entries(modifResume).filter(([t, v]) => v !== sig1[t]).map(([t, v]) => [t, sig1[t] + ' -> ' + v]));
+  const sqlS1 = X.path.join(X.r.RACINE, 'sauvegardes', S1nom.replace(/\.json$/, '.sql')); const avantListe = X.lister();
+  if (X.fs.existsSync(sqlS1)) X.fs.unlinkSync(sqlS1);
+  R.L1_litteral = X.outil('outils/restauration.js', ['sauvegardes/' + S1nom]); R.L1_litteral.sql_ecrit = X.fs.existsSync(sqlS1); R.L1_litteral.base_inchangee = JSON.stringify(X.resume(await X.signature())) === JSON.stringify(modifResume);
+  if (X.fs.existsSync(sqlS1)) X.fs.unlinkSync(sqlS1);
+  R.L1_appliquer_dev_sans_ecraser = X.outil('outils/restauration.js', ['sauvegardes/' + S1nom, '--appliquer-dev']);
+  R.L1_appliquer_dev_sans_ecraser.sql_ecrit = X.fs.existsSync(sqlS1); R.L1_appliquer_dev_sans_ecraser.base_inchangee = JSON.stringify(X.resume(await X.signature())) === JSON.stringify(modifResume);
+  R.L1_nouveaux_fichiers_sauvegardes = X.lister().filter((f) => !avantListe.includes(f));
+  await new Promise((ok) => setTimeout(ok, 1500));
+  R.L2 = X.outil('outils/restauration.js', ['sauvegardes/' + S1nom, '--ecraser-recent']); R.L2.sql_ecrit = X.fs.existsSync(sqlS1); R.L2.base_inchangee = JSON.stringify(X.resume(await X.signature())) === JSON.stringify(modifResume);
+  R.L3 = X.outil('outils/restauration.js', ['sauvegardes/' + S1nom, '--ecraser-recent', '--appliquer-dev']); R.L3_base_egale_S1 = JSON.stringify(X.resume(await X.signature())) === JSON.stringify(sig1);
+   const l1s = X.lister(); R.L4 = X.outil('outils/sauvegarde.js'); const S2nom = X.lister().filter((f) => !l1s.includes(f))[0]; R.S2 = S2nom; R.L5 = X.comparer(S1, JSON.parse(X.fs.readFileSync(X.path.join(X.r.RACINE, 'sauvegardes', S2nom), 'utf8'))); R.L5_total_ecarts = Object.values(R.L5).reduce((n, v) => n + v.lignes_differentes + Math.abs(v.s1 - v.s2), 0);
+  const o = await X.ouvrir('lea'); R.lea = { page: (await X.ecran(o.page)).slice(0, 2), connectee: await o.page.locator('#btn-deconnexion').count() > 0 }; await o.fermer();
+  const ol = await X.ouvrir('lys'); await X.aller(ol.page, 'Bilan'); const bt = (await X.ecran(ol.page)); const i = bt.findIndex((l) => /17,51/.test(l)); R.bilan_2026 = bt.slice(Math.max(0, i - 3), i + 2); await ol.fermer();
+  R.fin_verif_jrf = X.restaurer('JRF-lot7-ct88b.json'); R.fin = new Date().toISOString();
+  console.log(X.r.ecrire('CT-88-L1-L5-resultats.json', R)); console.log(JSON.stringify(R, null, 1));
+})().catch((e) => { console.error(e); process.exit(1); });

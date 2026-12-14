@@ -1,0 +1,21 @@
+URL : http://localhost:3225/
+
+Reines Récup
+Lys
+Stock
+Achats
+Listes
+Comptes
+Bilan
+Bilan
+Mois
+Statistiques
+Exporter
+
+Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit.
+
+Préparation…
+Articles
+Ventes
+Règlements
+Listes

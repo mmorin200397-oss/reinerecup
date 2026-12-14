@@ -1,0 +1,46 @@
+{
+  "essais": {
+    "souris_ecart_0ms": {
+      "fichiers": 1,
+      "bouton_final": {
+        "disabled": false,
+        "texte": "Articles"
+      }
+    },
+    "souris_ecart_30ms": {
+      "fichiers": 1,
+      "bouton_final": {
+        "disabled": false,
+        "texte": "Articles"
+      }
+    },
+    "souris_ecart_80ms": {
+      "fichiers": 1,
+      "bouton_final": {
+        "disabled": false,
+        "texte": "Articles"
+      }
+    },
+    "souris_ecart_150ms": {
+      "fichiers": 1,
+      "bouton_final": {
+        "disabled": false,
+        "texte": "Articles"
+      }
+    },
+    "souris_ecart_300ms": {
+      "fichiers": 1,
+      "bouton_final": {
+        "disabled": false,
+        "texte": "Articles"
+      }
+    },
+    "js_deux_clics_meme_instant": {
+      "retour": {
+        "disabled_apres_1er_clic_synchrone": false
+      },
+      "fichiers": 1
+    }
+  },
+  "erreurs": []
+}

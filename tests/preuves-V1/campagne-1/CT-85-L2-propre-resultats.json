@@ -1,0 +1,65 @@
+{
+  "etat_pendant": {
+    "disabled": true,
+    "texte": "Préparation…"
+  },
+  "un_appui": {
+    "fichiers": [
+      "reines-recup-articles-2026-12-14.csv"
+    ],
+    "requetes": [
+      "articles_etat",
+      "sorties",
+      "achats_resume",
+      "sorties",
+      "achats_resume",
+      "articles_etat"
+    ]
+  },
+  "etat_pendant_double": {
+    "disabled": true,
+    "texte": "Préparation…"
+  },
+  "deux_appuis": {
+    "fichiers": [
+      "reines-recup-articles-2026-12-14.csv",
+      "reines-recup-articles-2026-12-14.csv"
+    ],
+    "requetes": [
+      "articles_etat",
+      "sorties",
+      "achats_resume",
+      "sorties",
+      "achats_resume",
+      "articles_etat",
+      "articles_etat",
+      "sorties",
+      "achats_resume",
+      "achats_resume",
+      "sorties",
+      "articles_etat"
+    ],
+    "etat_final": {
+      "disabled": false,
+      "texte": "Articles"
+    }
+  },
+  "dblclick_natif": {
+    "fichiers": [
+      "reines-recup-articles-2026-12-14.csv"
+    ],
+    "requetes": [
+      "articles_etat",
+      "sorties",
+      "achats_resume",
+      "achats_resume",
+      "articles_etat",
+      "sorties"
+    ]
+  },
+  "deux_boutons": {
+    "fichiers": [],
+    "erreurs_texte": []
+  },
+  "erreurs": []
+}

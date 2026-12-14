@@ -1,0 +1,358 @@
+{
+  "debut": "2026-12-14T18:01:17.026Z",
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct87-depart.json",
+  "CT87_L1": {
+    "code": 0,
+    "sortie": [
+      "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit)",
+      "Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190121.json",
+      "  profils : 2",
+      "  categories : 7",
+      "  sous_categories : 51",
+      "  marques : 72",
+      "  marques_categories : 94",
+      "  achats : 5",
+      "  envois : 5",
+      "  articles : 13",
+      "  sorties : 8",
+      "  reglements : 0"
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "CT87_nouveaux_fichiers": [
+    "dev-2026-12-14-190121.json"
+  ],
+  "S1": "dev-2026-12-14-190121.json",
+  "CT87_L2": {
+    "en_tete": {
+      "format": 1,
+      "instance": "dev",
+      "date": "2026-12-14T18:01:12.000Z",
+      "cles": [
+        "format",
+        "instance",
+        "url",
+        "date",
+        "tables"
+      ]
+    },
+    "tables": {
+      "profils": 2,
+      "categories": 7,
+      "sous_categories": 51,
+      "marques": 72,
+      "marques_categories": 94,
+      "achats": 5,
+      "envois": 5,
+      "articles": 13,
+      "sorties": 8,
+      "reglements": 0,
+      "ids_supprimes": 863
+    },
+    "nom_a_date_et_heure": true
+  },
+  "CT87_L4": {
+    "avant": {
+      "profils": "2:c2db88f8ed16",
+      "categories": "7:dc66951d0e3e",
+      "sous_categories": "51:985b8b3c625e",
+      "marques": "72:6fec51f857fe",
+      "marques_categories": "94:af9aee144348",
+      "achats": "5:478e119a1e8a",
+      "envois": "5:1457a916a8b3",
+      "articles": "13:d23f05632aa9",
+      "sorties": "8:a1261c74247d",
+      "reglements": "0:da39a3ee5e6b",
+      "ids_supprimes": "863:ed4f0ba41725"
+    },
+    "apres": {
+      "profils": "2:c2db88f8ed16",
+      "categories": "7:dc66951d0e3e",
+      "sous_categories": "51:985b8b3c625e",
+      "marques": "72:6fec51f857fe",
+      "marques_categories": "94:af9aee144348",
+      "achats": "5:478e119a1e8a",
+      "envois": "5:1457a916a8b3",
+      "articles": "13:d23f05632aa9",
+      "sorties": "8:a1261c74247d",
+      "reglements": "0:da39a3ee5e6b",
+      "ids_supprimes": "863:ed4f0ba41725"
+    },
+    "identiques": true
+  },
+  "CT87_L5": {
+    "code": 0,
+    "sortie": ".gitignore:4:sauvegardes/\tsauvegardes/dev-2026-12-14-190121.json"
+  },
+  "CT87_git_status_sauvegardes": "(rien : exclu)",
+  "CT88_modif": {
+    "suppr_sorties": 204,
+    "suppr_articles": 204,
+    "suppr_achat": 409,
+    "reglement": 400
+  },
+  "CT88_base_modifiee": {
+    "profils": "2:c2db88f8ed16",
+    "categories": "7:dc66951d0e3e",
+    "sous_categories": "51:985b8b3c625e",
+    "marques": "72:6fec51f857fe",
+    "marques_categories": "94:af9aee144348",
+    "achats": "5:478e119a1e8a",
+    "envois": "5:1457a916a8b3",
+    "articles": "10:c90724a33d6f",
+    "sorties": "5:530c70a63689",
+    "reglements": "0:da39a3ee5e6b",
+    "ids_supprimes": "863:ed4f0ba41725"
+  },
+  "CT88_modifiee_differe_de_S1": true,
+  "CT88_sql_avant_L1": false,
+  "CT88_L1_litteral": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      ""
+    ],
+    "sql_ecrit_apres": true
+  },
+  "CT88_L1_avec_appliquer_dev": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql",
+      "Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190123.json",
+      "Restauration appliquée au dev."
+    ],
+    "erreur": [
+      ""
+    ],
+    "base_inchangee": false
+  },
+  "CT88_L2": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "CT88_L2_sql": {
+    "ecrit": true,
+    "octets": 126332,
+    "nb_do": 1,
+    "nb_begin_commit_hors_bloc": 0,
+    "tables_supprimees": [
+      "sorties",
+      "articles",
+      "envois",
+      "achats",
+      "reglements",
+      "marques_categories",
+      "sous_categories",
+      "marques",
+      "categories",
+      "ids_supprimes"
+    ],
+    "tables_inserees": [
+      "categories",
+      "sous_categories",
+      "marques",
+      "marques_categories",
+      "achats",
+      "envois",
+      "articles",
+      "sorties",
+      "ids_supprimes"
+    ],
+    "commentaires": [
+      "-- Restauration de la sauvegarde de l'instance dev, faite le 2026-12-14T18:01:12.000Z.",
+      "-- Remplace toutes les données (achats, articles, ventes, règlements, listes) par celles de la sauvegarde, en une seule fois : tout ou rien.",
+      "-- Sur le réel : fais une sauvegarde du réel juste avant (node outils/sauvegarde.js --reel). Les comptes ne sont pas touchés."
+    ],
+    "fin": [
+      "end",
+      "$r_3f313e9f9ef8$;"
+    ]
+  },
+  "CT88_base_apres_L2": false,
+  "CT88_L2_copie": "tests/preuves-V1/campagne-1/CT-88-L2-restauration.sql",
+  "CT88_L3": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql",
+      "Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190126.json",
+      "Restauration appliquée au dev."
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "CT88_L4": {
+    "code": 0,
+    "sortie": [
+      "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit)",
+      "Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190127.json",
+      "  profils : 2",
+      "  categories : 7",
+      "  sous_categories : 51",
+      "  marques : 72",
+      "  marques_categories : 94",
+      "  achats : 5",
+      "  envois : 5",
+      "  articles : 13",
+      "  sorties : 8",
+      "  reglements : 0"
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "S2": "dev-2026-12-14-190127.json",
+  "CT88_L5": {
+    "profils": {
+      "s1": 2,
+      "s2": 2,
+      "lignes_differentes": 0
+    },
+    "categories": {
+      "s1": 7,
+      "s2": 7,
+      "lignes_differentes": 0
+    },
+    "sous_categories": {
+      "s1": 51,
+      "s2": 51,
+      "lignes_differentes": 0
+    },
+    "marques": {
+      "s1": 72,
+      "s2": 72,
+      "lignes_differentes": 0
+    },
+    "marques_categories": {
+      "s1": 94,
+      "s2": 94,
+      "lignes_differentes": 0
+    },
+    "achats": {
+      "s1": 5,
+      "s2": 5,
+      "lignes_differentes": 0
+    },
+    "envois": {
+      "s1": 5,
+      "s2": 5,
+      "lignes_differentes": 0
+    },
+    "articles": {
+      "s1": 13,
+      "s2": 13,
+      "lignes_differentes": 0
+    },
+    "sorties": {
+      "s1": 8,
+      "s2": 8,
+      "lignes_differentes": 0
+    },
+    "reglements": {
+      "s1": 0,
+      "s2": 0,
+      "lignes_differentes": 0
+    },
+    "ids_supprimes": {
+      "s1": 863,
+      "s2": 863,
+      "lignes_differentes": 0
+    }
+  },
+  "CT88_L5_total_lignes_differentes": 0,
+  "bord_double_restauration": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql",
+      "Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190129.json",
+      "Restauration appliquée au dev."
+    ],
+    "erreur": [
+      ""
+    ],
+    "base_identique_a_S1": true
+  },
+  "CT88_L6": {
+    "stock": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie",
+      "Toutes"
+    ],
+    "preuve_stock": [
+      "tests/preuves-V1/campagne-1/CT-88-L6-stock.txt",
+      "tests/preuves-V1/campagne-1/CT-88-L6-stock.png"
+    ],
+    "comptes": "Lys doit 5,76 € à Léa",
+    "preuve_comptes": [
+      "tests/preuves-V1/campagne-1/CT-88-L6-comptes.txt",
+      "tests/preuves-V1/campagne-1/CT-88-L6-comptes.png"
+    ],
+    "bilan_mois_texte": [
+      "Mois",
+      "Statistiques",
+      "Exporter",
+      "Année",
+      "2026",
+      "2025",
+      "Mois par mois",
+      "Janvier",
+      "Dépensé 20,01 €",
+      "Encaissé 10,00 €",
+      "Bénéfice -10,01 €",
+      "Février",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Mars",
+      "Dépensé 55,00 €",
+      "Encaissé 55,50 €",
+      "Bénéfice 0,50 €",
+      "Avril",
+      "Dépensé 0,00 €",
+      "Encaissé 26,00 €",
+      "Bénéfice 26,00 €",
+      "Mai",
+      "Dépensé 0,00 €",
+      "Encaissé 11,00 €",
+      "Bénéfice 11,00 €",
+      "dont sorti sans vente : 15,00 €",
+      "Juin",
+      "Dépensé 9,98 €",
+      "Encaissé 0,00 €",
+      "Bénéfice -9,98 €",
+      "Juillet",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €",
+      "Août",
+      "Dépensé 0,00 €",
+      "Encaissé 0,00 €",
+      "Bénéfice 0,00 €"
+    ],
+    "bilan_17_51": true,
+    "boutons_bilan": [
+      "#btn-rafraichir:",
+      "#btn-deconnexion:",
+      "Mois",
+      "Statistiques",
+      "Exporter"
+    ],
+    "preuve_bilan": [
+      "tests/preuves-V1/campagne-1/CT-88-L6-bilan.txt",
+      "tests/preuves-V1/campagne-1/CT-88-L6-bilan.png"
+    ],
+    "erreurs": [],
+    "lea_connectee": false
+  },
+  "fin_verif_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct88.json",
+  "fin": "2026-12-14T18:01:39.123Z"
+}

@@ -1,0 +1,16 @@
+﻿Date;Lieu;Prix payé;Payé par;Nombre d'articles;Consommables;Détail;Saisi par;Saisi le;Identifiant
+10/11/2025;Vide-greniers Lyon;30,00;Lys;3;non;;Lys;12/12/2026;1e16e190-90bd-4215-a78d-06ede15fd568
+12/01/2026;vide-greniers lyon;20,01;Léa;2;non;;Léa;12/12/2026;c0d31e88-efda-4c31-b616-4ef54fafe668
+05/03/2026;;15,00;Lys;1;non;;Lys;12/12/2026;f672f4d9-614f-4cb6-9e62-4de5376157a2
+20/03/2026;Brocante Annecy;40,00;Léa;4;non;;Léa;12/12/2026;89f4444b-3672-4155-b044-108b174e27c7
+15/06/2026;Brocante Annecy;9,98;Lys;3;non;;Lys;12/12/2026;6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35
+14/12/2026;'=1+1;1,00;Lys;1;non;'=1+1;Lys;14/12/2026;29c0cab0-74e4-4cbd-a51d-55ca020d4e14
+14/12/2026;'+33 6 00;1,01;Lys;1;non;'+33 6 00;Lys;14/12/2026;3f2fad03-1379-476c-ae20-2b1c6c48a137
+14/12/2026;'-5;1,02;Lys;1;non;'-5;Lys;14/12/2026;4a47b96f-96e9-4e96-972a-4723f87f556a
+14/12/2026;'@SOMME(A1);1,03;Lys;1;non;'@SOMME(A1);Lys;14/12/2026;fd36bcff-f671-43b8-b0a5-f5320d54f53f
+14/12/2026;'	x;1,04;Lys;1;non;'	x;Lys;14/12/2026;c7b3877b-d90f-4ebc-b18b-5fa9c82f818c
+14/12/2026;"'x";1,05;Lys;1;non;"'x";Lys;14/12/2026;59ed95a8-e97c-422c-b52a-8926af9294d4
+14/12/2026;"""cité""; avec ; point-virgule";1,06;Lys;1;non;"""cité""; avec ; point-virgule";Lys;14/12/2026;b9e8f517-a6be-4eb1-9212-52868e5473b1
+14/12/2026;"ligne un
+ligne deux";1,07;Lys;1;non;"ligne un
+ligne deux";Lys;14/12/2026;2870fe85-6d36-4d76-8566-126481ca3878

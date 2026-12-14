@@ -1,0 +1,8 @@
+﻿Date de vente;Catégorie;Sous-catégorie;Marque;Détail;Prix;Frais;Coût;Bénéfice;Encaissé par;Date d'achat;Lieu d'achat;Identifiant
+20/01/2026;Livres;Albums / histoires;Disney;;12,00;2,00;10,00;0,00;Lys;10/11/2025;Vide-greniers Lyon;c483ff2d-48ee-4767-9641-6cdfd1e93e29
+10/03/2026;Livres;BD;Dupuis;;25,00;0,00;10,00;15,00;Léa;10/11/2025;Vide-greniers Lyon;3319125d-2369-452e-a316-011bbb895d9c
+25/03/2026;Puzzles;100 à 500 pièces;Ravensburger;;18,00;1,50;10,00;6,50;Lys;10/11/2025;Vide-greniers Lyon;af831f20-b024-4f30-8326-1a984076f832
+28/03/2026;Puzzles;Cadre;Djeco;;14,00;0,00;10,01;3,99;Léa;12/01/2026;vide-greniers lyon;30f3bc39-751a-4ae2-8f3a-6a35026c414c
+05/04/2026;Livres;Albums / histoires;Disney;;9,00;0,00;10,00;-1,00;Léa;20/03/2026;Brocante Annecy;91db9986-2797-4dd3-8881-effd3bbe1369
+10/04/2026;Puzzles;100 à 500 pièces;Ravensburger;;20,00;3,00;10,00;7,00;Lys;20/03/2026;Brocante Annecy;8d7bf5d2-58e5-4d06-9f68-177faaa33e48
+05/05/2026;Livres;;;;11,00;0,00;10,00;1,00;Lys;12/01/2026;vide-greniers lyon;97b0a94f-9aab-4ebb-a9ea-21b816142191

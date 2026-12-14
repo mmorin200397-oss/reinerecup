@@ -1,0 +1,172 @@
+{
+  "journal": [
+    {
+      "t": 2515,
+      "bouton": {
+        "disabled": true,
+        "texte": "Préparation…"
+      },
+      "texte": [
+        "Préparation…"
+      ]
+    },
+    {
+      "t": 5035,
+      "bouton": {
+        "disabled": true,
+        "texte": "Préparation…"
+      },
+      "texte": [
+        "Préparation…"
+      ]
+    },
+    {
+      "t": 7554,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 10061,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 12571,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 15091,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 17610,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 20115,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 22634,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 25142,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 27653,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    },
+    {
+      "t": 30161,
+      "bouton": {
+        "disabled": false,
+        "texte": "Achats"
+      },
+      "texte": [
+        "Pas de réseau, réessaie"
+      ]
+    }
+  ],
+  "fichiers_pendant_coupure": [],
+  "requetes_echouees": [
+    {
+      "url": "achats_resume",
+      "t": 34,
+      "raison": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "url": "achats_resume",
+      "t": 1070,
+      "raison": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "url": "achats_resume",
+      "t": 3078,
+      "raison": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "url": "achats_resume",
+      "t": 7083,
+      "raison": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "dialogues": [],
+  "preuve30s": [
+    "tests/preuves-V1/campagne-1/CT-85-L1-apres-30s.txt",
+    "tests/preuves-V1/campagne-1/CT-85-L1-apres-30s.png"
+  ],
+  "apres_retour_reseau": {
+    "fichiers_spontanes": [],
+    "bouton": {
+      "disabled": false,
+      "texte": "Achats"
+    },
+    "texte": [
+      "Pas de réseau, réessaie",
+      "Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit.",
+      "Articles",
+      "Ventes",
+      "Règlements"
+    ]
+  },
+  "erreurs": [
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+}

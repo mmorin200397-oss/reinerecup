@@ -1,0 +1,841 @@
+{
+  "debut": "2026-12-14T17:55:40.984Z",
+  "navigateur": "chromium 160.0.8195.19",
+  "comptes_avant": "Lys doit 5,76 € à Léa",
+  "comptes_apres": "Vous êtes quittes",
+  "reglements_base": [
+    {
+      "montant": 576,
+      "date": "2026-12-14"
+    }
+  ],
+  "boutons_export": [
+    "achats:Achats",
+    "articles:Articles",
+    "ventes:Ventes",
+    "reglements:Règlements",
+    "listes:Listes"
+  ],
+  "texte_export": "Mois | Statistiques | Exporter | Un fichier par bouton, à ouvrir dans Excel. Il reprend tout depuis le début, au moment où tu appuies : de préférence quand personne ne saisit. | Articles | Ventes | Règlements",
+  "fichiers": {
+    "achats": {
+      "nom": "reines-recup-achats-2026-12-14.csv",
+      "octets": 584,
+      "bom": "EF BB BF",
+      "crlf": 6,
+      "lfSeul": 0,
+      "crSeul": 0,
+      "nbRecords": 6,
+      "colonnes": [
+        10
+      ],
+      "entete": [
+        "Date",
+        "Lieu",
+        "Prix payé",
+        "Payé par",
+        "Nombre d'articles",
+        "Consommables",
+        "Détail",
+        "Saisi par",
+        "Saisi le",
+        "Identifiant"
+      ]
+    },
+    "articles": {
+      "nom": "reines-recup-articles-2026-12-14.csv",
+      "octets": 2126,
+      "bom": "EF BB BF",
+      "crlf": 14,
+      "lfSeul": 0,
+      "crSeul": 0,
+      "nbRecords": 14,
+      "colonnes": [
+        12
+      ],
+      "entete": [
+        "Date d'achat",
+        "Lieu",
+        "Catégorie",
+        "Sous-catégorie",
+        "Marque",
+        "Détail",
+        "Emplacement",
+        "Coût",
+        "État",
+        "Date de sortie",
+        "Identifiant de l'achat",
+        "Identifiant"
+      ]
+    },
+    "ventes": {
+      "nom": "reines-recup-ventes-2026-12-14.csv",
+      "octets": 1072,
+      "bom": "EF BB BF",
+      "crlf": 8,
+      "lfSeul": 0,
+      "crSeul": 0,
+      "nbRecords": 8,
+      "colonnes": [
+        13
+      ],
+      "entete": [
+        "Date de vente",
+        "Catégorie",
+        "Sous-catégorie",
+        "Marque",
+        "Détail",
+        "Prix",
+        "Frais",
+        "Coût",
+        "Bénéfice",
+        "Encaissé par",
+        "Date d'achat",
+        "Lieu d'achat",
+        "Identifiant"
+      ]
+    },
+    "reglements": {
+      "nom": "reines-recup-reglements-2026-12-14.csv",
+      "octets": 98,
+      "bom": "EF BB BF",
+      "crlf": 2,
+      "lfSeul": 0,
+      "crSeul": 0,
+      "nbRecords": 2,
+      "colonnes": [
+        5
+      ],
+      "entete": [
+        "Date",
+        "Montant",
+        "De",
+        "À",
+        "Identifiant"
+      ]
+    },
+    "listes": {
+      "nom": "reines-recup-listes-2026-12-14.csv",
+      "octets": 4399,
+      "bom": "EF BB BF",
+      "crlf": 131,
+      "lfSeul": 0,
+      "crSeul": 0,
+      "nbRecords": 131,
+      "colonnes": [
+        4
+      ],
+      "entete": [
+        "Liste",
+        "Nom",
+        "Catégorie",
+        "Masqué"
+      ]
+    }
+  },
+  "date_jour": "2026-12-14",
+  "noms_ok": true,
+  "achats": [
+    [
+      "Date",
+      "Lieu",
+      "Prix payé",
+      "Payé par",
+      "Nombre d'articles",
+      "Consommables",
+      "Détail",
+      "Saisi par",
+      "Saisi le",
+      "Identifiant"
+    ],
+    [
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "30,00",
+      "Lys",
+      "3",
+      "non",
+      "",
+      "Lys",
+      "12/12/2026",
+      "1e16e190-90bd-4215-a78d-06ede15fd568"
+    ],
+    [
+      "12/01/2026",
+      "vide-greniers lyon",
+      "20,01",
+      "Léa",
+      "2",
+      "non",
+      "",
+      "Léa",
+      "12/12/2026",
+      "c0d31e88-efda-4c31-b616-4ef54fafe668"
+    ],
+    [
+      "05/03/2026",
+      "",
+      "15,00",
+      "Lys",
+      "1",
+      "non",
+      "",
+      "Lys",
+      "12/12/2026",
+      "f672f4d9-614f-4cb6-9e62-4de5376157a2"
+    ],
+    [
+      "20/03/2026",
+      "Brocante Annecy",
+      "40,00",
+      "Léa",
+      "4",
+      "non",
+      "",
+      "Léa",
+      "12/12/2026",
+      "89f4444b-3672-4155-b044-108b174e27c7"
+    ],
+    [
+      "15/06/2026",
+      "Brocante Annecy",
+      "9,98",
+      "Lys",
+      "3",
+      "non",
+      "",
+      "Lys",
+      "12/12/2026",
+      "6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35"
+    ]
+  ],
+  "ventes": [
+    [
+      "Date de vente",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail",
+      "Prix",
+      "Frais",
+      "Coût",
+      "Bénéfice",
+      "Encaissé par",
+      "Date d'achat",
+      "Lieu d'achat",
+      "Identifiant"
+    ],
+    [
+      "20/01/2026",
+      "Livres",
+      "Albums / histoires",
+      "Disney",
+      "",
+      "12,00",
+      "2,00",
+      "10,00",
+      "0,00",
+      "Lys",
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "c483ff2d-48ee-4767-9641-6cdfd1e93e29"
+    ],
+    [
+      "10/03/2026",
+      "Livres",
+      "BD",
+      "Dupuis",
+      "",
+      "25,00",
+      "0,00",
+      "10,00",
+      "15,00",
+      "Léa",
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "3319125d-2369-452e-a316-011bbb895d9c"
+    ],
+    [
+      "25/03/2026",
+      "Puzzles",
+      "100 à 500 pièces",
+      "Ravensburger",
+      "",
+      "18,00",
+      "1,50",
+      "10,00",
+      "6,50",
+      "Lys",
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "af831f20-b024-4f30-8326-1a984076f832"
+    ],
+    [
+      "28/03/2026",
+      "Puzzles",
+      "Cadre",
+      "Djeco",
+      "",
+      "14,00",
+      "0,00",
+      "10,01",
+      "3,99",
+      "Léa",
+      "12/01/2026",
+      "vide-greniers lyon",
+      "30f3bc39-751a-4ae2-8f3a-6a35026c414c"
+    ],
+    [
+      "05/04/2026",
+      "Livres",
+      "Albums / histoires",
+      "Disney",
+      "",
+      "9,00",
+      "0,00",
+      "10,00",
+      "-1,00",
+      "Léa",
+      "20/03/2026",
+      "Brocante Annecy",
+      "91db9986-2797-4dd3-8881-effd3bbe1369"
+    ],
+    [
+      "10/04/2026",
+      "Puzzles",
+      "100 à 500 pièces",
+      "Ravensburger",
+      "",
+      "20,00",
+      "3,00",
+      "10,00",
+      "7,00",
+      "Lys",
+      "20/03/2026",
+      "Brocante Annecy",
+      "8d7bf5d2-58e5-4d06-9f68-177faaa33e48"
+    ],
+    [
+      "05/05/2026",
+      "Livres",
+      "",
+      "",
+      "",
+      "11,00",
+      "0,00",
+      "10,00",
+      "1,00",
+      "Lys",
+      "12/01/2026",
+      "vide-greniers lyon",
+      "97b0a94f-9aab-4ebb-a9ea-21b816142191"
+    ]
+  ],
+  "reglements": [
+    [
+      "Date",
+      "Montant",
+      "De",
+      "À",
+      "Identifiant"
+    ],
+    [
+      "14/12/2026",
+      "5,76",
+      "Lys",
+      "Léa",
+      "f591b2d7-59ec-4944-9088-7658d05aa6e4"
+    ]
+  ],
+  "articles_etats": [
+    "Date d'achat",
+    "Lieu",
+    "Catégorie",
+    "Sous-catégorie",
+    "Marque",
+    "Détail",
+    "Emplacement",
+    "Coût",
+    "État",
+    "Date de sortie",
+    "Identifiant de l'achat",
+    "Identifiant"
+  ],
+  "articles_lignes": 13,
+  "articles_toutes": [
+    [
+      "Date d'achat",
+      "Lieu",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail",
+      "Emplacement",
+      "Coût",
+      "État",
+      "Date de sortie",
+      "Identifiant de l'achat",
+      "Identifiant"
+    ],
+    [
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "Livres",
+      "Albums / histoires",
+      "Disney",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "20/01/2026",
+      "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "7a0b2b02-79c2-41fa-892d-30e29480774e"
+    ],
+    [
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "Livres",
+      "BD",
+      "Dupuis",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "10/03/2026",
+      "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "15ebd28c-c2ec-46d9-8730-6d7c8d53fa10"
+    ],
+    [
+      "10/11/2025",
+      "Vide-greniers Lyon",
+      "Puzzles",
+      "100 à 500 pièces",
+      "Ravensburger",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "25/03/2026",
+      "1e16e190-90bd-4215-a78d-06ede15fd568",
+      "2e1c13de-53f5-4283-97a0-ae321a8662a9"
+    ],
+    [
+      "12/01/2026",
+      "vide-greniers lyon",
+      "Puzzles",
+      "Cadre",
+      "Djeco",
+      "",
+      "",
+      "10,01",
+      "vendu",
+      "28/03/2026",
+      "c0d31e88-efda-4c31-b616-4ef54fafe668",
+      "a040bfba-381f-41ae-872b-21f22dc2e601"
+    ],
+    [
+      "12/01/2026",
+      "vide-greniers lyon",
+      "Livres",
+      "",
+      "",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "05/05/2026",
+      "c0d31e88-efda-4c31-b616-4ef54fafe668",
+      "5ad34efb-ebb3-46b5-a2dc-f06efa883636"
+    ],
+    [
+      "05/03/2026",
+      "",
+      "Jeux de construction",
+      "Briques",
+      "Lego",
+      "",
+      "",
+      "15,00",
+      "donné",
+      "02/05/2026",
+      "f672f4d9-614f-4cb6-9e62-4de5376157a2",
+      "c1c2014e-65b2-4880-8469-70443f3bfd8f"
+    ],
+    [
+      "20/03/2026",
+      "Brocante Annecy",
+      "Livres",
+      "Albums / histoires",
+      "Disney",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "05/04/2026",
+      "89f4444b-3672-4155-b044-108b174e27c7",
+      "c3e010ce-c355-4eb3-85aa-41934f5afd1b"
+    ],
+    [
+      "20/03/2026",
+      "Brocante Annecy",
+      "Livres",
+      "BD",
+      "Dupuis",
+      "Lucky Luke n° 3",
+      "",
+      "10,00",
+      "en stock",
+      "",
+      "89f4444b-3672-4155-b044-108b174e27c7",
+      "c6effa56-fdad-43c1-997f-f88836f12e01"
+    ],
+    [
+      "20/03/2026",
+      "Brocante Annecy",
+      "Puzzles",
+      "100 à 500 pièces",
+      "Ravensburger",
+      "",
+      "",
+      "10,00",
+      "vendu",
+      "10/04/2026",
+      "89f4444b-3672-4155-b044-108b174e27c7",
+      "e69e65e9-51a9-4625-9276-4ffa2e5acf34"
+    ],
+    [
+      "20/03/2026",
+      "Brocante Annecy",
+      "Éveil bébé",
+      "Hochets",
+      "Haba",
+      "",
+      "",
+      "10,00",
+      "en stock",
+      "",
+      "89f4444b-3672-4155-b044-108b174e27c7",
+      "f9c2586d-8c9e-45fb-acee-f3e1f78a82f5"
+    ],
+    [
+      "15/06/2026",
+      "Brocante Annecy",
+      "Livres",
+      "Albums / histoires",
+      "Nathan",
+      "Le petit ours brun",
+      "",
+      "3,33",
+      "en stock",
+      "",
+      "6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35",
+      "7c5c0416-3e4b-45d7-a71a-1cf6a6b89970"
+    ],
+    [
+      "15/06/2026",
+      "Brocante Annecy",
+      "Livres",
+      "BD",
+      "Dupuis",
+      "",
+      "",
+      "3,33",
+      "en stock",
+      "",
+      "6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35",
+      "e422a85d-ae30-4387-b51d-e31b136af466"
+    ],
+    [
+      "15/06/2026",
+      "Brocante Annecy",
+      "Puzzles",
+      "Cadre",
+      "Djeco",
+      "",
+      "",
+      "3,32",
+      "en stock",
+      "",
+      "6d55ee38-b6cf-4a97-bd3b-83dfdfed1c35",
+      "5a3f602f-983f-4a1c-b06b-afab11021191"
+    ]
+  ],
+  "listes_lignes": 130,
+  "listes_entete": [
+    "Liste",
+    "Nom",
+    "Catégorie",
+    "Masqué"
+  ],
+  "listes_extraits": [
+    [
+      "Catégorie",
+      "Éveil bébé",
+      "",
+      "non"
+    ],
+    [
+      "Catégorie",
+      "Gros jouets",
+      "",
+      "non"
+    ],
+    [
+      "Marque",
+      "Vulli (Sophie la girafe)",
+      "",
+      "non"
+    ]
+  ],
+  "listes_masque_valeurs": [
+    "non"
+  ],
+  "listes_types": {
+    "Catégorie": 7,
+    "Sous-catégorie": 51,
+    "Marque": 72
+  },
+  "ct82": {
+    "bom": {
+      "achats": "EF BB BF",
+      "articles": "EF BB BF",
+      "ventes": "EF BB BF",
+      "reglements": "EF BB BF",
+      "listes": "EF BB BF"
+    },
+    "crlf_seul": true,
+    "colonnes_constantes": true,
+    "cellules_avec_euro": 0,
+    "cellules_montant_point": 0,
+    "dates_iso": 0,
+    "dates_jjmmaaaa": 26,
+    "montants_virgule": 26,
+    "accents": {
+      "eveil": true,
+      "ecole": true,
+      "alterations": 0
+    },
+    "premiers_octets_hex": {
+      "achats": "efbbbf446174653b4c696575",
+      "articles": "efbbbf446174652064276163",
+      "ventes": "efbbbf446174652064652076",
+      "reglements": "efbbbf446174653b4d6f6e74",
+      "listes": "efbbbf4c697374653b4e6f6d"
+    },
+    "v5_negatif": [
+      [
+        "-1,00"
+      ]
+    ],
+    "format_dates_entete": [
+      "Date de vente",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail",
+      "Prix",
+      "Frais",
+      "Coût",
+      "Bénéfice",
+      "Encaissé par",
+      "Date d'achat",
+      "Lieu d'achat",
+      "Identifiant"
+    ]
+  },
+  "ct83": {
+    "envoi": [
+      {
+        "i": 0,
+        "texte": "\"=1+1\"",
+        "status": 200
+      },
+      {
+        "i": 1,
+        "texte": "\"+33 6 00\"",
+        "status": 200
+      },
+      {
+        "i": 2,
+        "texte": "\"-5\"",
+        "status": 200
+      },
+      {
+        "i": 3,
+        "texte": "\"@SOMME(A1)\"",
+        "status": 200
+      },
+      {
+        "i": 4,
+        "texte": "\"\\tx\"",
+        "status": 200
+      },
+      {
+        "i": 5,
+        "texte": "\"\\rx\"",
+        "status": 200
+      },
+      {
+        "i": 6,
+        "texte": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "status": 200
+      },
+      {
+        "i": 7,
+        "texte": "\"ligne un\\nligne deux\"",
+        "status": 200
+      }
+    ],
+    "lecture": [
+      {
+        "base_lieu": "\"=1+1\"",
+        "base_detail": "\"=1+1\"",
+        "csv_lieu": "\"'=1+1\"",
+        "attendu_lieu": "\"'=1+1\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'=1+1\"",
+        "attendu_detail": "\"'=1+1\"",
+        "detail_ok": true,
+        "article_base": "\"=1+1\"",
+        "article_csv": "\"'=1+1\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"+33 6 00\"",
+        "base_detail": "\"+33 6 00\"",
+        "csv_lieu": "\"'+33 6 00\"",
+        "attendu_lieu": "\"'+33 6 00\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'+33 6 00\"",
+        "attendu_detail": "\"'+33 6 00\"",
+        "detail_ok": true,
+        "article_base": "\"+33 6 00\"",
+        "article_csv": "\"'+33 6 00\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"-5\"",
+        "base_detail": "\"-5\"",
+        "csv_lieu": "\"'-5\"",
+        "attendu_lieu": "\"'-5\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'-5\"",
+        "attendu_detail": "\"'-5\"",
+        "detail_ok": true,
+        "article_base": "\"-5\"",
+        "article_csv": "\"'-5\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"@SOMME(A1)\"",
+        "base_detail": "\"@SOMME(A1)\"",
+        "csv_lieu": "\"'@SOMME(A1)\"",
+        "attendu_lieu": "\"'@SOMME(A1)\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'@SOMME(A1)\"",
+        "attendu_detail": "\"'@SOMME(A1)\"",
+        "detail_ok": true,
+        "article_base": "\"@SOMME(A1)\"",
+        "article_csv": "\"'@SOMME(A1)\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"\\tx\"",
+        "base_detail": "\"\\tx\"",
+        "csv_lieu": "\"'\\tx\"",
+        "attendu_lieu": "\"'\\tx\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'\\tx\"",
+        "attendu_detail": "\"'\\tx\"",
+        "detail_ok": true,
+        "article_base": "\"\\tx\"",
+        "article_csv": "\"'\\tx\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"\\rx\"",
+        "base_detail": "\"\\rx\"",
+        "csv_lieu": "\"'\\rx\"",
+        "attendu_lieu": "\"'\\rx\"",
+        "lieu_ok": true,
+        "csv_detail": "\"'\\rx\"",
+        "attendu_detail": "\"'\\rx\"",
+        "detail_ok": true,
+        "article_base": "\"\\rx\"",
+        "article_csv": "\"'\\rx\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "base_detail": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "csv_lieu": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "attendu_lieu": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "lieu_ok": true,
+        "csv_detail": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "attendu_detail": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "detail_ok": true,
+        "article_base": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "article_csv": "\"\\\"cité\\\"; avec ; point-virgule\"",
+        "article_ok": true
+      },
+      {
+        "base_lieu": "\"ligne un\\nligne deux\"",
+        "base_detail": "\"ligne un\\nligne deux\"",
+        "csv_lieu": "\"ligne un\\nligne deux\"",
+        "attendu_lieu": "\"ligne un\\nligne deux\"",
+        "lieu_ok": true,
+        "csv_detail": "\"ligne un\\nligne deux\"",
+        "attendu_detail": "\"ligne un\\nligne deux\"",
+        "detail_ok": true,
+        "article_base": "\"ligne un\\nligne deux\"",
+        "article_csv": "\"ligne un\\nligne deux\"",
+        "article_ok": true
+      }
+    ],
+    "colonnes_achats": [
+      10
+    ],
+    "colonnes_articles": [
+      12
+    ],
+    "nb_achats": 13,
+    "nb_articles": 21,
+    "entete_achats": [
+      "Date",
+      "Lieu",
+      "Prix payé",
+      "Payé par",
+      "Nombre d'articles",
+      "Consommables",
+      "Détail",
+      "Saisi par",
+      "Saisi le",
+      "Identifiant"
+    ],
+    "entete_articles": [
+      "Date d'achat",
+      "Lieu",
+      "Catégorie",
+      "Sous-catégorie",
+      "Marque",
+      "Détail",
+      "Emplacement",
+      "Coût",
+      "État",
+      "Date de sortie",
+      "Identifiant de l'achat",
+      "Identifiant"
+    ],
+    "octets_guillemets_brut": [
+      "\"14/12/2026;\\\"\\\"\\\"cité\\\"\\\"; avec ; point-virgule\\\";1,06;Lys;1;non;\\\"\\\"\\\"cité\\\"\\\"; avec ; point-virgule\\\";Lys;14/12/2026;b9e8f517-a6be-4eb1-9212-52868e5473b1\""
+    ],
+    "premiers_caracteres_apostrophe_brut": [
+      "\"14/12/2026;'=1+1;1,00;Lys;1;non;'=1+1;Lys;14/12/2026;29c0cab0-74e4-4cbd-a51d-55ca020d4e14\""
+    ],
+    "ventes_negatif_non_prefixe": true
+  },
+  "erreurs": [],
+  "dialogues": [],
+  "restauration_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct81-83.json",
+  "fin": "2026-12-14T17:55:57.314Z"
+}

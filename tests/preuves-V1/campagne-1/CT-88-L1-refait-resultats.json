@@ -1,0 +1,71 @@
+{
+  "debut": "2026-12-14T18:02:27.643Z",
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct88b-depart.json",
+  "S1_date": "2026-12-14T18:01:12.000Z",
+  "reglement": {
+    "status": 200
+  },
+  "suppr": [
+    204,
+    204,
+    409
+  ],
+  "base_modifiee": {
+    "articles": "13:d23f05632aa9 -> 10:c90724a33d6f",
+    "sorties": "8:a1261c74247d -> 5:530c70a63689",
+    "reglements": "0:da39a3ee5e6b -> 1:0fcc608480e4"
+  },
+  "L1_litteral": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      ""
+    ],
+    "sql_ecrit": true,
+    "base_inchangee": true
+  },
+  "L1_appliquer_dev_sans_ecraser": {
+    "code": 1,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      "Restauration refusée, rien n'a changé : Des saisies sont plus récentes que la sauvegarde : fais d'abord une sauvegarde, puis relance avec --ecraser-recent"
+    ],
+    "sql_ecrit": true,
+    "base_inchangee": true
+  },
+  "L1_nouveaux_fichiers_sauvegardes": [
+    "dev-2026-12-14-190232.json"
+  ],
+  "L3": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql",
+      "Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190235.json",
+      "Restauration appliquée au dev."
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "L3_base_egale_S1": true,
+  "lea": {
+    "page": [
+      "5 articles en stock, valeur 29,98 €",
+      "Catégorie"
+    ],
+    "connectee": true
+  },
+  "bilan_2026": [
+    "Total 2026",
+    "Dépensé 84,99 €",
+    "Encaissé 102,50 €",
+    "Bénéfice 17,51 €",
+    "dont sorti sans vente : 15,00 €"
+  ],
+  "fin_verif_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct88b.json",
+  "fin": "2026-12-14T18:02:42.207Z"
+}

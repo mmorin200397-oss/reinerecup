@@ -1,0 +1,164 @@
+{
+  "debut": "2026-12-14T18:03:01.209Z",
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct88b-depart.json",
+  "S1_date": "2026-12-14T18:01:12.000Z",
+  "reglement": {
+    "status": 200
+  },
+  "suppr": [
+    204,
+    204,
+    204,
+    204
+  ],
+  "base_modifiee": {
+    "achats": "5:478e119a1e8a -> 4:918cc4e498b1",
+    "envois": "5:1457a916a8b3 -> 4:94db4666205e",
+    "articles": "13:d23f05632aa9 -> 10:c90724a33d6f",
+    "sorties": "8:a1261c74247d -> 5:530c70a63689",
+    "reglements": "0:da39a3ee5e6b -> 1:c488ca168cb7"
+  },
+  "L1_litteral": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      ""
+    ],
+    "sql_ecrit": true,
+    "base_inchangee": true
+  },
+  "L1_appliquer_dev_sans_ecraser": {
+    "code": 1,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      "Restauration refusée, rien n'a changé : Des saisies sont plus récentes que la sauvegarde : fais d'abord une sauvegarde, puis relance avec --ecraser-recent"
+    ],
+    "sql_ecrit": true,
+    "base_inchangee": true
+  },
+  "L1_nouveaux_fichiers_sauvegardes": [
+    "dev-2026-12-14-190305.json"
+  ],
+  "L2": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql"
+    ],
+    "erreur": [
+      ""
+    ],
+    "sql_ecrit": true,
+    "base_inchangee": true
+  },
+  "L3": {
+    "code": 0,
+    "sortie": [
+      "SQL écrit : sauvegardes/dev-2026-12-14-190121.sql",
+      "Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190309.json",
+      "Restauration appliquée au dev."
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "L3_base_egale_S1": true,
+  "L4": {
+    "code": 0,
+    "sortie": [
+      "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit)",
+      "Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-190311.json",
+      "  profils : 2",
+      "  categories : 7",
+      "  sous_categories : 51",
+      "  marques : 72",
+      "  marques_categories : 94",
+      "  achats : 5",
+      "  envois : 5",
+      "  articles : 13",
+      "  sorties : 8",
+      "  reglements : 0"
+    ],
+    "erreur": [
+      ""
+    ]
+  },
+  "S2": "dev-2026-12-14-190311.json",
+  "L5": {
+    "profils": {
+      "s1": 2,
+      "s2": 2,
+      "lignes_differentes": 0
+    },
+    "categories": {
+      "s1": 7,
+      "s2": 7,
+      "lignes_differentes": 0
+    },
+    "sous_categories": {
+      "s1": 51,
+      "s2": 51,
+      "lignes_differentes": 0
+    },
+    "marques": {
+      "s1": 72,
+      "s2": 72,
+      "lignes_differentes": 0
+    },
+    "marques_categories": {
+      "s1": 94,
+      "s2": 94,
+      "lignes_differentes": 0
+    },
+    "achats": {
+      "s1": 5,
+      "s2": 5,
+      "lignes_differentes": 0
+    },
+    "envois": {
+      "s1": 5,
+      "s2": 5,
+      "lignes_differentes": 0
+    },
+    "articles": {
+      "s1": 13,
+      "s2": 13,
+      "lignes_differentes": 0
+    },
+    "sorties": {
+      "s1": 8,
+      "s2": 8,
+      "lignes_differentes": 0
+    },
+    "reglements": {
+      "s1": 0,
+      "s2": 0,
+      "lignes_differentes": 0
+    },
+    "ids_supprimes": {
+      "s1": 863,
+      "s2": 863,
+      "lignes_differentes": 0
+    }
+  },
+  "L5_total_ecarts": 0,
+  "lea": {
+    "page": [
+      "Les Reines de la Récup",
+      "Mail"
+    ],
+    "connectee": true
+  },
+  "bilan_2026": [
+    "Total 2026",
+    "Dépensé 84,99 €",
+    "Encaissé 102,50 €",
+    "Bénéfice 17,51 €",
+    "dont sorti sans vente : 15,00 €"
+  ],
+  "fin_verif_jrf": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot7-ct88b.json",
+  "fin": "2026-12-14T18:03:16.572Z"
+}
