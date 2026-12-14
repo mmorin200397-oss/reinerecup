@@ -1,0 +1,85 @@
+{
+  "depart": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-retest-ct115-depart.json",
+  "navigateur": "chromium 160.0.8195.19",
+  "L1": [
+    "14/12/2026",
+    "6,00 €",
+    "LotEmplL7"
+  ],
+  "apres_L1": [
+    "carton 3, garage",
+    "carton 3, garage",
+    "carton 3, garage"
+  ],
+  "apres_1": [
+    "étagère",
+    "carton 3, garage",
+    "carton 3, garage"
+  ],
+  "sauvegarde": {
+    "out": "Sauvegarde de l'instance dev… (à faire de préférence quand personne ne saisit) | Écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-215840.json |   profils : 2",
+    "fichier": "dev-2026-12-14-215840.json"
+  },
+  "editions3": [
+    {
+      "essai": 0,
+      "bouton": 0,
+      "avant": [
+        "étagère",
+        "carton 3, garage",
+        "carton 3, garage"
+      ],
+      "apres": [
+        "zzz-modifié",
+        "carton 3, garage",
+        "carton 3, garage"
+      ]
+    },
+    {
+      "essai": 1,
+      "bouton": 1,
+      "avant": [
+        "zzz-modifié",
+        "carton 3, garage",
+        "carton 3, garage"
+      ],
+      "apres": [
+        "zzz-modifié",
+        "zzz-modifié",
+        "carton 3, garage"
+      ]
+    },
+    {
+      "essai": 2,
+      "bouton": 2,
+      "avant": [
+        "zzz-modifié",
+        "zzz-modifié",
+        "carton 3, garage"
+      ],
+      "apres": [
+        "zzz-modifié",
+        "zzz-modifié",
+        "zzz-modifié"
+      ]
+    }
+  ],
+  "apres_3": [
+    "zzz-modifié",
+    "zzz-modifié",
+    "zzz-modifié"
+  ],
+  "erreurs": [],
+  "restauration": {
+    "code": 0,
+    "sortie": "SQL écrit : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-215840.sql | Sauvegarde du dev avant restauration : C:\\Users\\adm_mmo\\IA\\Reines de la récup\\.claude\\worktrees\\keen-euler-2c13ea\\sauvegardes\\dev-2026-12-14-215903.json | Restauration appliquée au dev. | ",
+    "erreur": ""
+  },
+  "apres_5": [
+    "étagère",
+    "carton 3, garage",
+    "carton 3, garage"
+  ],
+  "conforme": true,
+  "differe_de_apres_3": true
+}
