@@ -1,0 +1,9 @@
+node --test tests/auto/ (extrait de la fin de la sortie ; sortie complète : _local/2026-12-14-recette/CT-105-suite.txt)
+ℹ tests 380
+ℹ suites 0
+ℹ pass 380
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 410690.5705

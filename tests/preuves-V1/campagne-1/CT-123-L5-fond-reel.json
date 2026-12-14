@@ -1,0 +1,86 @@
+{
+  "Stock": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 0,
+    "transparents_avec_texte": 48
+  },
+  "Achats": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 1,
+    "transparents_avec_texte": 25
+  },
+  "Comptes": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 1,
+    "transparents_avec_texte": 4
+  },
+  "Bilan": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 3,
+    "transparents_avec_texte": 104
+  },
+  "Listes": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 18,
+    "transparents_avec_texte": 9
+  },
+  "Nouvel achat": {
+    "html": [
+      "rgba(0, 0, 0, 0)",
+      "none"
+    ],
+    "body": [
+      "rgba(0, 0, 0, 0)",
+      "linear-gradient(160deg, rgb(255, 246, 240) 0%, rgb(253, 227,"
+    ],
+    "translucides": [],
+    "flou": [],
+    "opaques_avec_texte": 3,
+    "transparents_avec_texte": 7
+  }
+}

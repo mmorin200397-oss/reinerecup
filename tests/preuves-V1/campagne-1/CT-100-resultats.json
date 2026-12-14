@@ -1,0 +1,153 @@
+{
+  "cas": "CT-100",
+  "etat_depart": "JR-F",
+  "lignes": {
+    "L1 prix seul": {
+      "touchers": [
+        "champ prix",
+        "saisie du prix",
+        "Enregistrer"
+      ],
+      "detail": [],
+      "articles_en_stock_visibles": 5,
+      "motif_preselectionne": [
+        "Vendu (choisi)",
+        "Donné",
+        "Perdu",
+        "Gardé"
+      ],
+      "encaisse_par_defaut": "Lys",
+      "nb_touchers": 3,
+      "nouvelles_sorties": [
+        {
+          "motif": "vendu",
+          "prix_centimes": 1250,
+          "frais_centimes": 0,
+          "encaisse_par": "ea2bae0b",
+          "date_sortie": "2026-12-14"
+        }
+      ],
+      "ecran_apres": [
+        "Reines Récup",
+        "Lys",
+        "Stock",
+        "Achats",
+        "Listes",
+        "Comptes",
+        "Bilan",
+        "Vendu 12,50 € − 0,00 € de frais − 10,00 € de coût = 2,50 € de bénéfice",
+        "Annuler cette vente",
+        "4 articles en stock, valeur 19,98 €",
+        "Catégorie",
+        "Toutes",
+        "Éveil bébé (1)",
+        "Livres (2)"
+      ]
+    },
+    "L2 prix et frais": {
+      "touchers": [
+        "champ prix",
+        "saisie du prix",
+        "champ frais",
+        "saisie des frais",
+        "Enregistrer"
+      ],
+      "detail": [],
+      "articles_en_stock_visibles": 4,
+      "motif_preselectionne": [
+        "Vendu (choisi)",
+        "Donné",
+        "Perdu",
+        "Gardé"
+      ],
+      "encaisse_par_defaut": "Lys",
+      "nb_touchers": 5,
+      "nouvelles_sorties": [
+        {
+          "motif": "vendu",
+          "prix_centimes": 1250,
+          "frais_centimes": 120,
+          "encaisse_par": "ea2bae0b",
+          "date_sortie": "2026-12-14"
+        }
+      ],
+      "ecran_apres": [
+        "Reines Récup",
+        "Lys",
+        "Stock",
+        "Achats",
+        "Listes",
+        "Comptes",
+        "Bilan",
+        "Vendu 12,50 € − 1,20 € de frais − 10,00 € de coût = 1,30 € de bénéfice",
+        "Annuler cette vente",
+        "3 articles en stock, valeur 9,98 €",
+        "Catégorie",
+        "Toutes",
+        "Livres (2)",
+        "Puzzles (1)"
+      ]
+    },
+    "L3 prix, frais, encaisseuse changée": {
+      "touchers": [
+        "champ prix",
+        "saisie du prix",
+        "champ frais",
+        "saisie des frais",
+        "ouvrir la liste de l'encaisseuse",
+        "choisir Léa",
+        "Enregistrer"
+      ],
+      "detail": [],
+      "articles_en_stock_visibles": 3,
+      "motif_preselectionne": [
+        "Vendu (choisi)",
+        "Donné",
+        "Perdu",
+        "Gardé"
+      ],
+      "encaisse_par_defaut": "Lys",
+      "nb_touchers": 7,
+      "nouvelles_sorties": [
+        {
+          "motif": "vendu",
+          "prix_centimes": 1250,
+          "frais_centimes": 80,
+          "encaisse_par": "1780b453",
+          "date_sortie": "2026-12-14"
+        }
+      ],
+      "ecran_apres": [
+        "Reines Récup",
+        "Lys",
+        "Stock",
+        "Achats",
+        "Listes",
+        "Comptes",
+        "Bilan",
+        "Vendu 12,50 € − 0,80 € de frais − 3,33 € de coût = 8,37 € de bénéfice",
+        "Annuler cette vente",
+        "2 articles en stock, valeur 6,65 €",
+        "Catégorie",
+        "Toutes",
+        "Livres (1)",
+        "Puzzles (1)"
+      ]
+    }
+  },
+  "nb_sorties_avant": 8,
+  "profils": [
+    {
+      "id": "ea2bae0b",
+      "prenom": "Lys"
+    },
+    {
+      "id": "1780b453",
+      "prenom": "Léa"
+    }
+  ],
+  "navigateur": "chromium 160.0.8195.19",
+  "nb_sorties_apres": 11,
+  "erreurs_console": [],
+  "restauration_JRF": "39/39 contrôles OK ; preuve : tests/preuves-V1/campagne-1/JRF-lot13b-CT100.json"
+}

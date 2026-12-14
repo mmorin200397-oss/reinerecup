@@ -1,0 +1,76 @@
+{
+  "L1_http_dans_index": {
+    "code": 0,
+    "lignes": [
+      "docs/index.html:6:  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; o"
+    ]
+  },
+  "L1b_scripts_et_feuilles_charges": [
+    "docs/index.html:10:  <link rel=\"manifest\" href=\"manifest.webmanifest\">",
+    "docs/index.html:16:  <link rel=\"apple-touch-icon\" href=\"icones/icone-180.png\">",
+    "docs/index.html:17:  <link rel=\"icon\" href=\"icones/icone-192.png\" type=\"image/png\">",
+    "docs/index.html:18:  <link rel=\"stylesheet\" href=\"style.css\">",
+    "docs/index.html:38:  <script src=\"vendor/supabase.js\"></script>",
+    "docs/index.html:39:  <script src=\"js/config.js\"></script>",
+    "docs/index.html:40:  <script src=\"js/calculs.js\"></script>",
+    "docs/index.html:41:  <script src=\"js/appli.js\"></script>",
+    "docs/installer.html:10:  <link rel=\"icon\" href=\"icones/icone-192.png\" type=\"image/png\">",
+    "docs/installer.html:11:  <link rel=\"stylesheet\" href=\"style.css\">"
+  ],
+  "L1c_chargements_externes_dans_docs": [],
+  "L2_vendor": [
+    {
+      "fichier": "supabase.js",
+      "octets": 222811
+    }
+  ],
+  "L2_version_lue_dans_la_bibliotheque": [
+    "1.0.0",
+    "2.0.0",
+    "v2.97.0",
+    "2.120.0"
+  ],
+  "L2_vendor_suivi_par_git": [
+    "docs/vendor/supabase.js"
+  ],
+  "L3_bibliotheque_de_graphiques": {
+    "fichiers_qui_en_citent_une": [],
+    "fichiers_docs": [
+      "docs/icones/icone-180.png",
+      "docs/icones/icone-192.png",
+      "docs/icones/icone-512.png",
+      "docs/index.html",
+      "docs/installer.html",
+      "docs/js/appli.js",
+      "docs/js/calculs.js",
+      "docs/js/config.js",
+      "docs/manifest.webmanifest",
+      "docs/style.css",
+      "docs/vendor/supabase.js"
+    ]
+  },
+  "L3_svg_dessine_dans_la_page": "docs/js/appli.js:3",
+  "L4": {
+    "package_json_suivi": [],
+    "package_json_present_sur_disque": false,
+    "node_modules_present": false
+  },
+  "L5_node_test_help_premiere_ligne": "Usage: node [options] [ script.js ] [arguments] |        node inspect [options] [ script.js | host:port ] [arguments] | ",
+  "L5_fichiers_de_test_auto": 17,
+  "node": "v26.15.0",
+  "L6": {
+    "variables_REEL_presentes_dans_env": [],
+    "adresse_dev_dans_env_ou_defaut": true,
+    "adresse_reelle_presente": false,
+    "adresses_differentes": "non vérifiable : REEL_URL absente du .env de ce dossier"
+  },
+  "L7_REEL_dans_tests": [
+    "tests/PLAN-DE-TESTS-V1-C-bilan-export-generales.md:81:| CT-105 | Choix d'architecture, vérifiés hors boîte noire | CD-2, CD-3, CD-4 | général | Dépôt ; `.env` ; console Supabase du dev lue par l'admin"
+  ],
+  "L7_REEL_dans_tests_auto": "0 fichier",
+  "L7_reel_dans_tests_auto_insensible_casse": [
+    "tests/auto/config.test.js",
+    "tests/auto/sauvegarde.test.js",
+    "tests/auto/securite.test.js"
+  ]
+}

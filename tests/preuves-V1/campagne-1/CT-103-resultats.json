@@ -1,0 +1,183 @@
+{
+  "L1_variables_du_env": [
+    {
+      "nom": "SUPABASE_URL",
+      "secrete": false,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "SUPABASE_CLE_SECRETE",
+      "secrete": true,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "LYS_TEST_MAIL",
+      "secrete": false,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "LYS_TEST_MDP",
+      "secrete": true,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "LEA_TEST_MAIL",
+      "secrete": false,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "LEA_TEST_MDP",
+      "secrete": true,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "INTRUS_TEST_MAIL",
+      "secrete": false,
+      "renseignee": true,
+      "longueur_ok": true
+    },
+    {
+      "nom": "INTRUS_TEST_MDP",
+      "secrete": true,
+      "renseignee": true,
+      "longueur_ok": true
+    }
+  ],
+  "L2": {
+    "SUPABASE_URL": {
+      "secrete": false,
+      "fichiers_suivis_contenant_la_valeur": [
+        "CONCEPTION.md",
+        "docs/js/config.js",
+        "tests/auto/config.test.js",
+        "tests/preuves-V1/campagne-1/CT-106-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-108-109-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-116-120-webkit-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-116-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-117-L8-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-120-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-26-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-42-retest-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-50-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-57-58-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-60c-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-61-63-68-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-90-92-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-92b-91-resultats.json",
+        "tests/preuves-V1/campagne-1/CT-lot11-bords-resultats.json",
+        "tests/preuves-V1/campagne-1/lot5-us5b.json",
+        "tests/preuves-V1/campagne-1/lot8b-bords-resultats.json",
+        "tests/supabase-dev.js"
+      ],
+      "nb_commits_contenant_la_valeur": 13,
+      "commits": [
+        "441bab0",
+        "ac7e09d",
+        "57c89f5",
+        "da39524",
+        "f4d5561",
+        "70ec8c5",
+        "b6b3278",
+        "2fa8ec4",
+        "ccb67e5",
+        "240a422",
+        "204d7d4",
+        "53e8491",
+        "5aed794"
+      ],
+      "code_git_grep": 0,
+      "code_git_log": 0
+    },
+    "SUPABASE_CLE_SECRETE": {
+      "secrete": true,
+      "fichiers_suivis_contenant_la_valeur": [],
+      "nb_commits_contenant_la_valeur": 0,
+      "commits": [],
+      "code_git_grep": 1,
+      "code_git_log": 0
+    },
+    "LYS_TEST_MAIL": {
+      "secrete": false,
+      "fichiers_suivis_contenant_la_valeur": [
+        "outils/comptes.js"
+      ],
+      "nb_commits_contenant_la_valeur": 1,
+      "commits": [
+        "53e8491"
+      ],
+      "code_git_grep": 0,
+      "code_git_log": 0
+    },
+    "LYS_TEST_MDP": {
+      "secrete": true,
+      "fichiers_suivis_contenant_la_valeur": [],
+      "nb_commits_contenant_la_valeur": 0,
+      "commits": [],
+      "code_git_grep": 1,
+      "code_git_log": 0
+    },
+    "LEA_TEST_MAIL": {
+      "secrete": false,
+      "fichiers_suivis_contenant_la_valeur": [
+        "outils/comptes.js"
+      ],
+      "nb_commits_contenant_la_valeur": 1,
+      "commits": [
+        "53e8491"
+      ],
+      "code_git_grep": 0,
+      "code_git_log": 0
+    },
+    "LEA_TEST_MDP": {
+      "secrete": true,
+      "fichiers_suivis_contenant_la_valeur": [],
+      "nb_commits_contenant_la_valeur": 0,
+      "commits": [],
+      "code_git_grep": 1,
+      "code_git_log": 0
+    },
+    "INTRUS_TEST_MAIL": {
+      "secrete": false,
+      "fichiers_suivis_contenant_la_valeur": [
+        "outils/comptes.js"
+      ],
+      "nb_commits_contenant_la_valeur": 1,
+      "commits": [
+        "53e8491"
+      ],
+      "code_git_grep": 0,
+      "code_git_log": 0
+    },
+    "INTRUS_TEST_MDP": {
+      "secrete": true,
+      "fichiers_suivis_contenant_la_valeur": [],
+      "nb_commits_contenant_la_valeur": 0,
+      "commits": [],
+      "code_git_grep": 1,
+      "code_git_log": 0
+    }
+  },
+  "L3_check_ignore": ".gitignore:1:.env\t.env",
+  "L3_env_suivi_par_git": "(non suivi)",
+  "L3_historique_du_fichier_env": "0 commit(s) touchant un fichier .env",
+  "L4_docs": {
+    "fichiers_lus": 11,
+    "valeurs_du_env_trouvees": [
+      {
+        "variable": "SUPABASE_URL",
+        "secrete": false,
+        "fichier": "docs/js/config.js"
+      }
+    ],
+    "jetons_jwt": [],
+    "motifs_cle_secrete": [
+      "docs/vendor/supabase.js"
+    ]
+  }
+}

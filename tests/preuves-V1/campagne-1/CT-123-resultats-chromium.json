@@ -1,0 +1,1159 @@
+{
+  "cas": "CT-123",
+  "navigateur_demande": "chromium",
+  "etapes": {
+    "donnees_stock": {
+      "en_stock_avant": 5,
+      "ajoutes": 15,
+      "en_stock_apres": "20"
+    },
+    "L0_sauvegarde_1": {
+      "fichier": "dev-2026-12-14-213910.json"
+    },
+    "preuve_reference": {
+      "style.css": {
+        "octets_3225": 11720,
+        "octets_3226": 10486,
+        "identiques": false,
+        "contient_verre_3225": true,
+        "contient_verre_3226": false
+      },
+      "js/appli.js": {
+        "octets_3225": 104908,
+        "octets_3226": 103056,
+        "identiques": false,
+        "contient_verre_3225": true,
+        "contient_verre_3226": false
+      },
+      "index.html": {
+        "octets_3225": 2820,
+        "octets_3226": 2820,
+        "identiques": true,
+        "contient_verre_3225": false,
+        "contient_verre_3226": false
+      }
+    },
+    "L1_comparaison": {
+      "stockage_3225": {
+        "localStorage": [
+          "sb-lpfahmedmotrgrfxqlnh-auth-token"
+        ],
+        "sessionStorage": [],
+        "cookies": [],
+        "caches": [],
+        "serviceWorkers": 0,
+        "indexedDB": []
+      },
+      "stockage_3226": {
+        "localStorage": [
+          "sb-lpfahmedmotrgrfxqlnh-auth-token"
+        ],
+        "sessionStorage": [],
+        "cookies": [],
+        "caches": [],
+        "serviceWorkers": 0,
+        "indexedDB": []
+      },
+      "stockage_identique": true,
+      "ecrans": {
+        "Stock": {
+          "bruit_meme_instance_3225": {
+            "differents": 57,
+            "total": 280800,
+            "ecartMax": 1
+          },
+          "versus_reference_3226": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "sha_3225": "4df4b3285327d6d3",
+          "sha_3226": "4df4b3285327d6d3"
+        },
+        "Achats": {
+          "bruit_meme_instance_3225": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "versus_reference_3226": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "sha_3225": "2bf37f6a642a33b8",
+          "sha_3226": "2bf37f6a642a33b8"
+        },
+        "Nouvel achat": {
+          "bruit_meme_instance_3225": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "versus_reference_3226": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "sha_3225": "26fe727dc7145f6c",
+          "sha_3226": "26fe727dc7145f6c"
+        },
+        "Comptes": {
+          "bruit_meme_instance_3225": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "versus_reference_3226": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "sha_3225": "7063573b4dc74fd9",
+          "sha_3226": "7063573b4dc74fd9"
+        },
+        "Bilan": {
+          "bruit_meme_instance_3225": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "versus_reference_3226": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "sha_3225": "7977ee36b0696f62",
+          "sha_3226": "7977ee36b0696f62"
+        }
+      }
+    },
+    "L2_L3_sans_parametre_pour_comparaison": {
+      "defilement_0": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgb(255, 255, 255)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "1"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "static",
+          "top_css": "auto",
+          "rect_top": 49,
+          "rect_h": 61,
+          "fond": "rgb(255, 246, 240)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "auto"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": false
+          },
+          {
+            "texte": "Achats",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Listes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          }
+        ],
+        "defilable": 1587,
+        "scrollY": 0
+      },
+      "defilement_300": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgb(255, 255, 255)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "1"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "static",
+          "top_css": "auto",
+          "rect_top": -251,
+          "rect_h": 61,
+          "fond": "rgb(255, 246, 240)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "auto"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": false
+          },
+          {
+            "texte": "Achats",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Listes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          }
+        ],
+        "defilable": 1587,
+        "scrollY": 300
+      },
+      "defilement_600": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgb(255, 255, 255)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "1"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "static",
+          "top_css": "auto",
+          "rect_top": -551,
+          "rect_h": 61,
+          "fond": "rgb(255, 246, 240)",
+          "backdrop": "none",
+          "webkitBackdrop": null,
+          "z": "auto"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": false
+          },
+          {
+            "texte": "Achats",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Listes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "12px",
+            "hauteur": 45,
+            "fond": "rgb(255, 255, 255)",
+            "pilule": false
+          }
+        ],
+        "defilable": 1587,
+        "scrollY": 600
+      }
+    },
+    "L2_L3_verre": {
+      "defilement_0": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 55,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 0
+      },
+      "defilement_300": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 49,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 300
+      },
+      "defilement_600": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 49,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 600
+      }
+    },
+    "L2_L3_v15_verre": {
+      "defilement_0": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 55,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 0
+      },
+      "defilement_300": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 49,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 300
+      },
+      "defilement_600": {
+        "bandeau": {
+          "tag": "header",
+          "position": "sticky",
+          "top_css": "0px",
+          "rect_top": 0,
+          "rect_h": 49,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "onglets": {
+          "tag": "nav",
+          "position": "sticky",
+          "top_css": "49px",
+          "rect_top": 49,
+          "rect_h": 56,
+          "fond": "rgba(255, 255, 255, 0.72)",
+          "backdrop": "blur(18px) saturate(1.8)",
+          "webkitBackdrop": null,
+          "z": "2"
+        },
+        "boutons_onglets": [
+          {
+            "texte": "Stock",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgb(194, 24, 91)",
+            "pilule": true
+          },
+          {
+            "texte": "Achats",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Listes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Comptes",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          },
+          {
+            "texte": "Bilan",
+            "rayon": "999px",
+            "hauteur": 44,
+            "fond": "rgba(0, 0, 0, 0)",
+            "pilule": true
+          }
+        ],
+        "defilable": 1594,
+        "scrollY": 600
+      }
+    },
+    "L2_fond_et_pilules_verre": {
+      "fond_bandeau": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.72
+      },
+      "fond_onglets": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 0.72
+      },
+      "backdrop_bandeau": "blur(18px) saturate(1.8)",
+      "backdrop_onglets": "blur(18px) saturate(1.8)",
+      "pilules": [
+        {
+          "texte": "Stock",
+          "rayon": "999px",
+          "hauteur": 44,
+          "fond": "rgb(194, 24, 91)",
+          "pilule": true
+        },
+        {
+          "texte": "Achats",
+          "rayon": "999px",
+          "hauteur": 44,
+          "fond": "rgba(0, 0, 0, 0)",
+          "pilule": true
+        },
+        {
+          "texte": "Listes",
+          "rayon": "999px",
+          "hauteur": 44,
+          "fond": "rgba(0, 0, 0, 0)",
+          "pilule": true
+        },
+        {
+          "texte": "Comptes",
+          "rayon": "999px",
+          "hauteur": 44,
+          "fond": "rgba(0, 0, 0, 0)",
+          "pilule": true
+        },
+        {
+          "texte": "Bilan",
+          "rayon": "999px",
+          "hauteur": 44,
+          "fond": "rgba(0, 0, 0, 0)",
+          "pilule": true
+        }
+      ]
+    },
+    "L4_sans_flou": {
+      "propriete_supportee": false,
+      "fond_bandeau": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+      },
+      "fond_onglets": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+      },
+      "backdrop_bandeau": "none",
+      "backdrop_onglets": "none",
+      "note": "flou neutralisé en renommant backdrop-filter dans la feuille servie (testeur) : @supports (backdrop-filter) devient faux"
+    },
+    "L5_contenu_sous_verre": {
+      "Stock (liste)": {
+        "elements_avec_texte": 73,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 6,
+        "exemples_fond_non_plein": [
+          {
+            "el": "p#stock-resume:20 articles en stock",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Catégorie",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Sous-catégorie",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Marque",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Trier",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Rechercher",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "vente (formulaire, non validé)": {
+        "elements_avec_texte": 18,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 5,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Vendre ou sortir",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Date",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Prix de vente",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Frais",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Encaissé par\nLéa\nLys",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Achats (liste)": {
+        "elements_avec_texte": 32,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 1,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Achats",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Nouvel achat": {
+        "elements_avec_texte": 32,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 15,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Nouvel achat",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Date",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Lieu",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Prix payé",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Payé par\nLéa\nLys",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Détail",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Consommables (scotch",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "legend:Article",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "correction d'une vente (non validée)": {
+        "elements_avec_texte": 17,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 5,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Modifier la vente",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Date",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Prix de vente",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Frais",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Encaissé par\nLéa\nLys",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Comptes": {
+        "elements_avec_texte": 5,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 4,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Comptes entre nous",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "p#phrase-dette:Léa doit 1,73 € à Ly",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Règlements",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "p:Aucun règlement pour",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Bilan Mois": {
+        "elements_avec_texte": 109,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 11,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Bilan",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Année",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Mois par mois",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Ce qu'on vend le plu",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Période",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "span:Livres",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "span:4",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "span:Puzzles",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Bilan Statistiques": {
+        "elements_avec_texte": 95,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 14,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Bilan",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Année",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Période",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Catégorie",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Catégories rentables",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Sous-catégories rent",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Marques rentables",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "h3:Délai de vente",
+            "alpha_effectif": 0
+          }
+        ]
+      },
+      "Listes": {
+        "elements_avec_texte": 28,
+        "elements_avec_flou": [],
+        "nb_flou": 0,
+        "nb_fond_non_plein": 2,
+        "exemples_fond_non_plein": [
+          {
+            "el": "h2:Listes",
+            "alpha_effectif": 0
+          },
+          {
+            "el": "label:Nouveau nom",
+            "alpha_effectif": 0
+          }
+        ]
+      }
+    },
+    "L6_retour_sans_verre": {
+      "stockage_apres_verre_et_retour": {
+        "localStorage": [
+          "sb-lpfahmedmotrgrfxqlnh-auth-token"
+        ],
+        "sessionStorage": [],
+        "cookies": [],
+        "caches": [],
+        "serviceWorkers": 0,
+        "indexedDB": []
+      },
+      "identique_au_stockage_de_L1": true,
+      "versus_reference_apres_retour": {
+        "Stock": {
+          "differents": 57,
+          "total": 280800,
+          "ecartMax": 1
+        },
+        "Achats": {
+          "differents": 0,
+          "total": 280800,
+          "ecartMax": 0
+        },
+        "Nouvel achat": {
+          "differents": 0,
+          "total": 280800,
+          "ecartMax": 0
+        },
+        "Comptes": {
+          "differents": 0,
+          "total": 280800,
+          "ecartMax": 0
+        },
+        "Bilan": {
+          "differents": 0,
+          "total": 280800,
+          "ecartMax": 0
+        }
+      },
+      "apres_fermeture_et_reouverture": {
+        "stockage_identique": true,
+        "versus_reference": {
+          "Stock": {
+            "differents": 57,
+            "total": 280800,
+            "ecartMax": 1
+          },
+          "Achats": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "Nouvel achat": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "Comptes": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          },
+          "Bilan": {
+            "differents": 0,
+            "total": 280800,
+            "ecartMax": 0
+          }
+        }
+      }
+    },
+    "L7_sauvegarde_2": {
+      "fichiers": [
+        "dev-2026-12-14-213910.json",
+        "dev-2026-12-14-214042.json"
+      ],
+      "cles_du_fichier": [
+        "format",
+        "instance",
+        "url",
+        "date",
+        "tables"
+      ],
+      "cles_differentes": [
+        "date"
+      ],
+      "valeurs_differentes_si_scalaires": {
+        "date": [
+          "2026-12-14T20:39:09.000Z",
+          "2026-12-14T20:40:42.000Z"
+        ]
+      },
+      "nb_lignes_par_table_1": {},
+      "nb_lignes_par_table_2": {}
+    }
+  },
+  "navigateur": "chromium 160.0.8195.19",
+  "cols_articles_etat": [
+    "id",
+    "achat_id",
+    "date_achat",
+    "rang",
+    "cree_le",
+    "categorie_id",
+    "categorie_nom",
+    "sous_categorie_id",
+    "sous_categorie_nom",
+    "marque_id",
+    "marque_nom",
+    "detail",
+    "cout_centimes",
+    "en_stock",
+    "cree_par",
+    "modifie_par",
+    "modifie_le",
+    "prix_centimes",
+    "emplacement",
+    "photo"
+  ],
+  "ajout_status": 200,
+  "erreurs_console_3225": [],
+  "erreurs_console_3226": [],
+  "duree_s": 99
+}

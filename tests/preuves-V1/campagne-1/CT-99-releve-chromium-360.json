@@ -1,0 +1,955 @@
+{
+  "navigateur": "chromium 160.0.8195.19",
+  "viewport": [
+    360,
+    780
+  ],
+  "ecrans": {
+    "01 connexion": {
+      "nb_interactifs": 4,
+      "sous44": [],
+      "nb_textes": 7,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "input[mail]:",
+        "input[mdp]:",
+        "button:Se connecter",
+        "a:Comment installer l'appli ?"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "02 installer.html": {
+      "nb_interactifs": 1,
+      "sous44": [],
+      "nb_textes": 23,
+      "sous16": [],
+      "plus_petit_texte": 18,
+      "import_dans_texte": [],
+      "libelles": [
+        "a:Retour à l'appli"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "03 Stock": {
+      "nb_interactifs": 17,
+      "sous44": [],
+      "nb_textes": 30,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "select#f-categorie:Toutes Éveil bébé (1) Livres",
+        "select#f-sous:Toutes",
+        "select#f-marque:Toutes Djeco (1) Dupuis (2) ",
+        "select#f-tri:Plus ancien d'abord Par caté",
+        "input#f-texte:",
+        "button:Livres › BD · Dupuis Lucky L",
+        "button:Éveil bébé › Hochets · Haba ",
+        "button:Livres › Albums / histoires ",
+        "button:Livres › BD · Dupuis Acheté ",
+        "button:Puzzles › Cadre · Djeco Ache"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "04 vente (fiche vendre ou sortir)": {
+      "nb_interactifs": 17,
+      "sous44": [],
+      "nb_textes": 25,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-annuler:Annuler",
+        "button:Vendu",
+        "button:Donné",
+        "button:Perdu",
+        "button:Gardé",
+        "input[date_sortie]:2026-12-14",
+        "input[prix]:12,50",
+        "input[frais]:0",
+        "select[encaisse_par]:Léa Lys",
+        "button:Enregistrer la vente"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "05 sortie (Donné)": {
+      "nb_interactifs": 14,
+      "sous44": [],
+      "nb_textes": 19,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-annuler:Annuler",
+        "button:Vendu",
+        "button:Donné",
+        "button:Perdu",
+        "button:Gardé",
+        "input[date_sortie]:2026-12-14",
+        "button:Sortir du stock"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "06 Achats": {
+      "nb_interactifs": 14,
+      "sous44": [],
+      "nb_textes": 31,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-reprendre:Reprendre",
+        "button#btn-nouvel:Nouvel achat",
+        "button:15/06/2026 9,98 € Brocante A",
+        "button:20/03/2026 40,00 € Brocante ",
+        "button:05/03/2026 15,00 € Lieu non ",
+        "button:12/01/2026 20,01 € vide-gren",
+        "button:10/11/2025 30,00 € Vide-gren"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "07a confirmation (Reprendre / Abandonner et commencer, brouillon laissé par la fiche de vente)": {
+      "nb_interactifs": 16,
+      "sous44": [],
+      "nb_textes": 34,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-reprendre:Reprendre",
+        "button#conf-oui:Reprendre",
+        "button#conf-non:Abandonner et commencer",
+        "button#btn-nouvel:Nouvel achat",
+        "button:15/06/2026 9,98 € Brocante A",
+        "button:20/03/2026 40,00 € Brocante ",
+        "button:05/03/2026 15,00 € Lieu non ",
+        "button:12/01/2026 20,01 € vide-gren",
+        "button:10/11/2025 30,00 € Vide-gren"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "07 Nouvel achat (une ligne ajoutée)": {
+      "nb_interactifs": 24,
+      "sous44": [],
+      "nb_textes": 38,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-annuler:Annuler",
+        "input[date_achat]:2026-12-14",
+        "input[lieu]:",
+        "input[prix]:12,50",
+        "select[paye_par]:Léa Lys",
+        "textarea[detail]:",
+        "input[consommable]:on",
+        "input[categorie]:",
+        "input[sous_categorie]:",
+        "input[marque]:",
+        "input[quantite]:1",
+        "input[prix]:facultatif",
+        "input[detail]:",
+        "input[emplacement]:facultatif, ex. carton 3",
+        "button:Retirer cette ligne",
+        "button#btn-ligne:Ajouter une ligne",
+        "button:Enregistrer"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "07b confirmation Abandonner": {
+      "nb_interactifs": 26,
+      "sous44": [],
+      "nb_textes": 41,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#conf-oui:Abandonner",
+        "button#conf-non:Non",
+        "button#btn-annuler:Annuler",
+        "input[date_achat]:2026-12-14",
+        "input[lieu]:",
+        "input[prix]:12,50",
+        "select[paye_par]:Léa Lys",
+        "textarea[detail]:",
+        "input[consommable]:on",
+        "input[categorie]:",
+        "input[sous_categorie]:",
+        "input[marque]:",
+        "input[quantite]:1",
+        "input[prix]:facultatif",
+        "input[detail]:",
+        "input[emplacement]:facultatif, ex. carton 3",
+        "button:Retirer cette ligne",
+        "button#btn-ligne:Ajouter une ligne",
+        "button:Enregistrer"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "08 détail d'un achat": {
+      "nb_interactifs": 14,
+      "sous44": [],
+      "nb_textes": 22,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-retour:Retour",
+        "button#btn-modifier:Modifier l'achat",
+        "button#btn-supprimer:Supprimer l'achat",
+        "button:Livres › Albums / histoires ",
+        "button:Livres › BD · Dupuis 3,33 €",
+        "button:Puzzles › Cadre · Djeco 3,32",
+        "button#btn-ajouter:Ajouter des articles"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "09 fiche d'un article (premier de l'achat)": {
+      "nb_interactifs": 11,
+      "sous44": [],
+      "nb_textes": 17,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-retour:Retour",
+        "button#btn-photo:Ajouter une photo",
+        "button#btn-modifier:Modifier l'article",
+        "button#btn-supprimer:Supprimer l'article"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "10 confirmation (supprimer l'achat, non confirmée)": {
+      "nb_interactifs": 16,
+      "sous44": [],
+      "nb_textes": 25,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#conf-oui:Oui, supprimer",
+        "button#conf-non:Non",
+        "button#btn-retour:Retour",
+        "button#btn-modifier:Modifier l'achat",
+        "button#btn-supprimer:Supprimer l'achat",
+        "button:Livres › Albums / histoires ",
+        "button:Livres › BD · Dupuis 3,33 €",
+        "button:Puzzles › Cadre · Djeco 3,32",
+        "button#btn-ajouter:Ajouter des articles"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "11 fiche d'un article vendu": {
+      "nb_interactifs": 13,
+      "sous44": [],
+      "nb_textes": 19,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-retour:Retour",
+        "button#btn-photo:Ajouter une photo",
+        "button#btn-modifier:Modifier l'article",
+        "button#btn-supprimer:Supprimer l'article",
+        "button#btn-modifier-vente:Modifier la vente",
+        "button#btn-annuler-vente:Annuler la vente"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "12 Listes": {
+      "nb_interactifs": 26,
+      "sous44": [],
+      "nb_textes": 35,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button:Catégories",
+        "button:Sous-catégories",
+        "button:Marques",
+        "input[nom]:",
+        "button:Ajouter",
+        "button:Renommer",
+        "button:Supprimer"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "13 Comptes": {
+      "nb_interactifs": 8,
+      "sous44": [],
+      "nb_textes": 12,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#btn-regler:On a fait les comptes"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "13b confirmation (On a fait les comptes, non confirmée)": {
+      "nb_interactifs": 10,
+      "sous44": [],
+      "nb_textes": 15,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button#conf-oui:Oui",
+        "button#conf-non:Non",
+        "button#btn-regler:On a fait les comptes"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "14 Bilan Mois": {
+      "nb_interactifs": 24,
+      "sous44": [
+        {
+          "el": "circle:1",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:2",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:3",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:4",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:5",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:6",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:7",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:8",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:9",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:10",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:11",
+          "w": 10.2,
+          "h": 10.2
+        },
+        {
+          "el": "circle:12",
+          "w": 14.3,
+          "h": 14.3
+        }
+      ],
+      "nb_textes": 116,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button:Mois",
+        "button:Statistiques",
+        "button:Exporter",
+        "select#bilan-annee:2026 2025",
+        "select#bilan-periode:Tout Année 2026 Janvier 2026",
+        "circle:1",
+        "circle:2",
+        "circle:3",
+        "circle:4",
+        "circle:5",
+        "circle:6",
+        "circle:7",
+        "circle:8",
+        "circle:9",
+        "circle:10",
+        "circle:11",
+        "circle:12"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "15 Bilan Statistiques": {
+      "nb_interactifs": 14,
+      "sous44": [],
+      "nb_textes": 100,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button:Mois",
+        "button:Statistiques",
+        "button:Exporter",
+        "select#bilan-annee:2026 2025",
+        "select#stat-periode:Tout Année 2026 Janvier 2026",
+        "select#stat-categorie:Toutes Éveil bébé Jeux de co",
+        "input#stat-jours:90"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    },
+    "16 Bilan Exporter": {
+      "nb_interactifs": 15,
+      "sous44": [],
+      "nb_textes": 17,
+      "sous16": [],
+      "plus_petit_texte": 16,
+      "import_dans_texte": [],
+      "libelles": [
+        "button#btn-rafraichir:Rafraîchir",
+        "button#btn-deconnexion:Se déconnecter",
+        "button:Stock",
+        "button:Achats",
+        "button:Listes",
+        "button:Comptes",
+        "button:Bilan",
+        "button:Mois",
+        "button:Statistiques",
+        "button:Exporter",
+        "button:Articles",
+        "button:Ventes",
+        "button:Règlements"
+      ],
+      "defilement": [
+        360,
+        360
+      ]
+    }
+  },
+  "erreurs_sans_connexion": [],
+  "bandeaux": {
+    "Stock": {
+      "bandeau": {
+        "tag": "header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 49
+        },
+        "hauteur": 49
+      },
+      "textes": [
+        {
+          "el": "span:Reines Récup",
+          "lignes": 1.1,
+          "rect": {
+            "x": 16,
+            "y": 13.5,
+            "w": 99,
+            "h": 21
+          }
+        },
+        {
+          "el": "span:Lys",
+          "lignes": 1.1,
+          "rect": {
+            "x": 119,
+            "y": 13.5,
+            "w": 137,
+            "h": 21
+          }
+        }
+      ],
+      "rafraichir": {
+        "rect": {
+          "x": 260,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Rafraîchir",
+        "title": "Rafraîchir",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "deconnexion": {
+        "rect": {
+          "x": 308,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Se déconnecter",
+        "title": "Se déconnecter",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "ecart_vertical_max_des_centres": 0,
+      "texte_bandeau": "Reines Récup Lys",
+      "un_seul_rang": true
+    },
+    "Achats": {
+      "bandeau": {
+        "tag": "header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 49
+        },
+        "hauteur": 49
+      },
+      "textes": [
+        {
+          "el": "span:Reines Récup",
+          "lignes": 1.1,
+          "rect": {
+            "x": 16,
+            "y": 13.5,
+            "w": 99,
+            "h": 21
+          }
+        },
+        {
+          "el": "span:Lys",
+          "lignes": 1.1,
+          "rect": {
+            "x": 119,
+            "y": 13.5,
+            "w": 137,
+            "h": 21
+          }
+        }
+      ],
+      "rafraichir": {
+        "rect": {
+          "x": 260,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Rafraîchir",
+        "title": "Rafraîchir",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "deconnexion": {
+        "rect": {
+          "x": 308,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Se déconnecter",
+        "title": "Se déconnecter",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "ecart_vertical_max_des_centres": 0,
+      "texte_bandeau": "Reines Récup Lys",
+      "un_seul_rang": true
+    },
+    "Listes": {
+      "bandeau": {
+        "tag": "header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 49
+        },
+        "hauteur": 49
+      },
+      "textes": [
+        {
+          "el": "span:Reines Récup",
+          "lignes": 1.1,
+          "rect": {
+            "x": 16,
+            "y": 13.5,
+            "w": 99,
+            "h": 21
+          }
+        },
+        {
+          "el": "span:Lys",
+          "lignes": 1.1,
+          "rect": {
+            "x": 119,
+            "y": 13.5,
+            "w": 137,
+            "h": 21
+          }
+        }
+      ],
+      "rafraichir": {
+        "rect": {
+          "x": 260,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Rafraîchir",
+        "title": "Rafraîchir",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "deconnexion": {
+        "rect": {
+          "x": 308,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Se déconnecter",
+        "title": "Se déconnecter",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "ecart_vertical_max_des_centres": 0,
+      "texte_bandeau": "Reines Récup Lys",
+      "un_seul_rang": true
+    },
+    "Comptes": {
+      "bandeau": {
+        "tag": "header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 49
+        },
+        "hauteur": 49
+      },
+      "textes": [
+        {
+          "el": "span:Reines Récup",
+          "lignes": 1.1,
+          "rect": {
+            "x": 16,
+            "y": 13.5,
+            "w": 99,
+            "h": 21
+          }
+        },
+        {
+          "el": "span:Lys",
+          "lignes": 1.1,
+          "rect": {
+            "x": 119,
+            "y": 13.5,
+            "w": 137,
+            "h": 21
+          }
+        }
+      ],
+      "rafraichir": {
+        "rect": {
+          "x": 260,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Rafraîchir",
+        "title": "Rafraîchir",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "deconnexion": {
+        "rect": {
+          "x": 308,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Se déconnecter",
+        "title": "Se déconnecter",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "ecart_vertical_max_des_centres": 0,
+      "texte_bandeau": "Reines Récup Lys",
+      "un_seul_rang": true
+    },
+    "Bilan": {
+      "bandeau": {
+        "tag": "header",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 49
+        },
+        "hauteur": 49
+      },
+      "textes": [
+        {
+          "el": "span:Reines Récup",
+          "lignes": 1.1,
+          "rect": {
+            "x": 16,
+            "y": 13.5,
+            "w": 99,
+            "h": 21
+          }
+        },
+        {
+          "el": "span:Lys",
+          "lignes": 1.1,
+          "rect": {
+            "x": 119,
+            "y": 13.5,
+            "w": 137,
+            "h": 21
+          }
+        }
+      ],
+      "rafraichir": {
+        "rect": {
+          "x": 260,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Rafraîchir",
+        "title": "Rafraîchir",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "deconnexion": {
+        "rect": {
+          "x": 308,
+          "y": 2,
+          "w": 44,
+          "h": 44
+        },
+        "texte": "",
+        "textContent": "",
+        "aria_label": "Se déconnecter",
+        "title": "Se déconnecter",
+        "svg": 1,
+        "caracteres_hors_svg_hex": [],
+        "glyphes_interdits": false
+      },
+      "ecart_vertical_max_des_centres": 0,
+      "texte_bandeau": "Reines Récup Lys",
+      "un_seul_rang": true
+    }
+  },
+  "erreurs_console": [],
+  "resume": {
+    "ecrans": 19,
+    "non_atteints": [],
+    "avec_sous44": [
+      "14 Bilan Mois : 12/24"
+    ],
+    "avec_sous16": [],
+    "import": [],
+    "console": []
+  }
+}
